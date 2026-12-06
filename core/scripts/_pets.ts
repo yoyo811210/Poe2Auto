@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import { PobWorker } from '../src/worker.ts';
+const lib = JSON.parse(fs.readFileSync('D:/Poe2Auto/shared/library/library.json', 'utf8'));
+const [id, ...names] = process.argv.slice(2);
+const w = new PobWorker({ engineDir: 'D:/Poe2Auto/engine', timeoutMs: 1200_000 });
+await w.ready;
+const r: any[] = await w.call('pet_list', { code: lib.entries[id].code, names });
+r.slice(0, 15).forEach((c, i) => console.log(i + 1, c.name, Math.round(c.dps)));
+for (const c of r) if (c.modDps) console.log('MODS', c.name, Math.round(c.dps), '->', Math.round(c.modDps), JSON.stringify(c.mods));
+console.log('rank', names.map(n => n + ':' + (r.findIndex(c => c.name === n) + 1)));
+w.kill();

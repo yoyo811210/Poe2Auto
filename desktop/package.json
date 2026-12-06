@@ -1,0 +1,136 @@
+{
+  "name": "poe2auto",
+  "productName": "Poe2Auto",
+  "version": "1.1.0",
+  "license": "GPL-3.0-only",
+  "description": "Path of Exile 2 build analyzer powered by Path of Building",
+  "private": true,
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build:main": "node scripts/build-main.mjs",
+    "dev": "node scripts/dev.mjs",
+    "start": "npm run build:main && electron .",
+    "smoke": "npm run build:main && node scripts/smoke.mjs",
+    "pack": "npm run build:main && electron-builder --dir --config.directories.output=../../Poe2Auto-app",
+    "dist": "npm run build:main && electron-builder --config.directories.output=../../Poe2Auto-release",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-test-module-mocks test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "electron": "45.6.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.0"
+  },
+  "build": {
+    "appId": "com.poe2auto.desktop",
+    "productName": "Poe2Auto",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "package.json"
+    ],
+    "asar": true,
+    "electronLanguages": [
+      "en-US",
+      "zh-TW"
+    ],
+    "extraResources": [
+      {
+        "from": "../web/dist",
+        "to": "web"
+      },
+      {
+        "from": "../core/fixtures",
+        "to": "fixtures",
+        "filter": [
+          "sample-build.txt"
+        ]
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      },
+      {
+        "from": "build/THIRD-PARTY-NOTICES.txt",
+        "to": "THIRD-PARTY-NOTICES.txt"
+      },
+      {
+        "from": "../shared/archetypes.json",
+        "to": "library/archetypes.json"
+      },
+      {
+        "from": "../shared/day0/day0.json",
+        "to": "library/day0.json"
+      },
+      {
+        "from": "../shared/library",
+        "to": "library",
+        "filter": [
+          "library.json"
+        ]
+      },
+      {
+        "from": "../engine/worker.lua",
+        "to": "engine/worker.lua"
+      },
+      {
+        "from": "../engine/modrules.lua",
+        "to": "engine/modrules.lua"
+      },
+        { "from": "../data/brain", "to": "brain" },
+        { "from": "../LICENSE", "to": "LICENSE.txt" },
+      {
+        "from": "../engine/bin",
+        "to": "engine/bin"
+      },
+      {
+        "from": "../engine/PathOfBuilding-PoE2/src",
+        "to": "engine/PathOfBuilding-PoE2/src",
+        "filter": [
+          "**/*",
+          "!**/*.dds.zst",
+          "!**/*.dds",
+          "!**/*.png",
+          "!**/*.jpg",
+          "!**/*.webp"
+        ]
+      },
+      {
+        "from": "../engine/PathOfBuilding-PoE2/runtime",
+        "to": "engine/PathOfBuilding-PoE2/runtime",
+        "filter": [
+          "**/*",
+          "!*.exe"
+        ]
+      },
+      {
+        "from": "../engine/PathOfBuilding-PoE2/manifest.xml",
+        "to": "engine/PathOfBuilding-PoE2/manifest.xml"
+      },
+      {
+        "from": "../engine/PathOfBuilding-PoE2/LICENSE.md",
+        "to": "engine/PathOfBuilding-PoE2/LICENSE.md"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "Poe2Auto-Setup-${version}.${ext}",
+      "shortcutName": "Poe2Auto"
+    }
+  }
+}

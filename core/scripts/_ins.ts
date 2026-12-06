@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import { PobWorker } from '../src/worker.ts';
+const w = new PobWorker({ engineDir: 'D:/Poe2Auto/engine', timeoutMs: 600_000 });
+await w.ready;
+const code = process.argv[2] ? JSON.parse(fs.readFileSync('D:/Poe2Auto/shared/library/library.json', 'utf8')).entries[process.argv[2]].code : fs.readFileSync('fixtures/sample-build.txt', 'utf8').trim();
+const t = Date.now();
+const r: any = await w.call('build_insights', { code });
+console.log('secs', (Date.now() - t) / 1000, JSON.stringify(r.base));
+for (const g of r.groups) console.log(' group', g.name, g.main ? 'MAIN' : '', 'dps', g.dpsPct.toFixed(1), 'ehp', g.ehpPct.toFixed(1), 'spirit', g.spiritCost);
+for (const s of r.supports) console.log(' support', s.name, s.dpsPct.toFixed(1));
+console.log(' spirit', JSON.stringify(r.spirit));
+for (const p of r.prune.slice(0, 6)) console.log(' prune', p.name, p.points, p.lossPerPoint.toFixed(2));
+console.log(' ws', JSON.stringify(r.weaponSets));
+w.kill();

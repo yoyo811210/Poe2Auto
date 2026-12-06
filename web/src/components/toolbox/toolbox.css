@@ -1,0 +1,35 @@
+/* 工具箱 shell — dark & gold, rounded cards (layout after poe2brain's site). */
+.modal.toolbox { width: min(1180px, 100%); height: calc(100vh - 32px); max-height: none; grid-template-rows: auto auto 1fr auto; padding: 16px 20px 10px; }
+.tb-tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.tb-tab { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); background: var(--bg-2); display: inline-flex; gap: 6px; align-items: center; }
+.tb-tab:hover { color: var(--text); border-color: var(--gold); }
+.tb-tab.active { color: #1a140a; background: linear-gradient(180deg, var(--gold-2), var(--gold)); border-color: var(--gold-2); font-weight: 600; }
+.tb-tab-icon { font-size: 13px; }
+.tb-body { overflow: auto; min-height: 0; padding-right: 4px; }
+.tb-credit { margin: 0; text-align: right; }
+
+/* Shared building blocks for the toolbox tabs */
+.tb-card { background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 12px; padding: 14px 16px; }
+.tb-card + .tb-card { margin-top: 12px; }
+.tb-card > h4:first-child { margin-top: 0; color: var(--gold); font-family: Cinzel, Georgia, serif; }
+.tb-card > h4:first-child::before { content: '◆'; font-size: 9px; margin-right: 7px; vertical-align: 2px; color: var(--gold); }
+.tb-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tb-row input[type=text], .tb-row input:not([type]), .tb-row select, .tb-input { background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 8px; color: var(--text); padding: 7px 10px; font: inherit; }
+.tb-row input[type=text]:focus, .tb-row select:focus, .tb-input:focus, .tb-textarea:focus { outline: none; border-color: var(--gold); }
+.tb-textarea { width: 100%; min-height: 110px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 8px; color: var(--text); padding: 8px 10px; font: 12px/1.45 Consolas, 'Cascadia Mono', monospace; resize: vertical; }
+.tb-subtabs { display: flex; gap: 4px; margin: 0 0 12px; }
+.tb-subtabs button { padding: 5px 12px; border-radius: 6px; color: var(--muted); border: 1px solid transparent; }
+.tb-subtabs button.active { color: var(--gold-2); border-color: var(--line-2); background: var(--panel-2); }
+.tb-regex { display: flex; gap: 8px; align-items: center; background: #0b0a08; border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 10px; font: 13px Consolas, 'Cascadia Mono', monospace; color: var(--gold-2); word-break: break-all; }
+.tb-regex code { flex: 1; }
+.tb-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line-2); color: var(--muted); }
+.tb-pill.good { color: var(--pos); border-color: color-mix(in srgb, var(--pos) 45%, transparent); }
+.tb-pill.bad { color: var(--neg); border-color: color-mix(in srgb, var(--neg) 45%, transparent); }
+.tb-pill.gold { color: var(--gold-2); border-color: var(--gold); }
+.tb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.tb-empty { color: var(--faint); padding: 18px 0; text-align: center; }
+
+/* Display currency picker */
+.tb-currency { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 2px; font-size: 13px; }
+.tb-currency label { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.tb-currency select { padding: 4px 8px; }

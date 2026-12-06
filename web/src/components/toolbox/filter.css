@@ -1,0 +1,79 @@
+/* 過濾器工坊 — dark & gold, rounded cards. Everything is scoped under .flt. */
+.flt .ok { color: var(--pos); }
+.flt .gold { color: var(--gold-2); }
+.flt .error { margin: 10px 0 0; }
+.flt code { font: 12px Consolas, 'Cascadia Mono', monospace; }
+.flt .tb-card > p:last-child { margin-bottom: 0; }
+
+/* segmented controls */
+.flt-seg { display: inline-flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: var(--bg-2); }
+.flt-seg button { padding: 7px 14px; color: var(--muted); border-right: 1px solid var(--line-2); }
+.flt-seg button:last-child { border-right: 0; }
+.flt-seg button:hover { color: var(--text); background: #1d1a14; }
+.flt-seg button.active { color: #1a140a; background: linear-gradient(180deg, var(--gold-2), var(--gold)); font-weight: 600; }
+
+.flt-source { margin-top: 10px; display: grid; gap: 8px; }
+.flt-check { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; cursor: pointer; }
+.flt-check input { accent-color: var(--gold); }
+
+/* theme cards */
+.flt-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.flt-theme { display: grid; gap: 5px; align-content: start; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg-2); transition: border-color .15s, background .15s; }
+.flt-theme:hover { border-color: var(--gold); }
+.flt-theme.active { border-color: var(--gold-2); background: #2a2216; box-shadow: 0 0 0 1px var(--gold) inset; }
+.flt-theme b { color: var(--text); }
+.flt-plate { justify-self: start; padding: 3px 12px; border: 2px solid; border-radius: 3px; font: 600 14px Inter, 'Noto Sans TC', sans-serif; letter-spacing: .02em; margin-bottom: 2px; }
+.flt-plate-keep { color: var(--muted); border-style: dashed; border-color: var(--line-2); background: transparent; }
+
+/* form fields */
+.flt-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px 14px; }
+.flt-field { display: grid; gap: 4px; }
+.flt-field > span:first-child { color: var(--muted); font-size: 12.5px; }
+.flt-field .tb-input { width: 100%; }
+.flt-go { margin-top: 14px; }
+.flt-go .primary { padding: 9px 22px; }
+.flt .ghost { margin-top: 0; }
+
+/* result */
+.flt-result .flt-stats { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 8px; }
+.flt-stats > div { display: grid; gap: 2px; }
+.flt-stats b { font-size: 15px; color: var(--gold-2); }
+.flt-cvd { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-2); }
+.flt-cvd-grid { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 6px; color: var(--muted); }
+.flt-cvd-grid b { color: var(--text); }
+.flt-cvd p { margin: 6px 0 0; }
+.flt-files { display: grid; gap: 4px; margin: 10px 0; }
+.flt-file { display: flex; gap: 10px; align-items: baseline; }
+.flt-file code { color: var(--gold-2); }
+.flt-actions { margin-top: 10px; }
+.flt-confirm, .flt-installed { margin-top: 12px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--gold); background: #1f1a12; }
+.flt-confirm p, .flt-installed p { margin: 0 0 6px; }
+.flt-confirm ul { margin: 6px 0 10px; padding-left: 20px; }
+.flt-path { display: block; padding: 6px 10px; margin: 4px 0; border-radius: 6px; background: #0b0a08; border: 1px solid var(--line-2); color: var(--gold-2); word-break: break-all; }
+
+.flt-preview { display: block; width: 100%; height: 520px; border: 1px solid var(--line-2); border-radius: 10px; background: #000; }
+
+/* diagnostics */
+.flt-summary { margin-bottom: 10px; }
+.flt-groups { display: grid; gap: 6px; }
+.flt-group { border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-2); overflow: hidden; }
+.flt-group.open { border-color: color-mix(in srgb, var(--gold) 55%, var(--line-2)); }
+.flt-group-head { width: 100%; display: flex; gap: 8px; align-items: center; padding: 8px 12px; text-align: left; }
+.flt-group-head:disabled { cursor: default; }
+.flt-group-head:not(:disabled):hover { background: #1d1a14; }
+.flt-caret { width: 12px; color: var(--gold); }
+.flt-spacer { flex: 1; }
+.flt-diags { list-style: none; margin: 0; padding: 4px 12px 10px; display: grid; gap: 6px; max-height: 420px; overflow: auto; }
+.flt-diags li { display: grid; grid-template-columns: auto 74px 1fr; gap: 8px; align-items: baseline; font-size: 12.5px; }
+.flt-diags li:has(> button) { display: block; }
+.flt-line { color: var(--faint); font: 12px Consolas, 'Cascadia Mono', monospace; }
+.flt-msg { color: var(--text); }
+.flt-sugg { display: block; color: var(--muted); }
+
+/* check & heal */
+.flt-big { min-height: 220px; margin-top: 8px; }
+.flt-h5 { margin: 12px 0 6px; color: var(--gold-2); font-size: 13px; }
+.flt-list { margin: 0; padding-left: 20px; max-height: 260px; overflow: auto; color: var(--muted); }
+.flt-list li { margin: 2px 0; }
+.flt-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.flt-tags code { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--gold-2); }

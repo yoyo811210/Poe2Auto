@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import { PobWorker } from '../src/worker.ts';
+const lib = JSON.parse(fs.readFileSync('D:/Poe2Auto/shared/library/library.json', 'utf8'));
+const own = fs.readFileSync(process.argv[2], 'utf8').trim();
+const target = lib.entries[process.argv[3]];
+const w = new PobWorker({ engineDir: 'D:/Poe2Auto/engine', timeoutMs: 1_800_000 });
+await w.ready;
+const t = Date.now();
+const r: any = await w.call('transition', { code: own, targetCode: target.code });
+console.log(JSON.stringify({ start: r.start, final: r.final, target: r.target, respec: r.respec, kept: r.kept, main: [r.mainSkill, r.targetMainSkill] }));
+for (const s of r.steps) console.log(s.kind, s.slot ?? '', s.name ?? '', '| dps', Math.round(s.dps), s.dpsPct?.toFixed(1), '| ehp', Math.round(s.ehp), s.ehpPct?.toFixed(1), s.bad.join(','), s.worse ? 'WORSE' : '');
+console.log('seconds', (Date.now() - t) / 1000);
+w.kill();

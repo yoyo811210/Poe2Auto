@@ -1,0 +1,250 @@
+[0.0m] start starting engine 
+[0.2m] 0/94 infernal-legion-companion-lich
+[0.2m] 0/94 companion-spirit-walker
+[0.2m] 0/94 storm-wave-hollow-focus-martial-artist
+[0.2m] 0/94 infernal-legion-acolyte
+[0.2m] 0/94 grim-pillars-spell-totem-oracle
+[0.2m] 0/94 walking-calamity-shaman
+[0.2m] 0/94 auto:Abyssal Apparition
+[0.2m] 0/94 auto:Animus Exchange
+[0.2m] 0/94 auto:Artillery Ballista
+[0.2m] 0/94 auto:Barrage
+[0.2m] 0/94 auto:Bitter Dead
+[0.2m] 0/94 auto:Charged Staff
+[3.5m] 1/94 auto:Charged Staff
+[3.5m] 1/94 auto:Consecrate
+[3.8m] 2/94 auto:Barrage
+[3.8m] 2/94 auto:Despair
+[4.7m] 3/94 auto:Animus Exchange
+[4.7m] 3/94 auto:Elemental Expression
+[4.8m] 4/94 auto:Abyssal Apparition
+[4.8m] 4/94 auto:Elemental Storm
+[5.7m] 5/94 auto:Bitter Dead
+[5.7m] 5/94 auto:Elemental Weakness
+[5.9m] 6/94 auto:Consecrate
+[5.9m] 6/94 auto:Encase in Jade
+[6.1m] 7/94 auto:Artillery Ballista
+[6.1m] 7/94 auto:Enfeeble
+[6.6m] 8/94 storm-wave-hollow-focus-martial-artist
+[6.6m] 8/94 auto:Feast of Flesh
+[8.4m] 9/94 auto:Despair
+[8.4m] 9/94 auto:Frostflame Nova
+[9.1m] 10/94 auto:Elemental Expression
+[9.1m] 10/94 auto:Hollow Shell
+[9.4m] 11/94 grim-pillars-spell-totem-oracle
+[9.4m] 11/94 auto:Ice-Tipped Arrows
+[9.4m] 12/94 auto:Elemental Weakness
+[9.4m] 12/94 auto:Inevitable Agony
+[9.4m] 13/94 companion-spirit-walker
+[9.4m] 13/94 auto:Mana Drain
+[10.3m] 14/94 auto:Elemental Storm
+[10.3m] 14/94 auto:Mana Tempest
+[10.4m] 15/94 auto:Encase in Jade
+[10.4m] 15/94 auto:Manifest Weapon
+[10.5m] 16/94 walking-calamity-shaman
+[10.5m] 16/94 auto:Meditate
+[10.6m] 17/94 auto:Enfeeble
+[10.6m] 17/94 auto:Mist Raven
+[11.1m] 18/94 auto:Feast of Flesh
+[11.1m] 18/94 auto:Pinnacle of Power
+[12.0m] 19/94 infernal-legion-acolyte
+[12.0m] 19/94 auto:Powered by Verisium
+[13.4m] 20/94 auto:Hollow Shell
+[13.4m] 20/94 auto:Rain of Blades
+[13.6m] 21/94 auto:Mana Drain
+[13.6m] 21/94 auto:Repulsion
+[13.7m] 22/94 auto:Inevitable Agony
+[13.7m] 22/94 auto:Requiem
+[13.9m] 23/94 auto:Mana Tempest
+[13.9m] 23/94 auto:Rite of Restoration
+[14.0m] 24/94 auto:Manifest Weapon
+[14.0m] 24/94 auto:Runic Reprieve
+[14.1m] 25/94 auto:Frostflame Nova
+[14.1m] 25/94 auto:Shockwave Totem
+[14.6m] 26/94 auto:Pinnacle of Power
+[14.6m] 26/94 auto:Siege Ballista
+[14.7m] 27/94 auto:Meditate
+[14.7m] 27/94 auto:Sigil of Power
+[15.1m] 28/94 auto:Mist Raven
+[15.1m] 28/94 auto:Temper Weapon
+[16.0m] 29/94 auto:Ice-Tipped Arrows
+[16.0m] 29/94 auto:Temporal Chains
+[16.1m] 30/94 auto:Powered by Verisium
+[16.1m] 30/94 auto:The Stars Answer
+[17.9m] 31/94 auto:Rite of Restoration
+[17.9m] 31/94 auto:Time Freeze
+[18.1m] 32/94 auto:Runic Reprieve
+[18.1m] 32/94 auto:Time Snap
+[18.4m] 33/94 auto:Repulsion
+[18.4m] 33/94 auto:Triskelion Cascade
+[18.7m] 34/94 auto:Sigil of Power
+[18.7m] 34/94 auto:Unleash
+[19.1m] 35/94 auto:Requiem
+[19.1m] 35/94 auto:Valako's Charge
+[19.7m] 36/94 auto:Rain of Blades
+[19.7m] 36/94 auto:Volatile Dead
+[20.0m] 37/94 auto:Temporal Chains
+[20.0m] 37/94 auto:Vulnerability
+[20.3m] 38/94 auto:Temper Weapon
+[20.3m] 38/94 auto:Walking Calamity
+[20.5m] 39/94 auto:Siege Ballista
+[20.5m] 39/94 auto:Wither
+[20.8m] 40/94 auto:Shockwave Totem
+[20.8m] 40/94 skill:Abyssal Apparition
+[21.1m] 41/94 skill:Abyssal Apparition
+[21.1m] 41/94 skill:Animus Exchange
+[21.4m] 42/94 skill:Animus Exchange
+[21.4m] 42/94 skill:Artillery Ballista
+[22.2m] 43/94 auto:The Stars Answer
+[22.2m] 43/94 skill:Barrage
+[22.5m] 44/94 skill:Barrage
+[22.5m] 44/94 skill:Bitter Dead
+[22.5m] 45/94 auto:Time Freeze
+[22.5m] 45/94 skill:Charged Staff
+[22.8m] 46/94 auto:Time Snap
+[22.8m] 46/94 skill:Consecrate
+[22.9m] 47/94 skill:Charged Staff
+[22.9m] 47/94 skill:Despair
+[22.9m] 48/94 skill:Artillery Ballista
+[22.9m] 48/94 skill:Elemental Expression
+[22.9m] 49/94 auto:Triskelion Cascade
+[22.9m] 49/94 skill:Elemental Storm
+[23.0m] 50/94 auto:Valako's Charge
+[23.0m] 50/94 skill:Elemental Weakness
+[23.2m] 51/94 skill:Consecrate
+[23.2m] 51/94 skill:Encase in Jade
+[23.2m] 52/94 skill:Despair
+[23.2m] 52/94 skill:Enfeeble
+[23.4m] 53/94 skill:Elemental Weakness
+[23.4m] 53/94 skill:Feast of Flesh
+[23.5m] 54/94 skill:Encase in Jade
+[23.5m] 54/94 skill:Frostflame Nova
+[23.5m] 55/94 auto:Unleash
+[23.5m] 55/94 skill:Hollow Shell
+[23.5m] 56/94 skill:Enfeeble
+[23.5m] 56/94 skill:Ice-Tipped Arrows
+[23.6m] 57/94 skill:Bitter Dead
+[23.6m] 57/94 skill:Inevitable Agony
+[23.7m] 58/94 skill:Feast of Flesh
+[23.7m] 58/94 skill:Mana Drain
+[23.8m] 59/94 skill:Hollow Shell
+[23.8m] 59/94 skill:Mana Tempest
+[24.0m] 60/94 skill:Elemental Expression
+[24.0m] 60/94 skill:Meditate
+[24.0m] 61/94 skill:Inevitable Agony
+[24.0m] 61/94 skill:Pinnacle of Power
+[24.0m] 62/94 skill:Mana Drain
+[24.0m] 62/94 skill:Powered by Verisium
+[24.0m] 63/94 skill:Elemental Storm
+[24.0m] 63/94 skill:Rain of Blades
+[24.2m] 64/94 skill:Mana Tempest
+[24.2m] 64/94 skill:Repulsion
+[24.3m] 65/94 skill:Meditate
+[24.3m] 65/94 skill:Requiem
+[24.3m] 66/94 skill:Pinnacle of Power
+[24.3m] 66/94 skill:Rite of Restoration
+[24.4m] 67/94 skill:Powered by Verisium
+[24.4m] 67/94 skill:Runic Reprieve
+[24.6m] 68/94 skill:Frostflame Nova
+[24.6m] 68/94 skill:Shockwave Totem
+[24.7m] 69/94 skill:Rite of Restoration
+[24.7m] 69/94 skill:Siege Ballista
+[24.7m] 70/94 skill:Runic Reprieve
+[24.7m] 70/94 skill:Sigil of Power
+[24.9m] 71/94 skill:Ice-Tipped Arrows
+[24.9m] 71/94 skill:Temper Weapon
+[25.1m] 72/94 skill:Sigil of Power
+[25.1m] 72/94 skill:Temporal Chains
+[25.1m] 73/94 auto:Vulnerability
+[25.1m] 73/94 skill:The Stars Answer
+[25.2m] 74/94 infernal-legion-companion-lich
+[25.2m] 74/94 skill:Time Freeze
+[25.4m] 75/94 skill:Temporal Chains
+[25.4m] 75/94 skill:Time Snap
+[25.4m] 76/94 skill:Repulsion
+[25.4m] 76/94 skill:Triskelion Cascade
+[25.5m] 77/94 skill:Time Freeze
+[25.5m] 77/94 skill:Unleash
+[25.5m] 78/94 skill:Rain of Blades
+[25.5m] 78/94 skill:Valako's Charge
+[25.7m] 79/94 skill:Triskelion Cascade
+[25.7m] 79/94 skill:Volatile Dead
+[25.7m] 80/94 skill:Time Snap
+[25.7m] 80/94 skill:Vulnerability
+[25.8m] 81/94 skill:Unleash
+[25.8m] 81/94 skill:Walking Calamity
+[25.9m] 82/94 skill:Valako's Charge
+[25.9m] 82/94 skill:Wither
+[25.9m] 83/94 auto:Volatile Dead
+[26.0m] 84/94 skill:Requiem
+[26.1m] 85/94 skill:Vulnerability
+[26.1m] 86/94 skill:Shockwave Totem
+[26.1m] 87/94 skill:Temper Weapon
+[26.2m] 88/94 skill:The Stars Answer
+[26.2m] 89/94 skill:Wither
+[26.3m] 90/94 skill:Siege Ballista
+[26.4m] 91/94 auto:Wither
+[26.6m] 92/94 skill:Volatile Dead
+[26.7m] 93/94 auto:Walking Calamity
+[26.8m] 94/94 skill:Walking Calamity
+[26.8m] done  
+{
+ "file": "D:\\Poe2Auto\\shared\\library\\library.json",
+ "pobVersion": "0.23.1",
+ "changed": "nothing",
+ "engineDrift": false,
+ "planned": 94,
+ "composed": 94,
+ "failed": [],
+ "kept": 0,
+ "minutes": 26.8
+}
+[0.0m] start starting engine 
+[0.2m] 0/18 auto:Artillery Ballista@Gemling Legionnaire
+[0.2m] 0/18 auto:Bitter Dead@Stormweaver
+[0.2m] 0/18 auto:Elemental Expression@Invoker
+[0.2m] 0/18 auto:Elemental Storm@Invoker
+[0.2m] 0/18 auto:Frostflame Nova@Stormweaver
+[0.2m] 0/18 auto:Ice-Tipped Arrows@Stormweaver
+[0.2m] 0/18 auto:Mace Strike
+[0.2m] 0/18 auto:Mace Strike@Smith of Kitava
+[0.2m] 0/18 auto:Rain of Blades@Deadeye
+[0.2m] 0/18 auto:Repulsion@Abyssal Lich
+[0.2m] 0/18 auto:Requiem@Witchhunter
+[0.2m] 0/18 auto:Shockwave Totem@Deadeye
+[3.5m] 1/18 auto:Mace Strike
+[3.5m] 1/18 auto:Siege Ballista@Gemling Legionnaire
+[4.1m] 2/18 auto:Mace Strike@Smith of Kitava
+[4.1m] 2/18 auto:Temper Weapon@Acolyte of Chayula
+[5.1m] 3/18 auto:Elemental Expression@Invoker
+[5.1m] 3/18 auto:The Stars Answer@Stormweaver
+[5.1m] 4/18 auto:Repulsion@Abyssal Lich
+[5.1m] 4/18 auto:Volatile Dead@Disciple of Varashta
+[5.9m] 5/18 auto:Bitter Dead@Stormweaver
+[5.9m] 5/18 auto:Walking Calamity@Oracle
+[6.1m] 6/18 auto:Elemental Storm@Invoker
+[6.1m] 6/18 skill:Mace Strike
+[6.1m] 7/18 auto:Ice-Tipped Arrows@Stormweaver
+[6.4m] 8/18 auto:Frostflame Nova@Stormweaver
+[6.4m] 9/18 skill:Mace Strike
+[6.7m] 10/18 auto:Requiem@Witchhunter
+[6.7m] 11/18 auto:Artillery Ballista@Gemling Legionnaire
+[6.9m] 12/18 auto:Rain of Blades@Deadeye
+[7.0m] 13/18 auto:Shockwave Totem@Deadeye
+[8.5m] 14/18 auto:Temper Weapon@Acolyte of Chayula
+[9.3m] 15/18 auto:Siege Ballista@Gemling Legionnaire
+[9.6m] 16/18 auto:Volatile Dead@Disciple of Varashta
+[9.8m] 17/18 auto:The Stars Answer@Stormweaver
+[10.0m] 18/18 auto:Walking Calamity@Oracle
+[10.0m] done  
+{
+ "file": "D:\\Poe2Auto\\shared\\library\\library.json",
+ "pobVersion": "0.23.1",
+ "changed": "nothing",
+ "engineDrift": false,
+ "planned": 18,
+ "composed": 18,
+ "failed": [],
+ "kept": 699,
+ "minutes": 10
+}

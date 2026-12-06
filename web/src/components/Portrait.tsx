@@ -1,0 +1,18 @@
+// Class / ascendancy portrait: the game's own ascendancy artwork (bundled with the passive tree art).
+import { classLabel } from '../names.ts';
+
+const ASCENDANCIES = new Set(['Abyssal Lich', 'Acolyte of Chayula', 'Amazon', 'Blood Mage', 'Chronomancer', 'Deadeye', 'Disciple of Varashta',
+  'Gemling Legionnaire', 'Infernalist', 'Invoker', 'Lich', 'Martial Artist', 'Oracle', 'Pathfinder', 'Ritualist', 'Shaman', 'Smith of Kitava',
+  'Spirit Walker', 'Stormweaver', 'Tactician', 'Titan', 'Warbringer', 'Witchhunter',
+  'Druid', 'Duelist', 'Huntress', 'Marauder', 'Mercenary', 'Monk', 'Ranger', 'Shadow', 'Sorceress', 'Templar', 'Warrior', 'Witch']);
+
+export function portraitUrl(ascendancy?: string | null, cls?: string | null): string | undefined {
+  const n = [ascendancy, cls].find(x => x && x !== 'None' && ASCENDANCIES.has(x));
+  return n ? `./tree-art/Classes${n.replace(/ /g, '_')}.webp` : undefined;
+}
+
+export function Portrait({ ascendancy, cls, size = 28 }: { ascendancy?: string | null; cls?: string | null; size?: number }) {
+  const src = portraitUrl(ascendancy, cls);
+  if (!src) return null;
+  return <img className="portrait" src={src} width={size} height={size} alt={classLabel(ascendancy || cls || '')} loading="lazy" draggable={false} />;
+}

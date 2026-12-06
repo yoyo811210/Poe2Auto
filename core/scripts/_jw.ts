@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import { PobWorker } from '../src/worker.ts';
+const w = new PobWorker({ engineDir: 'D:/Poe2Auto/engine', timeoutMs: 1_800_000, onLog: l => console.error(l) });
+await w.ready;
+const code = fs.readFileSync(process.argv[2] ?? 'D:/Poe2Auto/core/fixtures/sample-build.txt', 'utf8').trim();
+const t = Date.now();
+const r = await w.call('jewel_ideas', { code, });
+console.log(JSON.stringify(r, null, 1));
+console.log('seconds', (Date.now() - t) / 1000);
+w.kill();

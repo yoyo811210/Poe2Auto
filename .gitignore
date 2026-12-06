@@ -1,0 +1,11 @@
+engine/bin/
+node_modules/
+web/dist/
+desktop/dist/
+desktop/release*/
+desktop/installer/
+data/
+
+# local caches / Claude settings
+.cache/
+.claude/

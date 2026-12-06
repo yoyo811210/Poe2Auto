@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import { PobWorker } from '../src/worker.ts';
+const lib = JSON.parse(fs.readFileSync('D:/Poe2Auto/shared/library/library.json', 'utf8'));
+const code = lib.entries[process.argv[2]]?.code ?? fs.readFileSync(process.argv[2], 'utf8').trim();
+const w = new PobWorker({ engineDir: 'D:/Poe2Auto/engine', timeoutMs: 600_000 });
+await w.ready;
+const r: any = await w.call('analyze', { code });
+for (const g of r.info.skills) console.log(g.index, g.index === r.info.mainSocketGroup ? '*' : ' ', g.gems.map((x: any) => x.name).join(' + '), '| dps', Math.round(g.dps ?? 0), g.minion ? 'minion' : '', g.triggered ? 'trig' : '');
+console.log('full', r.archetype?.fullDps, JSON.stringify(r.archetype?.skills));
+w.kill();

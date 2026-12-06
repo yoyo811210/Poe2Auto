@@ -1,0 +1,1100 @@
+{
+ "treeVersion": "0_5",
+ "generated": "2026-12-03",
+ "source": "Path of Building (PoE2) tree textures (game art)",
+ "sprites": {
+  "ClassesAbyssal Lich": {
+   "file": "ClassesAbyssal_Lich.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesAcolyte of Chayula": {
+   "file": "ClassesAcolyte_of_Chayula.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesAmazon": {
+   "file": "ClassesAmazon.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesBlood Mage": {
+   "file": "ClassesBlood_Mage.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesChronomancer": {
+   "file": "ClassesChronomancer.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesDeadeye": {
+   "file": "ClassesDeadeye.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesDisciple of Varashta": {
+   "file": "ClassesDisciple_of_Varashta.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesDruid": {
+   "file": "ClassesDruid.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesDuelist": {
+   "file": "ClassesDuelist.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesGemling Legionnaire": {
+   "file": "ClassesGemling_Legionnaire.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesHuntress": {
+   "file": "ClassesHuntress.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesInfernalist": {
+   "file": "ClassesInfernalist.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesInvoker": {
+   "file": "ClassesInvoker.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesLich": {
+   "file": "ClassesLich.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesMarauder": {
+   "file": "ClassesMarauder.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesMartial Artist": {
+   "file": "ClassesMartial_Artist.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesMercenary": {
+   "file": "ClassesMercenary.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesMonk": {
+   "file": "ClassesMonk.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesOracle": {
+   "file": "ClassesOracle.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesPathfinder": {
+   "file": "ClassesPathfinder.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesRanger": {
+   "file": "ClassesRanger.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesRitualist": {
+   "file": "ClassesRitualist.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesShadow": {
+   "file": "ClassesShadow.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesShaman": {
+   "file": "ClassesShaman.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesSmith of Kitava": {
+   "file": "ClassesSmith_of_Kitava.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesSorceress": {
+   "file": "ClassesSorceress.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesSpirit Walker": {
+   "file": "ClassesSpirit_Walker.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesStormweaver": {
+   "file": "ClassesStormweaver.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesTactician": {
+   "file": "ClassesTactician.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesTemplar": {
+   "file": "ClassesTemplar.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesTitan": {
+   "file": "ClassesTitan.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesWarbringer": {
+   "file": "ClassesWarbringer.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesWarrior": {
+   "file": "ClassesWarrior.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesWitch": {
+   "file": "ClassesWitch.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesWitchhunter": {
+   "file": "ClassesWitchhunter.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "BGTree": {
+   "file": "BGTree.webp",
+   "w": 3999,
+   "h": 3999,
+   "scaled": {
+    "w": 2048,
+    "h": 2048
+   }
+  },
+  "BGTreeActive": {
+   "file": "BGTreeActive.webp",
+   "w": 3999,
+   "h": 3999,
+   "scaled": {
+    "w": 2048,
+    "h": 2048
+   }
+  },
+  "AscendancyMiddle": {
+   "file": "AscendancyMiddle.webp",
+   "w": 90,
+   "h": 90
+  },
+  "PSSkillFrame": {
+   "file": "PSSkillFrame.webp",
+   "w": 102,
+   "h": 102
+  },
+  "PSSkillFrameActive": {
+   "file": "PSSkillFrameActive.webp",
+   "w": 102,
+   "h": 102
+  },
+  "PSSkillFrameHighlighted": {
+   "file": "PSSkillFrameHighlighted.webp",
+   "w": 102,
+   "h": 102
+  },
+  "JewelFrameAllocated": {
+   "file": "JewelFrameAllocated.webp",
+   "w": 151,
+   "h": 152
+  },
+  "JewelFrameCanAllocate": {
+   "file": "JewelFrameCanAllocate.webp",
+   "w": 151,
+   "h": 152
+  },
+  "JewelFrameUnallocated": {
+   "file": "JewelFrameUnallocated.webp",
+   "w": 151,
+   "h": 152
+  },
+  "NotableFrameAllocated": {
+   "file": "NotableFrameAllocated.webp",
+   "w": 151,
+   "h": 152
+  },
+  "NotableFrameCanAllocate": {
+   "file": "NotableFrameCanAllocate.webp",
+   "w": 151,
+   "h": 152
+  },
+  "NotableFrameUnallocated": {
+   "file": "NotableFrameUnallocated.webp",
+   "w": 151,
+   "h": 152
+  },
+  "Abyssal LichFrameSmallAllocated": {
+   "file": "Abyssal_LichFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Abyssal LichFrameSmallCanAllocate": {
+   "file": "Abyssal_LichFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Abyssal LichFrameSmallNormal": {
+   "file": "Abyssal_LichFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Acolyte of ChayulaFrameSmallAllocated": {
+   "file": "Acolyte_of_ChayulaFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Acolyte of ChayulaFrameSmallCanAllocate": {
+   "file": "Acolyte_of_ChayulaFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Acolyte of ChayulaFrameSmallNormal": {
+   "file": "Acolyte_of_ChayulaFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "AmazonFrameSmallAllocated": {
+   "file": "AmazonFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "AmazonFrameSmallCanAllocate": {
+   "file": "AmazonFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "AmazonFrameSmallNormal": {
+   "file": "AmazonFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Blood MageFrameSmallAllocated": {
+   "file": "Blood_MageFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Blood MageFrameSmallCanAllocate": {
+   "file": "Blood_MageFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Blood MageFrameSmallNormal": {
+   "file": "Blood_MageFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "ChronomancerFrameSmallAllocated": {
+   "file": "ChronomancerFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "ChronomancerFrameSmallCanAllocate": {
+   "file": "ChronomancerFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "ChronomancerFrameSmallNormal": {
+   "file": "ChronomancerFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "DeadeyeFrameSmallAllocated": {
+   "file": "DeadeyeFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "DeadeyeFrameSmallCanAllocate": {
+   "file": "DeadeyeFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "DeadeyeFrameSmallNormal": {
+   "file": "DeadeyeFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Disciple of VarashtaFrameSmallAllocated": {
+   "file": "Disciple_of_VarashtaFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Disciple of VarashtaFrameSmallCanAllocate": {
+   "file": "Disciple_of_VarashtaFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Disciple of VarashtaFrameSmallNormal": {
+   "file": "Disciple_of_VarashtaFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Gemling LegionnaireFrameSmallAllocated": {
+   "file": "Gemling_LegionnaireFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Gemling LegionnaireFrameSmallCanAllocate": {
+   "file": "Gemling_LegionnaireFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Gemling LegionnaireFrameSmallNormal": {
+   "file": "Gemling_LegionnaireFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "InfernalistFrameSmallAllocated": {
+   "file": "InfernalistFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "InfernalistFrameSmallCanAllocate": {
+   "file": "InfernalistFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "InfernalistFrameSmallNormal": {
+   "file": "InfernalistFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "InvokerFrameSmallAllocated": {
+   "file": "InvokerFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "InvokerFrameSmallCanAllocate": {
+   "file": "InvokerFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "InvokerFrameSmallNormal": {
+   "file": "InvokerFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "LichFrameSmallAllocated": {
+   "file": "LichFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "LichFrameSmallCanAllocate": {
+   "file": "LichFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "LichFrameSmallNormal": {
+   "file": "LichFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Martial ArtistFrameSmallAllocated": {
+   "file": "Martial_ArtistFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Martial ArtistFrameSmallCanAllocate": {
+   "file": "Martial_ArtistFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Martial ArtistFrameSmallNormal": {
+   "file": "Martial_ArtistFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "OracleFrameSmallAllocated": {
+   "file": "OracleFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "OracleFrameSmallCanAllocate": {
+   "file": "OracleFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "OracleFrameSmallNormal": {
+   "file": "OracleFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "PathfinderFrameSmallAllocated": {
+   "file": "PathfinderFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "PathfinderFrameSmallCanAllocate": {
+   "file": "PathfinderFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "PathfinderFrameSmallNormal": {
+   "file": "PathfinderFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "RitualistFrameSmallAllocated": {
+   "file": "RitualistFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "RitualistFrameSmallCanAllocate": {
+   "file": "RitualistFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "RitualistFrameSmallNormal": {
+   "file": "RitualistFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "ShamanFrameSmallAllocated": {
+   "file": "ShamanFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "ShamanFrameSmallCanAllocate": {
+   "file": "ShamanFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "ShamanFrameSmallNormal": {
+   "file": "ShamanFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Smith of KitavaFrameSmallAllocated": {
+   "file": "Smith_of_KitavaFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Smith of KitavaFrameSmallCanAllocate": {
+   "file": "Smith_of_KitavaFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Smith of KitavaFrameSmallNormal": {
+   "file": "Smith_of_KitavaFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Spirit WalkerFrameSmallAllocated": {
+   "file": "Spirit_WalkerFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Spirit WalkerFrameSmallCanAllocate": {
+   "file": "Spirit_WalkerFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Spirit WalkerFrameSmallNormal": {
+   "file": "Spirit_WalkerFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "StormweaverFrameSmallAllocated": {
+   "file": "StormweaverFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "StormweaverFrameSmallCanAllocate": {
+   "file": "StormweaverFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "StormweaverFrameSmallNormal": {
+   "file": "StormweaverFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "TacticianFrameSmallAllocated": {
+   "file": "TacticianFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "TacticianFrameSmallCanAllocate": {
+   "file": "TacticianFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "TacticianFrameSmallNormal": {
+   "file": "TacticianFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "TitanFrameSmallAllocated": {
+   "file": "TitanFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "TitanFrameSmallCanAllocate": {
+   "file": "TitanFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "TitanFrameSmallNormal": {
+   "file": "TitanFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "WarbringerFrameSmallAllocated": {
+   "file": "WarbringerFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "WarbringerFrameSmallCanAllocate": {
+   "file": "WarbringerFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "WarbringerFrameSmallNormal": {
+   "file": "WarbringerFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "WitchhunterFrameSmallAllocated": {
+   "file": "WitchhunterFrameSmallAllocated.webp",
+   "w": 159,
+   "h": 160
+  },
+  "WitchhunterFrameSmallCanAllocate": {
+   "file": "WitchhunterFrameSmallCanAllocate.webp",
+   "w": 159,
+   "h": 160
+  },
+  "WitchhunterFrameSmallNormal": {
+   "file": "WitchhunterFrameSmallNormal.webp",
+   "w": 159,
+   "h": 160
+  },
+  "Abyssal LichFrameLargeAllocated": {
+   "file": "Abyssal_LichFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Abyssal LichFrameLargeCanAllocate": {
+   "file": "Abyssal_LichFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Abyssal LichFrameLargeNormal": {
+   "file": "Abyssal_LichFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Acolyte of ChayulaFrameLargeAllocated": {
+   "file": "Acolyte_of_ChayulaFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Acolyte of ChayulaFrameLargeCanAllocate": {
+   "file": "Acolyte_of_ChayulaFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Acolyte of ChayulaFrameLargeNormal": {
+   "file": "Acolyte_of_ChayulaFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "AmazonFrameLargeAllocated": {
+   "file": "AmazonFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "AmazonFrameLargeCanAllocate": {
+   "file": "AmazonFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "AmazonFrameLargeNormal": {
+   "file": "AmazonFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Blood MageFrameLargeAllocated": {
+   "file": "Blood_MageFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Blood MageFrameLargeCanAllocate": {
+   "file": "Blood_MageFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Blood MageFrameLargeNormal": {
+   "file": "Blood_MageFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "ChronomancerFrameLargeAllocated": {
+   "file": "ChronomancerFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "ChronomancerFrameLargeCanAllocate": {
+   "file": "ChronomancerFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "ChronomancerFrameLargeNormal": {
+   "file": "ChronomancerFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "DeadeyeFrameLargeAllocated": {
+   "file": "DeadeyeFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "DeadeyeFrameLargeCanAllocate": {
+   "file": "DeadeyeFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "DeadeyeFrameLargeNormal": {
+   "file": "DeadeyeFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Disciple of VarashtaFrameLargeAllocated": {
+   "file": "Disciple_of_VarashtaFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Disciple of VarashtaFrameLargeCanAllocate": {
+   "file": "Disciple_of_VarashtaFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Disciple of VarashtaFrameLargeNormal": {
+   "file": "Disciple_of_VarashtaFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Gemling LegionnaireFrameLargeAllocated": {
+   "file": "Gemling_LegionnaireFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Gemling LegionnaireFrameLargeCanAllocate": {
+   "file": "Gemling_LegionnaireFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Gemling LegionnaireFrameLargeNormal": {
+   "file": "Gemling_LegionnaireFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "InfernalistFrameLargeAllocated": {
+   "file": "InfernalistFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "InfernalistFrameLargeCanAllocate": {
+   "file": "InfernalistFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "InfernalistFrameLargeNormal": {
+   "file": "InfernalistFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "InvokerFrameLargeAllocated": {
+   "file": "InvokerFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "InvokerFrameLargeCanAllocate": {
+   "file": "InvokerFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "InvokerFrameLargeNormal": {
+   "file": "InvokerFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "LichFrameLargeAllocated": {
+   "file": "LichFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "LichFrameLargeCanAllocate": {
+   "file": "LichFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "LichFrameLargeNormal": {
+   "file": "LichFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Martial ArtistFrameLargeAllocated": {
+   "file": "Martial_ArtistFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Martial ArtistFrameLargeCanAllocate": {
+   "file": "Martial_ArtistFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Martial ArtistFrameLargeNormal": {
+   "file": "Martial_ArtistFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "OracleFrameLargeAllocated": {
+   "file": "OracleFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "OracleFrameLargeCanAllocate": {
+   "file": "OracleFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "OracleFrameLargeNormal": {
+   "file": "OracleFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "PathfinderFrameLargeAllocated": {
+   "file": "PathfinderFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "PathfinderFrameLargeCanAllocate": {
+   "file": "PathfinderFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "PathfinderFrameLargeNormal": {
+   "file": "PathfinderFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "RitualistFrameLargeAllocated": {
+   "file": "RitualistFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "RitualistFrameLargeCanAllocate": {
+   "file": "RitualistFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "RitualistFrameLargeNormal": {
+   "file": "RitualistFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "ShamanFrameLargeAllocated": {
+   "file": "ShamanFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "ShamanFrameLargeCanAllocate": {
+   "file": "ShamanFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "ShamanFrameLargeNormal": {
+   "file": "ShamanFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Smith of KitavaFrameLargeAllocated": {
+   "file": "Smith_of_KitavaFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Smith of KitavaFrameLargeCanAllocate": {
+   "file": "Smith_of_KitavaFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Smith of KitavaFrameLargeNormal": {
+   "file": "Smith_of_KitavaFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Spirit WalkerFrameLargeAllocated": {
+   "file": "Spirit_WalkerFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Spirit WalkerFrameLargeCanAllocate": {
+   "file": "Spirit_WalkerFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "Spirit WalkerFrameLargeNormal": {
+   "file": "Spirit_WalkerFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "StormweaverFrameLargeAllocated": {
+   "file": "StormweaverFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "StormweaverFrameLargeCanAllocate": {
+   "file": "StormweaverFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "StormweaverFrameLargeNormal": {
+   "file": "StormweaverFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "TacticianFrameLargeAllocated": {
+   "file": "TacticianFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "TacticianFrameLargeCanAllocate": {
+   "file": "TacticianFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "TacticianFrameLargeNormal": {
+   "file": "TacticianFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "TitanFrameLargeAllocated": {
+   "file": "TitanFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "TitanFrameLargeCanAllocate": {
+   "file": "TitanFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "TitanFrameLargeNormal": {
+   "file": "TitanFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "WarbringerFrameLargeAllocated": {
+   "file": "WarbringerFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "WarbringerFrameLargeCanAllocate": {
+   "file": "WarbringerFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "WarbringerFrameLargeNormal": {
+   "file": "WarbringerFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "WitchhunterFrameLargeAllocated": {
+   "file": "WitchhunterFrameLargeAllocated.webp",
+   "w": 206,
+   "h": 204
+  },
+  "WitchhunterFrameLargeCanAllocate": {
+   "file": "WitchhunterFrameLargeCanAllocate.webp",
+   "w": 206,
+   "h": 204
+  },
+  "WitchhunterFrameLargeNormal": {
+   "file": "WitchhunterFrameLargeNormal.webp",
+   "w": 206,
+   "h": 204
+  },
+  "KeystoneFrameAllocated": {
+   "file": "KeystoneFrameAllocated.webp",
+   "w": 217,
+   "h": 221
+  },
+  "KeystoneFrameCanAllocate": {
+   "file": "KeystoneFrameCanAllocate.webp",
+   "w": 217,
+   "h": 221
+  },
+  "KeystoneFrameUnallocated": {
+   "file": "KeystoneFrameUnallocated.webp",
+   "w": 217,
+   "h": 221
+  },
+  "PSStartNodeBackgroundInactive": {
+   "file": "PSStartNodeBackgroundInactive.webp",
+   "w": 526,
+   "h": 526
+  }
+ }
+}

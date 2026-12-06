@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import { PobWorker } from '../src/worker.ts';
+const id = process.argv[2];
+const tpl = JSON.parse(fs.readFileSync('D:/Poe2Auto/shared/archetypes.json', 'utf8')).templates.find((t: any) => t.id === id);
+const w = new PobWorker({ engineDir: 'D:/Poe2Auto/engine', timeoutMs: 1_800_000 });
+await w.ready;
+const t = Date.now();
+const r: any = await w.call('compose', { template: tpl, noJewels: process.argv[3] === 'nojw' });
+console.log(JSON.stringify({ pets: r.pets, scen: r.scenarios, jewels: r.jewels, refine: r.treeRefine, src: r.damageSources, warn: r.warnings, spent: r.passivesSpent }, null, 1));
+console.log('seconds', (Date.now() - t) / 1000);
+w.kill();

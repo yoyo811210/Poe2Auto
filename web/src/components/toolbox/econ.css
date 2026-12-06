@@ -1,0 +1,141 @@
+/* 物價與搬磚 tab — builds on toolbox.css (.tb-card, .tb-row, .tb-pill …). */
+.ec > div[hidden] { display: none; }
+.ec-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; justify-content: space-between; }
+.ec-top .tb-subtabs { flex-wrap: wrap; }
+.ec-realm { gap: 6px; margin-bottom: 12px; }
+.ec-realm .tb-input { padding: 4px 8px; font-size: 12px; max-width: 220px; }
+.ec-pane { display: flex; flex-direction: column; gap: 12px; }
+.ec-pane .tb-card + .tb-card { margin-top: 0; }
+.ec-faint { color: var(--faint); font-size: 12px; line-height: 1.45; margin: 0; }
+.ec-foot { margin-top: 14px; text-align: center; }
+.ec-loading { color: var(--faint); font-size: 12px; }
+.ec-error { color: var(--neg); font-size: 12px; margin: 0; white-space: pre-wrap; }
+.ec-grow { flex: 1 1 auto; min-width: 0; }
+.ec-inputs { align-items: flex-end; margin-bottom: 8px; }
+.ec-tight { gap: 4px; flex-wrap: nowrap; }
+.ec-field { display: inline-flex; flex-direction: column; gap: 3px; color: var(--muted); font-size: 12px; }
+.ec-field .tb-input { font-size: 13px; }
+.ec-num { width: 84px; }
+.ec-num-w { width: 140px; }
+.ec-check { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 13px; padding-bottom: 7px; }
+.ec-check input { accent-color: var(--gold); }
+.ec-btn { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--gold); color: var(--gold-2); background: transparent; cursor: pointer; }
+.ec-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--gold) 18%, transparent); }
+.ec-btn:disabled { opacity: .45; cursor: default; }
+.ec-btn.ec-icon { padding: 3px 9px; }
+.ec .primary.ec-run { padding: 8px 22px; }
+.ec-link { color: var(--gold-2); font-size: 12px; text-decoration: none; }
+.ec-link:hover { text-decoration: underline; }
+.ec-ico { flex: none; vertical-align: middle; }
+.ec-cur { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ec-cur small { color: var(--muted); font-size: 11px; margin-left: 2px; }
+.ec-tag { margin-left: 6px; }
+.ec-tags { gap: 5px; }
+
+/* 通貨物價 */
+.ec-search-row { flex-wrap: wrap; }
+.ec-search { position: relative; flex: 1 1 280px; min-width: 0; }
+.ec-search .tb-input { width: 100%; box-sizing: border-box; }
+.ec-suggest { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; background: var(--panel-2); border: 1px solid var(--gold); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .5); max-height: 320px; overflow: auto; }
+.ec-suggest li { display: flex; gap: 8px; align-items: center; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.ec-suggest li:hover { background: color-mix(in srgb, var(--gold) 14%, transparent); }
+.ec-suggest-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ec-suggest-name small { color: var(--faint); }
+.ec-suggest-cat { color: var(--faint); font-size: 11px; }
+.ec-examples { gap: 5px; margin: 8px 0; }
+.ec-examples .tb-pill { cursor: pointer; background: var(--bg-2); display: inline-flex; align-items: center; gap: 3px; }
+.ec-examples .tb-pill:hover { color: var(--gold-2); border-color: var(--gold); }
+.ec-rates { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line-2); background: #0b0a08; font-size: 13px; }
+.ec-rate { display: inline-flex; align-items: center; gap: 5px; color: var(--gold-2); }
+.ec-quote-head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+.ec-quote-name { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ec-quote-name h4 { margin: 0; color: var(--gold-2); font-size: 18px; }
+.ec-hist { margin-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.ec-spark { display: inline-flex; flex-direction: column; gap: 2px; max-width: 100%; }
+.ec-spark svg { max-width: 100%; height: auto; background: #0b0a08; border: 1px solid var(--line-2); border-radius: 8px; }
+.ec-spark-line { fill: none; stroke-width: 1.6; }
+.ec-spark-line.up { stroke: var(--pos); }
+.ec-spark-line.down { stroke: var(--neg); }
+.ec-spark-area { stroke: none; opacity: .14; }
+.ec-spark-area.up { fill: var(--pos); }
+.ec-spark-area.down { fill: var(--neg); }
+.ec-spark-axis { display: flex; justify-content: space-between; gap: 10px; color: var(--faint); font-size: 11px; }
+
+/* Stat tiles */
+.ec-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
+.ec-stat { display: flex; flex-direction: column; gap: 3px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 12px; min-width: 120px; }
+.ec-stat-k { color: var(--muted); font-size: 11px; }
+.ec-stat-v { display: inline-flex; align-items: center; gap: 4px; font-size: 17px; font-weight: 600; color: var(--text); }
+.ec-stat-v.gold { color: var(--gold-2); }
+.ec-stat-v.pos { color: var(--pos); }
+.ec-stat-v.neg { color: var(--neg); }
+.ec-stat-sub { display: inline-flex; align-items: center; gap: 4px; color: var(--faint); font-size: 11px; }
+
+/* Cards and lists */
+.ec-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.ec-head h4 { margin: 0; color: var(--gold); font-family: Cinzel, Georgia, serif; }
+.ec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+.ec-grid .tb-card + .tb-card { margin-top: 0; }
+.ec-sub { color: var(--muted); font-size: 11px; margin: 8px 0 3px; text-transform: uppercase; letter-spacing: .04em; }
+.ec-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+.ec-list li { display: flex; gap: 8px; align-items: center; padding: 3px 6px; border-radius: 6px; background: var(--bg-2); }
+.ec-tip { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.ec-notes { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.ec-warnings { margin: 6px 0 0; padding: 7px 12px 7px 28px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); background: color-mix(in srgb, var(--gold) 6%, transparent); color: var(--muted); font-size: 12px; line-height: 1.5; }
+.ec-details { margin-top: 8px; font-size: 12px; color: var(--muted); }
+.ec-details summary { cursor: pointer; color: var(--gold-2); }
+.ec-details ol, .ec-details ul { margin: 6px 0 0; padding-left: 20px; line-height: 1.55; }
+.ec-details p { margin: 6px 0 0; line-height: 1.5; }
+.ec-rank { flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #1a140a; background: linear-gradient(180deg, var(--gold-2), var(--gold)); }
+.ec-dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0 0; font-size: 12px; }
+.ec-dl dt { color: var(--muted); }
+.ec-dl dd { margin: 0; color: var(--text); line-height: 1.45; }
+.ec-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.ec-steps { margin: 8px 0 0; padding-left: 20px; font-size: 12px; line-height: 1.55; color: var(--text); }
+.ec-pair { display: inline-flex; align-items: center; gap: 2px; }
+.ec-arrow { color: var(--gold); margin: 0 3px; }
+.ec-arb .ec-head h4 { font-family: inherit; font-size: 14px; }
+
+/* Tables */
+.ec-table-wrap { overflow-x: auto; }
+.ec-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.ec-table th { text-align: left; color: var(--muted); font-weight: normal; padding: 5px 8px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+.ec-table td { padding: 5px 8px; border-bottom: 1px solid color-mix(in srgb, var(--line-2) 50%, transparent); vertical-align: middle; }
+.ec-table .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ec-item { display: inline-flex; gap: 6px; align-items: center; }
+.ec-why { color: var(--muted); max-width: 380px; line-height: 1.4; }
+
+/* Ladder */
+.ec-ladder { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ec-ladder .ec-head h4 { font-family: inherit; font-size: 14px; }
+.ec-progress { position: relative; height: 18px; border-radius: 9px; background: #0b0a08; border: 1px solid var(--line-2); overflow: hidden; margin-top: 8px; }
+.ec-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-2)); }
+.ec-progress small { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text); text-shadow: 0 1px 2px #000; }
+
+/* Price check */
+.ec-mods { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; line-height: 1.6; color: #8888ff; }
+.ec-mods .ec-mod-implicit, .ec-mods .ec-mod-enchant, .ec-mods .ec-mod-rune { color: var(--muted); }
+.ec-mods .ec-mod-fractured { color: #a29162; }
+.ec-mods .ec-mod-desecrated { color: #c58ade; }
+.ec-r-unique { color: #af6025 !important; }
+.ec-r-rare { color: #ffff77 !important; }
+.ec-r-magic { color: #8888ff !important; }
+.ec-r-gem { color: #1ba29b !important; }
+.ec-r-currency { color: #aa9e82 !important; }
+.ec-dist { margin: 10px 0 4px; }
+.ec-dist-track { position: relative; height: 34px; border-radius: 8px; background: #0b0a08; border: 1px solid var(--line-2); margin: 0 6px; }
+.ec-dist-dot { position: absolute; top: 12px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--muted); opacity: .8; display: inline-block; }
+.ec-dist-dot.sec { background: var(--pos); }
+.ec-legend i.ec-dist-dot { position: static; margin: 0 2px 0 0; vertical-align: -1px; }
+.ec-legend { gap: 14px; font-size: 11px; color: var(--faint); margin-top: 4px; }
+.ec-dist-mark { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--gold-2); }
+.ec-dist-mark small { position: absolute; top: -1px; left: 3px; font-size: 10px; color: var(--gold-2); white-space: nowrap; }
+
+/* Triage */
+.ec-tall { min-height: 180px; }
+.ec-bucket.good { border-color: color-mix(in srgb, var(--pos) 45%, var(--line-2)); }
+.ec-bucket.gold { border-color: color-mix(in srgb, var(--gold) 60%, var(--line-2)); }
+.ec-entries { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ec-entries li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 8px; background: var(--bg-2); }
+.ec-entry-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ec-next { color: var(--gold-2); font-size: 13px; margin-top: 3px; }

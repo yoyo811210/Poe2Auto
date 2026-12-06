@@ -1,0 +1,445 @@
+[0.0m] start starting engine 
+[0.1m] 0/216 auto:Abyssal Apparition
+[0.1m] 0/216 auto:Animus Exchange
+[0.1m] 0/216 auto:Arc
+[0.1m] 0/216 auto:Armour Breaker
+[0.1m] 0/216 auto:Armour Piercing Rounds
+[0.1m] 0/216 auto:Artillery Ballista
+[0.1m] 0/216 auto:Ball Lightning
+[0.1m] 0/216 auto:Barrage
+[0.1m] 0/216 auto:Bitter Dead
+[0.1m] 0/216 auto:Blood Hunt
+[1.5m] 1/216 auto:Barrage
+[1.5m] 1/216 auto:Bone Blast
+[1.8m] 2/216 auto:Artillery Ballista
+[1.8m] 2/216 auto:Bone Cage
+[1.9m] 3/216 auto:Bitter Dead
+[1.9m] 3/216 auto:Boneshatter
+[1.9m] 4/216 auto:Abyssal Apparition
+[1.9m] 4/216 auto:Bonestorm
+[2.0m] 5/216 auto:Animus Exchange
+[2.0m] 5/216 auto:Bow Shot
+[3.0m] 6/216 auto:Blood Hunt
+[3.0m] 6/216 auto:Chaos Bolt
+[3.0m] 7/216 auto:Armour Breaker
+[3.0m] 7/216 auto:Charged Staff
+[3.1m] 8/216 auto:Armour Piercing Rounds
+[3.1m] 8/216 auto:Cluster Grenade
+[3.3m] 9/216 auto:Ball Lightning
+[3.3m] 9/216 auto:Coiling Bolts
+[3.3m] 10/216 auto:Arc
+[3.3m] 10/216 auto:Comet
+[4.0m] 11/216 auto:Bone Blast
+[4.0m] 11/216 auto:Consecrate
+[4.3m] 12/216 auto:Charged Staff
+[4.3m] 12/216 auto:Contagion
+[4.4m] 13/216 auto:Bone Cage
+[4.4m] 13/216 auto:Cross Slash
+[4.8m] 14/216 auto:Boneshatter
+[4.8m] 14/216 auto:Crossbow Shot
+[4.9m] 15/216 auto:Bow Shot
+[4.9m] 15/216 auto:Crushing Fear
+[5.1m] 16/216 auto:Bonestorm
+[5.1m] 16/216 auto:Cull The Weak
+[5.2m] 17/216 auto:Consecrate
+[5.2m] 17/216 auto:Decompose
+[5.4m] 18/216 auto:Chaos Bolt
+[5.4m] 18/216 auto:Despair
+[5.7m] 19/216 auto:Cluster Grenade
+[5.7m] 19/216 auto:Detonate Dead
+[5.8m] 20/216 auto:Coiling Bolts
+[5.8m] 20/216 auto:Detonate Living
+[6.3m] 21/216 auto:Comet
+[6.3m] 21/216 auto:Detonating Arrow
+[6.3m] 22/216 auto:Contagion
+[6.3m] 22/216 auto:Devour
+[7.1m] 23/216 auto:Cross Slash
+[7.1m] 23/216 auto:Disengage
+[7.3m] 24/216 auto:Despair
+[7.3m] 24/216 auto:Earthquake
+[7.4m] 25/216 auto:Decompose
+[7.4m] 25/216 auto:Earthshatter
+[7.9m] 26/216 auto:Crossbow Shot
+[7.9m] 26/216 auto:Electrocuting Arrow
+[8.1m] 27/216 auto:Crushing Fear
+[8.1m] 27/216 auto:Elemental Expression
+[8.4m] 28/216 auto:Cull The Weak
+[8.4m] 28/216 auto:Elemental Storm
+[8.5m] 29/216 auto:Detonate Living
+[8.5m] 29/216 auto:Elemental Sundering
+[9.0m] 30/216 auto:Detonate Dead
+[9.0m] 30/216 auto:Elemental Weakness
+[9.3m] 31/216 auto:Devour
+[9.3m] 31/216 auto:Ember Fusillade
+[10.1m] 32/216 auto:Detonating Arrow
+[10.1m] 32/216 auto:Encase in Jade
+[10.4m] 33/216 auto:Elemental Expression
+[10.4m] 33/216 auto:Enervating Nova
+[10.6m] 34/216 auto:Disengage
+[10.6m] 34/216 auto:Enfeeble
+[10.7m] 35/216 auto:Elemental Storm
+[10.7m] 35/216 auto:Entangle
+[10.8m] 36/216 auto:Earthquake
+[10.8m] 36/216 auto:Escape Shot
+[10.9m] 37/216 auto:Earthshatter
+[10.9m] 37/216 auto:Essence Drain
+[11.2m] 38/216 auto:Elemental Weakness
+[11.2m] 38/216 auto:Explosive Grenade
+[11.5m] 39/216 auto:Electrocuting Arrow
+[11.5m] 39/216 auto:Explosive Shot
+[12.0m] 40/216 auto:Elemental Sundering
+[12.0m] 40/216 auto:Explosive Spear
+[12.2m] 41/216 auto:Encase in Jade
+[12.2m] 41/216 auto:Exsanguinate
+[12.7m] 42/216 auto:Enfeeble
+[12.7m] 42/216 auto:Eye of Winter
+[12.8m] 43/216 auto:Ember Fusillade
+[12.8m] 43/216 auto:Falling Thunder
+[13.2m] 44/216 auto:Enervating Nova
+[13.2m] 44/216 auto:Fangs of Frost
+[13.7m] 45/216 auto:Essence Drain
+[13.7m] 45/216 auto:Feast of Flesh
+[13.8m] 46/216 auto:Entangle
+[13.8m] 46/216 auto:Fireball
+[14.4m] 47/216 auto:Escape Shot
+[14.4m] 47/216 auto:Firebolt
+[14.4m] 48/216 auto:Explosive Grenade
+[14.4m] 48/216 auto:Firestorm
+[14.5m] 49/216 auto:Explosive Shot
+[14.5m] 49/216 auto:Flame Breath
+[15.1m] 50/216 auto:Explosive Spear
+[15.1m] 50/216 auto:Flame Wall
+[15.4m] 51/216 auto:Exsanguinate
+[15.4m] 51/216 auto:Flameblast
+[15.8m] 52/216 auto:Feast of Flesh
+[15.8m] 52/216 auto:Flash Grenade
+[15.9m] 53/216 auto:Eye of Winter
+[15.9m] 53/216 auto:Flicker Strike
+[16.3m] 54/216 auto:Falling Thunder
+[16.3m] 54/216 auto:Forge Hammer
+[16.5m] 55/216 auto:Fangs of Frost
+[16.5m] 55/216 auto:Fragmentation Rounds
+[17.0m] 56/216 auto:Fireball
+[17.0m] 56/216 auto:Fragments Of The Past
+[17.6m] 57/216 auto:Firebolt
+[17.6m] 57/216 auto:Freezing Salvo
+[18.1m] 58/216 auto:Flame Breath
+[18.1m] 58/216 auto:Freezing Shards
+[18.1m] 59/216 auto:Flame Wall
+[18.1m] 59/216 auto:Frost Bomb
+[18.1m] 60/216 auto:Firestorm
+[18.1m] 60/216 auto:Frost Darts
+[18.5m] 61/216 auto:Flash Grenade
+[18.5m] 61/216 auto:Frost Wall
+[18.6m] 62/216 auto:Flameblast
+[18.6m] 62/216 auto:Frostbolt
+[19.0m] 63/216 auto:Flicker Strike
+[19.0m] 63/216 auto:Frostflame Nova
+[19.2m] 64/216 auto:Forge Hammer
+[19.2m] 64/216 auto:Frozen Locus
+[19.8m] 65/216 auto:Fragmentation Rounds
+[19.8m] 65/216 auto:Furious Slam
+[20.6m] 66/216 auto:Fragments Of The Past
+[20.6m] 66/216 auto:Fury of the Mountain
+[21.0m] 67/216 auto:Frostflame Nova
+[21.0m] 67/216 auto:Galvanic Shards
+[21.0m] 68/216 auto:Freezing Salvo
+[21.0m] 68/216 auto:Gas Arrow
+[21.1m] 69/216 auto:Frost Darts
+[21.1m] 69/216 auto:Gas Grenade
+[21.1m] 70/216 auto:Freezing Shards
+[21.1m] 70/216 auto:Gathering Storm
+[21.1m] 71/216 auto:Frost Bomb
+[21.1m] 71/216 auto:Glacial Bolt
+[21.7m] 72/216 auto:Frostbolt
+[21.7m] 72/216 auto:Glacial Cascade
+[21.8m] 73/216 auto:Frost Wall
+[21.8m] 73/216 auto:Glacial Lance
+[22.0m] 74/216 auto:Frozen Locus
+[22.0m] 74/216 auto:Grenade
+[22.8m] 75/216 auto:Furious Slam
+[22.8m] 75/216 auto:Grim Pillars
+[23.6m] 76/216 auto:Fury of the Mountain
+[23.6m] 76/216 auto:Hailstorm Rounds
+[23.9m] 77/216 auto:Gas Grenade
+[23.9m] 77/216 auto:Hammer of the Gods
+[24.2m] 78/216 auto:Galvanic Shards
+[24.2m] 78/216 auto:Hexblast
+[24.3m] 79/216 auto:Glacial Bolt
+[24.3m] 79/216 auto:High Velocity Rounds
+[24.4m] 80/216 auto:Gas Arrow
+[24.4m] 80/216 auto:His Foul Emergence
+[24.5m] 81/216 auto:Gathering Storm
+[24.5m] 81/216 auto:His Scattering Calamity
+[24.7m] 82/216 auto:Grenade
+[24.7m] 82/216 auto:His Vile Intrusion
+[24.9m] 83/216 auto:Glacial Lance
+[24.9m] 83/216 auto:His Winnowing Flame
+[25.0m] 84/216 auto:Glacial Cascade
+[25.0m] 84/216 auto:Hollow Resonance
+[25.8m] 85/216 auto:Grim Pillars
+[25.8m] 85/216 auto:Hollow Shell
+[26.5m] 86/216 auto:Hexblast
+[26.5m] 86/216 auto:Ice Nova
+[26.6m] 87/216 auto:Hailstorm Rounds
+[26.6m] 87/216 auto:Ice Shards
+[26.7m] 88/216 auto:Hammer of the Gods
+[26.7m] 88/216 auto:Ice Shot
+[27.2m] 89/216 auto:His Foul Emergence
+[27.2m] 89/216 auto:Ice Strike
+[27.4m] 90/216 auto:His Vile Intrusion
+[27.4m] 90/216 auto:Ice-Tipped Arrows
+[27.4m] 91/216 auto:High Velocity Rounds
+[27.4m] 91/216 auto:Icestorm
+[27.5m] 92/216 auto:His Scattering Calamity
+[27.5m] 92/216 auto:Incendiary Shot
+[27.9m] 93/216 auto:His Winnowing Flame
+[27.9m] 93/216 auto:Incinerate
+[27.9m] 94/216 auto:Hollow Shell
+[27.9m] 94/216 auto:Inevitable Agony
+[28.0m] 95/216 auto:Hollow Resonance
+[28.0m] 95/216 auto:Killing Palm
+[29.0m] 96/216 auto:Ice-Tipped Arrows
+[29.0m] 96/216 auto:Leap Slam
+[29.5m] 97/216 auto:Ice Nova
+[29.5m] 97/216 auto:Lightning Arrow
+[29.9m] 98/216 auto:Ice Shards
+[29.9m] 98/216 auto:Lightning Bolt
+[30.1m] 99/216 auto:Inevitable Agony
+[30.1m] 99/216 auto:Lightning Conduit
+[30.2m] 100/216 auto:Ice Shot
+[30.2m] 100/216 auto:Lightning Rod
+[30.5m] 101/216 auto:Incendiary Shot
+[30.5m] 101/216 auto:Lightning Spear
+[30.5m] 102/216 auto:Icestorm
+[30.5m] 102/216 auto:Lightning Warp
+[30.7m] 103/216 auto:Ice Strike
+[30.7m] 103/216 auto:Living Bomb
+[31.2m] 104/216 auto:Killing Palm
+[31.2m] 104/216 auto:Lunar Assault
+[31.4m] 105/216 auto:Incinerate
+[31.4m] 105/216 auto:Mace Strike
+[32.1m] 106/216 auto:Leap Slam
+[32.1m] 106/216 auto:Magnetic Salvo
+[32.7m] 107/216 auto:Mace Strike
+[32.7m] 107/216 auto:Mana Drain
+[32.8m] 108/216 auto:Lightning Bolt
+[32.8m] 108/216 auto:Mana Tempest
+[33.0m] 109/216 auto:Lightning Arrow
+[33.0m] 109/216 auto:Maul
+[33.2m] 110/216 auto:Lightning Conduit
+[33.2m] 110/216 auto:Meditate
+[33.7m] 111/216 auto:Lightning Rod
+[33.7m] 111/216 auto:Molten Blast
+[33.8m] 112/216 auto:Lightning Spear
+[33.8m] 112/216 auto:Molten Crash
+[33.9m] 113/216 auto:Lightning Warp
+[33.9m] 113/216 auto:Moment of Vulnerability
+[34.0m] 114/216 auto:Living Bomb
+[34.0m] 114/216 auto:Oil Barrage
+[34.4m] 115/216 auto:Lunar Assault
+[34.4m] 115/216 auto:Oil Grenade
+[34.8m] 116/216 auto:Mana Drain
+[34.8m] 116/216 auto:Orb of Storms
+[34.9m] 117/216 auto:Mana Tempest
+[34.9m] 117/216 auto:Perfect Strike
+[35.3m] 118/216 auto:Meditate
+[35.3m] 118/216 auto:Permafrost Bolts
+[35.6m] 119/216 auto:Magnetic Salvo
+[35.6m] 119/216 auto:Phantasmal Arrow
+[35.9m] 120/216 auto:Maul
+[35.9m] 120/216 auto:Pinnacle of Power
+[36.0m] 121/216 auto:Molten Blast
+[36.0m] 121/216 auto:Plasma Blast
+[36.4m] 122/216 auto:Molten Crash
+[36.4m] 122/216 auto:Poisonburst Arrow
+[36.5m] 123/216 auto:Moment of Vulnerability
+[36.5m] 123/216 auto:Power Siphon
+[36.8m] 124/216 auto:Oil Barrage
+[36.8m] 124/216 auto:Powered by Verisium
+[37.2m] 125/216 auto:Oil Grenade
+[37.2m] 125/216 auto:Primal Strikes
+[37.6m] 126/216 auto:Perfect Strike
+[37.6m] 126/216 auto:Profane Ritual
+[37.6m] 127/216 auto:Orb of Storms
+[37.6m] 127/216 auto:Quarterstaff Strike
+[37.7m] 128/216 auto:Pinnacle of Power
+[37.7m] 128/216 auto:Rain of Arrows
+[38.4m] 129/216 auto:Permafrost Bolts
+[38.4m] 129/216 auto:Rain of Blades
+[38.6m] 130/216 auto:Powered by Verisium
+[38.6m] 130/216 auto:Rake
+[38.6m] 131/216 auto:Phantasmal Arrow
+[38.6m] 131/216 auto:Rampage
+[38.8m] 132/216 auto:Power Siphon
+[38.8m] 132/216 auto:Rapid Assault
+[39.0m] 133/216 auto:Plasma Blast
+[39.0m] 133/216 auto:Rapid Shot
+[39.3m] 134/216 auto:Poisonburst Arrow
+[39.3m] 134/216 auto:Reap
+[39.7m] 135/216 auto:Profane Ritual
+[39.7m] 135/216 auto:Rend
+[40.2m] 136/216 auto:Primal Strikes
+[40.2m] 136/216 auto:Repulsion
+[40.2m] 137/216 auto:Quarterstaff Strike
+[40.2m] 137/216 auto:Requiem
+[40.7m] 138/216 auto:Rain of Arrows
+[40.7m] 138/216 auto:Rite of Restoration
+[40.7m] 139/216 auto:Rain of Blades
+[40.7m] 139/216 auto:Rolling Magma
+[41.2m] 140/216 auto:Rampage
+[41.2m] 140/216 auto:Rolling Slam
+[41.5m] 141/216 auto:Rake
+[41.5m] 141/216 auto:Runic Reprieve
+[41.5m] 142/216 auto:Rapid Assault
+[41.5m] 142/216 auto:Shattering Palm
+[41.6m] 143/216 auto:Rapid Shot
+[41.6m] 143/216 auto:Shattering Spite
+[41.6m] 144/216 auto:Reap
+[41.6m] 144/216 auto:Shockburst Rounds
+[42.1m] 145/216 auto:Repulsion
+[42.1m] 145/216 auto:Shockchain Arrow
+[42.2m] 146/216 auto:Requiem
+[42.2m] 146/216 auto:Shockwave Totem
+[42.2m] 147/216 auto:Rend
+[42.2m] 147/216 auto:Shred
+[42.5m] 148/216 auto:Rite of Restoration
+[42.5m] 148/216 auto:Siege Ballista
+[43.2m] 149/216 auto:Runic Reprieve
+[43.2m] 149/216 auto:Siege Cascade
+[43.8m] 150/216 auto:Rolling Slam
+[43.8m] 150/216 auto:Sigil of Power
+[43.9m] 151/216 auto:Rolling Magma
+[43.9m] 151/216 auto:Siphoning Strike
+[44.2m] 152/216 auto:Siege Ballista
+[44.2m] 152/216 auto:Smash to Smithereens
+[44.5m] 153/216 auto:Shattering Palm
+[44.5m] 153/216 auto:Snap
+[44.5m] 154/216 auto:Shockburst Rounds
+[44.5m] 154/216 auto:Snipe
+[44.5m] 155/216 auto:Shockwave Totem
+[44.5m] 155/216 auto:Solar Orb
+[44.5m] 156/216 auto:Shattering Spite
+[44.5m] 156/216 auto:Soulrend
+[45.1m] 157/216 auto:Shred
+[45.1m] 157/216 auto:Spark
+[45.2m] 158/216 auto:Shockchain Arrow
+[45.2m] 158/216 auto:Spear Stab
+[45.8m] 159/216 auto:Sigil of Power
+[45.8m] 159/216 auto:Spear Throw
+[46.2m] 160/216 auto:Siege Cascade
+[46.2m] 160/216 auto:Spear of Solaris
+[46.7m] 161/216 auto:Smash to Smithereens
+[46.7m] 161/216 auto:Spearfield
+[47.0m] 162/216 auto:Siphoning Strike
+[47.0m] 162/216 auto:Spiral Volley
+[47.1m] 163/216 auto:Soulrend
+[47.1m] 163/216 auto:Staggering Palm
+[47.2m] 164/216 auto:Solar Orb
+[47.2m] 164/216 auto:Stampede
+[47.4m] 165/216 auto:Snap
+[47.4m] 165/216 auto:Starborn Onslaught
+[47.5m] 166/216 auto:Snipe
+[47.5m] 166/216 auto:Storm Lance
+[47.9m] 167/216 auto:Spear Stab
+[47.9m] 167/216 auto:Storm Wave
+[48.0m] 168/216 auto:Spark
+[48.0m] 168/216 auto:Stormblast Bolts
+[48.5m] 169/216 auto:Spear Throw
+[48.5m] 169/216 auto:Stormcaller Arrow
+[49.0m] 170/216 auto:Spear of Solaris
+[49.0m] 170/216 auto:Sunder
+[49.5m] 171/216 auto:Starborn Onslaught
+[49.5m] 171/216 auto:Supercharged Slam
+[49.6m] 172/216 auto:Spearfield
+[49.6m] 172/216 auto:Temper Weapon
+[50.0m] 173/216 auto:Spiral Volley
+[50.0m] 173/216 auto:Tempest Bell
+[50.0m] 174/216 auto:Staggering Palm
+[50.0m] 174/216 auto:Tempest Flurry
+[50.0m] 175/216 auto:Stampede
+[50.0m] 175/216 auto:Temporal Chains
+[50.4m] 176/216 auto:Storm Lance
+[50.4m] 176/216 auto:The Stars Answer
+[51.1m] 177/216 auto:Stormblast Bolts
+[51.1m] 177/216 auto:Thrashing Vines
+[51.2m] 178/216 auto:Storm Wave
+[51.2m] 178/216 auto:Thunderous Leap
+[51.2m] 179/216 auto:Temper Weapon
+[51.2m] 179/216 auto:Thunderstorm
+[51.7m] 180/216 auto:Sunder
+[51.7m] 180/216 auto:Time Freeze
+[51.8m] 181/216 auto:Stormcaller Arrow
+[51.8m] 181/216 auto:Time Snap
+[51.9m] 182/216 auto:Temporal Chains
+[51.9m] 182/216 auto:Tornado
+[52.1m] 183/216 auto:Supercharged Slam
+[52.1m] 183/216 auto:Tornado Shot
+[52.2m] 184/216 auto:The Stars Answer
+[52.2m] 184/216 auto:Toxic Growth
+[52.9m] 185/216 auto:Tempest Bell
+[52.9m] 185/216 auto:Triskelion Cascade
+[53.0m] 186/216 auto:Tempest Flurry
+[53.0m] 186/216 auto:Twister
+[53.6m] 187/216 auto:Time Freeze
+[53.6m] 187/216 auto:Unleash
+[53.6m] 188/216 auto:Time Snap
+[53.6m] 188/216 auto:Valako's Charge
+[53.8m] 189/216 auto:Thrashing Vines
+[53.8m] 189/216 auto:Vaulting Impact
+[54.4m] 190/216 auto:Thunderous Leap
+[54.4m] 190/216 auto:Vine Arrow
+[54.4m] 191/216 auto:Thunderstorm
+[54.4m] 191/216 auto:Vivid Stampede
+[54.4m] 192/216 auto:Tornado
+[54.4m] 192/216 auto:Volatile Dead
+[54.8m] 193/216 auto:Triskelion Cascade
+[54.8m] 193/216 auto:Volcanic Fissure
+[55.0m] 194/216 auto:Tornado Shot
+[55.0m] 194/216 auto:Volcano
+[55.2m] 195/216 auto:Toxic Growth
+[55.2m] 195/216 auto:Voltaic Barrier
+[55.5m] 196/216 auto:Unleash
+[55.5m] 196/216 auto:Voltaic Grenade
+[55.5m] 197/216 auto:Valako's Charge
+[55.5m] 197/216 auto:Vulnerability
+[56.0m] 198/216 auto:Twister
+[56.0m] 198/216 auto:Walking Calamity
+[56.3m] 199/216 auto:Volatile Dead
+[56.3m] 199/216 auto:Wave of Frost
+[56.8m] 200/216 auto:Vaulting Impact
+[56.8m] 200/216 auto:Whirling Assault
+[57.3m] 201/216 auto:Vivid Stampede
+[57.3m] 201/216 auto:Whirling Slash
+[57.5m] 202/216 auto:Vulnerability
+[57.5m] 202/216 auto:Whirlwind Lance
+[57.6m] 203/216 auto:Volcanic Fissure
+[57.6m] 203/216 auto:Wind Blast
+[57.7m] 204/216 auto:Vine Arrow
+[57.7m] 204/216 auto:Wind Serpent's Fury
+[58.0m] 205/216 auto:Volcano
+[58.0m] 205/216 auto:Wing Blast
+[58.0m] 206/216 auto:Walking Calamity
+[58.0m] 206/216 auto:Wither
+[58.1m] 207/216 auto:Voltaic Barrier
+[58.5m] 208/216 auto:Voltaic Grenade
+[59.1m] 209/216 auto:Wave of Frost
+[59.5m] 210/216 auto:Whirling Assault
+[59.6m] 211/216 auto:Wither
+[59.9m] 212/216 auto:Wing Blast
+[60.0m] 213/216 auto:Whirling Slash
+[60.1m] 214/216 auto:Wind Blast
+[60.2m] 215/216 auto:Wind Serpent's Fury
+[60.2m] 216/216 auto:Whirlwind Lance
+[60.2m] done  
+{
+ "file": "D:\\Poe2Auto\\shared\\library\\library.json",
+ "pobVersion": "0.23.1",
+ "changed": "nothing",
+ "engineDrift": false,
+ "planned": 216,
+ "composed": 216,
+ "failed": [],
+ "kept": 276,
+ "minutes": 60.2
+}

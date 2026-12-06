@@ -1,0 +1,33 @@
+{
+  "name": "poe2auto-workspace",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "workspaces": [
+    "core",
+    "web",
+    "desktop"
+  ],
+  "scripts": {
+    "setup:engine": "powershell -NoProfile -ExecutionPolicy Bypass -File engine/setup.ps1",
+    "dev": "npm run dev -w desktop",
+    "start": "npm run build -w web && npm start -w desktop",
+    "test": "npm test -w core && npm test -w desktop",
+    "smoke": "npm run build -w web && npm run smoke -w desktop",
+    "pack": "npm run build -w web && npm run pack -w desktop",
+    "dist": "npm run build -w web && npm run dist -w desktop",
+    "typecheck": "npm run typecheck -w core && npm run typecheck -w web && npm run typecheck -w desktop",
+    "update:art": "node scripts/update-art-map.mjs",
+    "update:zh": "node scripts/update-zh-names.mjs",
+    "update:passives": "node scripts/update-passive-names.mjs",
+    "update:tree-art": "electron scripts/tree-art/main.cjs",
+    "update:icon": "electron scripts/icon/main.cjs",
+    "update:gem-text": "node scripts/update-gem-text.mjs",
+    "update:zh-game": "node scripts/update-zh-game-names.mjs",
+    "update:skill-icons": "node scripts/update-skill-icons.mjs",
+    "library": "npm run library -w core"
+  },
+  "devDependencies": {
+    "pathofexile-dat": "^16.0.1"
+  }
+}

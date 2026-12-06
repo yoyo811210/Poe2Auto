@@ -1,0 +1,844 @@
+== pass 1 (outdated) 2026-12-05T18:05:09
+[0.0m] start starting engine 
+[0.2m] 0/378 auto:Lightning Bolt
+[0.2m] 0/378 auto:Lightning Bolt@Invoker
+[0.2m] 0/378 auto:Mace Strike
+[0.2m] 0/378 auto:Mace Strike@Smith of Kitava
+[0.2m] 0/378 auto:Requiem
+[0.2m] 0/378 auto:Requiem@Witchhunter
+[0.2m] 0/378 auto:Rolling Magma
+[0.2m] 0/378 auto:Rolling Magma@Oracle
+[2.3m] 1/378 auto:Mace Strike
+[2.3m] 1/378 auto:Rolling Slam
+[2.6m] 2/378 auto:Mace Strike@Smith of Kitava
+[2.6m] 2/378 auto:Rolling Slam@Smith of Kitava
+[3.5m] 3/378 auto:Lightning Bolt
+[3.5m] 3/378 auto:Runic Reprieve
+[4.1m] 4/378 auto:Rolling Magma@Oracle
+[4.1m] 4/378 auto:Ruzhan, the Blazing Sword
+[4.2m] 5/378 auto:Rolling Magma
+[4.2m] 5/378 auto:Ruzhan, the Blazing Sword@Lich
+[4.2m] 6/378 auto:Lightning Bolt@Invoker
+[4.2m] 6/378 auto:Shattering Palm
+[4.5m] 7/378 auto:Requiem
+[4.5m] 7/378 auto:Shattering Palm@Martial Artist
+[5.0m] 8/378 auto:Requiem@Witchhunter
+[5.0m] 8/378 auto:Shattering Spite
+[5.9m] 9/378 auto:Rolling Slam@Smith of Kitava
+[5.9m] 9/378 auto:Shattering Spite@Spirit Walker
+[6.0m] 10/378 auto:Rolling Slam
+[6.0m] 10/378 auto:Shockburst Rounds
+[6.0m] 11/378 auto:Runic Reprieve
+[6.0m] 11/378 auto:Shockburst Rounds@Witchhunter
+[8.6m] 12/378 auto:Shattering Palm
+[8.6m] 12/378 auto:Shockchain Arrow
+[8.8m] 13/378 auto:Shattering Palm@Martial Artist
+[8.8m] 13/378 auto:Shockchain Arrow@Pathfinder
+[9.4m] 14/378 auto:Shattering Spite
+[9.4m] 14/378 auto:Shockwave Totem
+[10.5m] 15/378 auto:Shockburst Rounds
+[10.5m] 15/378 auto:Shockwave Totem@Deadeye
+[10.8m] 16/378 auto:Shockburst Rounds@Witchhunter
+[10.8m] 16/378 auto:Shred
+[10.9m] 17/378 auto:Shattering Spite@Spirit Walker
+[10.9m] 17/378 auto:Shred@Shaman
+[13.3m] 18/378 auto:Shockchain Arrow@Pathfinder
+[13.3m] 18/378 auto:Siege Ballista
+[13.6m] 19/378 auto:Shockchain Arrow
+[13.6m] 19/378 auto:Siege Ballista@Gemling Legionnaire
+[13.9m] 20/378 auto:Shockwave Totem
+[13.9m] 20/378 auto:Siege Cascade
+[14.6m] 21/378 auto:Shred
+[14.6m] 21/378 auto:Siege Cascade@Gemling Legionnaire
+[15.0m] 22/378 auto:Shred@Shaman
+[15.0m] 22/378 auto:Sigil of Power
+[15.3m] 23/378 auto:Shockwave Totem@Deadeye
+[15.3m] 23/378 auto:Siphoning Strike
+[16.4m] 24/378 auto:Ruzhan, the Blazing Sword@Lich
+[16.4m] 24/378 auto:Siphoning Strike@Martial Artist
+[17.3m] 25/378 auto:Siege Ballista
+[17.3m] 25/378 auto:Skeletal Arsonist
+[17.4m] 26/378 auto:Sigil of Power
+[17.4m] 26/378 auto:Skeletal Arsonist@Lich
+[17.5m] 27/378 auto:Ruzhan, the Blazing Sword
+[17.5m] 27/378 auto:Skeletal Brute
+[17.9m] 28/378 auto:Siege Cascade
+[17.9m] 28/378 auto:Skeletal Brute@Infernalist
+[18.1m] 29/378 auto:Siege Ballista@Gemling Legionnaire
+[18.1m] 29/378 auto:Skeletal Frost Mage
+[19.0m] 30/378 auto:Siege Cascade@Gemling Legionnaire
+[19.0m] 30/378 auto:Skeletal Frost Mage@Infernalist
+[19.4m] 31/378 auto:Siphoning Strike
+[19.4m] 31/378 auto:Skeletal Reaver
+[20.5m] 32/378 auto:Siphoning Strike@Martial Artist
+[20.5m] 32/378 auto:Skeletal Reaver@Infernalist
+[25.1m] 33/378 auto:Skeletal Arsonist@Lich
+[25.1m] 33/378 auto:Skeletal Sniper
+[25.9m] 34/378 auto:Skeletal Frost Mage
+[25.9m] 34/378 auto:Skeletal Sniper@Lich
+[26.2m] 35/378 auto:Skeletal Arsonist
+[26.2m] 35/378 auto:Skeletal Storm Mage
+[27.0m] 36/378 auto:Skeletal Brute
+[27.0m] 36/378 auto:Skeletal Storm Mage@Infernalist
+[27.1m] 37/378 auto:Skeletal Frost Mage@Infernalist
+[27.1m] 37/378 auto:Skeletal Warrior
+[27.9m] 38/378 auto:Skeletal Brute@Infernalist
+[27.9m] 38/378 auto:Skeletal Warrior@Infernalist
+[28.2m] 39/378 auto:Skeletal Reaver
+[28.2m] 39/378 auto:Smash to Smithereens
+[30.0m] 40/378 auto:Skeletal Reaver@Infernalist
+[30.0m] 40/378 auto:Smash to Smithereens@Pathfinder
+[32.6m] 41/378 auto:Skeletal Warrior@Infernalist
+[32.6m] 41/378 auto:Snap
+[32.6m] 42/378 auto:Skeletal Warrior
+[32.6m] 42/378 auto:Snap@Invoker
+[32.7m] 43/378 auto:Smash to Smithereens
+[32.7m] 43/378 auto:Snipe
+[33.4m] 44/378 auto:Skeletal Storm Mage
+[33.4m] 44/378 auto:Snipe@Pathfinder
+[33.4m] 45/378 auto:Skeletal Sniper
+[33.4m] 45/378 auto:Solar Orb
+[33.8m] 46/378 auto:Smash to Smithereens@Pathfinder
+[33.8m] 46/378 auto:Solar Orb@Disciple of Varashta
+[34.1m] 47/378 auto:Skeletal Sniper@Lich
+[34.1m] 47/378 auto:Soulrend
+[34.2m] 48/378 auto:Skeletal Storm Mage@Infernalist
+[34.2m] 48/378 auto:Soulrend@Abyssal Lich
+[36.1m] 49/378 auto:Snap
+[36.1m] 49/378 auto:Spark
+[36.3m] 50/378 auto:Snap@Invoker
+[36.3m] 50/378 auto:Spark@Invoker
+[37.1m] 51/378 auto:Solar Orb
+[37.1m] 51/378 auto:Spear Stab
+[37.2m] 52/378 auto:Soulrend@Abyssal Lich
+[37.2m] 52/378 auto:Spear Stab@Spirit Walker
+[37.3m] 53/378 auto:Soulrend
+[37.3m] 53/378 auto:Spear Throw
+[37.6m] 54/378 auto:Snipe
+[37.6m] 54/378 auto:Spear Throw@Spirit Walker
+[38.4m] 55/378 auto:Snipe@Pathfinder
+[38.4m] 55/378 auto:Spear of Solaris
+[38.5m] 56/378 auto:Solar Orb@Disciple of Varashta
+[38.5m] 56/378 auto:Spear of Solaris@Spirit Walker
+[39.1m] 57/378 auto:Spark
+[39.1m] 57/378 auto:Spearfield
+[39.5m] 58/378 auto:Spark@Invoker
+[39.5m] 58/378 auto:Spearfield@Spirit Walker
+[41.1m] 59/378 auto:Spear Stab
+[41.1m] 59/378 auto:Spiral Volley
+[41.4m] 60/378 auto:Spear Stab@Spirit Walker
+[41.4m] 60/378 auto:Spiral Volley@Deadeye
+[41.5m] 61/378 auto:Spear Throw
+[41.5m] 61/378 auto:Spiraling Conspiracy
+[41.8m] 62/378 auto:Spear Throw@Spirit Walker
+[41.8m] 62/378 auto:Spiraling Conspiracy@Infernalist
+[42.6m] 63/378 auto:Spear of Solaris
+[42.6m] 63/378 auto:Staggering Palm
+[43.5m] 64/378 auto:Spearfield
+[43.5m] 64/378 auto:Staggering Palm@Invoker
+[43.5m] 65/378 auto:Spear of Solaris@Spirit Walker
+[43.5m] 65/378 auto:Stampede
+[44.3m] 66/378 auto:Spearfield@Spirit Walker
+[44.3m] 66/378 auto:Stampede@Smith of Kitava
+[46.7m] 67/378 auto:Spiral Volley
+[46.7m] 67/378 auto:Starborn Onslaught
+[46.8m] 68/378 auto:Staggering Palm
+[46.8m] 68/378 auto:Starborn Onslaught@Smith of Kitava
+[46.9m] 69/378 auto:Spiral Volley@Deadeye
+[46.9m] 69/378 auto:Storm Lance
+[47.1m] 70/378 auto:Stampede
+[47.1m] 70/378 auto:Storm Lance@Spirit Walker
+[47.4m] 71/378 auto:Staggering Palm@Invoker
+[47.4m] 71/378 auto:Storm Wave
+[47.9m] 72/378 auto:Stampede@Smith of Kitava
+[47.9m] 72/378 auto:Storm Wave@Martial Artist
+[50.1m] 73/378 auto:Starborn Onslaught
+[50.1m] 73/378 auto:Stormblast Bolts
+[50.2m] 74/378 auto:Starborn Onslaught@Smith of Kitava
+[50.2m] 74/378 auto:Stormblast Bolts@Witchhunter
+[50.3m] 75/378 auto:Spiraling Conspiracy
+[50.3m] 75/378 auto:Stormcaller Arrow
+[51.4m] 76/378 auto:Storm Lance
+[51.4m] 76/378 auto:Stormcaller Arrow@Pathfinder
+[51.4m] 77/378 auto:Storm Wave
+[51.4m] 77/378 auto:Summon Infernal Hound
+[51.5m] 78/378 auto:Spiraling Conspiracy@Infernalist
+[51.5m] 78/378 auto:Summon Infernal Hound@Lich
+[51.6m] 79/378 auto:Storm Lance@Spirit Walker
+[51.6m] 79/378 auto:Summon Spectre
+[52.4m] 80/378 auto:Storm Wave@Martial Artist
+[52.4m] 80/378 auto:Summon Spectre@Infernalist
+[54.0m] 81/378 auto:Stormblast Bolts
+[54.0m] 81/378 auto:Sunder
+[54.7m] 82/378 auto:Stormblast Bolts@Witchhunter
+[54.7m] 82/378 auto:Sunder@Smith of Kitava
+[55.1m] 83/378 auto:Stormcaller Arrow
+[55.1m] 83/378 auto:Supercharged Slam
+[55.6m] 84/378 auto:Stormcaller Arrow@Pathfinder
+[55.6m] 84/378 auto:Supercharged Slam@Smith of Kitava
+[55.6m] 85/378 auto:Summon Infernal Hound@Lich
+[55.6m] 85/378 auto:Supporting Fire
+[56.2m] 86/378 auto:Summon Infernal Hound
+[56.2m] 86/378 auto:Supporting Fire@Infernalist
+[57.1m] 87/378 auto:Summon Spectre
+[57.1m] 87/378 auto:Tamed Companion
+[57.2m] 88/378 auto:Sunder
+[57.2m] 88/378 auto:Tamed Companion@Infernalist
+[57.8m] 89/378 auto:Summon Spectre@Infernalist
+[57.8m] 89/378 auto:Temper Weapon
+[58.1m] 90/378 auto:Sunder@Smith of Kitava
+[58.1m] 90/378 auto:Temper Weapon@Acolyte of Chayula
+[58.6m] 91/378 auto:Supercharged Slam
+[58.6m] 91/378 auto:Tempest Bell
+[59.2m] 92/378 auto:Supercharged Slam@Smith of Kitava
+[59.2m] 92/378 auto:Tempest Bell@Invoker
+[59.9m] 93/378 auto:Supporting Fire
+[59.9m] 93/378 auto:Tempest Flurry
+[60.5m] 94/378 auto:Supporting Fire@Infernalist
+[60.5m] 94/378 auto:Tempest Flurry@Martial Artist
+[61.4m] 95/378 auto:Temper Weapon
+[61.4m] 95/378 auto:Temporal Chains
+[61.7m] 96/378 auto:Temper Weapon@Acolyte of Chayula
+[61.7m] 96/378 auto:The Stars Answer
+[62.8m] 97/378 auto:Tempest Bell
+[62.8m] 97/378 auto:The Stars Answer@Stormweaver
+[63.0m] 98/378 auto:Tempest Bell@Invoker
+[63.0m] 98/378 auto:Thrashing Vines
+[63.5m] 99/378 auto:Tamed Companion
+[63.5m] 99/378 auto:Thrashing Vines@Abyssal Lich
+[63.6m] 100/378 auto:Tamed Companion@Infernalist
+[63.6m] 100/378 auto:Thunderous Leap
+[64.0m] 101/378 auto:Temporal Chains
+[64.0m] 101/378 auto:Thunderous Leap@Spirit Walker
+[64.3m] 102/378 auto:Tempest Flurry
+[64.3m] 102/378 auto:Thunderstorm
+[64.7m] 103/378 auto:Tempest Flurry@Martial Artist
+[64.7m] 103/378 auto:Thunderstorm@Invoker
+[65.6m] 104/378 auto:The Stars Answer
+[65.6m] 104/378 auto:Time Freeze
+[66.0m] 105/378 auto:Thrashing Vines
+[66.0m] 105/378 auto:Time Snap
+[66.4m] 106/378 auto:Thrashing Vines@Abyssal Lich
+[66.4m] 106/378 auto:Tornado
+[66.5m] 107/378 auto:The Stars Answer@Stormweaver
+[66.5m] 107/378 auto:Tornado@Abyssal Lich
+[68.0m] 108/378 auto:Thunderous Leap
+[68.0m] 108/378 auto:Tornado Shot
+[68.1m] 109/378 auto:Time Freeze
+[68.1m] 109/378 auto:Tornado Shot@Deadeye
+[68.3m] 110/378 auto:Thunderstorm
+[68.3m] 110/378 auto:Toxic Growth
+[68.3m] 111/378 auto:Thunderstorm@Invoker
+[68.3m] 111/378 auto:Toxic Growth@Deadeye
+[68.5m] 112/378 auto:Time Snap
+[68.5m] 112/378 auto:Triskelion Cascade
+[68.9m] 113/378 auto:Thunderous Leap@Spirit Walker
+[68.9m] 113/378 auto:Twister
+[69.5m] 114/378 auto:Tornado@Abyssal Lich
+[69.5m] 114/378 auto:Twister@Spirit Walker
+[69.9m] 115/378 auto:Tornado
+[69.9m] 115/378 auto:Unleash
+[71.0m] 116/378 auto:Triskelion Cascade
+[71.0m] 116/378 auto:Valako's Charge
+[72.1m] 117/378 auto:Tornado Shot
+[72.1m] 117/378 auto:Vaulting Impact
+[72.3m] 118/378 auto:Unleash
+[72.3m] 118/378 auto:Vaulting Impact@Invoker
+[72.5m] 119/378 auto:Tornado Shot@Deadeye
+[72.5m] 119/378 auto:Vine Arrow
+[72.6m] 120/378 auto:Toxic Growth@Deadeye
+[72.6m] 120/378 auto:Vine Arrow@Deadeye
+[73.3m] 121/378 auto:Twister
+[73.3m] 121/378 auto:Vivid Stampede
+[73.3m] 122/378 auto:Toxic Growth
+[73.3m] 122/378 auto:Vivid Stampede@Pathfinder
+[73.5m] 123/378 auto:Valako's Charge
+[73.5m] 123/378 auto:Volatile Dead
+[74.3m] 124/378 auto:Twister@Spirit Walker
+[74.3m] 124/378 auto:Volatile Dead@Disciple of Varashta
+[76.3m] 125/378 auto:Vaulting Impact
+[76.3m] 125/378 auto:Volcanic Fissure
+[76.4m] 126/378 auto:Vaulting Impact@Invoker
+[76.4m] 126/378 auto:Volcanic Fissure@Titan
+[76.9m] 127/378 auto:Vine Arrow
+[76.9m] 127/378 auto:Volcano
+[77.1m] 128/378 auto:Volatile Dead
+[77.1m] 128/378 auto:Volcano@Disciple of Varashta
+[77.3m] 129/378 auto:Vine Arrow@Deadeye
+[77.3m] 129/378 auto:Voltaic Barrier
+[77.4m] 130/378 auto:Vivid Stampede@Pathfinder
+[77.4m] 130/378 auto:Voltaic Barrier@Pathfinder
+[77.9m] 131/378 auto:Vivid Stampede
+[77.9m] 131/378 auto:Voltaic Grenade
+[78.7m] 132/378 auto:Volatile Dead@Disciple of Varashta
+[78.7m] 132/378 auto:Voltaic Grenade@Gemling Legionnaire
+[79.9m] 133/378 auto:Volcanic Fissure
+[79.9m] 133/378 auto:Vulnerability
+[80.2m] 134/378 auto:Volcanic Fissure@Titan
+[80.2m] 134/378 auto:Walking Calamity
+[80.7m] 135/378 auto:Volcano
+[80.7m] 135/378 auto:Walking Calamity@Oracle
+[81.6m] 136/378 auto:Voltaic Barrier@Pathfinder
+[81.6m] 136/378 auto:Wave of Frost
+[81.6m] 137/378 auto:Volcano@Disciple of Varashta
+[81.6m] 137/378 auto:Wave of Frost@Martial Artist
+[82.5m] 138/378 auto:Vulnerability
+[82.5m] 138/378 auto:Whirling Assault
+[82.5m] 139/378 auto:Voltaic Grenade
+[82.5m] 139/378 auto:Whirling Assault@Invoker
+[82.7m] 140/378 auto:Voltaic Barrier
+[82.7m] 140/378 auto:Whirling Slash
+[82.8m] 141/378 auto:Voltaic Grenade@Gemling Legionnaire
+[82.8m] 141/378 auto:Whirling Slash@Spirit Walker
+[83.9m] 142/378 auto:Walking Calamity
+[83.9m] 142/378 auto:Whirlwind Lance
+[84.9m] 143/378 auto:Walking Calamity@Oracle
+[84.9m] 143/378 auto:Whirlwind Lance@Spirit Walker
+[85.6m] 144/378 auto:Wave of Frost@Martial Artist
+[85.6m] 144/378 auto:Wild Protector
+[86.0m] 145/378 auto:Wave of Frost
+[86.0m] 145/378 auto:Wild Protector@Infernalist
+[86.1m] 146/378 auto:Whirling Assault@Invoker
+[86.1m] 146/378 auto:Wind Blast
+[86.2m] 147/378 auto:Whirling Assault
+[86.2m] 147/378 auto:Wind Blast@Invoker
+[86.9m] 148/378 auto:Whirling Slash
+[86.9m] 148/378 auto:Wind Serpent's Fury
+[87.3m] 149/378 auto:Whirling Slash@Spirit Walker
+[87.3m] 149/378 auto:Wind Serpent's Fury@Spirit Walker
+[88.3m] 150/378 auto:Whirlwind Lance
+[88.3m] 150/378 auto:Wing Blast
+[89.6m] 151/378 auto:Whirlwind Lance@Spirit Walker
+[89.6m] 151/378 auto:Wing Blast@Shaman
+[89.7m] 152/378 auto:Wind Blast
+[89.7m] 152/378 auto:Wither
+[89.9m] 153/378 auto:Wind Blast@Invoker
+[89.9m] 153/378 auto:Wolf Pack
+[91.0m] 154/378 auto:Wild Protector
+[91.0m] 154/378 auto:Wolf Pack@Infernalist
+[91.2m] 155/378 auto:Wind Serpent's Fury
+[91.2m] 155/378 skill:Abyssal Apparition
+[91.4m] 156/378 skill:Abyssal Apparition
+[91.4m] 156/378 skill:Animus Exchange
+[91.4m] 157/378 auto:Wild Protector@Infernalist
+[91.4m] 157/378 skill:Arc
+[91.6m] 158/378 skill:Animus Exchange
+[91.6m] 158/378 skill:Armour Breaker
+[91.6m] 159/378 auto:Wind Serpent's Fury@Spirit Walker
+[91.6m] 159/378 skill:Armour Piercing Rounds
+[91.9m] 160/378 auto:Wing Blast
+[91.9m] 160/378 skill:Artillery Ballista
+[92.4m] 161/378 skill:Arc
+[92.4m] 161/378 skill:Ball Lightning
+[92.6m] 162/378 skill:Armour Breaker
+[92.6m] 162/378 skill:Barrage
+[92.7m] 163/378 auto:Wither
+[92.7m] 163/378 skill:Bitter Dead
+[92.8m] 164/378 skill:Barrage
+[92.8m] 164/378 skill:Blood Hunt
+[92.8m] 165/378 skill:Armour Piercing Rounds
+[92.8m] 165/378 skill:Bone Blast
+[93.0m] 166/378 skill:Artillery Ballista
+[93.0m] 166/378 skill:Bone Cage
+[93.2m] 167/378 skill:Ball Lightning
+[93.2m] 167/378 skill:Boneshatter
+[93.5m] 168/378 skill:Bitter Dead
+[93.5m] 168/378 skill:Bonestorm
+[93.5m] 169/378 auto:Wing Blast@Shaman
+[93.5m] 169/378 skill:Bow Shot
+[93.6m] 170/378 skill:Bone Blast
+[93.6m] 170/378 skill:Chaos Bolt
+[93.8m] 171/378 skill:Bone Cage
+[93.8m] 171/378 skill:Charged Staff
+[94.0m] 172/378 skill:Charged Staff
+[94.0m] 172/378 skill:Cluster Grenade
+[94.0m] 173/378 skill:Blood Hunt
+[94.0m] 173/378 skill:Coiling Bolts
+[94.3m] 174/378 skill:Boneshatter
+[94.3m] 174/378 skill:Comet
+[94.3m] 175/378 skill:Bonestorm
+[94.3m] 175/378 skill:Consecrate
+[94.4m] 176/378 skill:Bow Shot
+[94.4m] 176/378 skill:Contagion
+[94.5m] 177/378 skill:Consecrate
+[94.5m] 177/378 skill:Cross Slash
+[94.5m] 178/378 skill:Chaos Bolt
+[94.5m] 178/378 skill:Crossbow Shot
+[94.8m] 179/378 skill:Contagion
+[94.8m] 179/378 skill:Crushing Fear
+[94.9m] 180/378 skill:Coiling Bolts
+[94.9m] 180/378 skill:Cull The Weak
+[95.1m] 181/378 skill:Comet
+[95.1m] 181/378 skill:Decompose
+[95.1m] 182/378 skill:Cluster Grenade
+[95.1m] 182/378 skill:Despair
+[95.1m] 183/378 auto:Wolf Pack
+[95.1m] 183/378 skill:Detonate Dead
+[95.2m] 184/378 skill:Decompose
+[95.2m] 184/378 skill:Detonate Living
+[95.3m] 185/378 skill:Despair
+[95.3m] 185/378 skill:Detonating Arrow
+[95.3m] 186/378 skill:Detonate Dead
+[95.3m] 186/378 skill:Devour
+[95.3m] 187/378 skill:Cross Slash
+[95.3m] 187/378 skill:Disengage
+[95.4m] 188/378 skill:Detonate Living
+[95.4m] 188/378 skill:Earthquake
+[95.6m] 189/378 skill:Crossbow Shot
+[95.6m] 189/378 skill:Earthshatter
+[95.8m] 190/378 auto:Wolf Pack@Infernalist
+[95.8m] 190/378 skill:Electrocuting Arrow
+[95.9m] 191/378 skill:Crushing Fear
+[95.9m] 191/378 skill:Elemental Expression
+[96.1m] 192/378 skill:Cull The Weak
+[96.1m] 192/378 skill:Elemental Storm
+[96.3m] 193/378 skill:Devour
+[96.3m] 193/378 skill:Elemental Sundering
+[96.4m] 194/378 skill:Detonating Arrow
+[96.4m] 194/378 skill:Elemental Weakness
+[96.5m] 195/378 skill:Disengage
+[96.5m] 195/378 skill:Ember Fusillade
+[96.5m] 196/378 skill:Earthquake
+[96.5m] 196/378 skill:Encase in Jade
+[96.6m] 197/378 skill:Elemental Weakness
+[96.6m] 197/378 skill:Enervating Nova
+[96.6m] 198/378 skill:Elemental Expression
+[96.6m] 198/378 skill:Enfeeble
+[96.7m] 199/378 skill:Earthshatter
+[96.7m] 199/378 skill:Entangle
+[96.7m] 200/378 skill:Encase in Jade
+[96.7m] 200/378 skill:Escape Shot
+[96.8m] 201/378 skill:Elemental Storm
+[96.8m] 201/378 skill:Essence Drain
+[96.8m] 202/378 skill:Electrocuting Arrow
+[96.8m] 202/378 skill:Explosive Grenade
+[96.8m] 203/378 skill:Enfeeble
+[96.8m] 203/378 skill:Explosive Shot
+[97.2m] 204/378 skill:Elemental Sundering
+[97.2m] 204/378 skill:Explosive Spear
+[97.3m] 205/378 skill:Ember Fusillade
+[97.3m] 205/378 skill:Exsanguinate
+[97.4m] 206/378 skill:Enervating Nova
+[97.4m] 206/378 skill:Eye of Winter
+[97.5m] 207/378 skill:Entangle
+[97.5m] 207/378 skill:Falling Thunder
+[97.7m] 208/378 skill:Essence Drain
+[97.7m] 208/378 skill:Fangs of Frost
+[97.9m] 209/378 skill:Escape Shot
+[97.9m] 209/378 skill:Feast of Flesh
+[97.9m] 210/378 skill:Explosive Grenade
+[97.9m] 210/378 skill:Fireball
+[98.1m] 211/378 skill:Feast of Flesh
+[98.1m] 211/378 skill:Firebolt
+[98.1m] 212/378 skill:Exsanguinate
+[98.1m] 212/378 skill:Firestorm
+[98.2m] 213/378 skill:Explosive Shot
+[98.2m] 213/378 skill:Flame Breath
+[98.2m] 214/378 skill:Eye of Winter
+[98.2m] 214/378 skill:Flame Wall
+[98.4m] 215/378 skill:Explosive Spear
+[98.4m] 215/378 skill:Flameblast
+[98.6m] 216/378 skill:Falling Thunder
+[98.6m] 216/378 skill:Flash Grenade
+[98.8m] 217/378 skill:Fireball
+[98.8m] 217/378 skill:Flicker Strike
+[98.9m] 218/378 skill:Firestorm
+[98.9m] 218/378 skill:Forge Hammer
+[98.9m] 219/378 skill:Firebolt
+[98.9m] 219/378 skill:Fragmentation Rounds
+[98.9m] 220/378 skill:Fangs of Frost
+[98.9m] 220/378 skill:Fragments Of The Past
+[99.1m] 221/378 skill:Flame Wall
+[99.1m] 221/378 skill:Freezing Salvo
+[99.1m] 222/378 skill:Flameblast
+[99.1m] 222/378 skill:Freezing Shards
+[99.2m] 223/378 skill:Flame Breath
+[99.2m] 223/378 skill:Frost Bomb
+[99.8m] 224/378 skill:Flicker Strike
+[99.8m] 224/378 skill:Frost Darts
+[99.8m] 225/378 skill:Flash Grenade
+[99.8m] 225/378 skill:Frost Wall
+[100.0m] 226/378 skill:Forge Hammer
+[100.0m] 226/378 skill:Frostbolt
+[100.0m] 227/378 skill:Freezing Shards
+[100.0m] 227/378 skill:Frostflame Nova
+[100.0m] 228/378 skill:Frost Bomb
+[100.0m] 228/378 skill:Frozen Locus
+[100.1m] 229/378 skill:Freezing Salvo
+[100.1m] 229/378 skill:Furious Slam
+[100.1m] 230/378 skill:Fragmentation Rounds
+[100.1m] 230/378 skill:Fury of the Mountain
+[100.2m] 231/378 skill:Fragments Of The Past
+[100.2m] 231/378 skill:Galvanic Shards
+[100.6m] 232/378 skill:Frost Wall
+[100.6m] 232/378 skill:Gas Arrow
+[100.7m] 233/378 skill:Frost Darts
+[100.7m] 233/378 skill:Gas Grenade
+[100.7m] 234/378 skill:Frostflame Nova
+[100.7m] 234/378 skill:Gathering Storm
+[100.9m] 235/378 skill:Frostbolt
+[100.9m] 235/378 skill:Glacial Bolt
+[101.0m] 236/378 skill:Frozen Locus
+[101.0m] 236/378 skill:Glacial Cascade
+[101.1m] 237/378 skill:Furious Slam
+[101.1m] 237/378 skill:Glacial Lance
+[101.1m] 238/378 skill:Fury of the Mountain
+[101.1m] 238/378 skill:Grenade
+[101.5m] 239/378 skill:Galvanic Shards
+[101.5m] 239/378 skill:Grim Pillars
+[101.8m] 240/378 skill:Gas Arrow
+[101.8m] 240/378 skill:Hailstorm Rounds
+[101.8m] 241/378 skill:Gathering Storm
+[101.8m] 241/378 skill:Hammer of the Gods
+[101.9m] 242/378 skill:Gas Grenade
+[101.9m] 242/378 skill:Hexblast
+[102.1m] 243/378 skill:Glacial Cascade
+[102.1m] 243/378 skill:High Velocity Rounds
+[102.2m] 244/378 skill:Glacial Bolt
+[102.2m] 244/378 skill:His Foul Emergence
+[102.3m] 245/378 skill:Glacial Lance
+[102.3m] 245/378 skill:His Scattering Calamity
+[102.3m] 246/378 skill:Grenade
+[102.3m] 246/378 skill:His Vile Intrusion
+[102.3m] 247/378 skill:Grim Pillars
+[102.3m] 247/378 skill:His Winnowing Flame
+[102.6m] 248/378 skill:Hexblast
+[102.6m] 248/378 skill:Hollow Resonance
+[102.8m] 249/378 skill:Hammer of the Gods
+[102.8m] 249/378 skill:Hollow Shell
+[103.0m] 250/378 skill:His Vile Intrusion
+[103.0m] 250/378 skill:Ice Nova
+[103.0m] 251/378 skill:Hollow Shell
+[103.0m] 251/378 skill:Ice Shards
+[103.1m] 252/378 skill:Hailstorm Rounds
+[103.1m] 252/378 skill:Ice Shot
+[103.1m] 253/378 skill:His Foul Emergence
+[103.1m] 253/378 skill:Ice Strike
+[103.1m] 254/378 skill:His Winnowing Flame
+[103.1m] 254/378 skill:Ice-Tipped Arrows
+[103.2m] 255/378 skill:His Scattering Calamity
+[103.2m] 255/378 skill:Icestorm
+[103.3m] 256/378 skill:Hollow Resonance
+[103.3m] 256/378 skill:Incendiary Shot
+[103.4m] 257/378 skill:High Velocity Rounds
+[103.4m] 257/378 skill:Incinerate
+[103.8m] 258/378 skill:Ice Nova
+[103.8m] 258/378 skill:Inevitable Agony
+[104.0m] 259/378 skill:Icestorm
+[104.0m] 259/378 skill:Killing Palm
+[104.0m] 260/378 skill:Inevitable Agony
+[104.0m] 260/378 skill:Leap Slam
+[104.1m] 261/378 skill:Ice-Tipped Arrows
+[104.1m] 261/378 skill:Lightning Arrow
+[104.1m] 262/378 skill:Ice Shot
+[104.1m] 262/378 skill:Lightning Bolt
+[104.2m] 263/378 skill:Ice Strike
+[104.2m] 263/378 skill:Lightning Conduit
+[104.2m] 264/378 skill:Incinerate
+[104.2m] 264/378 skill:Lightning Rod
+[104.3m] 265/378 skill:Ice Shards
+[104.3m] 265/378 skill:Lightning Spear
+[104.7m] 266/378 skill:Incendiary Shot
+[104.7m] 266/378 skill:Lightning Warp
+[104.9m] 267/378 skill:Lightning Conduit
+[104.9m] 267/378 skill:Living Bomb
+[104.9m] 268/378 skill:Lightning Bolt
+[104.9m] 268/378 skill:Lunar Assault
+[105.1m] 269/378 skill:Leap Slam
+[105.1m] 269/378 skill:Mace Strike
+[105.1m] 270/378 skill:Killing Palm
+[105.1m] 270/378 skill:Magnetic Salvo
+[105.2m] 271/378 skill:Lightning Arrow
+[105.2m] 271/378 skill:Mana Drain
+[105.3m] 272/378 skill:Mace Strike
+[105.3m] 272/378 skill:Mana Tempest
+[105.3m] 273/378 skill:Lightning Rod
+[105.3m] 273/378 skill:Maul
+[105.4m] 274/378 skill:Mana Drain
+[105.4m] 274/378 skill:Meditate
+[105.4m] 275/378 skill:Lightning Spear
+[105.4m] 275/378 skill:Molten Blast
+[105.5m] 276/378 skill:Mana Tempest
+[105.5m] 276/378 skill:Molten Crash
+[105.5m] 277/378 skill:Lightning Warp
+[105.5m] 277/378 skill:Moment of Vulnerability
+[105.6m] 278/378 skill:Meditate
+[105.6m] 278/378 skill:Oil Barrage
+[105.7m] 279/378 skill:Living Bomb
+[105.7m] 279/378 skill:Oil Grenade
+[105.9m] 280/378 skill:Lunar Assault
+[105.9m] 280/378 skill:Orb of Storms
+[106.1m] 281/378 skill:Moment of Vulnerability
+[106.1m] 281/378 skill:Perfect Strike
+[106.2m] 282/378 skill:Magnetic Salvo
+[106.2m] 282/378 skill:Permafrost Bolts
+[106.2m] 283/378 skill:Maul
+[106.2m] 283/378 skill:Phantasmal Arrow
+[106.4m] 284/378 skill:Molten Crash
+[106.4m] 284/378 skill:Pinnacle of Power
+[106.5m] 285/378 skill:Molten Blast
+[106.5m] 285/378 skill:Plasma Blast
+[106.6m] 286/378 skill:Oil Barrage
+[106.6m] 286/378 skill:Poisonburst Arrow
+[106.6m] 287/378 skill:Pinnacle of Power
+[106.6m] 287/378 skill:Power Siphon
+[106.8m] 288/378 skill:Orb of Storms
+[106.8m] 288/378 skill:Powered by Verisium
+[106.8m] 289/378 skill:Oil Grenade
+[106.8m] 289/378 skill:Primal Strikes
+[107.0m] 290/378 skill:Powered by Verisium
+[107.0m] 290/378 skill:Profane Ritual
+[107.2m] 291/378 skill:Perfect Strike
+[107.2m] 291/378 skill:Quarterstaff Strike
+[107.3m] 292/378 skill:Power Siphon
+[107.3m] 292/378 skill:Rain of Arrows
+[107.4m] 293/378 skill:Profane Ritual
+[107.4m] 293/378 skill:Rain of Blades
+[107.4m] 294/378 skill:Phantasmal Arrow
+[107.4m] 294/378 skill:Rake
+[107.5m] 295/378 skill:Permafrost Bolts
+[107.5m] 295/378 skill:Rampage
+[107.7m] 296/378 skill:Poisonburst Arrow
+[107.7m] 296/378 skill:Rapid Assault
+[107.8m] 297/378 skill:Plasma Blast
+[107.8m] 297/378 skill:Rapid Shot
+[108.0m] 298/378 skill:Primal Strikes
+[108.0m] 298/378 skill:Reap
+[108.1m] 299/378 skill:Quarterstaff Strike
+[108.1m] 299/378 skill:Rend
+[108.3m] 300/378 skill:Rain of Blades
+[108.3m] 300/378 skill:Repulsion
+[108.3m] 301/378 skill:Rain of Arrows
+[108.3m] 301/378 skill:Requiem
+[108.5m] 302/378 skill:Rampage
+[108.5m] 302/378 skill:Rite of Restoration
+[108.6m] 303/378 skill:Rake
+[108.6m] 303/378 skill:Rolling Magma
+[108.7m] 304/378 skill:Rite of Restoration
+[108.7m] 304/378 skill:Rolling Slam
+[108.8m] 305/378 skill:Reap
+[108.8m] 305/378 skill:Runic Reprieve
+[108.9m] 306/378 skill:Runic Reprieve
+[108.9m] 306/378 skill:Shattering Palm
+[108.9m] 307/378 skill:Rapid Assault
+[108.9m] 307/378 skill:Shattering Spite
+[109.0m] 308/378 skill:Rapid Shot
+[109.0m] 308/378 skill:Shockburst Rounds
+[109.0m] 309/378 skill:Rend
+[109.0m] 309/378 skill:Shockchain Arrow
+[109.2m] 310/378 skill:Repulsion
+[109.2m] 310/378 skill:Shockwave Totem
+[109.4m] 311/378 skill:Requiem
+[109.4m] 311/378 skill:Shred
+[109.6m] 312/378 skill:Rolling Magma
+[109.6m] 312/378 skill:Siege Ballista
+[109.8m] 313/378 skill:Rolling Slam
+[109.8m] 313/378 skill:Siege Cascade
+[110.1m] 314/378 skill:Shattering Spite
+[110.1m] 314/378 skill:Sigil of Power
+[110.1m] 315/378 skill:Shattering Palm
+[110.1m] 315/378 skill:Siphoning Strike
+[110.1m] 316/378 skill:Shockchain Arrow
+[110.1m] 316/378 skill:Smash to Smithereens
+[110.2m] 317/378 skill:Shockwave Totem
+[110.2m] 317/378 skill:Snap
+[110.3m] 318/378 skill:Sigil of Power
+[110.3m] 318/378 skill:Snipe
+[110.3m] 319/378 skill:Shockburst Rounds
+[110.3m] 319/378 skill:Solar Orb
+[110.6m] 320/378 skill:Shred
+[110.6m] 320/378 skill:Soulrend
+[110.8m] 321/378 skill:Siege Ballista
+[110.8m] 321/378 skill:Spark
+[110.9m] 322/378 skill:Smash to Smithereens
+[110.9m] 322/378 skill:Spear Stab
+[111.0m] 323/378 skill:Snap
+[111.0m] 323/378 skill:Spear Throw
+[111.0m] 324/378 skill:Siege Cascade
+[111.0m] 324/378 skill:Spear of Solaris
+[111.1m] 325/378 skill:Solar Orb
+[111.1m] 325/378 skill:Spearfield
+[111.1m] 326/378 skill:Siphoning Strike
+[111.1m] 326/378 skill:Spiral Volley
+[111.4m] 327/378 skill:Snipe
+[111.4m] 327/378 skill:Staggering Palm
+[111.5m] 328/378 skill:Soulrend
+[111.5m] 328/378 skill:Stampede
+[111.7m] 329/378 skill:Spark
+[111.7m] 329/378 skill:Starborn Onslaught
+[111.9m] 330/378 skill:Spear Stab
+[111.9m] 330/378 skill:Storm Lance
+[112.0m] 331/378 skill:Spear Throw
+[112.0m] 331/378 skill:Storm Wave
+[112.2m] 332/378 skill:Spear of Solaris
+[112.2m] 332/378 skill:Stormblast Bolts
+[112.2m] 333/378 skill:Spearfield
+[112.2m] 333/378 skill:Stormcaller Arrow
+[112.3m] 334/378 skill:Spiral Volley
+[112.3m] 334/378 skill:Sunder
+[112.5m] 335/378 skill:Stampede
+[112.5m] 335/378 skill:Supercharged Slam
+[112.7m] 336/378 skill:Staggering Palm
+[112.7m] 336/378 skill:Temper Weapon
+[112.8m] 337/378 skill:Starborn Onslaught
+[112.8m] 337/378 skill:Tempest Bell
+[113.1m] 338/378 skill:Storm Wave
+[113.1m] 338/378 skill:Tempest Flurry
+[113.2m] 339/378 skill:Storm Lance
+[113.2m] 339/378 skill:Temporal Chains
+[113.3m] 340/378 skill:Stormcaller Arrow
+[113.3m] 340/378 skill:The Stars Answer
+[113.4m] 341/378 skill:Temporal Chains
+[113.4m] 341/378 skill:Thrashing Vines
+[113.4m] 342/378 skill:Sunder
+[113.4m] 342/378 skill:Thunderous Leap
+[113.5m] 343/378 skill:Stormblast Bolts
+[113.5m] 343/378 skill:Thunderstorm
+[113.6m] 344/378 skill:Supercharged Slam
+[113.6m] 344/378 skill:Time Freeze
+[113.6m] 345/378 skill:Temper Weapon
+[113.6m] 345/378 skill:Time Snap
+[113.8m] 346/378 skill:Time Freeze
+[113.8m] 346/378 skill:Tornado
+[113.8m] 347/378 skill:Time Snap
+[113.8m] 347/378 skill:Tornado Shot
+[113.9m] 348/378 skill:Tempest Bell
+[113.9m] 348/378 skill:Toxic Growth
+[114.0m] 349/378 skill:The Stars Answer
+[114.0m] 349/378 skill:Triskelion Cascade
+[114.1m] 350/378 skill:Thrashing Vines
+[114.1m] 350/378 skill:Twister
+[114.1m] 351/378 skill:Tornado
+[114.1m] 351/378 skill:Unleash
+[114.2m] 352/378 skill:Tempest Flurry
+[114.2m] 352/378 skill:Valako's Charge
+[114.2m] 353/378 skill:Triskelion Cascade
+[114.2m] 353/378 skill:Vaulting Impact
+[114.3m] 354/378 skill:Unleash
+[114.3m] 354/378 skill:Vine Arrow
+[114.3m] 355/378 skill:Thunderstorm
+[114.3m] 355/378 skill:Vivid Stampede
+[114.4m] 356/378 skill:Valako's Charge
+[114.4m] 356/378 skill:Volatile Dead
+[114.6m] 357/378 skill:Thunderous Leap
+[114.6m] 357/378 skill:Volcanic Fissure
+[114.9m] 358/378 skill:Tornado Shot
+[114.9m] 358/378 skill:Volcano
+[115.0m] 359/378 skill:Toxic Growth
+[115.0m] 359/378 skill:Voltaic Barrier
+[115.2m] 360/378 skill:Volatile Dead
+[115.2m] 360/378 skill:Voltaic Grenade
+[115.2m] 361/378 skill:Vivid Stampede
+[115.2m] 361/378 skill:Vulnerability
+[115.2m] 362/378 skill:Vaulting Impact
+[115.2m] 362/378 skill:Walking Calamity
+[115.3m] 363/378 skill:Twister
+[115.3m] 363/378 skill:Wave of Frost
+[115.4m] 364/378 skill:Vulnerability
+[115.4m] 364/378 skill:Whirling Assault
+[115.4m] 365/378 skill:Vine Arrow
+[115.4m] 365/378 skill:Whirling Slash
+[115.7m] 366/378 skill:Volcanic Fissure
+[115.7m] 366/378 skill:Whirlwind Lance
+[115.8m] 367/378 skill:Volcano
+[115.8m] 367/378 skill:Wind Blast
+[116.1m] 368/378 skill:Voltaic Barrier
+[116.1m] 368/378 skill:Wind Serpent's Fury
+[116.2m] 369/378 skill:Walking Calamity
+[116.2m] 369/378 skill:Wing Blast
+[116.4m] 370/378 skill:Voltaic Grenade
+[116.4m] 370/378 skill:Wither
+[116.4m] 371/378 skill:Wave of Frost
+[116.4m] 372/378 skill:Whirling Assault
+[116.5m] 373/378 skill:Whirling Slash
+[116.6m] 374/378 skill:Wither
+[116.8m] 375/378 skill:Wind Blast
+[116.8m] 376/378 skill:Whirlwind Lance
+[117.0m] 377/378 skill:Wing Blast
+[117.1m] 378/378 skill:Wind Serpent's Fury
+[117.1m] done  
+{
+ "file": "D:\\Poe2Auto\\shared\\library\\library.json",
+ "pobVersion": "0.23.1",
+ "changed": "nothing",
+ "engineDrift": false,
+ "planned": 378,
+ "composed": 378,
+ "failed": [],
+ "kept": 343,
+ "minutes": 117.1
+}
+== pass 2 (under-spent ascendancy): 237
+[0.0m] start starting engine 
+[0.1m] 0/29 spark-archmage-stormweaver
+[0.1m] 0/29 arc-stormweaver
+[0.1m] 0/29 frostbolt-chronomancer
+[0.1m] 0/29 flameblast-gemling
+[0.1m] 0/29 galvanic-shards-witchhunter
+[0.1m] 0/29 twister-spirit-walker
+[0.1m] 0/29 ice-shot-deadeye
+[0.1m] 0/29 thrashing-vines-oracle
+[2.8m] 1/29 thrashing-vines-oracle
+[2.8m] 1/29 minion-army-infernalist
+[2.9m] 2/29 frostbolt-chronomancer
+[2.9m] 2/29 plasma-blast-blood-mage
+[3.3m] 3/29 arc-stormweaver
+[3.3m] 3/29 bonestorm-plant-abyssal-lich
+[3.5m] 4/29 spark-archmage-stormweaver
+[3.5m] 4/29 twister-deadeye
+[3.9m] 5/29 flameblast-gemling
+[3.9m] 5/29 coc-cold-spark-pathfinder
+[4.3m] 6/29 galvanic-shards-witchhunter
+[4.3m] 6/29 frostbolt-coc-comet-stormweaver
+[5.0m] 7/29 ice-shot-deadeye
+[5.0m] 7/29 frostbolt-coc-comet-disciple
+[6.5m] 8/29 twister-spirit-walker
+[6.5m] 8/29 djinn-minion-disciple
+[6.9m] 9/29 plasma-blast-blood-mage
+[6.9m] 9/29 entangle-thunderstorm-disciple
+[7.1m] 10/29 bonestorm-plant-abyssal-lich
+[7.1m] 10/29 frost-wall-ice-nova-chronomancer
+[9.4m] 11/29 twister-deadeye
+[9.4m] 11/29 enervating-nova-chronomancer
+[10.9m] 12/29 entangle-thunderstorm-disciple
+[10.9m] 12/29 twister-charm-ritualist
+[13.4m] 13/29 enervating-nova-chronomancer
+[13.4m] 13/29 repulsion-autobomber-ritualist
+[16.6m] 14/29 frost-wall-ice-nova-chronomancer
+[16.6m] 14/29 bleed-rake-ritualist
+[17.7m] 15/29 minion-army-infernalist
+[17.7m] 15/29 supporting-fire-tactician
+[23.2m] 16/29 twister-charm-ritualist
+[23.2m] 16/29 flameblast-oil-grenade-gemling
+[23.8m] 17/29 bleed-rake-ritualist
+[23.8m] 17/29 spark-comet-gemling
+[29.4m] 18/29 coc-cold-spark-pathfinder
+[29.4m] 18/29 storm-wave-hollow-focus-martial-artist
+[29.6m] 19/29 frostbolt-coc-comet-stormweaver
+[29.6m] 19/29 infernal-legion-acolyte
+[32.2m] 20/29 repulsion-autobomber-ritualist
+[32.2m] 20/29 grim-pillars-spell-totem-oracle
+[32.8m] 21/29 frostbolt-coc-comet-disciple
+[32.8m] 21/29 lightning-minion-shaman
+[33.9m] 22/29 storm-wave-hollow-focus-martial-artist
+[34.6m] 23/29 flameblast-oil-grenade-gemling
+[37.7m] 24/29 grim-pillars-spell-totem-oracle
+[41.4m] 25/29 lightning-minion-shaman
+[42.3m] 26/29 supporting-fire-tactician
+[45.9m] 27/29 infernal-legion-acolyte
+[46.1m] 28/29 djinn-minion-disciple
+[57.4m] 29/29 spark-comet-gemling
+[57.4m] done  
+{
+ "file": "D:\\Poe2Auto\\shared\\library\\library.json",
+ "pobVersion": "0.23.1",
+ "changed": "nothing",
+ "engineDrift": false,
+ "planned": 29,
+ "composed": 29,
+ "failed": [],
+ "kept": 0,
+ "minutes": 57.4
+}
+== after
+721 entries, under-spent supporting-fire-tactician:5 flameblast-oil-grenade-gemling:7 spark-comet-gemling:7 auto:Barrage:5 auto:Artillery Ballista:3 auto:Bitter Dead:2 auto:Abyssal Apparition:5 auto:Animus Exchange:5 auto:Blood Hunt:5 auto:Armour Breaker:5 auto:Armour Piercing Rounds:3 auto:Ball Lightning:7 auto:Arc:7 auto:Charged Staff:4 auto:Bone Cage:7 auto:Boneshatter:5 auto:Bow Shot:5 auto:Bonestorm:7 auto:Consecrate:5 auto:Cluster Grenade:4 auto:Comet:4 auto:Contagion:6 auto:Cross Slash:4 auto:Despair:6 auto:Decompose:1 auto:Crossbow Shot:3 auto:Crushing Fear:7 auto:Cull The Weak:5 auto:Detonate Living:5 auto:Detonate Dead:1 auto:Devour:4 auto:Detonating Arrow:5 auto:Disengage:5 auto:Elemental Storm:4 auto:Earthquake:5 auto:Earthshatter:5 auto:Elemental Weakness:4 auto:Electrocuting Arrow:5 auto:Elemental Sundering:2 auto:Encase in Jade:5 auto:Enfeeble:5 auto:Ember Fusillade:7 auto:Enervating Nova:7 auto:Escape Shot:4 auto:Explosive Grenade:4 auto:Explosive Shot:3 auto:Explosive Spear:7 auto:Feast of Flesh:5 auto:Eye of Winter:5 auto:Fangs of Frost:7 auto:Fireball:7 auto:Firebolt:7 auto:Flame Wall:7 auto:Firestorm:7 auto:Flash Grenade:4 auto:Flameblast:7 auto:Flicker Strike:5 auto:Fragmentation Rounds:3 auto:Fragments Of The Past:1 auto:Frostflame Nova:2 auto:Freezing Salvo:5 auto:Frost Darts:4 auto:Freezing Shards:4 auto:Frost Bomb:5 auto:Frostbolt:4 auto:Frost Wall:5 auto:Furious Slam:4 auto:Fury of the Mountain:4 auto:Gas Grenade:4 auto:Gas Arrow:5 auto:Grenade:4 auto:Glacial Lance:7 auto:Grim Pillars:2 auto:Hammer of the Gods:5 auto:High Velocity Rounds:3 auto:His Scattering Calamity:7 auto:His Winnowing Flame:6 auto:Hollow Shell:5 auto:Hollow Resonance:2 auto:Ice-Tipped Arrows:3 auto:Ice Nova:4 auto:Inevitable Agony:5 auto:Ice Shot:5 auto:Incendiary Shot:3 auto:Icestorm:2 auto:Killing Palm:2 auto:Incinerate:6 auto:Leap Slam:5 auto:Lightning Arrow:5 auto:Lightning Rod:5 auto:Lightning Spear:7 auto:Lightning Warp:7 auto:Living Bomb:6 auto:Lunar Assault:4 auto:Mana Drain:5 auto:Mana Tempest:4 auto:Meditate:5 auto:Magnetic Salvo:5 auto:Maul:4 auto:Molten Crash:4 auto:Oil Barrage:4 auto:Oil Grenade:4 auto:Orb of Storms:7 auto:Pinnacle of Power:4 auto:Powered by Verisium:5 auto:Phantasmal Arrow:5 auto:Power Siphon:7 auto:Poisonburst Arrow:5 auto:Profane Ritual:6 auto:Primal Strikes:7 auto:Quarterstaff Strike:5 auto:Rain of Arrows:2 auto:Rain of Blades:5 auto:Rampage:4 auto:Rake:5 auto:Rapid Assault:5 auto:Rapid Shot:3 auto:Repulsion:5 auto:Rend:4 auto:Rite of Restoration:5 auto:Bone Blast@Abyssal Lich:0 auto:Azmerian Wolf@Infernalist:3 auto:Blood Hunt@Spirit Walker:3 auto:Bone Cage@Abyssal Lich:0 auto:Bonestorm@Abyssal Lich:0 auto:Bow Shot@Deadeye:5 auto:Chaos Bolt@Abyssal Lich:0 auto:Cackling Companions@Infernalist:3 auto:Coiling Bolts@Abyssal Lich:0 auto:Contagion@Abyssal Lich:0 auto:Comet@Stormweaver:7 auto:Crossbow Shot@Gemling Legionnaire:6 auto:Decompose@Disciple of Varashta:6 auto:Cull The Weak@Spirit Walker:3 auto:Detonate Dead@Disciple of Varashta:6 auto:Detonate Living@Abyssal Lich:0 auto:Detonating Arrow@Pathfinder:5 auto:Disengage@Spirit Walker:3 auto:Electrocuting Arrow@Pathfinder:5 auto:Elemental Sundering@Spirit Walker:0 auto:Ember Fusillade@Disciple of Varashta:7 auto:Entangle@Abyssal Lich:0 auto:Essence Drain@Abyssal Lich:0 auto:Escape Shot@Pathfinder:2 auto:Exsanguinate@Abyssal Lich:0 auto:Explosive Spear@Spirit Walker:3 auto:Falling Thunder@Martial Artist:5 auto:Fireball@Disciple of Varashta:7 auto:Fangs of Frost@Spirit Walker:3 auto:Firebolt@Disciple of Varashta:7 auto:Flame Breath@Oracle:4 auto:Firestorm@Disciple of Varashta:6 auto:Flame Wall@Disciple of Varashta:7 auto:Flameblast@Disciple of Varashta:6 auto:Forge Hammer@Titan:5 auto:Fragments Of The Past@Pathfinder:5 auto:Freezing Shards@Stormweaver:7 auto:Freezing Salvo@Pathfinder:5 auto:Frost Darts@Stormweaver:7 auto:Frost Wall@Stormweaver:7 auto:Frostbolt@Stormweaver:7 auto:Frozen Locus@Martial Artist:2 auto:Galvanic Shards@Witchhunter:3 auto:Gas Arrow@Pathfinder:5 auto:Gathering Storm@Martial Artist:2 auto:Glacial Bolt@Witchhunter:3 auto:Glacial Cascade@Martial Artist:5 auto:Glacial Lance@Spirit Walker:3 auto:Grenade@Gemling Legionnaire:6 auto:Hexblast@Abyssal Lich:0 auto:Grim Pillars@Stormweaver:7 auto:Hailstorm Rounds@Witchhunter:3 auto:His Foul Emergence@Abyssal Lich:0 auto:His Winnowing Flame@Disciple of Varashta:7 auto:His Vile Intrusion@Abyssal Lich:0 auto:Hollow Resonance@Acolyte of Chayula:7 auto:Ice Nova@Stormweaver:7 auto:Ice Strike@Martial Artist:5 auto:Ice Shards@Witchhunter:3 auto:Icestorm@Stormweaver:7 auto:Ice Shot@Pathfinder:5 auto:Incinerate@Disciple of Varashta:6 auto:Kelari's Malediction:6 auto:Kelari, the Tainted Sands@Infernalist:3 auto:Lightning Arrow@Pathfinder:5 auto:Lightning Rod@Pathfinder:5 auto:Living Bomb@Disciple of Varashta:6 auto:Lightning Spear@Spirit Walker:3 auto:Mist Raven:6 auto:Magnetic Salvo@Pathfinder:5 auto:Moment of Vulnerability@Abyssal Lich:0 auto:Molten Blast@Titan:5 auto:Navira, the Last Mirage:6 auto:Perfect Strike@Titan:5 auto:Permafrost Bolts@Witchhunter:3 auto:Phantasmal Arrow@Pathfinder:5 auto:Plasma Blast@Witchhunter:3 auto:Power Siphon@Abyssal Lich:0 auto:Poisonburst Arrow@Deadeye:5 auto:Profane Ritual@Abyssal Lich:0 auto:Primal Strikes@Spirit Walker:3 auto:Rain of Arrows@Deadeye:4 auto:Rake@Spirit Walker:3 auto:Rapid Assault@Spirit Walker:3 auto:Reap@Abyssal Lich:0 auto:Repulsion@Abyssal Lich:0 auto:Bitter Dead@Stormweaver:4 auto:Ice-Tipped Arrows@Stormweaver:4 auto:Frostflame Nova@Stormweaver:7 auto:Rain of Blades@Deadeye:1 auto:Navira, the Last Mirage@Infernalist:1

@@ -1,0 +1,16 @@
+{
+  "name": "@poe2auto/core",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "library": "node scripts/library.ts --skills --autos --workers 12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

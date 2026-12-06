@@ -1,0 +1,5491 @@
+{
+  "researchedAt": "2026-12-04",
+  "patch": "0.5.5 (The Forbidden Rites event; Runes of Aldur league content) - PoE2 1.0 scheduled for 2026-12-11",
+  "templates": [
+    {
+      "id": "minion-army-infernalist",
+      "name": {
+        "zh": "召喚軍團（煉獄行者）",
+        "en": "Minion Army (Infernalist)"
+      },
+      "class": "Witch",
+      "ascendancy": "Infernalist",
+      "damage": "minion",
+      "element": "fire",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Sceptre"
+      },
+      "offhand": {
+        "type": "Shield",
+        "subType": "Armour/Energy Shield"
+      },
+      "tags": [
+        "minion"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Skeletal Sniper"
+          ],
+          "main": true,
+          "supports": 4,
+          "fixedSupports": [
+            "Multishot I",
+            "Fire Attunement",
+            "Last Gasp"
+          ]
+        },
+        {
+          "gems": [
+            "Volcano"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Ignite I",
+            "Arcane Surge"
+          ]
+        },
+        {
+          "gems": [
+            "Skeletal Reaver"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Summon Infernal Hound"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Loyalty"
+          ]
+        },
+        {
+          "gems": [
+            "Pain Offering"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Efficiency II"
+          ]
+        },
+        {
+          "gems": [
+            "Elemental Weakness"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Unearth"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Despair"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Enfolding Dawn",
+          "slot": "Body Armour",
+          "why": "runeforged defensive base for the minion Witch"
+        },
+        {
+          "name": "Bones of Ullr",
+          "slot": "Boots",
+          "why": "more summoned minions"
+        },
+        {
+          "name": "Prism Guardian",
+          "slot": "Shield",
+          "why": "extra Spirit for more minions"
+        },
+        {
+          "name": "Evergrasping Ring",
+          "slot": "Ring",
+          "why": "minions gain extra chaos damage"
+        }
+      ],
+      "keystones": [
+        "Mind Over Matter"
+      ],
+      "notables": [
+        "Profane Commander",
+        "Lord of Horrors",
+        "Beidat's Will",
+        "Beidat's Hand"
+      ],
+      "notes": {
+        "en": "Volcano summons Raging Spirits and ignites packs while Skeletal Snipers/Reavers and later Vaal Guard spectres do the heavy lifting; Pain Offering and curses buff the army.",
+        "zh": "火山召喚狂暴之靈並點燃敵群，骷髏狙擊手／掠奪者與後期幽魂負責主要傷害；痛苦獻祭與詛咒強化整支軍團。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide"
+      ],
+      "unverified": [
+        {
+          "kind": "unique",
+          "name": "Cadigan's Epiphany"
+        }
+      ]
+    },
+    {
+      "id": "essence-drain-contagion-lich",
+      "name": {
+        "zh": "精華汲取＋傳染（巫妖）",
+        "en": "Essence Drain Contagion (Lich)"
+      },
+      "class": "Witch",
+      "ascendancy": "Lich",
+      "damage": "spell",
+      "element": "chaos",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Wand"
+      },
+      "offhand": {
+        "type": "Focus"
+      },
+      "tags": [
+        "spell",
+        "dot",
+        "curse"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Essence Drain"
+          ],
+          "main": true,
+          "supports": 5
+        },
+        {
+          "gems": [
+            "Contagion"
+          ],
+          "supports": 4
+        },
+        {
+          "gems": [
+            "Dark Effigy"
+          ],
+          "supports": 4
+        },
+        {
+          "gems": [
+            "Chaos Bolt"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Chain I"
+          ]
+        },
+        {
+          "gems": [
+            "Blasphemy",
+            "Temporal Chains"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Sigil of Power"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Withering Presence"
+          ]
+        },
+        {
+          "gems": [
+            "Ravenous Swarm"
+          ]
+        },
+        {
+          "gems": [
+            "Convalescence"
+          ]
+        },
+        {
+          "gems": [
+            "Despair"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Atziri's Disdain",
+          "slot": "Helmet",
+          "why": "sockets soul cores for big ES/affliction bonuses"
+        },
+        {
+          "name": "Ghostwrithe",
+          "slot": "Body Armour",
+          "why": "cheap ES starter chest"
+        },
+        {
+          "name": "Visage of Ayah",
+          "slot": "Helmet",
+          "why": "temporary item to enable Low Life"
+        },
+        {
+          "name": "Snakepit",
+          "slot": "Ring",
+          "why": "+1 chain for projectile spells"
+        }
+      ],
+      "keystones": [],
+      "notables": [
+        "Eternal Life",
+        "Eldritch Empowerment",
+        "Soulless Form",
+        "Crystalline Phylactery",
+        "Spiral into Insanity"
+      ],
+      "notes": {
+        "en": "Contagion spreads Essence Drain chaos DoT through packs for clear; Dark Effigy adds single-target DoT while Eternal Life and a large ES pool keep the Lich alive.",
+        "zh": "傳染將精華汲取的混沌持續傷害擴散到整群怪物；黑暗雕像補足單體，永生與高能量護盾保障巫妖生存。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/essence-drain-lich-build-guide"
+      ]
+    },
+    {
+      "id": "infernal-legion-companion-lich",
+      "name": {
+        "zh": "煉獄軍團 夥伴（巫妖）",
+        "en": "Infernal Legion Companion (Lich)"
+      },
+      "class": "Witch",
+      "ascendancy": "Lich",
+      "damage": "minion",
+      "element": "fire",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Sceptre"
+      },
+      "offhand": {
+        "type": "Focus"
+      },
+      "tags": [
+        "minion",
+        "dot",
+        "curse"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Tame Beast"
+          ],
+          "main": true,
+          "supports": 4,
+          "fixedSupports": [
+            "Infernal Legion II"
+          ]
+        },
+        {
+          "gems": [
+            "Blasphemy",
+            "Elemental Weakness"
+          ],
+          "supports": 1
+        },
+        {
+          "gems": [
+            "Frost Bomb"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Magnified Area II"
+          ]
+        },
+        {
+          "gems": [
+            "Spearfield"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Ghost Dance"
+          ]
+        },
+        {
+          "gems": [
+            "Pain Offering"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Megalomaniac",
+          "slot": "Jewel",
+          "why": "grants random notables"
+        },
+        {
+          "name": "Saitha's Spear",
+          "slot": "Weapon (swap)",
+          "why": "swap spear utility"
+        }
+      ],
+      "keystones": [
+        "Mind Over Matter",
+        "Chaos Inoculation"
+      ],
+      "notables": [
+        "Rupture the Soul",
+        "Inspiring Ally",
+        "Heavy Buffer",
+        "Splintering Force",
+        "Vile Mending",
+        "Living Death"
+      ],
+      "notes": {
+        "en": "A tamed wasp companion with Infernal Legion burns everything around it while Rupture the Soul detonates the dying for map clear; Lich ES with Chaos Inoculation for defence.",
+        "zh": "馴服的黃蜂夥伴搭配煉獄軍團燒毀周圍敵人，靈魂撕裂引爆將死敵人清圖；巫妖以能量護盾＋混沌免疫防禦。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/infernal-legion-lich-build-guide"
+      ],
+      "unverified": [
+        {
+          "kind": "unique",
+          "name": "Cadigan's Epiphany"
+        },
+        {
+          "kind": "unique",
+          "name": "Sacrificial Regalia"
+        },
+        {
+          "kind": "unique",
+          "name": "Jiquani's Thesis"
+        }
+      ]
+    },
+    {
+      "id": "coc-spark-comet-blood-mage",
+      "name": {
+        "zh": "火花＋暴擊施放彗星（血術士）",
+        "en": "Spark + Cast on Critical Comet (Blood Mage)"
+      },
+      "class": "Witch",
+      "ascendancy": "Blood Mage",
+      "damage": "spell",
+      "element": "lightning",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Wand"
+      },
+      "offhand": {
+        "type": "Focus"
+      },
+      "tags": [
+        "spell",
+        "crit",
+        "coc",
+        "trigger",
+        "projectile"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Spark"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Zenith II",
+            "Projectile Acceleration III",
+            "Pierce III"
+          ]
+        },
+        {
+          "gems": [
+            "Cast on Critical",
+            "Comet"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Spell Cascade",
+            "Cold Penetration"
+          ]
+        },
+        {
+          "gems": [
+            "Archmage"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Rathpith Globe",
+          "slot": "Focus",
+          "why": "spell damage per 100 maximum mana"
+        },
+        {
+          "name": "Atziri's Splendour",
+          "slot": "Body Armour",
+          "why": "huge ES"
+        },
+        {
+          "name": "Heart of the Well",
+          "slot": "Jewel",
+          "why": "extra cold and lightning damage"
+        }
+      ],
+      "keystones": [
+        "Mind Over Matter",
+        "Elemental Equilibrium",
+        "Eldritch Battery"
+      ],
+      "notables": [],
+      "notes": {
+        "en": "Spark crits constantly to fill Cast on Critical, which rains Comets; Eldritch Battery turns the big ES pool into mana for Archmage and Rathpith Globe scaling.",
+        "zh": "火花持續暴擊為暴擊施放充能並降下彗星；以能量電池將大量能量護盾轉為魔力，供大法師與拉斯皮斯之球縮放傷害。"
+      },
+      "sources": [
+        "https://www.poebuilds.cc/poe2/build/xYIc1IFXk_I"
+      ],
+      "unverified": [
+        {
+          "kind": "unique",
+          "name": "Vortex Spell"
+        }
+      ]
+    },
+    {
+      "id": "detonating-arrow-fairgraves-blood-mage",
+      "name": {
+        "zh": "引爆箭 Fairgraves' Curse（血術士）",
+        "en": "Detonating Arrow Fairgraves' Curse (Blood Mage)"
+      },
+      "class": "Witch",
+      "ascendancy": "Blood Mage",
+      "damage": "attack",
+      "element": "fire",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Bow"
+      },
+      "offhand": {
+        "type": "Quiver"
+      },
+      "tags": [
+        "attack",
+        "projectile",
+        "ailment",
+        "dot",
+        "curse"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Detonating Arrow"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Ignite III",
+            "Fire Exposure",
+            "Elemental Armament II"
+          ]
+        },
+        {
+          "gems": [
+            "Bloodhound's Mark"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Herald of Blood"
+          ]
+        },
+        {
+          "gems": [
+            "Blasphemy",
+            "Elemental Weakness"
+          ],
+          "supports": 1
+        },
+        {
+          "gems": [
+            "Escape Shot"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Fiery Death"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Fairgraves' Curse",
+          "slot": "Bow",
+          "why": "grants Phantasmal Arrow, +1 arrow and Spectral Fire on hit"
+        }
+      ],
+      "keystones": [],
+      "notables": [],
+      "notes": {
+        "en": "Fairgraves' Curse adds Phantasmal Arrow and spectral fire; Detonating Arrow ignites while Herald of Blood and the quiver's bleed add extra ailment damage.",
+        "zh": "Fairgraves' Curse 給予幻影之箭與幽魂之火；引爆箭負責點燃，鮮血信使與箭袋流血提供額外異常傷害。"
+      },
+      "sources": [
+        "https://www.poebuilds.cc/poe2/build/CO_-KqQ1sCA"
+      ],
+      "unverified": [
+        {
+          "kind": "unique",
+          "name": "Serrated Quiver"
+        }
+      ]
+    },
+    {
+      "id": "plasma-blast-blood-mage",
+      "name": {
+        "zh": "電漿爆破 十字弓（血術士）",
+        "en": "Plasma Blast Crossbow (Blood Mage)"
+      },
+      "class": "Witch",
+      "ascendancy": "Blood Mage",
+      "damage": "attack",
+      "element": "lightning",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Crossbow"
+      },
+      "tags": [
+        "attack",
+        "projectile"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Plasma Blast"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Elemental Armament II",
+            "Bleed III"
+          ]
+        },
+        {
+          "gems": [
+            "Lightning Arrow"
+          ],
+          "supports": 4,
+          "fixedSupports": [
+            "Lightning Attunement",
+            "Elemental Armament II"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Alpha's Howl",
+          "slot": "Helmet",
+          "why": "+100 Spirit"
+        },
+        {
+          "name": "Prism of Belief",
+          "slot": "Jewel",
+          "why": "+2 to Plasma Blast"
+        },
+        {
+          "name": "Mageblood",
+          "slot": "Belt",
+          "why": "permanent flask legacies"
+        },
+        {
+          "name": "Leopold's Applause",
+          "slot": "Gloves",
+          "why": "ES gloves"
+        }
+      ],
+      "keystones": [],
+      "notables": [],
+      "notes": {
+        "en": "One-button, non-crit crossbow Witch: charged Plasma Blast shots for heavy hits, Lightning Arrow for clear, life + ES from Blood Mage.",
+        "zh": "單鍵非暴擊十字弓女巫：蓄力電漿爆破打出重擊，閃電箭清圖，血術士提供生命＋能量護盾。"
+      },
+      "sources": [
+        "https://www.poebuilds.cc/poe2/build/urPl6U78kPs"
+      ]
+    },
+    {
+      "id": "bonestorm-plant-abyssal-lich",
+      "name": {
+        "zh": "骸骨風暴 狂湧咒語（深淵巫妖）",
+        "en": "Bonestorm Wildsurge (Abyssal Lich)"
+      },
+      "class": "Witch",
+      "ascendancy": "Abyssal Lich",
+      "damage": "spell",
+      "element": "physical",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Staff"
+      },
+      "tags": [
+        "spell",
+        "crit",
+        "curse"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Bonestorm"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Execute III",
+            "Blindside",
+            "Zenith II",
+            "Heft",
+            "Physical Mastery"
+          ]
+        },
+        {
+          "gems": [
+            "Blasphemy"
+          ],
+          "supports": 1,
+          "fixedSupports": [
+            "Living Lightning II"
+          ]
+        },
+        {
+          "gems": [
+            "Sigil of Power"
+          ],
+          "supports": 2
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Atziri's Disdain",
+          "slot": "Helmet",
+          "why": "converts life to extra ES"
+        },
+        {
+          "name": "Mageblood",
+          "slot": "Belt",
+          "why": "flask legacies"
+        },
+        {
+          "name": "Nascent Hope",
+          "slot": "Charm",
+          "why": "ES recharge on use"
+        }
+      ],
+      "keystones": [
+        "Wildsurge Incantation",
+        "Pain Attunement"
+      ],
+      "notables": [],
+      "notes": {
+        "en": "Late-game Abyssal Lich (unlocked after Kulemak) stacking ES; Bonestorm crits are scaled by Corpse Spire and Wildsurge/Pain Attunement.",
+        "zh": "擊敗庫勒馬克後解鎖的深淵巫妖，堆疊能量護盾；骸骨風暴暴擊由屍骸尖塔與狂湧咒語／痛苦調和放大。"
+      },
+      "sources": [
+        "https://www.poebuilds.cc/poe2/build/nmpfrpPweaM",
+        "https://www.poebuilds.cc/poe2/witch/abyssal-lich/top"
+      ],
+      "unverified": [
+        {
+          "kind": "unique",
+          "name": "Corpse Spire"
+        },
+        {
+          "kind": "unique",
+          "name": "Hate Keep"
+        }
+      ]
+    },
+    {
+      "id": "twister-deadeye",
+      "name": {
+        "zh": "旋風斬＋龍捲風（銳眼）",
+        "en": "Whirling Slash Twister (Deadeye)"
+      },
+      "class": "Ranger",
+      "ascendancy": "Deadeye",
+      "damage": "attack",
+      "element": "cold",
+      "defence": "Evasion",
+      "weapon": {
+        "type": "Spear"
+      },
+      "offhand": {
+        "type": "Sceptre"
+      },
+      "tags": [
+        "attack",
+        "projectile",
+        "crit"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Twister"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Garukhan's Resolve"
+          ]
+        },
+        {
+          "gems": [
+            "Whirling Slash"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Pinpoint Critical"
+          ]
+        },
+        {
+          "gems": [
+            "Barrage"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Ice-Tipped Arrows"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Freezing Mark"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Sniper's Mark"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "War Banner"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "The Taming",
+          "slot": "Ring",
+          "why": "damage gained as extra elemental; all ground effects for Twisters"
+        },
+        {
+          "name": "Guiding Palm of the Mind",
+          "slot": "Sceptre",
+          "why": "offhand sceptre with Spirit"
+        },
+        {
+          "name": "Serpent's Egg",
+          "slot": "Amulet",
+          "why": "charge generation"
+        },
+        {
+          "name": "Headhunter",
+          "slot": "Belt",
+          "why": "rare mods on kill for mapping"
+        }
+      ],
+      "keystones": [],
+      "notables": [
+        "Avidity",
+        "Thrilling Chase",
+        "Gathering Winds",
+        "Trained Deflection"
+      ],
+      "notes": {
+        "en": "Whirling Slash stacks vortex stages that Twister consumes; Barrage multiplies the Twisters with Frenzy Charges and Ice-Tipped Arrows makes them cold.",
+        "zh": "旋風斬累積旋風層數供龍捲風消耗，彈幕以狂怒球倍增龍捲風數量，冰尖箭使其轉為冰冷。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/twister-deadeye-build-guide"
+      ]
+    },
+    {
+      "id": "glacial-lance-deadeye",
+      "name": {
+        "zh": "冰川長矛（銳眼）",
+        "en": "Glacial Lance (Deadeye)"
+      },
+      "class": "Ranger",
+      "ascendancy": "Deadeye",
+      "damage": "attack",
+      "element": "cold",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Spear"
+      },
+      "offhand": {
+        "type": "Sceptre"
+      },
+      "tags": [
+        "attack",
+        "projectile",
+        "crit"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Glacial Lance"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Khatal's Rejuvenation",
+            "Garukhan's Resolve"
+          ]
+        },
+        {
+          "gems": [
+            "Barrage"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Mirage Archer"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Freezing Mark"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Arctic Howl"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Pounce"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "War Banner"
+          ]
+        },
+        {
+          "gems": [
+            "Purity of Ice"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Guiding Palm of the Eye",
+          "slot": "Sceptre",
+          "why": "damage gained as cold and Spirit"
+        },
+        {
+          "name": "Valako's Roar",
+          "slot": "Charm",
+          "why": "Frenzy Charge generation"
+        }
+      ],
+      "keystones": [],
+      "notables": [
+        "Mirage Deadeye",
+        "Gathering Winds",
+        "Called Shots",
+        "Avidity"
+      ],
+      "notes": {
+        "en": "Frenzy Charges empower Glacial Lance into icy explosions; Barrage and Mirage Archer duplicate the lances for clear and bosses.",
+        "zh": "狂怒球強化冰川長矛產生冰爆，彈幕與幻影射手複製長矛，兼顧清圖與首領。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/glacial-lance-deadeye"
+      ],
+      "unverified": [
+        {
+          "kind": "unique",
+          "name": "Idol of Eramir"
+        }
+      ]
+    },
+    {
+      "id": "lightning-arrow-deadeye",
+      "name": {
+        "zh": "閃電箭（銳眼）",
+        "en": "Lightning Arrow (Deadeye)"
+      },
+      "class": "Ranger",
+      "ascendancy": "Deadeye",
+      "damage": "attack",
+      "element": "lightning",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Bow"
+      },
+      "offhand": {
+        "type": "Quiver"
+      },
+      "tags": [
+        "attack",
+        "projectile"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Lightning Arrow"
+          ],
+          "main": true,
+          "supports": 5
+        },
+        {
+          "gems": [
+            "Lightning Rod"
+          ],
+          "supports": 4
+        },
+        {
+          "gems": [
+            "Tornado Shot"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Voltaic Mark"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Barrage"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Herald of Thunder"
+          ]
+        },
+        {
+          "gems": [
+            "Wind Dancer"
+          ]
+        },
+        {
+          "gems": [
+            "Ghost Dance"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Hand of Wisdom and Action",
+          "slot": "Gloves",
+          "why": "flat damage and intelligence scaling"
+        },
+        {
+          "name": "Headhunter",
+          "slot": "Belt",
+          "why": "mapping"
+        }
+      ],
+      "keystones": [
+        "Chaos Inoculation"
+      ],
+      "notables": [
+        "Gathering Winds",
+        "Point Blank",
+        "Endless Munitions",
+        "Mirage Deadeye"
+      ],
+      "notes": {
+        "en": "Lightning Arrow arcs through packs and Herald of Thunder chain-explodes shocked kills; Lightning Rods + Tornado Shot burst single targets.",
+        "zh": "閃電箭在怪群間連鎖，雷霆信使使被感電擊殺的敵人連鎖爆炸；閃電棒＋龍捲射擊打單體。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/lightning-arrow-deadeye"
+      ]
+    },
+    {
+      "id": "spiral-volley-deadeye",
+      "name": {
+        "zh": "螺旋齊射 共鳴（銳眼）",
+        "en": "Spiral Volley Resonance (Deadeye)"
+      },
+      "class": "Ranger",
+      "ascendancy": "Deadeye",
+      "damage": "attack",
+      "element": "lightning",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Bow"
+      },
+      "offhand": {
+        "type": "Quiver"
+      },
+      "tags": [
+        "attack",
+        "projectile"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Spiral Volley"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Armour Break III",
+            "Enduring Impact II"
+          ]
+        },
+        {
+          "gems": [
+            "Lightning Arrow"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Lightning Rod"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Snipe"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Perfected Endurance"
+          ]
+        },
+        {
+          "gems": [
+            "Herald of Thunder"
+          ]
+        },
+        {
+          "gems": [
+            "Wind Dancer"
+          ]
+        },
+        {
+          "gems": [
+            "Charge Regulation"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Headhunter",
+          "slot": "Belt",
+          "why": "mapping"
+        },
+        {
+          "name": "Cadiro's Gambit",
+          "slot": "Quiver",
+          "why": "extra quiver modifiers"
+        },
+        {
+          "name": "Serpent's Egg",
+          "slot": "Amulet",
+          "why": "charge generation"
+        },
+        {
+          "name": "Prism of Belief",
+          "slot": "Jewel",
+          "why": "+levels to Spiral Volley"
+        }
+      ],
+      "keystones": [
+        "Resonance"
+      ],
+      "notables": [
+        "Gathering Winds",
+        "Point Blank",
+        "Endless Munitions",
+        "Called Shots"
+      ],
+      "notes": {
+        "en": "Armour Break III/Enduring Impact II generate Endurance Charges that Resonance turns into Frenzy Charges to fuel 360-degree Spiral Volley; Lightning Arrow pops Lightning Rods for bosses.",
+        "zh": "破甲 III／耐久衝擊 II 產生耐力球，經共鳴轉為狂怒球以驅動 360 度螺旋齊射；閃電箭引爆閃電棒打首領。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/spiral-volley-deadeye-build-guide"
+      ]
+    },
+    {
+      "id": "poisonburst-arrow-pathfinder",
+      "name": {
+        "zh": "毒爆箭（追獵者）",
+        "en": "Poisonburst Arrow (Pathfinder)"
+      },
+      "class": "Ranger",
+      "ascendancy": "Pathfinder",
+      "damage": "attack",
+      "element": "chaos",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Bow"
+      },
+      "offhand": {
+        "type": "Quiver"
+      },
+      "tags": [
+        "attack",
+        "projectile",
+        "dot",
+        "ailment",
+        "curse"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Poisonburst Arrow"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Bursting Plague"
+          ]
+        },
+        {
+          "gems": [
+            "Toxic Growth"
+          ],
+          "supports": 4,
+          "fixedSupports": [
+            "Garukhan's Resolve"
+          ]
+        },
+        {
+          "gems": [
+            "Gas Arrow"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Vine Arrow"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Despair"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Herald of Plague"
+          ]
+        },
+        {
+          "gems": [
+            "Withering Presence"
+          ]
+        },
+        {
+          "gems": [
+            "Wind Dancer"
+          ]
+        },
+        {
+          "gems": [
+            "Ghost Dance"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Plaguefinger",
+          "slot": "Gloves",
+          "why": "poison scaling from elemental sources"
+        },
+        {
+          "name": "Voltaxic Rift",
+          "slot": "Bow",
+          "why": "chaos damage shocks"
+        },
+        {
+          "name": "Slivertongue",
+          "slot": "Bow",
+          "why": "early red-map bow"
+        },
+        {
+          "name": "Headhunter",
+          "slot": "Belt",
+          "why": "mapping"
+        },
+        {
+          "name": "Ryslatha's Coil",
+          "slot": "Belt",
+          "why": "budget alternative"
+        }
+      ],
+      "keystones": [],
+      "notables": [
+        "Overwhelming Toxicity",
+        "Path Seeker",
+        "Relentless Pursuit",
+        "Running Assault"
+      ],
+      "notes": {
+        "en": "Poisonburst Arrow poisons on contact and Herald of Plague / Bursting Plague chain-spread it through packs; Toxic Growth bursts bosses.",
+        "zh": "毒爆箭接觸即中毒，瘟疫信使與爆裂瘟疫將毒擴散到整群；劇毒增生負責首領爆發。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/poisonburst-arrow-pathfinder"
+      ]
+    },
+    {
+      "id": "coc-cold-spark-pathfinder",
+      "name": {
+        "zh": "冰冷火花＋暴擊施放彗星（追獵者）",
+        "en": "Cold Spark + CoC Comet (Pathfinder)"
+      },
+      "class": "Ranger",
+      "ascendancy": "Pathfinder",
+      "damage": "spell",
+      "element": "cold",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Wand"
+      },
+      "offhand": {
+        "type": "Sceptre"
+      },
+      "tags": [
+        "spell",
+        "crit",
+        "coc",
+        "trigger",
+        "projectile"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Spark"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Projectile Acceleration III",
+            "Prolonged Duration II",
+            "Spell Cascade"
+          ]
+        },
+        {
+          "gems": [
+            "Cast on Critical",
+            "Comet",
+            "Living Bomb"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Orb of Storms"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Unleash"
+          ]
+        },
+        {
+          "gems": [
+            "Elemental Weakness"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Ritualistic Curse"
+          ]
+        },
+        {
+          "gems": [
+            "Frost Bomb"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Arctic Armour"
+          ]
+        },
+        {
+          "gems": [
+            "Siphon Elements"
+          ]
+        },
+        {
+          "gems": [
+            "Mana Remnants"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Guiding Palm of the Eye",
+          "slot": "Sceptre",
+          "why": "damage gained as cold plus Spirit"
+        },
+        {
+          "name": "Maligaro's Virtuosity",
+          "slot": "Gloves",
+          "why": "fixed 250% crit damage bonus"
+        },
+        {
+          "name": "Call of the Brotherhood",
+          "slot": "Ring",
+          "why": "converts lightning to cold"
+        },
+        {
+          "name": "Painter's Servant",
+          "slot": "Gloves",
+          "why": "Spark deals all three elements"
+        },
+        {
+          "name": "Atziri's Splendour",
+          "slot": "Body Armour",
+          "why": "ES"
+        }
+      ],
+      "keystones": [
+        "Chaos Inoculation"
+      ],
+      "notables": [
+        "Heavy Frost",
+        "Thin Ice",
+        "Relentless Pursuit",
+        "Running Assault"
+      ],
+      "notes": {
+        "en": "Spark converted to cold via Call of the Brotherhood clears, Frost Bomb makes cold infusions, and Cast on Critical fires Comets; Pathfinder adds speed and flasks.",
+        "zh": "弟兄之召將火花轉為冰冷清圖，冰霜炸彈產生冰冷灌注，暴擊施放觸發彗星；追獵者提供速度與藥劑。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/cold-spark-pathfinder-build-guide"
+      ]
+    },
+    {
+      "id": "boneshatter-titan",
+      "name": {
+        "zh": "碎骨（泰坦）",
+        "en": "Boneshatter (Titan)"
+      },
+      "class": "Warrior",
+      "ascendancy": "Titan",
+      "damage": "attack",
+      "element": "physical",
+      "defence": "Armour",
+      "weapon": {
+        "type": "Two Hand Mace"
+      },
+      "tags": [
+        "attack",
+        "melee"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Boneshatter"
+          ],
+          "main": true,
+          "supports": 5
+        },
+        {
+          "gems": [
+            "Leap Slam"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Earthshatter"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Hammer of the Gods"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Perfect Strike"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Seismic Cry"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Infernal Cry"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Herald of Ash"
+          ]
+        },
+        {
+          "gems": [
+            "Scavenged Plating"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Thrillsteel",
+          "slot": "Two Hand Mace",
+          "why": "optional attack-speed mace upgrade"
+        },
+        {
+          "name": "Defiance of Destiny",
+          "slot": "Amulet",
+          "why": "life recovery when damaged"
+        }
+      ],
+      "keystones": [
+        "Giant's Blood"
+      ],
+      "notables": [
+        "Stone Skin",
+        "Colossal Capacity",
+        "Hulking Form",
+        "Mysterious Lineage"
+      ],
+      "notes": {
+        "en": "Leap Slam primes stun, Boneshatter detonates heavily stunned packs; Earthshatter, warcries and Hammer of the Gods handle bosses behind huge armour.",
+        "zh": "跳躍重擊累積暈眩，碎骨引爆重度暈眩的怪群；大地碎擊、戰吼與神之鎚打首領，高護甲坦度。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/boneshatter-titan-leveling-guide"
+      ]
+    },
+    {
+      "id": "shield-wall-titan",
+      "name": {
+        "zh": "盾牆（泰坦）",
+        "en": "Shield Wall (Titan)"
+      },
+      "class": "Warrior",
+      "ascendancy": "Titan",
+      "damage": "attack",
+      "element": "physical",
+      "defence": "Armour",
+      "weapon": {
+        "type": "One Hand Mace"
+      },
+      "offhand": {
+        "type": "Shield",
+        "subType": "Armour"
+      },
+      "tags": [
+        "attack",
+        "melee"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Shield Wall"
+          ],
+          "main": true,
+          "supports": 4,
+          "fixedSupports": [
+            "Ahn's Citadel",
+            "Kaom's Madness"
+          ]
+        },
+        {
+          "gems": [
+            "Fortifying Cry"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Enraged Warcry II"
+          ]
+        },
+        {
+          "gems": [
+            "Infernal Cry"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Sunder"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Leap Slam"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Shield Charge"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "War Banner"
+          ],
+          "supports": 1,
+          "fixedSupports": [
+            "Daresso's Passion"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Thrillsteel",
+          "slot": "One Hand Mace",
+          "why": "optional upgrade"
+        },
+        {
+          "name": "Constricting Command",
+          "slot": "Helmet",
+          "why": "recoup damage as life"
+        }
+      ],
+      "keystones": [],
+      "notables": [
+        "Roaring Cries",
+        "Colossal Capacity",
+        "Hulking Form",
+        "Stone Skin"
+      ],
+      "notes": {
+        "en": "Shield Wall raises fissure walls that every other skill (warcries, Sunder, Leap Slam) detonates; armour applies to elemental hits for extreme tankiness.",
+        "zh": "盾牆升起裂地牆，戰吼、破碎、跳躍重擊等技能將其引爆；護甲也作用於元素傷害，極度坦。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/shield-wall-titan-endgame-build-guide"
+      ]
+    },
+    {
+      "id": "shield-wall-warbringer",
+      "name": {
+        "zh": "盾牆 戰吼（戰爭使者）",
+        "en": "Shield Wall Warcry (Warbringer)"
+      },
+      "class": "Warrior",
+      "ascendancy": "Warbringer",
+      "damage": "attack",
+      "element": "physical",
+      "defence": "Armour",
+      "weapon": {
+        "type": "One Hand Mace"
+      },
+      "offhand": {
+        "type": "Shield",
+        "subType": "Armour"
+      },
+      "tags": [
+        "attack",
+        "melee"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Shield Wall"
+          ],
+          "main": true,
+          "supports": 4,
+          "fixedSupports": [
+            "Ahn's Citadel",
+            "Kaom's Madness"
+          ]
+        },
+        {
+          "gems": [
+            "Fortifying Cry"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Infernal Cry"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Sunder"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Leap Slam"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Shield Charge"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "War Banner"
+          ],
+          "supports": 1,
+          "fixedSupports": [
+            "Daresso's Passion"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Thrillsteel",
+          "slot": "One Hand Mace",
+          "why": "optional upgrade"
+        }
+      ],
+      "keystones": [],
+      "notables": [
+        "Warcaller's Bellow",
+        "Anvil's Weight",
+        "Imploding Impacts",
+        "Jade Heritage",
+        "Answered Call"
+      ],
+      "notes": {
+        "en": "Warcaller's Bellow removes warcry cooldowns so cries constantly detonate Shield Wall fissures; Jade Heritage and armour make it very tanky.",
+        "zh": "戰吼者咆哮移除戰吼冷卻，戰吼持續引爆盾牆裂地；翡翠傳承與護甲提供極高坦度。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/shield-wall-warbringer-build-guide"
+      ]
+    },
+    {
+      "id": "shield-wall-avatar-of-fire-smith",
+      "name": {
+        "zh": "盾牆 火焰化身（奇塔弗之鍛冶師）",
+        "en": "Shield Wall Avatar of Fire (Smith of Kitava)"
+      },
+      "class": "Warrior",
+      "ascendancy": "Smith of Kitava",
+      "damage": "attack",
+      "element": "fire",
+      "defence": "Armour",
+      "weapon": {
+        "type": "Sceptre"
+      },
+      "offhand": {
+        "type": "Shield",
+        "subType": "Armour"
+      },
+      "tags": [
+        "attack",
+        "melee",
+        "trigger"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Shield Wall"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Ahn's Citadel",
+            "Kaom's Madness",
+            "Fire Attunement",
+            "Fire Penetration II"
+          ]
+        },
+        {
+          "gems": [
+            "Infernal Cry"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Fortifying Cry"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Magma Barrier"
+          ],
+          "supports": 1
+        },
+        {
+          "gems": [
+            "Resonating Shield"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Leap Slam"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Herald of Ash"
+          ]
+        },
+        {
+          "gems": [
+            "Berserk"
+          ]
+        },
+        {
+          "gems": [
+            "Scavenged Plating"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Guiding Palm of the Heart",
+          "slot": "Sceptre",
+          "why": "grants Purity of Fire and Spirit"
+        },
+        {
+          "name": "Constricting Command",
+          "slot": "Helmet",
+          "why": "recoup damage as life"
+        }
+      ],
+      "keystones": [
+        "Avatar of Fire",
+        "Blood Magic"
+      ],
+      "notables": [],
+      "notes": {
+        "en": "Avatar of Fire converts everything to fire so Smith of Kitava fire scaling applies; Magma Barrier and Fortifying Cry trigger extra effects while Shield Wall fissures do the damage.",
+        "zh": "火焰化身將傷害全轉為火焰以吃到奇塔弗鍛冶師的火焰加成；熔岩屏障與堅韌戰吼觸發額外效果，盾牆裂地造成主要傷害。"
+      },
+      "sources": [
+        "https://www.poebuilds.cc/poe2/build/0BMbcYr3v0Y"
+      ],
+      "unverified": [
+        {
+          "kind": "unique",
+          "name": "Dire Ward"
+        },
+        {
+          "kind": "unique",
+          "name": "Victory Medallion"
+        }
+      ]
+    },
+    {
+      "id": "whirling-assault-smith",
+      "name": {
+        "zh": "迴旋突擊（奇塔弗之鍛冶師）",
+        "en": "Whirling Assault (Smith of Kitava)"
+      },
+      "class": "Warrior",
+      "ascendancy": "Smith of Kitava",
+      "damage": "attack",
+      "element": "fire",
+      "defence": "Armour",
+      "weapon": {
+        "type": "Staff",
+        "subType": "Warstaff"
+      },
+      "tags": [
+        "attack",
+        "melee",
+        "trigger"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Whirling Assault"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Ancestral Call II",
+            "Uul-Netol's Embrace",
+            "Garukhan's Resolve"
+          ]
+        },
+        {
+          "gems": [
+            "Fire Spell on Hit",
+            "Tempest Bell"
+          ],
+          "supports": 1
+        },
+        {
+          "gems": [
+            "Charged Staff"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Mantra of Destruction"
+          ]
+        },
+        {
+          "gems": [
+            "Herald of Ash"
+          ]
+        },
+        {
+          "gems": [
+            "Charge Regulation"
+          ]
+        },
+        {
+          "gems": [
+            "Berserk"
+          ]
+        },
+        {
+          "gems": [
+            "Scavenged Plating"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Prism of Belief",
+          "slot": "Jewel",
+          "why": "+3 to Whirling Assault"
+        },
+        {
+          "name": "Undying Hate",
+          "slot": "Jewel",
+          "why": "timeless jewel conquering passives"
+        },
+        {
+          "name": "Rite of Passage",
+          "slot": "Charm",
+          "why": "spirit of the Cat on rare kill"
+        },
+        {
+          "name": "Valako's Roar",
+          "slot": "Charm",
+          "why": "Frenzy Charge when hit by lightning"
+        },
+        {
+          "name": "Nascent Hope",
+          "slot": "Charm",
+          "why": "ES recharge when frozen"
+        }
+      ],
+      "keystones": [],
+      "notables": [],
+      "notes": {
+        "en": "Spin-to-win quarterstaff Warrior: Whirling Assault with Smith fire bonuses and armour stacking; Fire Spell on Hit adds extra fire spells.",
+        "zh": "旋轉長棍戰士：迴旋突擊搭配鍛冶師火焰加成與堆疊護甲，命中施放火焰法術補充傷害。"
+      },
+      "sources": [
+        "https://www.poebuilds.cc/poe2/build/vEkTX_0mvDI"
+      ]
+    },
+    {
+      "id": "fire-bear-walking-calamity-smith",
+      "name": {
+        "zh": "火熊 行走災厄（奇塔弗之鍛冶師）",
+        "en": "Fire Bear Walking Calamity (Smith of Kitava)"
+      },
+      "class": "Warrior",
+      "ascendancy": "Smith of Kitava",
+      "damage": "attack",
+      "element": "fire",
+      "defence": "Armour/Energy Shield",
+      "weapon": {
+        "type": "Talisman"
+      },
+      "tags": [
+        "attack",
+        "melee",
+        "shapeshift",
+        "trigger"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Walking Calamity"
+          ],
+          "main": true,
+          "supports": 4,
+          "fixedSupports": [
+            "Rageforged I"
+          ]
+        },
+        {
+          "gems": [
+            "Ferocious Roar"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Ancestral Cry"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Cast on Elemental Ailment",
+            "Comet"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Spell Cascade"
+          ]
+        },
+        {
+          "gems": [
+            "Living Bomb"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Overabundance II"
+          ]
+        },
+        {
+          "gems": [
+            "Ancestral Warrior Totem"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Infernal Cry"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Savage Fury"
+          ]
+        },
+        {
+          "gems": [
+            "Charge Regulation"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Fury of the King",
+          "slot": "Talisman",
+          "why": "passive Glory generation"
+        },
+        {
+          "name": "Undying Hate",
+          "slot": "Jewel",
+          "why": "turns Vaal Pact into Sacrifice of Flesh"
+        },
+        {
+          "name": "Goregirdle",
+          "slot": "Belt",
+          "why": "armour/defence"
+        }
+      ],
+      "keystones": [
+        "Primal Hunger",
+        "Vaal Pact"
+      ],
+      "notables": [
+        "Guts",
+        "Flare",
+        "One With Flame",
+        "Self Immolation",
+        "Invigorating Grandeur",
+        "Relentless"
+      ],
+      "notes": {
+        "en": "Warrior in bear form: Glory and Endurance Charges keep Ancestral Cry up while bear steps and Walking Calamity deal fire damage; ailments trigger Comets.",
+        "zh": "戰士化身熊形態：榮耀與耐力球維持先祖戰吼，熊步與行走災厄造成火焰傷害，元素異常觸發彗星。"
+      },
+      "sources": [
+        "https://boostmatch.gg/blog/poe-2/articles/poe2-smith-of-kitava-best-build"
+      ]
+    },
+    {
+      "id": "arc-orb-stormweaver",
+      "name": {
+        "zh": "電弧＋風暴之球（風暴編織者）",
+        "en": "Arc + Orb of Storms (Stormweaver)"
+      },
+      "class": "Sorceress",
+      "ascendancy": "Stormweaver",
+      "damage": "spell",
+      "element": "lightning",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Wand"
+      },
+      "offhand": {
+        "type": "Focus"
+      },
+      "tags": [
+        "spell"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Arc"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Long Fuse II",
+            "Prolonged Duration II",
+            "Zenith II"
+          ]
+        },
+        {
+          "gems": [
+            "Orb of Storms"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Harmonic Remnants II"
+          ]
+        },
+        {
+          "gems": [
+            "Living Bomb"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Arbiter's Ignition"
+          ]
+        },
+        {
+          "gems": [
+            "Mana Tempest"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Sigil of Power"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Archmage"
+          ]
+        },
+        {
+          "gems": [
+            "Mana Remnants"
+          ]
+        },
+        {
+          "gems": [
+            "Siphon Elements"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "From Nothing",
+          "slot": "Jewel",
+          "why": "Eldritch Battery from nothing; saves passive points"
+        }
+      ],
+      "keystones": [
+        "Chaos Inoculation"
+      ],
+      "notables": [
+        "Arcane Intensity",
+        "Storm's Recollection",
+        "Refracted Infusion",
+        "Arcane Remnants",
+        "Constant Gale",
+        "Strike Twice"
+      ],
+      "notes": {
+        "en": "Orb of Storms generates Lightning Infusions that empower Arc; Archmage, Mana Tempest and Sigil of Power stack damage, Arbiter's Ignition on Living Bomb grants Elemental Archon.",
+        "zh": "風暴之球產生閃電灌注強化電弧；大法師、魔力風暴與力量符印疊傷，仲裁者點燃讓活體炸彈給予元素執政官。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/arc-stormweaver-build-guide"
+      ]
+    },
+    {
+      "id": "frostbolt-coc-comet-stormweaver",
+      "name": {
+        "zh": "冰霜彈＋暴擊施放彗星（風暴編織者）",
+        "en": "Frostbolt + CoC Comet (Stormweaver)"
+      },
+      "class": "Sorceress",
+      "ascendancy": "Stormweaver",
+      "damage": "spell",
+      "element": "cold",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Wand"
+      },
+      "offhand": {
+        "type": "Focus"
+      },
+      "tags": [
+        "spell",
+        "crit",
+        "coc",
+        "trigger",
+        "projectile",
+        "curse"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Frostbolt"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Pinpoint Critical"
+          ]
+        },
+        {
+          "gems": [
+            "Cast on Critical",
+            "Comet"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Frost Wall"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Snap"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Ice Nova"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Elemental Weakness"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Frost Bomb"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Sigil of Power"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Convalescence"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Snakepit",
+          "slot": "Ring",
+          "why": "Frostbolt forks and explodes on impact instead of piercing"
+        },
+        {
+          "name": "Maligaro's Virtuosity",
+          "slot": "Gloves",
+          "why": "fixes crit damage bonus at 250%"
+        }
+      ],
+      "keystones": [
+        "Chaos Inoculation"
+      ],
+      "notables": [
+        "Careful Assassin",
+        "Controlling Magic",
+        "Psychic Fragmentation",
+        "Constant Gale",
+        "Shaper of Storms",
+        "Strike Twice"
+      ],
+      "notes": {
+        "en": "Snakepit makes Frostbolts fork and explode, Frost Wall crystals chain-detonate, and the crit stream fuels Cast on Critical Comets.",
+        "zh": "蛇坑使冰霜彈分叉並於命中時爆炸，冰牆水晶連鎖引爆，大量暴擊為暴擊施放彗星充能。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/frostbolt-cast-on-crit-comet-stormweaver-endgame-build-guide"
+      ]
+    },
+    {
+      "id": "ice-nova-snap-coea-stormweaver",
+      "name": {
+        "zh": "冰霜新星＋急凍，元素異常施放彗星（風暴編織者）",
+        "en": "Ice Nova + Snap, CoEA Comet (Stormweaver)"
+      },
+      "class": "Sorceress",
+      "ascendancy": "Stormweaver",
+      "damage": "spell",
+      "element": "cold",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Staff"
+      },
+      "tags": [
+        "spell",
+        "trigger",
+        "ailment"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Ice Nova"
+          ],
+          "main": true,
+          "supports": 5
+        },
+        {
+          "gems": [
+            "Snap"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Frost Darts"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Frost Wall"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Frost Bomb"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Cast on Elemental Ailment",
+            "Comet"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Elemental Weakness"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Sigil of Power"
+          ],
+          "supports": 2
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Snakepit",
+          "slot": "Ring",
+          "why": "endgame swap to Frostbolt detonations"
+        },
+        {
+          "name": "Maligaro's Virtuosity",
+          "slot": "Gloves",
+          "why": "crit-chance focused scaling"
+        }
+      ],
+      "keystones": [],
+      "notables": [
+        "Constant Gale",
+        "Strike Twice",
+        "Shaper of Storms",
+        "Refracted Infusion",
+        "Inescapable Cold",
+        "Climate Change"
+      ],
+      "notes": {
+        "en": "Ice Nova freezes, Snap shatters; Frost Bomb and Snap create cold Infusion remnants that empower Ice Nova, and freezes trigger Comet via Cast on Elemental Ailment.",
+        "zh": "冰霜新星冰凍、急凍碎裂；冰霜炸彈與急凍產生冰冷灌注殘留強化新星，冰凍經元素異常施放觸發彗星。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/cold-snap-frostbolt-stormweaver-leveling-guide"
+      ]
+    },
+    {
+      "id": "frostbolt-coc-comet-disciple",
+      "name": {
+        "zh": "冰霜彈＋暴擊施放彗星（瓦拉什塔門徒）",
+        "en": "Frostbolt + CoC Comet (Disciple of Varashta)"
+      },
+      "class": "Sorceress",
+      "ascendancy": "Disciple of Varashta",
+      "damage": "spell",
+      "element": "cold",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Staff"
+      },
+      "offhand": {
+        "type": "Focus"
+      },
+      "tags": [
+        "spell",
+        "crit",
+        "coc",
+        "trigger",
+        "projectile"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Frostbolt"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Pinpoint Critical"
+          ]
+        },
+        {
+          "gems": [
+            "Cast on Critical",
+            "Comet",
+            "Living Bomb"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Frost Wall"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Ice Nova"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Frost Bomb"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Frost Darts"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Elemental Weakness"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Sigil of Power"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Mana Remnants"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Snakepit",
+          "slot": "Ring",
+          "why": "Frostbolt forks instead of piercing"
+        },
+        {
+          "name": "Maligaro's Virtuosity",
+          "slot": "Gloves",
+          "why": "crit damage bonus fixed at 250%"
+        }
+      ],
+      "keystones": [
+        "Chaos Inoculation"
+      ],
+      "notables": [
+        "Thin Ice",
+        "Careful Assassin",
+        "Controlling Magic",
+        "Critical Exploit",
+        "Baryanic Leylines",
+        "Instruments of Power"
+      ],
+      "notes": {
+        "en": "Instruments of Power lets Disciple wield Staff + Focus; Snakepit-forked Frostbolts clear while Frost Wall crystal detonations trigger CoC Comets for bosses.",
+        "zh": "力量之器讓門徒可同時持法杖與法器；蛇坑分叉冰霜彈清圖，冰牆水晶引爆觸發暴擊施放彗星打首領。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/frostbolt-cast-on-crit-comet-disciple-of-varashta-build-guide"
+      ]
+    },
+    {
+      "id": "djinn-minion-disciple",
+      "name": {
+        "zh": "精靈召喚軍團（瓦拉什塔門徒）",
+        "en": "Djinn Minion Army (Disciple of Varashta)"
+      },
+      "class": "Sorceress",
+      "ascendancy": "Disciple of Varashta",
+      "damage": "minion",
+      "element": "fire",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Sceptre"
+      },
+      "offhand": {
+        "type": "Shield",
+        "subType": "Armour/Energy Shield"
+      },
+      "tags": [
+        "minion",
+        "trigger"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Skeletal Sniper"
+          ],
+          "main": true,
+          "supports": 4,
+          "fixedSupports": [
+            "Multishot I",
+            "Fire Attunement"
+          ]
+        },
+        {
+          "gems": [
+            "Volcano"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Skeletal Arsonist"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Wolf Pack"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Skeletal Warrior"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Amanamu's Tithe"
+          ]
+        },
+        {
+          "gems": [
+            "Cast on Minion Death",
+            "Frost Bomb"
+          ],
+          "supports": 1
+        },
+        {
+          "gems": [
+            "Pain Offering"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Elemental Weakness"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Unearth"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Powered by Verisium"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Enfolding Dawn",
+          "slot": "Body Armour",
+          "why": "defence"
+        },
+        {
+          "name": "Bones of Ullr",
+          "slot": "Boots",
+          "why": "more minions"
+        },
+        {
+          "name": "Prism Guardian",
+          "slot": "Shield",
+          "why": "extra Spirit"
+        },
+        {
+          "name": "Lavianga's Spirits",
+          "slot": "Flask",
+          "why": "always-on mana flask"
+        }
+      ],
+      "keystones": [
+        "Chaos Inoculation"
+      ],
+      "notables": [
+        "Gigantic Following",
+        "Archon of Undeath",
+        "Emboldening Lead",
+        "Lord of Horrors",
+        "Warlord Leader"
+      ],
+      "notes": {
+        "en": "Disciple's Djinns plus a skeleton/wolf army; minion deaths fire Cast on Minion Death spells and minion commands deal the burst.",
+        "zh": "門徒的精靈配合骷髏與狼群軍團；召喚物死亡經召喚物死亡施放觸發法術，指令技能打爆發。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide"
+      ]
+    },
+    {
+      "id": "entangle-thunderstorm-disciple",
+      "name": {
+        "zh": "纏繞＋雷暴 植物流（瓦拉什塔門徒）",
+        "en": "Entangle + Thunderstorm Plants (Disciple of Varashta)"
+      },
+      "class": "Sorceress",
+      "ascendancy": "Disciple of Varashta",
+      "damage": "spell",
+      "element": "physical",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Staff"
+      },
+      "offhand": {
+        "type": "Focus"
+      },
+      "tags": [
+        "spell"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Entangle"
+          ],
+          "main": true,
+          "supports": 4,
+          "fixedSupports": [
+            "Accelerated Growth II"
+          ]
+        },
+        {
+          "gems": [
+            "Thunderstorm"
+          ],
+          "supports": 4
+        },
+        {
+          "gems": [
+            "Thrashing Vines"
+          ],
+          "supports": 4,
+          "fixedSupports": [
+            "Heft",
+            "Considered Casting",
+            "Efficiency II"
+          ]
+        },
+        {
+          "gems": [
+            "Sigil of Power"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Convalescence"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Bushwhack",
+          "slot": "Weapon",
+          "why": "adds Pin"
+        },
+        {
+          "name": "Idol of Uldurn",
+          "slot": "Amulet",
+          "why": "extra Limit"
+        },
+        {
+          "name": "Stone of Lazhwar",
+          "slot": "Focus",
+          "why": "block option"
+        }
+      ],
+      "keystones": [
+        "Wildsurge Incantation",
+        "Chaos Inoculation"
+      ],
+      "notables": [
+        "Cut to the Bone",
+        "Boundless Growth",
+        "Constricting",
+        "Return to Nature",
+        "Proliferating Weeds",
+        "Dangerous Blossom"
+      ],
+      "notes": {
+        "en": "Entangle vines cover the screen and Thunderstorm detonates them with Accelerated Growth; Thrashing Vines handles single target. Wildsurge boosts plant/storm spells.",
+        "zh": "纏繞藤蔓覆蓋全畫面，雷暴配合加速生長引爆；鞭笞藤蔓負責單體，狂湧咒語強化植物與風暴法術。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/disciple-of-varashta-plant-build-guide"
+      ]
+    },
+    {
+      "id": "frost-wall-ice-nova-chronomancer",
+      "name": {
+        "zh": "冰牆＋冰霜新星（時空術師）",
+        "en": "Frost Wall + Ice Nova, Freezing Shards (Chronomancer)"
+      },
+      "class": "Sorceress",
+      "ascendancy": "Chronomancer",
+      "damage": "spell",
+      "element": "cold",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Staff"
+      },
+      "tags": [
+        "spell",
+        "trigger",
+        "ailment",
+        "curse"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Ice Nova"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Magnified Area II",
+            "Zenith II",
+            "Considered Casting",
+            "Ice Bite II"
+          ]
+        },
+        {
+          "gems": [
+            "Frost Wall"
+          ],
+          "supports": 4,
+          "fixedSupports": [
+            "Spell Cascade",
+            "Cooldown Recovery II"
+          ]
+        },
+        {
+          "gems": [
+            "Freezing Shards"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Cast on Elemental Ailment"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Boundless Energy II"
+          ]
+        },
+        {
+          "gems": [
+            "Blasphemy"
+          ],
+          "supports": 1
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Olroth's Resolve",
+          "slot": "Flask",
+          "why": "Runic Ward regeneration"
+        },
+        {
+          "name": "Headhunter",
+          "slot": "Belt",
+          "why": "mapping"
+        }
+      ],
+      "keystones": [
+        "Whispers of Doom"
+      ],
+      "notables": [],
+      "notes": {
+        "en": "Ky-style cold caster: Frost Wall + Ice Nova clear, freezes fuel Cast on Elemental Ailment, Morbid Branch adds Freezing Shards; Chronomancer time skills for safety.",
+        "zh": "冰牆＋冰霜新星清圖，冰凍為元素異常施放充能，病態枝杖提供凍結碎片；時空術師的時間技能保命。"
+      },
+      "sources": [
+        "https://www.poebuilds.cc/poe2/build/xoD2Xm2lzco",
+        "https://www.poebuilds.cc/poe2/sorceress/chronomancer/spell"
+      ],
+      "unverified": [
+        {
+          "kind": "unique",
+          "name": "Morbid Branch"
+        },
+        {
+          "kind": "unique",
+          "name": "Gloom Gorget"
+        },
+        {
+          "kind": "unique",
+          "name": "Oblivion Guardian"
+        },
+        {
+          "kind": "unique",
+          "name": "Demon Mantle"
+        }
+      ]
+    },
+    {
+      "id": "enervating-nova-chronomancer",
+      "name": {
+        "zh": "衰弱新星 能量電池（時空術師）",
+        "en": "Enervating Nova Eldritch Battery (Chronomancer)"
+      },
+      "class": "Sorceress",
+      "ascendancy": "Chronomancer",
+      "damage": "spell",
+      "element": "lightning",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Staff"
+      },
+      "tags": [
+        "spell",
+        "crit",
+        "trigger"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Enervating Nova"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Zenith II",
+            "Pinpoint Critical"
+          ]
+        },
+        {
+          "gems": [
+            "Lightning Bolt"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Sigil of Power"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Blasphemy"
+          ],
+          "supports": 1
+        },
+        {
+          "gems": [
+            "Archmage"
+          ]
+        },
+        {
+          "gems": [
+            "Mana Remnants"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Choir of the Storm",
+          "slot": "Amulet",
+          "why": "triggers Lightning Bolt on crit"
+        },
+        {
+          "name": "Rite of Passage",
+          "slot": "Charm",
+          "why": "spirit of the Stag on kill"
+        }
+      ],
+      "keystones": [
+        "Eldritch Battery"
+      ],
+      "notables": [],
+      "notes": {
+        "en": "Unique staff-granted Enervating Nova scaled by mana via Eldritch Battery and Archmage; Choir of the Storm adds triggered Lightning Bolts on crit.",
+        "zh": "獨特法杖賦予的衰弱新星，透過能量電池與大法師以魔力縮放；風暴詩班在暴擊時觸發閃電術。"
+      },
+      "sources": [
+        "https://www.poebuilds.cc/poe2/build/OFYM5J61Cgo"
+      ],
+      "unverified": [
+        {
+          "kind": "unique",
+          "name": "Morbid Pile"
+        },
+        {
+          "kind": "unique",
+          "name": "Corpse Loop"
+        }
+      ]
+    },
+    {
+      "id": "bleed-rake-amazon",
+      "name": {
+        "zh": "流血 耙擊（亞馬遜）",
+        "en": "Bleed Rake (Amazon)"
+      },
+      "class": "Huntress",
+      "ascendancy": "Amazon",
+      "damage": "attack",
+      "element": "physical",
+      "defence": "Evasion",
+      "weapon": {
+        "type": "Spear"
+      },
+      "tags": [
+        "attack",
+        "melee",
+        "dot",
+        "ailment"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Rake"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Elemental Armament I"
+          ]
+        },
+        {
+          "gems": [
+            "Spearfield"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Magnified Area I"
+          ]
+        },
+        {
+          "gems": [
+            "Blood Hunt"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Disengage"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Herald of Blood"
+          ]
+        },
+        {
+          "gems": [
+            "Wind Dancer"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Venopuncture",
+          "slot": "Ring",
+          "why": "bleed chance and bleeding magnitude"
+        },
+        {
+          "name": "Ryslatha's Coil",
+          "slot": "Belt",
+          "why": "raises maximum bleed hit"
+        },
+        {
+          "name": "Blistering Bond",
+          "slot": "Ring",
+          "why": "bleeding deals fire damage"
+        }
+      ],
+      "keystones": [
+        "Crimson Assault"
+      ],
+      "notables": [
+        "Critical Strike",
+        "Predatory Instinct",
+        "Penetrate",
+        "Maiming Strike",
+        "Versatile Arms",
+        "Precise Point"
+      ],
+      "notes": {
+        "en": "Rake dashes in and applies heavy bleeding, Blood Hunt detonates it; Spearfield clears at range and Herald of Blood adds bleed explosions.",
+        "zh": "耙擊衝刺並施加大量流血，血之狩獵引爆；矛陣遠程清圖，鮮血信使加上流血爆炸。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/bleed-rake-amazon-build-guide"
+      ]
+    },
+    {
+      "id": "lightning-spear-amazon",
+      "name": {
+        "zh": "閃電之矛（亞馬遜）",
+        "en": "Lightning Spear (Amazon)"
+      },
+      "class": "Huntress",
+      "ascendancy": "Amazon",
+      "damage": "attack",
+      "element": "lightning",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Spear"
+      },
+      "offhand": {
+        "type": "Sceptre"
+      },
+      "tags": [
+        "attack",
+        "projectile",
+        "crit"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Lightning Spear"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Fork",
+            "Elemental Armament I",
+            "Deliberation"
+          ]
+        },
+        {
+          "gems": [
+            "Storm Lance"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Lightning Attunement"
+          ]
+        },
+        {
+          "gems": [
+            "Explosive Spear"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Overabundance I",
+            "Short Fuse I"
+          ]
+        },
+        {
+          "gems": [
+            "Sniper's Mark"
+          ],
+          "supports": 1,
+          "fixedSupports": [
+            "Mark of Siphoning"
+          ]
+        },
+        {
+          "gems": [
+            "Frost Bomb"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Contagion"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Herald of Thunder"
+          ],
+          "supports": 1,
+          "fixedSupports": [
+            "Oisin's Oath"
+          ]
+        },
+        {
+          "gems": [
+            "Ghost Dance"
+          ]
+        },
+        {
+          "gems": [
+            "Mirage Archer"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Tangletongue",
+          "slot": "Spear",
+          "why": "doubled crit rolls"
+        },
+        {
+          "name": "Sacred Flame",
+          "slot": "Sceptre",
+          "why": "extra fire damage alternative"
+        },
+        {
+          "name": "Guiding Palm of the Mind",
+          "slot": "Sceptre",
+          "why": "damage and Spirit offhand"
+        },
+        {
+          "name": "Headhunter",
+          "slot": "Belt",
+          "why": "mapping"
+        }
+      ],
+      "keystones": [],
+      "notables": [
+        "Penetrate",
+        "In for the Kill",
+        "Predatory Instinct",
+        "Spectral Ward"
+      ],
+      "notes": {
+        "en": "Forking Lightning Spear clears packs; Storm Lance and Explosive Spear rotation for bosses, with evasion feeding Ghost Dance and Spectral Ward.",
+        "zh": "分叉閃電之矛清圖，風暴長槍與爆炸之矛輪替打首領；閃避支撐鬼魅之舞與幽靈護佑。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/lightning-spear-amazon"
+      ]
+    },
+    {
+      "id": "companion-spirit-walker",
+      "name": {
+        "zh": "馴獸夥伴（靈行者）",
+        "en": "Tamed Companion (Spirit Walker)"
+      },
+      "class": "Huntress",
+      "ascendancy": "Spirit Walker",
+      "damage": "minion",
+      "element": "physical",
+      "defence": "Armour/Evasion",
+      "weapon": {
+        "type": "Sceptre"
+      },
+      "offhand": {
+        "type": "Shield",
+        "subType": "Armour/Evasion"
+      },
+      "tags": [
+        "minion"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Tame Beast"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Rapid Attacks II",
+            "Rage III",
+            "Hulking Minions",
+            "Muster",
+            "Loyalty"
+          ]
+        },
+        {
+          "gems": [
+            "Pain Offering"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Sniper's Mark"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Pounce"
+          ],
+          "supports": 2
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Tyranny's Grip",
+          "slot": "Weapon",
+          "why": "boosts companion damage (Verisium upgraded)"
+        }
+      ],
+      "keystones": [],
+      "notables": [
+        "The Catha's Balance",
+        "Idolatry",
+        "The Natural Order",
+        "Crystallised Immunities",
+        "Relentless Fallen",
+        "Vile Mending"
+      ],
+      "notes": {
+        "en": "A tamed boss beast (e.g. Silverfist) plus extra companions do the fighting; Spirit Walker idols and Pain Offering/Sniper's Mark empower them.",
+        "zh": "馴服的首領野獸（如銀拳）與額外夥伴負責戰鬥，靈行者偶像與痛苦獻祭／狙擊者印記強化牠們。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/companion-spirit-walker-build-guide"
+      ],
+      "unverified": [
+        {
+          "kind": "unique",
+          "name": "Idol of Ralakesh"
+        }
+      ]
+    },
+    {
+      "id": "twister-spirit-walker",
+      "name": {
+        "zh": "龍捲風（靈行者）",
+        "en": "Twister (Spirit Walker)"
+      },
+      "class": "Huntress",
+      "ascendancy": "Spirit Walker",
+      "damage": "attack",
+      "element": "cold",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Spear"
+      },
+      "offhand": {
+        "type": "Sceptre"
+      },
+      "tags": [
+        "attack",
+        "projectile"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Twister"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Frost Nexus",
+            "Garukhan's Resolve"
+          ]
+        },
+        {
+          "gems": [
+            "Whirling Slash"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Barrage"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Ice-Tipped Arrows"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Freezing Mark"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "War Banner"
+          ]
+        },
+        {
+          "gems": [
+            "Wind Dancer"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "The Taming",
+          "slot": "Ring",
+          "why": "Twisters get all three ground effects"
+        },
+        {
+          "name": "Sacred Flame",
+          "slot": "Sceptre",
+          "why": "extra fire; enemies share lowest resistance"
+        },
+        {
+          "name": "Lavianga's Spirits",
+          "slot": "Flask",
+          "why": "always-on mana flask"
+        },
+        {
+          "name": "The Black Insignia",
+          "slot": "Helmet",
+          "why": "Tailwind access"
+        }
+      ],
+      "keystones": [
+        "Dance with Death"
+      ],
+      "notables": [
+        "Hail",
+        "Multitasking",
+        "Lingering Horror"
+      ],
+      "notes": {
+        "en": "Whirling Slash empowers Twister, Ice-Tipped Arrows turn it cold and shatter packs, Barrage multiplies projectiles; The Taming adds all ground effects.",
+        "zh": "旋風斬強化龍捲風，冰尖箭使其轉冰並碎裂怪群，彈幕倍增投射物；馴服使龍捲風獲得全部地面效果。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/spirit-walker-twisters"
+      ]
+    },
+    {
+      "id": "twister-charm-ritualist",
+      "name": {
+        "zh": "龍捲風 護符觸發（儀式者）",
+        "en": "Twister / Glacial Lance Charm Ritualist"
+      },
+      "class": "Huntress",
+      "ascendancy": "Ritualist",
+      "damage": "attack",
+      "element": "cold",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Spear"
+      },
+      "offhand": {
+        "type": "Shield",
+        "subType": "Evasion"
+      },
+      "tags": [
+        "attack",
+        "projectile",
+        "crit",
+        "trigger"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Twister"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Salvo",
+            "Projectile Acceleration III",
+            "Prolonged Duration II"
+          ]
+        },
+        {
+          "gems": [
+            "Whirling Slash"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Rage III",
+            "Blazing Critical"
+          ]
+        },
+        {
+          "gems": [
+            "Barrage"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Perpetual Charge",
+            "Heightened Charges"
+          ]
+        },
+        {
+          "gems": [
+            "Freezing Mark"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Mark of Siphoning"
+          ]
+        },
+        {
+          "gems": [
+            "Ice-Tipped Arrows"
+          ],
+          "supports": 1
+        },
+        {
+          "gems": [
+            "Herald of Ice"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Elemental Armament II",
+            "Elemental Focus"
+          ]
+        },
+        {
+          "gems": [
+            "Cast on Charm Use"
+          ]
+        },
+        {
+          "gems": [
+            "War Banner"
+          ]
+        },
+        {
+          "gems": [
+            "Combat Frenzy"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Tangletongue",
+          "slot": "Spear",
+          "why": "grants Spear Throw; bifurcates crits"
+        },
+        {
+          "name": "Calgyra's Arc",
+          "slot": "Shield",
+          "why": "grants Parry with infinite range"
+        },
+        {
+          "name": "Beacon of Azis",
+          "slot": "Amulet",
+          "why": "crits ignore elemental resistances"
+        },
+        {
+          "name": "Wake of Destruction",
+          "slot": "Boots",
+          "why": "shocked ground while moving"
+        }
+      ],
+      "keystones": [
+        "Dance with Death"
+      ],
+      "notables": [],
+      "notes": {
+        "en": "Ritualist's charm engine (usable charms without charges) fuels Cast on Charm Use and infinite Frenzy Charges for Barrage-empowered Twisters.",
+        "zh": "儀式者的護符機制（無充能也可使用）驅動護符施放與無限狂怒球，用於彈幕強化的龍捲風。"
+      },
+      "sources": [
+        "https://www.poebuilds.cc/poe2/build/Vaja6Sp_QR4"
+      ]
+    },
+    {
+      "id": "repulsion-autobomber-ritualist",
+      "name": {
+        "zh": "斥力 自動轟炸（儀式者）",
+        "en": "Repulsion Autobomber (Ritualist)"
+      },
+      "class": "Huntress",
+      "ascendancy": "Ritualist",
+      "damage": "spell",
+      "element": "fire",
+      "defence": "Armour",
+      "weapon": {
+        "type": "One Hand Mace"
+      },
+      "tags": [
+        "spell",
+        "trigger",
+        "curse"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Repulsion"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Living Lightning II",
+            "Magnified Area II",
+            "Cooldown Recovery II"
+          ]
+        },
+        {
+          "gems": [
+            "Cast on Charm Use"
+          ]
+        },
+        {
+          "gems": [
+            "Molten Shower"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Blasphemy"
+          ],
+          "supports": 1,
+          "fixedSupports": [
+            "Ritualistic Curse"
+          ]
+        },
+        {
+          "gems": [
+            "Thunderstorm"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Wind Dancer"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Brutus' Lead Sprinkler",
+          "slot": "One Hand Mace",
+          "why": "grants triggered Molten Shower"
+        },
+        {
+          "name": "Bijouborne",
+          "slot": "Belt",
+          "why": "grants Cast on Charm Use"
+        },
+        {
+          "name": "Titanrot Cataphract",
+          "slot": "Body Armour",
+          "why": "big armour"
+        },
+        {
+          "name": "Defiance of Destiny",
+          "slot": "Amulet",
+          "why": "allocates Titanic"
+        }
+      ],
+      "keystones": [],
+      "notables": [],
+      "notes": {
+        "en": "Budget zero-button style: Bijouborne's Cast on Charm Use and Living Lightning auto-cast Repulsion while Brutus' Lead Sprinkler showers Molten Shower.",
+        "zh": "低預算近零按鍵：比如波恩的護符施放與活體閃電自動施放斥力，布魯特斯的灑鉛器降下熔岩雨。"
+      },
+      "sources": [
+        "https://www.poebuilds.cc/poe2/build/tQSJmStnGmw"
+      ]
+    },
+    {
+      "id": "bleed-rake-ritualist",
+      "name": {
+        "zh": "流血 耙擊 矛盾（儀式者）",
+        "en": "Bleed Rake Spear & Shield (Ritualist)"
+      },
+      "class": "Huntress",
+      "ascendancy": "Ritualist",
+      "damage": "attack",
+      "element": "physical",
+      "defence": "Armour/Evasion",
+      "weapon": {
+        "type": "Spear"
+      },
+      "offhand": {
+        "type": "Shield",
+        "subType": "Armour/Evasion"
+      },
+      "tags": [
+        "attack",
+        "melee",
+        "dot",
+        "ailment"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Rake"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Garukhan's Resolve",
+            "Rageforged II",
+            "Ancestral Call II",
+            "Deep Cuts II",
+            "Rigwald's Ferocity"
+          ]
+        },
+        {
+          "gems": [
+            "Blood Hunt"
+          ],
+          "supports": 4,
+          "fixedSupports": [
+            "Execute II"
+          ]
+        },
+        {
+          "gems": [
+            "Spearfield"
+          ],
+          "supports": 4,
+          "fixedSupports": [
+            "Bleed III"
+          ]
+        },
+        {
+          "gems": [
+            "Herald of Blood"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Bursting Plague"
+          ]
+        },
+        {
+          "gems": [
+            "Bloodhound's Mark"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Disengage"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Blood Boil"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Ritual Sacrifice"
+          ],
+          "supports": 1
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Prism of Belief",
+          "slot": "Jewel",
+          "why": "+3 to Rake"
+        },
+        {
+          "name": "Constricting Command",
+          "slot": "Helmet",
+          "why": "Surrounded more easily"
+        },
+        {
+          "name": "Blistering Bond",
+          "slot": "Ring",
+          "why": "bleeding deals fire damage"
+        }
+      ],
+      "keystones": [],
+      "notables": [],
+      "notes": {
+        "en": "Rake/Spearfield stack bleeding, Blood Hunt detonates; Ritual Sacrifice lets the Ritualist take monster modifiers for extra power.",
+        "zh": "耙擊與矛陣堆疊流血，血之狩獵引爆；儀式獻祭讓儀式者奪取怪物詞綴以增強。"
+      },
+      "sources": [
+        "https://www.poebuilds.cc/poe2/build/Liq_gghiMVg"
+      ],
+      "unverified": [
+        {
+          "kind": "unique",
+          "name": "Agony Paw"
+        },
+        {
+          "kind": "unique",
+          "name": "Onslaught Rosary"
+        }
+      ]
+    },
+    {
+      "id": "supporting-fire-tactician",
+      "name": {
+        "zh": "支援火力 召喚（戰術家）",
+        "en": "Supporting Fire Minions (Tactician)"
+      },
+      "class": "Mercenary",
+      "ascendancy": "Tactician",
+      "damage": "minion",
+      "element": "fire",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Crossbow"
+      },
+      "offhand": {
+        "type": "Shield",
+        "subType": "Armour"
+      },
+      "tags": [
+        "minion",
+        "projectile",
+        "curse"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Supporting Fire"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Fire Attunement",
+            "Multishot II",
+            "Muster",
+            "Vorana's Siege"
+          ]
+        },
+        {
+          "gems": [
+            "Skeletal Arsonist"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Skeletal Sniper"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Skeletal Brute"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Wolf Pack"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Blasphemy",
+            "Temporal Chains"
+          ],
+          "supports": 1
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Trenchtimbre",
+          "slot": "Shield",
+          "why": "resistances"
+        },
+        {
+          "name": "Chober Chaber",
+          "slot": "Weapon",
+          "why": "minion skill levels, held one-handed via Giant's Blood"
+        },
+        {
+          "name": "Morior Invictus",
+          "slot": "Body Armour",
+          "why": "resistances and attributes"
+        },
+        {
+          "name": "Meginord's Girdle",
+          "slot": "Belt",
+          "why": "strength"
+        }
+      ],
+      "keystones": [
+        "Chaos Inoculation",
+        "Giant's Blood"
+      ],
+      "notables": [
+        "Archon of Undeath",
+        "Growing Swarm",
+        "Dominion",
+        "Gigantic Following"
+      ],
+      "notes": {
+        "en": "Supporting Fire ballista soldiers clear on their own, Muster rewards many cheap minions, and Archon of Undeath cooldown stacking boosts boss damage.",
+        "zh": "支援火力的弩手士兵自動清圖，集結從大量廉價召喚物獲益，亡靈執政官冷卻疊加提升首領傷害。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/supporting-fire-tactician-build-guide"
+      ]
+    },
+    {
+      "id": "permafrost-bolt-witchhunter",
+      "name": {
+        "zh": "永凍彈＋破片彈（獵巫者）",
+        "en": "Permafrost Bolts + Fragmentation (Witchhunter)"
+      },
+      "class": "Mercenary",
+      "ascendancy": "Witchhunter",
+      "damage": "attack",
+      "element": "cold",
+      "defence": "Evasion",
+      "weapon": {
+        "type": "Crossbow"
+      },
+      "tags": [
+        "attack",
+        "projectile",
+        "trigger"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Permafrost Bolts"
+          ],
+          "main": true,
+          "supports": 4,
+          "fixedSupports": [
+            "Close Combat II"
+          ]
+        },
+        {
+          "gems": [
+            "Fragmentation Rounds"
+          ],
+          "supports": 4
+        },
+        {
+          "gems": [
+            "Explosive Grenade"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Freezing Mark"
+          ],
+          "supports": 1,
+          "fixedSupports": [
+            "Charged Mark"
+          ]
+        },
+        {
+          "gems": [
+            "Shard Scavenger"
+          ]
+        },
+        {
+          "gems": [
+            "Herald of Ice"
+          ]
+        },
+        {
+          "gems": [
+            "Herald of Ash"
+          ]
+        },
+        {
+          "gems": [
+            "Wind Dancer"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Hyrri's Ire",
+          "slot": "Body Armour",
+          "why": "doubles evasion when not hit recently"
+        },
+        {
+          "name": "Sine Aequo",
+          "slot": "Gloves",
+          "why": "immobilise at half freeze buildup"
+        },
+        {
+          "name": "Yoke of Suffering",
+          "slot": "Amulet",
+          "why": "damage vs ailmented enemies"
+        }
+      ],
+      "keystones": [],
+      "notables": [
+        "Pitiless Killer",
+        "Judge, Jury, and Executioner",
+        "Obsessive Rituals",
+        "Ceremonial Ablution"
+      ],
+      "notes": {
+        "en": "Permafrost Bolts freeze, Fragmentation Rounds shatter them and trigger Shard Scavenger reloads; evasion powers Sorcery Ward.",
+        "zh": "永凍彈冰凍，破片彈將其擊碎並觸發碎片拾荒者裝填；閃避驅動巫術護盾。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/permafrost-bolt-witchhunter-build-guide"
+      ]
+    },
+    {
+      "id": "oil-grenade-witchhunter",
+      "name": {
+        "zh": "油脂手雷（獵巫者）",
+        "en": "Oil Grenade (Witchhunter)"
+      },
+      "class": "Mercenary",
+      "ascendancy": "Witchhunter",
+      "damage": "attack",
+      "element": "fire",
+      "defence": "Evasion",
+      "weapon": {
+        "type": "Crossbow"
+      },
+      "tags": [
+        "attack",
+        "projectile",
+        "ailment"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Oil Grenade"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Multishot I",
+            "Short Fuse II"
+          ]
+        },
+        {
+          "gems": [
+            "Explosive Grenade"
+          ],
+          "supports": 4,
+          "fixedSupports": [
+            "Armour Break III"
+          ]
+        },
+        {
+          "gems": [
+            "Cluster Grenade"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Flash Grenade"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Frost Bomb"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "War Banner"
+          ]
+        },
+        {
+          "gems": [
+            "Charge Regulation"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Queen of the Forest",
+          "slot": "Body Armour",
+          "why": "movement speed from evasion"
+        },
+        {
+          "name": "Decree of Acuity",
+          "slot": "Helmet",
+          "why": "blind and evasion"
+        },
+        {
+          "name": "Headhunter",
+          "slot": "Belt",
+          "why": "mapping"
+        }
+      ],
+      "keystones": [],
+      "notables": [
+        "Sand in the Eyes",
+        "Zealous Inquisition",
+        "Pitiless Killer",
+        "Obsessive Rituals",
+        "Ceremonial Ablution",
+        "Volatile Grenades"
+      ],
+      "notes": {
+        "en": "Oil Grenade blankets packs and ignites them, Explosive Grenade with Armour Break bursts bosses; evasion feeds Sorcery Ward and Queen of the Forest speed.",
+        "zh": "油脂手雷覆蓋並點燃怪群，爆炸手雷搭配破甲打首領；閃避提供巫術護盾與森林女王的移速。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/oil-grenade-witchhunter-build-guide"
+      ]
+    },
+    {
+      "id": "flameblast-oil-grenade-gemling",
+      "name": {
+        "zh": "烈焰爆破＋油脂手雷（寶石軍團兵）",
+        "en": "Flameblast + Oil Grenade (Gemling Legionnaire)"
+      },
+      "class": "Mercenary",
+      "ascendancy": "Gemling Legionnaire",
+      "damage": "spell",
+      "element": "fire",
+      "defence": "Armour",
+      "weapon": {
+        "type": "Staff"
+      },
+      "tags": [
+        "spell",
+        "ailment",
+        "dot",
+        "trigger",
+        "curse"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Flameblast"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Magnified Area I"
+          ]
+        },
+        {
+          "gems": [
+            "Oil Grenade"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Multishot I"
+          ]
+        },
+        {
+          "gems": [
+            "Cast on Dodge",
+            "Temporal Chains"
+          ],
+          "supports": 1
+        },
+        {
+          "gems": [
+            "Elemental Conflux"
+          ]
+        },
+        {
+          "gems": [
+            "Arctic Armour"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "The Brass Dome",
+          "slot": "Body Armour",
+          "why": "runeforged raw defence"
+        },
+        {
+          "name": "Mageblood",
+          "slot": "Belt",
+          "why": "flask legacies"
+        }
+      ],
+      "keystones": [
+        "Iron Reflexes"
+      ],
+      "notables": [
+        "Close Confines",
+        "Gem Studded",
+        "Unleash Hell!",
+        "Advanced Thaumaturgy"
+      ],
+      "notes": {
+        "en": "Oil Grenade (crossbow swap) lays oil that Flameblast ignites; the ignite spreads as burning ground across the screen.",
+        "zh": "油脂手雷（十字弓副武器）鋪油，烈焰爆破點燃，點燃以燃燒地面擴散至全畫面。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/flameblast-oil-grenade-gemling-build-guide"
+      ],
+      "unverified": [
+        {
+          "kind": "unique",
+          "name": "Absent Amulet"
+        }
+      ]
+    },
+    {
+      "id": "spark-comet-gemling",
+      "name": {
+        "zh": "火花＋元素異常施放彗星（寶石軍團兵）",
+        "en": "Spark + CoEA Comet, Adonia's Ego (Gemling Legionnaire)"
+      },
+      "class": "Mercenary",
+      "ascendancy": "Gemling Legionnaire",
+      "damage": "spell",
+      "element": "lightning",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Wand"
+      },
+      "offhand": {
+        "type": "Focus"
+      },
+      "tags": [
+        "spell",
+        "crit",
+        "coc",
+        "trigger",
+        "projectile",
+        "ailment"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Spark"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Arbiter's Ignition",
+            "Prolonged Duration II"
+          ]
+        },
+        {
+          "gems": [
+            "Cast on Elemental Ailment",
+            "Comet"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Cast on Critical",
+            "Arc"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Orb of Storms"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Mana Tempest"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Frost Bomb"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Siphon Elements"
+          ]
+        },
+        {
+          "gems": [
+            "Mana Remnants"
+          ]
+        },
+        {
+          "gems": [
+            "Convalescence"
+          ]
+        },
+        {
+          "gems": [
+            "Powered by Verisium"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Adonia's Ego",
+          "slot": "Wand",
+          "why": "grants Pinnacle of Power, a large damage buff"
+        },
+        {
+          "name": "Maligaro's Virtuosity",
+          "slot": "Gloves",
+          "why": "no need for crit damage"
+        },
+        {
+          "name": "Split Personality",
+          "slot": "Jewel",
+          "why": "saves ~15 passives"
+        },
+        {
+          "name": "Mageblood",
+          "slot": "Belt",
+          "why": "legacies"
+        }
+      ],
+      "keystones": [],
+      "notables": [],
+      "notes": {
+        "en": "Spark fills the screen and its ailments/crits trigger Comet (CoEA) and Arc (CoC); Adonia's Ego's Pinnacle of Power is the big multiplier.",
+        "zh": "火花鋪滿畫面，其異常與暴擊觸發彗星（元素異常施放）與電弧（暴擊施放）；艾多尼亞的自負給予巔峰之力大幅增傷。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/spark-comet-gemling-legionnaire-build-guide"
+      ]
+    },
+    {
+      "id": "falling-thunder-martial-artist",
+      "name": {
+        "zh": "天雷（武術家）",
+        "en": "Falling Thunder (Martial Artist)"
+      },
+      "class": "Monk",
+      "ascendancy": "Martial Artist",
+      "damage": "attack",
+      "element": "lightning",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Staff",
+        "subType": "Warstaff"
+      },
+      "tags": [
+        "attack",
+        "melee",
+        "crit"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Falling Thunder"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Culmination II",
+            "Nova Projectiles I",
+            "Pinpoint Critical",
+            "Ailith's Chimes"
+          ]
+        },
+        {
+          "gems": [
+            "Whirling Assault"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Charged Staff"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Frozen Locus"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Siphoning Strike"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Herald of Ice"
+          ]
+        },
+        {
+          "gems": [
+            "Herald of Thunder"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Prism of Belief",
+          "slot": "Jewel",
+          "why": "+levels to Falling Thunder"
+        },
+        {
+          "name": "Shavronne's Satchel",
+          "slot": "Belt",
+          "why": "ES recovery from life flasks"
+        }
+      ],
+      "keystones": [
+        "Chaos Inoculation"
+      ],
+      "notables": [
+        "Martial Master",
+        "Martial Adept",
+        "Way of the Stonefist",
+        "Runic Meridians",
+        "Hollow Focus Technique"
+      ],
+      "notes": {
+        "en": "Power Charges built from combos are spent on huge Falling Thunder hits; Herald of Ice freeze explosions help clear.",
+        "zh": "以連擊累積的暴擊球用於高額天雷重擊，冰霜信使的冰凍爆炸協助清圖。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/falling-thunder-martial-artist-build-guide"
+      ]
+    },
+    {
+      "id": "whirling-assault-martial-artist",
+      "name": {
+        "zh": "迴旋突擊 灰燼信使（武術家）",
+        "en": "Whirling Assault Herald of Ash (Martial Artist)"
+      },
+      "class": "Monk",
+      "ascendancy": "Martial Artist",
+      "damage": "attack",
+      "element": "fire",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Staff",
+        "subType": "Warstaff"
+      },
+      "tags": [
+        "attack",
+        "melee"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Whirling Assault"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Ailith's Chimes"
+          ]
+        },
+        {
+          "gems": [
+            "Charged Staff"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Tempest Bell"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Hand of Chayula"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Freezing Mark"
+          ],
+          "supports": 1
+        },
+        {
+          "gems": [
+            "Elemental Weakness"
+          ],
+          "supports": 1
+        },
+        {
+          "gems": [
+            "Herald of Ash"
+          ]
+        },
+        {
+          "gems": [
+            "Mantra of Destruction"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Forgotten Warden",
+          "slot": "Weapon",
+          "why": "Spirit Vessel and defences"
+        }
+      ],
+      "keystones": [
+        "Hollow Palm Technique"
+      ],
+      "notables": [
+        "Way of the Mountain",
+        "Hollow Focus Technique",
+        "Way of the Stonefist",
+        "Runic Meridians"
+      ],
+      "notes": {
+        "en": "Whirling Assault spins through packs and Herald of Ash spreads burning explosions; Tempest Bell and Hand of Chayula for single target.",
+        "zh": "迴旋突擊旋轉穿越怪群，灰燼信使擴散燃燒爆炸；暴風之鐘與夏烏拉之手處理單體。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide"
+      ]
+    },
+    {
+      "id": "storm-wave-hollow-focus-martial-artist",
+      "name": {
+        "zh": "風暴波 空靈專注（武術家）",
+        "en": "Hollow Focus Storm Wave (Martial Artist)"
+      },
+      "class": "Monk",
+      "ascendancy": "Martial Artist",
+      "damage": "attack",
+      "element": "lightning",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Spear"
+      },
+      "tags": [
+        "attack",
+        "melee"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Storm Wave"
+          ],
+          "main": true,
+          "supports": 4,
+          "fixedSupports": [
+            "Kaom's Madness",
+            "Garukhan's Resolve",
+            "Vorana's Siege"
+          ]
+        },
+        {
+          "gems": [
+            "Shattering Palm"
+          ],
+          "supports": 4,
+          "fixedSupports": [
+            "Magnified Area II",
+            "Ancestral Call II",
+            "Rage III"
+          ]
+        },
+        {
+          "gems": [
+            "Tempest Bell"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Ancestral Call II"
+          ]
+        },
+        {
+          "gems": [
+            "Whirling Slash"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Twister"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Herald of Ice"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Vestige of Darkness",
+          "slot": "Helmet",
+          "why": "blind aura"
+        },
+        {
+          "name": "Grip of Winter",
+          "slot": "Gloves",
+          "why": "freezing"
+        },
+        {
+          "name": "Wake of Destruction",
+          "slot": "Boots",
+          "why": "shocked ground"
+        },
+        {
+          "name": "Skysliver",
+          "slot": "Spear",
+          "why": "spear option"
+        }
+      ],
+      "keystones": [
+        "Dance with Death"
+      ],
+      "notables": [
+        "Heavy Frost",
+        "Thin Ice",
+        "Martial Master",
+        "Dizzying Sweep"
+      ],
+      "notes": {
+        "en": "Shattering Palm + Herald of Ice for clear, overlapping Storm Wave fissures under Hollow Focus for bosses.",
+        "zh": "碎擊掌＋冰霜信使清圖，空靈專注下重疊風暴波裂隙打首領。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/hollow-focus-storm-wave-martial-artist-build-guide"
+      ]
+    },
+    {
+      "id": "ice-strike-invoker",
+      "name": {
+        "zh": "冰霜打擊＋充能長棍（祈靈者）",
+        "en": "Ice Strike + Charged Staff (Invoker)"
+      },
+      "class": "Monk",
+      "ascendancy": "Invoker",
+      "damage": "attack",
+      "element": "cold",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Staff",
+        "subType": "Warstaff"
+      },
+      "tags": [
+        "attack",
+        "melee",
+        "crit"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Ice Strike"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Rakiata's Flow"
+          ]
+        },
+        {
+          "gems": [
+            "Charged Staff"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Tempest Bell"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Shattering Palm"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Glacial Cascade"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Frost Bomb"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Frozen Locus"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Herald of Ice"
+          ]
+        },
+        {
+          "gems": [
+            "Elemental Conflux"
+          ]
+        }
+      ],
+      "uniques": [],
+      "keystones": [
+        "Resonance",
+        "Chaos Inoculation"
+      ],
+      "notables": [
+        "Lead me through Grace..."
+      ],
+      "notes": {
+        "en": "Fast Ice Strike hits generate charges (Resonance converts to Power) for Charged Staff shockwaves; Tempest Bell bursts rares and bosses.",
+        "zh": "快速冰霜打擊產生充能球（共鳴轉為暴擊球）供充能長棍衝擊波；暴風之鐘爆發稀有怪與首領。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/tempest-flurry-invoker-leveling-guide"
+      ]
+    },
+    {
+      "id": "poisonburst-arrow-acolyte",
+      "name": {
+        "zh": "毒爆箭（夏烏拉信徒）",
+        "en": "Poisonburst Arrow (Acolyte of Chayula)"
+      },
+      "class": "Monk",
+      "ascendancy": "Acolyte of Chayula",
+      "damage": "attack",
+      "element": "chaos",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Bow"
+      },
+      "offhand": {
+        "type": "Quiver"
+      },
+      "tags": [
+        "attack",
+        "projectile",
+        "dot",
+        "ailment",
+        "trigger",
+        "curse"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Poisonburst Arrow"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Fork",
+            "Poison III",
+            "Bursting Plague"
+          ]
+        },
+        {
+          "gems": [
+            "Vine Arrow"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Swift Affliction I",
+            "Deliberation"
+          ]
+        },
+        {
+          "gems": [
+            "Toxic Growth"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Concentrated Area",
+            "Garukhan's Resolve"
+          ]
+        },
+        {
+          "gems": [
+            "Plague Bearer"
+          ],
+          "supports": 1,
+          "fixedSupports": [
+            "Vorana's Siege"
+          ]
+        },
+        {
+          "gems": [
+            "Blasphemy"
+          ],
+          "supports": 1
+        },
+        {
+          "gems": [
+            "Repulsion"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Herald of Blood"
+          ]
+        },
+        {
+          "gems": [
+            "Herald of Plague"
+          ]
+        },
+        {
+          "gems": [
+            "Ghost Dance"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Splinterheart",
+          "slot": "Bow",
+          "why": "early bow"
+        },
+        {
+          "name": "Mageblood",
+          "slot": "Belt",
+          "why": "late game"
+        }
+      ],
+      "keystones": [],
+      "notables": [
+        "Spectral Ward",
+        "Master Fletching",
+        "Crippling Toxins",
+        "Stacking Toxins",
+        "Heartstopping"
+      ],
+      "notes": {
+        "en": "Herald of Blood/Plague and Repulsion explosions chain poison/bleed/chaos through packs; Archon of Chayula's chaos tornadoes and purple flames add damage.",
+        "zh": "鮮血／瘟疫信使與斥力爆炸在怪群間連鎖毒、流血與混沌；夏烏拉執政官的混沌旋風與紫焰提供額外傷害。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide"
+      ],
+      "unverified": [
+        {
+          "kind": "unique",
+          "name": "Idol of Thruldana"
+        },
+        {
+          "kind": "unique",
+          "name": "Absent Amulet"
+        }
+      ]
+    },
+    {
+      "id": "infernal-legion-acolyte",
+      "name": {
+        "zh": "煉獄軍團 夥伴（夏烏拉信徒）",
+        "en": "Infernal Legion Companion (Acolyte of Chayula)"
+      },
+      "class": "Monk",
+      "ascendancy": "Acolyte of Chayula",
+      "damage": "minion",
+      "element": "fire",
+      "defence": "Evasion/Energy Shield",
+      "weapon": {
+        "type": "Sceptre"
+      },
+      "offhand": {
+        "type": "Focus"
+      },
+      "tags": [
+        "minion",
+        "dot"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Tame Beast"
+          ],
+          "main": true,
+          "supports": 4,
+          "fixedSupports": [
+            "Infernal Legion II"
+          ]
+        },
+        {
+          "gems": [
+            "Into the Breach"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Frost Bomb"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Magnified Area II"
+          ]
+        },
+        {
+          "gems": [
+            "Spearfield"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Tempest Bell"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Sniper's Mark"
+          ],
+          "supports": 1,
+          "fixedSupports": [
+            "Charged Mark"
+          ]
+        },
+        {
+          "gems": [
+            "Ghost Dance"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Saitha's Spear",
+          "slot": "Spear (swap)",
+          "why": "weapon swap utility"
+        },
+        {
+          "name": "Megalomaniac",
+          "slot": "Jewel",
+          "why": "random notables"
+        }
+      ],
+      "keystones": [
+        "Hollow Palm Technique",
+        "Chaos Inoculation",
+        "Mind Over Matter"
+      ],
+      "notables": [
+        "Killer Instinct",
+        "Remnant Attraction",
+        "Vile Mending",
+        "Gigantic Following"
+      ],
+      "notes": {
+        "en": "Low-button Monk: a tamed beast with Infernal Legion ignites everything and soaks Into the Breach chaos damage; high evasion + ES.",
+        "zh": "少按鍵武僧：帶煉獄軍團的馴獸點燃一切並承受突破裂隙的混沌傷害；高閃避＋能量護盾。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/infernal-legion-acolyte-of-chayula"
+      ],
+      "unverified": [
+        {
+          "kind": "unique",
+          "name": "Jiquani's Thesis"
+        },
+        {
+          "kind": "unique",
+          "name": "Sacrificial Regalia"
+        }
+      ]
+    },
+    {
+      "id": "grim-pillars-spell-totem-oracle",
+      "name": {
+        "zh": "冷酷石柱 法術圖騰（神諭者）",
+        "en": "Grim Pillars Spell Totem (Oracle)"
+      },
+      "class": "Druid",
+      "ascendancy": "Oracle",
+      "damage": "spell",
+      "element": "cold",
+      "defence": "Armour",
+      "weapon": {
+        "type": "Wand"
+      },
+      "offhand": {
+        "type": "Sceptre"
+      },
+      "tags": [
+        "spell",
+        "totem",
+        "dot"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Spell Totem",
+            "Grim Pillars"
+          ],
+          "main": true,
+          "supports": 3,
+          "fixedSupports": [
+            "Biting Frost I"
+          ]
+        },
+        {
+          "gems": [
+            "Entangle"
+          ],
+          "supports": 1,
+          "fixedSupports": [
+            "Branching Fissures I"
+          ]
+        },
+        {
+          "gems": [
+            "Bonestorm"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Bone Cage"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Spell Cascade"
+          ]
+        },
+        {
+          "gems": [
+            "Thunderstorm"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Ravenous Swarm"
+          ],
+          "supports": 1,
+          "fixedSupports": [
+            "Corrosion"
+          ]
+        }
+      ],
+      "uniques": [],
+      "keystones": [
+        "Ancestral Bond"
+      ],
+      "notables": [
+        "The Unseen Path",
+        "The Lesser Harm",
+        "Forced Outcome"
+      ],
+      "notes": {
+        "en": "Spell Totems spam Grim Pillars ice crystals across the screen; Entangle with Biting Frost detonates them. Ancestral Bond scales totem count with Spirit. No uniques required.",
+        "zh": "法術圖騰在全畫面大量放置冷酷石柱冰晶，帶刺骨冰霜的纏繞將其引爆；先祖羈絆以精魂擴充圖騰數量，無需傳奇。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/grim-pillars-spell-totem-oracle-build-guide"
+      ]
+    },
+    {
+      "id": "lunar-assault-werewolf-oracle",
+      "name": {
+        "zh": "月之突擊 狼人（神諭者）",
+        "en": "Lunar Assault Werewolf (Oracle)"
+      },
+      "class": "Druid",
+      "ascendancy": "Oracle",
+      "damage": "attack",
+      "element": "cold",
+      "defence": "Armour/Energy Shield",
+      "weapon": {
+        "type": "Talisman"
+      },
+      "tags": [
+        "attack",
+        "melee",
+        "shapeshift",
+        "crit"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Shred"
+          ],
+          "main": true,
+          "supports": 5,
+          "fixedSupports": [
+            "Blazing Critical",
+            "Rage III",
+            "Culmination II"
+          ]
+        },
+        {
+          "gems": [
+            "Lunar Assault"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Ice Bite II"
+          ]
+        },
+        {
+          "gems": [
+            "Cross Slash"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Armour Break III"
+          ]
+        },
+        {
+          "gems": [
+            "Arctic Howl"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Pounce"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Rend"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Lunar Blessing"
+          ],
+          "supports": 1
+        },
+        {
+          "gems": [
+            "Frost Bomb"
+          ],
+          "supports": 1
+        },
+        {
+          "gems": [
+            "Savage Fury"
+          ]
+        },
+        {
+          "gems": [
+            "Herald of Ice"
+          ]
+        },
+        {
+          "gems": [
+            "Berserk"
+          ]
+        },
+        {
+          "gems": [
+            "Barkskin"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Cloak of Flame",
+          "slot": "Body Armour",
+          "why": "physical damage taken as fire"
+        },
+        {
+          "name": "Goregirdle",
+          "slot": "Belt",
+          "why": "doubled armour effectiveness"
+        },
+        {
+          "name": "Defiance of Destiny",
+          "slot": "Amulet",
+          "why": "life recovery when damaged"
+        },
+        {
+          "name": "Sine Aequo",
+          "slot": "Gloves",
+          "why": "easier freezes, more damage vs frozen"
+        },
+        {
+          "name": "Sacrosanctum",
+          "slot": "Body Armour",
+          "why": "recoup applies to ES"
+        }
+      ],
+      "keystones": [
+        "Blood Magic"
+      ],
+      "notables": [
+        "The Lesser Harm",
+        "Forced Outcome",
+        "The Unseen Path",
+        "Entwined Realities",
+        "Tribal Fury",
+        "Prism Guard"
+      ],
+      "notes": {
+        "en": "Wolf-form Druid freezes bosses with Lunar Assault and Arctic Howl, then shreds them with Shred/Cross Slash; weapon swap keeps buffs up.",
+        "zh": "狼形態德魯伊以月之突擊與極地嚎叫冰凍首領，再用撕裂／十字斬輸出；切換武器維持增益。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/lunar-assault-werewolf-oracle-build-guide"
+      ]
+    },
+    {
+      "id": "demon-calamity-bear-shaman",
+      "name": {
+        "zh": "惡魔熊 熔岩衝撞（薩滿）",
+        "en": "Demon Bear Molten Crash (Shaman)"
+      },
+      "class": "Druid",
+      "ascendancy": "Shaman",
+      "damage": "attack",
+      "element": "fire",
+      "defence": "Armour/Energy Shield",
+      "weapon": {
+        "type": "Talisman"
+      },
+      "tags": [
+        "attack",
+        "melee",
+        "shapeshift"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Molten Crash"
+          ],
+          "main": true,
+          "supports": 5
+        },
+        {
+          "gems": [
+            "Maul"
+          ],
+          "supports": 3,
+          "fixedSupports": [
+            "Rapid Attacks I"
+          ]
+        },
+        {
+          "gems": [
+            "Furious Slam"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Ferocious Roar"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Ancestral Cry"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Walking Calamity"
+          ],
+          "supports": 3
+        },
+        {
+          "gems": [
+            "Pounce"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Shockwave Totem"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Berserk"
+          ]
+        },
+        {
+          "gems": [
+            "Charge Regulation"
+          ]
+        },
+        {
+          "gems": [
+            "Savage Fury"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Fury of the King",
+          "slot": "Talisman",
+          "why": "grants Molten Crash"
+        },
+        {
+          "name": "Shavronne's Satchel",
+          "slot": "Belt",
+          "why": "life flasks restore ES"
+        },
+        {
+          "name": "Crown of Eyes",
+          "slot": "Helmet",
+          "why": "damage scaling"
+        },
+        {
+          "name": "Sine Aequo",
+          "slot": "Gloves",
+          "why": "stun and freeze"
+        },
+        {
+          "name": "The Whispering Ice",
+          "slot": "Staff",
+          "why": "exposure on hit (weapon set 1)"
+        }
+      ],
+      "keystones": [
+        "Lord of the Wilds"
+      ],
+      "notables": [
+        "Furious Wellspring",
+        "Reactive Growth",
+        "Avatar of Evolution",
+        "Mystical Rage",
+        "Bestial Rage",
+        "Ancient Aegis"
+      ],
+      "notes": {
+        "en": "Bear builds Rage with Maul/Furious Slam then transforms into a demon bear; Molten Crash fissures (from Fury of the King) are detonated by Ancestral Cry.",
+        "zh": "熊形態以重擊／狂怒猛擊累積怒氣後化為惡魔熊；王者之怒給予的熔岩衝撞裂隙由先祖戰吼引爆。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/demon-calamity-bear-shaman-build-guide"
+      ]
+    },
+    {
+      "id": "walking-calamity-shaman",
+      "name": {
+        "zh": "行走災厄 冰霜信使（薩滿）",
+        "en": "Walking Calamity Herald of Ice (Shaman)"
+      },
+      "class": "Druid",
+      "ascendancy": "Shaman",
+      "damage": "attack",
+      "element": "fire",
+      "defence": "Armour",
+      "weapon": {
+        "type": "Talisman"
+      },
+      "tags": [
+        "attack",
+        "melee",
+        "shapeshift"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Walking Calamity"
+          ],
+          "main": true,
+          "supports": 4,
+          "fixedSupports": [
+            "Magnified Area II"
+          ]
+        },
+        {
+          "gems": [
+            "Herald of Ice"
+          ],
+          "supports": 4,
+          "fixedSupports": [
+            "Armour Break III",
+            "Armour Explosion",
+            "Armour Demolisher II"
+          ]
+        },
+        {
+          "gems": [
+            "Furious Slam"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Fist of War I"
+          ]
+        },
+        {
+          "gems": [
+            "Ferocious Roar"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Maul"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Molten Crash"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Herald of Ash"
+          ]
+        },
+        {
+          "gems": [
+            "Savage Fury"
+          ]
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Goregirdle",
+          "slot": "Belt",
+          "why": "defence"
+        },
+        {
+          "name": "Cloak of Flame",
+          "slot": "Body Armour",
+          "why": "physical taken as elemental"
+        },
+        {
+          "name": "Polcirkeln",
+          "slot": "Ring",
+          "why": "chill for clear"
+        },
+        {
+          "name": "Fury of the King",
+          "slot": "Talisman",
+          "why": "Molten Crash option"
+        }
+      ],
+      "keystones": [],
+      "notables": [
+        "Reactive Growth",
+        "Avatar of Evolution",
+        "Wisdom of the Maji",
+        "Sacred Flow"
+      ],
+      "notes": {
+        "en": "Ferocious Roar builds Rage and Glory for Walking Calamity meteor showers; Herald of Ice with Armour Explosion chains through packs.",
+        "zh": "兇猛咆哮累積怒氣與榮耀，驅動行走災厄的流星雨；冰霜信使搭配護甲爆炸在怪群中連鎖。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/walking-calamity-shaman-build-guide"
+      ]
+    },
+    {
+      "id": "lightning-minion-shaman",
+      "name": {
+        "zh": "召喚軍團（薩滿）",
+        "en": "Minion Army (Shaman)"
+      },
+      "class": "Druid",
+      "ascendancy": "Shaman",
+      "damage": "minion",
+      "element": "lightning",
+      "defence": "Energy Shield",
+      "weapon": {
+        "type": "Sceptre"
+      },
+      "offhand": {
+        "type": "Shield",
+        "subType": "Armour/Energy Shield"
+      },
+      "tags": [
+        "minion",
+        "curse"
+      ],
+      "skills": [
+        {
+          "gems": [
+            "Skeletal Sniper"
+          ],
+          "main": true,
+          "supports": 4,
+          "fixedSupports": [
+            "Multishot I",
+            "Fire Attunement"
+          ]
+        },
+        {
+          "gems": [
+            "Volcano"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Ignite I",
+            "Arcane Surge"
+          ]
+        },
+        {
+          "gems": [
+            "Wolf Pack"
+          ],
+          "supports": 2,
+          "fixedSupports": [
+            "Loyalty"
+          ]
+        },
+        {
+          "gems": [
+            "Elemental Weakness"
+          ],
+          "supports": 1,
+          "fixedSupports": [
+            "Efficiency I"
+          ]
+        },
+        {
+          "gems": [
+            "Pain Offering"
+          ],
+          "supports": 1,
+          "fixedSupports": [
+            "Brutus' Brain"
+          ]
+        },
+        {
+          "gems": [
+            "Contagion"
+          ],
+          "supports": 1,
+          "fixedSupports": [
+            "Unleash"
+          ]
+        },
+        {
+          "gems": [
+            "Unearth"
+          ],
+          "supports": 2
+        },
+        {
+          "gems": [
+            "Sigil of Power"
+          ],
+          "supports": 2
+        }
+      ],
+      "uniques": [
+        {
+          "name": "Enfolding Dawn",
+          "slot": "Body Armour",
+          "why": "defence"
+        },
+        {
+          "name": "Bones of Ullr",
+          "slot": "Boots",
+          "why": "more minions"
+        },
+        {
+          "name": "Prism Guardian",
+          "slot": "Shield",
+          "why": "extra Spirit"
+        },
+        {
+          "name": "Evergrasping Ring",
+          "slot": "Ring",
+          "why": "chaos damage for minions"
+        }
+      ],
+      "keystones": [
+        "Chaos Inoculation"
+      ],
+      "notables": [
+        "Sacred Flow",
+        "Reactive Growth",
+        "Avatar of Evolution",
+        "Lord of Horrors",
+        "Profane Commander",
+        "Right Hand of Darkness"
+      ],
+      "notes": {
+        "en": "Druid version of the minion army: Raging Spirits, spectres and wolves, with Shaman nodes for Spirit/defence and Sigil of Power pre-boss.",
+        "zh": "德魯伊版召喚軍團：狂暴之靈、幽魂與狼群，薩滿昇華提供精魂與防禦，首領前施放力量符印。"
+      },
+      "sources": [
+        "https://maxroll.gg/poe2/build-guides/lightning-minion-shaman-build-guide"
+      ]
+    }
+  ]
+}

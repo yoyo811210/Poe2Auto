@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import { PobWorker } from '../src/worker.ts';
+const w = new PobWorker({ engineDir: 'D:/Poe2Auto/engine', timeoutMs: 600_000 });
+await w.ready;
+const code = process.argv[2] ? JSON.parse(fs.readFileSync('D:/Poe2Auto/shared/library/library.json', 'utf8')).entries[process.argv[2]].code : fs.readFileSync('fixtures/sample-build.txt', 'utf8').trim();
+const t = Date.now();
+const r: any = await w.call('audit', { code, config: process.env.CFG ? JSON.parse(process.env.CFG) : undefined });
+console.log('secs', (Date.now() - t) / 1000);
+console.log(JSON.stringify({ raw: r.raw, sust: r.sustainable, swap: r.weaponSwap, higher: r.higherGroups, rarity: r.rarity }, null, 0));
+for (const c of r.culprits) console.log(' culprit', c.label, Math.round(c.dpsInflationPct * 10) / 10, Math.round(c.ehpInflationPct * 10) / 10);
+for (const x of r.warnings) console.log(' warn', x.code, x.text);
+for (const x of r.bottlenecks) console.log(' bottleneck', x.code, x.text);
+for (const x of r.hc.risks) console.log(' risk', x.severity, x.text);
+console.log(' ready', r.hc.pinnacleReady, 'unparsed', r.unparsed.length);
+const after: any = await w.call('stats', { keys: ['FullDPS', 'CombinedDPS', 'TotalEHP'] });
+console.log('after', JSON.stringify(after));
+w.kill();

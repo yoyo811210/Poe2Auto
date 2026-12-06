@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e2519"/>
+      <stop offset="1" stop-color="#0e0d0b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d6a84e" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#d6a84e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/>
+  <rect x="12" y="12" width="232" height="232" rx="48" fill="none" stroke="#d6a84e" stroke-width="6" stroke-opacity="0.85"/>
+  <circle cx="128" cy="128" r="104" fill="url(#glow)"/>
+  <!-- Faceted gem: four outer facets lit from the top left, a bright table in the middle. -->
+  <polygon points="128,34 128,128 40,128" fill="#f6dc9a"/>
+  <polygon points="128,34 216,128 128,128" fill="#d6a84e"/>
+  <polygon points="40,128 128,128 128,222" fill="#b3832f"/>
+  <polygon points="128,128 216,128 128,222" fill="#7d5a1e"/>
+  <polygon points="128,84 172,128 128,172 84,128" fill="#fff1c9" fill-opacity="0.9"/>
+  <polygon points="128,84 172,128 128,172 84,128" fill="none" stroke="#7d5a1e" stroke-width="3"/>
+  <polygon points="128,34 216,128 128,222 40,128" fill="none" stroke="#fff1c9" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.7"/>
+</svg>

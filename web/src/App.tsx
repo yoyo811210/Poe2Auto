@@ -1,0 +1,600 @@
+import { buildWarning, isWarningInfo } from './statLabels.ts';
+import { useEffect, useRef, useState, Fragment } from 'react';
+import type { AnalyzeResult, GuideRequest, ItemInfo } from '../../shared/types.ts';
+import { analyze, importPlan, openGuide, openPlanFile, sampleCode, syncGuide } from './api.ts';
+import { Overview } from './components/Overview.tsx';
+import { StatList } from './components/StatList.tsx';
+import { DetailPanel } from './components/DetailPanel.tsx';
+import { ItemsPanel, SkillsPanel } from './components/GearPanels.tsx';
+import { ExportDialog } from './components/ExportDialog.tsx';
+import { PlanBanner, TargetGearPanel, type LoadedPlan } from './components/PlanPanel.tsx';
+import { MissingPanel } from './components/UpgradesPanel.tsx';
+import { EngineBadge } from './components/EngineStatus.tsx';
+import { PassiveTreePanel } from './components/PassiveTree.tsx';
+import { MarketPanel, onTradeNavigate } from './components/Trade.tsx';
+import { TooltipLayer } from './components/Art.tsx';
+import { getLang, setLang, t, tx, useLang } from './i18n.ts';
+import { classLabel, gemName } from './names.ts';
+import { useCombatConfig, useConfigVersion } from './settings.ts';
+import { SettingsPanel } from './components/SettingsPanel.tsx';
+import { ComparePanel } from './components/ComparePanel.tsx';
+import { PobBuildList, PobBuildsDialog, PobCharacterHelp } from './components/PobBuilds.tsx';
+import { LibraryDialog } from './components/Library.tsx';
+import { AboutDialog } from './components/About.tsx';
+import { AppUpdateBanner } from './components/AppUpdate.tsx';
+import { ItemCheckPanel, useItemWatchSync } from './components/ItemCheck.tsx';
+import { WorkshopPanel } from './components/Workshop.tsx';
+import { CraftPanel } from './components/Craft.tsx';
+import { CheckupPanel } from './components/Checkup.tsx';
+import { ToolboxDialog } from './components/toolbox/Toolbox.tsx';
+import type { ToolboxBuild } from './components/toolbox/types.ts';
+import { Portrait } from './components/Portrait.tsx';
+import { LevelingPanel } from './components/Leveling.tsx';
+import { SetsBar } from './components/SetsBar.tsx';
+import { GoalPanel, loadGoal, storeGoal } from './components/Goal.tsx';
+import type { BuildGoal } from '../../shared/types.ts';
+import { copyBuildCode, openNinjaBuilds } from './api.ts';
+
+const LAST_CODE_KEY = 'poe2auto:lastCode';
+// The user's own build (their gear); plans get applied on top of it.
+const OWN_CODE_KEY = 'poe2auto:ownCode';
+
+function loadStored(key: string): string {
+  try { return localStorage.getItem(key) ?? ''; } catch { return ''; }
+}
+const POB_SOURCE_KEY = 'poe2auto:pobSource';
+interface PobSource { file: string; name: string; code: string }
+
+function store(key: string, value: string): void {
+  try { localStorage.setItem(key, value); } catch { /* storage unavailable */ }
+}
+
+/** 中 / EN toggle; the choice is shared with the guide window. */
+export function LangSwitch() {
+  const lang = useLang();
+  return (
+    <div className="lang-switch" role="group" aria-label="Language">
+      <button className={lang === 'zh' ? 'active' : ''} onClick={() => setLang('zh')}>中</button>
+      <button className={lang === 'en' ? 'active' : ''} onClick={() => setLang('en')}>EN</button>
+    </div>
+  );
+}
+
+type Tab = 'settings' | 'compare' | 'overview' | 'skills' | 'items' | 'tree' | 'market' | 'targets' | 'checkup' | 'missing' | 'check' | 'workshop' | 'leveling' | 'goal' | 'craft';
+
+export function App() {
+  useLang();
+  const [code, setCode] = useState(() => loadStored(LAST_CODE_KEY));
+  const [result, setResult] = useState<AnalyzeResult>();
+  const [error, setError] = useState<string>();
+  const [busy, setBusy] = useState(false);
+  const [selected, setSelected] = useState<string>();
+  const [tab, setTab] = useState<Tab>('overview');
+  // The code the current result was computed from (the textbox may have been edited since).
+  const [analyzedCode, setAnalyzedCode] = useState('');
+  // The user's own build numbers, kept while a library build is being looked at.
+  const [mine, setMine] = useState<{ dps: number; ehp: number }>();
+  const [exporting, setExporting] = useState(false);
+  const [ownCode, setOwnCode] = useState(() => loadStored(OWN_CODE_KEY) || loadStored(LAST_CODE_KEY));
+  useEffect(() => {
+    if (!result || !ownCode || analyzedCode !== ownCode) return;
+    const o = result.overview;
+    const dps = result.archetype?.dpsBreakdown?.final ?? ((o.FullDPS as number) || (o.CombinedDPS as number) || (o.MinionDPS as number) || 0);
+    setMine({ dps, ehp: (o.TotalEHP as number) || 0 });
+  }, [result, ownCode, analyzedCode]);
+  const [ownItems, setOwnItems] = useState<ItemInfo[]>();
+  const [plan, setPlan] = useState<LoadedPlan>();
+  const [dragging, setDragging] = useState(false);
+  const [pobOpen, setPobOpen] = useState(false);
+  const [toolboxOpen, setToolboxOpen] = useState(false);
+  // The PoB save the analysed build was read from: reloaded at start-up and whenever PoB saves it again.
+  const [pobSource, setPobSource] = useState<PobSource | undefined>(() => { try { return JSON.parse(loadStored(POB_SOURCE_KEY)) as PobSource; } catch { return undefined; } });
+  const [pobNote, setPobNote] = useState<string>();
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  // A library build on screen instead of the user's own (which stays in ownCode).
+  const [libPreview, setLibPreview] = useState<{ name: string }>();
+  // The build the player works towards (kept between runs).
+  const [goal, setGoalState] = useState<BuildGoal | undefined>(() => loadGoal());
+  const setGoal = (g: BuildGoal | undefined) => { setGoalState(g); storeGoal(g); };
+  const preview = (c: string, name: string) => { setPlan(undefined); setLibPreview({ name }); setCode(c); setTab('overview'); void run(undefined, c, true); };
+  const [aboutOpen, setAboutOpen] = useState(false);
+  // Newest analysis request: an older one finishing later must not overwrite it.
+  const runSeq = useRef(0);
+  const [pobStale, setPobStale] = useState(false);
+  // Engine messages (warnings, errors) come in the UI language: re-analyse when it changes.
+  const uiLang = getLang();
+  const analysedLang = useRef(uiLang);
+  useEffect(() => {
+    if (uiLang === analysedLang.current) return;
+    analysedLang.current = uiLang;
+    if (analyzedCode && !busy) void run(result?.info.mainSocketGroup, analyzedCode, analyzedCode !== ownCode);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [uiLang]);
+  const rememberPob = (s: PobSource | undefined) => { setPobSource(s); store(POB_SOURCE_KEY, s ? JSON.stringify(s) : ''); };
+  const openPobCode = (c: string, name: string, file: string) => { rememberPob({ file, name, code: c }); setPobStale(false); setPobNote(undefined); setCode(c); void run(undefined, c); };
+  /** Re-reads the PoB save and analyses it (keeps the selected main skill when it still exists). */
+  async function reloadPob(src: PobSource, why: 'start' | 'saved' | 'manual') {
+    const r = await window.poe2auto?.loadPobBuild(src.file);
+    if (!r) return;
+    if (!r.ok) { setPobNote(t('讀不到 PoB 存檔「{n}」：{e}', 'Could not read the PoB save "{n}": {e}', { n: src.name, e: r.error })); return; }
+    rememberPob({ ...src, code: r.value });
+    setPobStale(false);
+    setCode(r.value);
+    await run(why === 'start' ? undefined : result?.info.mainSocketGroup, r.value);
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    setPobNote(why === 'saved' ? t('PoB 存檔已更新，{h} 自動重新分析。', 'The PoB save changed; re-analysed at {h}.', { h: time }) : undefined);
+  }
+
+  /** fromPlan: the code came from an imported plan, not the user's own build. */
+  async function run(mainSkill?: number, codeOverride?: string, fromPlan = false) {
+    let c = codeOverride ?? code;
+    if (!c.trim()) return;
+    const seq = ++runSeq.current;
+    const stale = () => seq !== runSeq.current;
+    setBusy(true);
+    setError(undefined);
+    try {
+      // A share link (pobb.in, Maxroll…): download the code behind it first.
+      if (/^\s*https?:\/\//i.test(c) && window.poe2auto) {
+        const r = await window.poe2auto.fetchBuildLink(c.trim());
+        if (!r.ok) throw new Error(r.error);
+        c = r.value.code;
+        setCode(c);
+      }
+      const r = await analyze({ code: c, mainSkill });
+      if (stale()) return;
+      const isNewOwn = !fromPlan && c !== analyzedCode;
+      if (!fromPlan) setLibPreview(undefined);
+      setResult(r);
+      setAnalyzedCode(c);
+      store(LAST_CODE_KEY, c);
+      if (isNewOwn || (!plan && !fromPlan)) {
+        setOwnCode(c);
+        setOwnItems(r.items);
+        store(OWN_CODE_KEY, c);
+        if (isNewOwn) setPlan(undefined);
+        if (tab === 'targets' || tab === 'missing') setTab('skills');
+      }
+    } catch (e) {
+      if (!stale()) setError((e as Error).message);
+    } finally {
+      if (!stale()) setBusy(false);
+    }
+  }
+
+  async function loadPlan(json: string, fileName: string) {
+    setBusy(true);
+    setError(undefined);
+    let data;
+    try {
+      data = await importPlan({ json });
+    } catch (e) {
+      setError(`${fileName}: ${(e as Error).message}`);
+      setBusy(false);
+      return;
+    }
+    setLibPreview(undefined);
+    setPlan({ json, fileName, data, applied: false });
+    setCode(data.code);
+    setTab('targets');
+    await run(undefined, data.code, true);
+  }
+
+  async function applyPlan() {
+    if (!plan || !ownCode) return;
+    setBusy(true);
+    setError(undefined);
+    try {
+      const data = await importPlan({ json: plan.json, baseCode: ownCode });
+      setPlan({ ...plan, data, applied: true });
+      setCode(data.code);
+      await run(undefined, data.code, true);
+    } catch (e) {
+      setError((e as Error).message);
+      setBusy(false);
+    }
+  }
+
+  async function pickPlanFile() {
+    try {
+      const f = await openPlanFile();
+      if (f) await loadPlan(f.json, f.path.split(/[\\/]/).pop() ?? f.path);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+
+  useEffect(() => onTradeNavigate(() => setTab('market')), []);
+
+  // poe2db: open its account page; when the window gets focus again (for 15 minutes), offer the
+  // PoB code the user copied there ("Copy to Clipboard" on a character page).
+  const [clipCode, setClipCode] = useState<string>();
+  const poe2dbSince = useRef(0);
+  const offered = useRef(new Set<string>());
+  const openPoe2db = () => { poe2dbSince.current = Date.now(); void window.poe2auto?.openPoe2db(); };
+  useEffect(() => {
+    const onFocus = async () => {
+      if (!window.poe2auto || Date.now() - poe2dbSince.current > 15 * 60 * 1000) return;
+      const r = await window.poe2auto.clipboardBuildCode();
+      if (r.ok && r.value && !offered.current.has(r.value)) { offered.current.add(r.value); setClipCode(r.value); }
+    };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, []);
+
+  // Start-up: the last build came from a PoB save, so read that file again (it may have changed).
+  const reloadPobRef = useRef(reloadPob);
+  reloadPobRef.current = reloadPob;
+  useEffect(() => {
+    if (pobSource && pobSource.code === loadStored(LAST_CODE_KEY)) void reloadPobRef.current(pobSource, 'start');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // PoB saved the file we are showing: re-analyse it, unless an imported plan is on screen.
+  const pobLive = !!pobSource && analyzedCode === pobSource.code;
+  const pobState = useRef({ pobSource, pobLive, plan, busy });
+  pobState.current = { pobSource, pobLive, plan, busy };
+  useEffect(() => window.poe2auto?.onPobBuildsChanged(files => {
+    const { pobSource: src, pobLive: live, plan: pl, busy: b } = pobState.current;
+    if (!src || !live || !files.some(f => f.toLowerCase() === src.file.toLowerCase())) return;
+    if (pl || b) setPobStale(true); else void reloadPobRef.current(src, 'saved');
+  }), []);
+
+  // Combat settings changed: recalculate the current build (panels remount via the key below).
+  const configVersion = useConfigVersion();
+  const combatConfig = useCombatConfig();
+  const firstConfig = useRef(configVersion);
+  useEffect(() => {
+    if (configVersion === firstConfig.current || !analyzedCode) return;
+    void run(result?.info.mainSocketGroup, analyzedCode, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [configVersion]);
+
+  // Drag a *.build file anywhere onto the window. Electron would otherwise try to navigate to it.
+  const loadPlanRef = useRef(loadPlan);
+  loadPlanRef.current = loadPlan;
+  useEffect(() => {
+    let depth = 0;
+    const hasFiles = (e: DragEvent) => Array.from(e.dataTransfer?.types ?? []).includes('Files');
+    const onEnter = (e: DragEvent) => { if (hasFiles(e)) { depth++; setDragging(true); } };
+    const onLeave = (e: DragEvent) => { if (hasFiles(e) && --depth <= 0) { depth = 0; setDragging(false); } };
+    const onOver = (e: DragEvent) => { e.preventDefault(); };
+    const onDrop = (e: DragEvent) => {
+      e.preventDefault();
+      depth = 0;
+      setDragging(false);
+      const file = e.dataTransfer?.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) { setError(`${file.name}: ${t('檔案太大，不像是 .build 檔', 'File is too large to be a .build file')}`); return; }
+      file.text().then(text => loadPlanRef.current(text, file.name), err => setError(String(err)));
+    };
+    window.addEventListener('dragenter', onEnter);
+    window.addEventListener('dragleave', onLeave);
+    window.addEventListener('dragover', onOver);
+    window.addEventListener('drop', onDrop);
+    return () => {
+      window.removeEventListener('dragenter', onEnter);
+      window.removeEventListener('dragleave', onLeave);
+      window.removeEventListener('dragover', onOver);
+      window.removeEventListener('drop', onDrop);
+    };
+  }, []);
+
+  const info = result?.info;
+  const mainSkill = info?.skills.find(g => g.index === info.mainSocketGroup)?.gems.find(g => !g.support)?.name;
+  // Grouped in the side nav: the build itself, ways to make it stronger, and tools.
+  const pages: Array<{ id: Tab; icon: string; label: string; count?: number; group: 'build' | 'improve' | 'tools' }> = [
+    { id: 'overview', icon: '◈', label: t('總覽', 'Overview'), group: 'build' },
+    ...(ownCode ? [{ id: 'goal' as Tab, icon: '◎', label: t('目標與路線', 'Goal & route'), group: 'build' as const }] : []),
+    { id: 'skills', icon: '✦', label: t('技能', 'Skills'), group: 'build' },
+    { id: 'items', icon: '⛨', label: t('裝備', 'Gear'), group: 'build' },
+    { id: 'tree', icon: '✺', label: t('天賦樹', 'Passive tree'), group: 'build' },
+    { id: 'settings', icon: '⚙', label: t('戰鬥設定', 'Combat settings'), count: Object.keys(combatConfig).length || undefined, group: 'build' },
+    { id: 'checkup', icon: '✚', label: t('體檢與加強', 'Check-up'), group: 'improve' },
+    { id: 'market', icon: '⚖', label: t('市集', 'Market'), group: 'improve' },
+    { id: 'craft', icon: '✦', label: t('做裝指南', 'Crafting guide'), group: 'improve' },
+    { id: 'check', icon: '⌕', label: t('物品檢查', 'Item check'), group: 'improve' },
+    { id: 'workshop', icon: '⚒', label: t('裝備工坊', 'Workshop'), group: 'improve' },
+    { id: 'leveling', icon: '⤴', label: t('練功路線', 'Levelling'), group: 'tools' },
+    { id: 'compare', icon: '⇄', label: t('比較', 'Compare'), group: 'tools' },
+    ...(plan ? [{ id: 'targets' as Tab, icon: '◎', label: t('目標裝備', 'Target gear'), count: plan.data.targets.length, group: 'tools' as const }] : []),
+    ...(plan && ownCode ? [{ id: 'missing' as Tab, icon: '☐', label: t('還缺什麼', 'What’s missing'), group: 'tools' as const }] : []),
+  ];
+
+  // The analysed build as the toolbox sees it (regexes and filters tailor themselves to it).
+  const toolboxBuild = (): ToolboxBuild | undefined => {
+    if (!result || !info) return undefined;
+    const stats: Record<string, number> = {};
+    for (const [k, v] of Object.entries(result.overview)) if (typeof v === 'number' && Number.isFinite(v)) stats[k] = v;
+    const main = info.skills.find(g => g.index === info.mainSocketGroup);
+    return {
+      className: info.class, ascendancyName: info.ascendancy && info.ascendancy !== 'None' ? info.ascendancy : undefined, level: info.level,
+      mainSkill: info.mainSkill ?? main?.gems[0]?.name,
+      skills: [...new Set(info.skills.filter(g => g.enabled).flatMap(g => g.gems.map(x => x.name)))],
+      keystones: [], stats,
+      equippedBases: [...new Set(result.items.map(i => i.base).filter((b): b is string => !!b))],
+    };
+  };
+
+  const guideRequest = (): GuideRequest | undefined => analyzedCode && info ? {
+    code: analyzedCode,
+    mainSkill: info.mainSocketGroup,
+    title: plan?.data.name || undefined,
+    targets: plan?.data.targets.length ? plan.data.targets : undefined,
+  } : undefined;
+
+  // Keep the guide window (if open) showing whatever is analyzed here.
+  useEffect(() => {
+    const req = guideRequest();
+    if (req) syncGuide(req).catch(() => { /* guide closed or engine busy; next change retries */ });
+  }, [analyzedCode, info?.mainSocketGroup, plan]);
+
+  // Items copied in game are checked against whatever is analysed here.
+  useItemWatchSync(analyzedCode, info?.mainSocketGroup);
+  const [copied, setCopied] = useState(false);
+  async function copyCode() {
+    try { await copyBuildCode(analyzedCode); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch (e) { setError((e as Error).message); }
+  }
+
+  async function showGuide() {
+    const req = guideRequest();
+    if (!req) return;
+    try { await openGuide(req); } catch (e) { setError((e as Error).message); }
+  }
+
+  return (
+    <div className="app">
+      <TooltipLayer />
+      {dragging && <div className="drop-overlay"><div>{t('放開以匯入 .build 規劃檔', 'Drop to import the .build plan')}</div></div>}
+
+      <header className="topbar">
+        <div className="brand">
+          <span className="brand-mark">◆</span> Poe2Auto <span className="brand-sub">{t('配裝分析', 'Build analyzer')}</span>
+        </div>
+        <LangSwitch />
+        <EngineBadge />
+        <form className="import" onSubmit={e => { e.preventDefault(); run(); }}>
+          <textarea
+            value={code}
+            onChange={e => setCode(e.target.value)}
+            placeholder={t('貼上 PoB 分享碼或分享連結（pobb.in、Maxroll…）', 'Paste a PoB build code or share link (pobb.in, Maxroll…)')}
+            rows={1}
+            spellCheck={false}
+          />
+          <button type="submit" className="primary" disabled={busy || !code.trim()}>
+            {busy ? t('計算中…', 'Calculating…') : t('分析', 'Analyze')}
+          </button>
+          <button type="button" className="ghost small import-btn" disabled={busy} onClick={pickPlanFile}>
+            {t('匯入 .build', 'Import .build')}
+          </button>
+          {window.poe2auto && (
+            <button type="button" className="ghost small pob-btn" disabled={busy} onClick={() => setPobOpen(true)}
+              title={t('開啟 Path of Building (PoE2) 存在這台電腦的 build', 'Open a build saved by Path of Building (PoE2) on this computer')}>
+              {t('PoB 存檔', 'PoB saves')}
+            </button>
+          )}
+          {window.poe2auto && (
+            <button type="button" className="ghost small library-btn" disabled={busy} onClick={() => setLibraryOpen(true)}
+              title={t('引擎自動組出來的流派和技能排行，可直接載入分析', 'Builds and skills the engine composed, ranked; load one to analyse it')}>
+              {t('流派庫', 'Library')}
+            </button>
+          )}
+          {window.poe2auto && (
+            <button type="button" className="ghost small toolbox-btn" onClick={() => setToolboxOpen(true)}
+              title={t('知識庫、倉庫正則、碑牌與聖物、過濾器工坊…不必先載入配裝', 'Knowledge base, stash regexes, tablets and relics, loot filter workshop… no build needed')}>
+              {t('工具箱', 'Toolbox')}
+            </button>
+          )}
+          {window.poe2auto && (
+            <button type="button" className="ghost small poe2db-btn" disabled={busy} onClick={openPoe2db}
+              title={t('在瀏覽器開啟 poe2db 帳號頁：登入（國際服或台服）→ 選角色 → 按「Copy to Clipboard」，回到這裡就會偵測到', 'Open poe2db\'s account page in your browser: log in (international or Taiwan) → pick a character → "Copy to Clipboard"; back here it is picked up')}>
+              {t('poe2db 角色', 'poe2db character')}
+            </button>
+          )}
+        </form>
+      </header>
+
+      {window.poe2auto && <AppUpdateBanner />}
+      {toolboxOpen && <ToolboxDialog onClose={() => setToolboxOpen(false)} build={toolboxBuild()} />}
+      {pobOpen && <PobBuildsDialog busy={busy} onPick={openPobCode} onClose={() => setPobOpen(false)} />}
+      {aboutOpen && <AboutDialog onClose={() => setAboutOpen(false)} />}
+      {libraryOpen && <LibraryDialog busy={busy} onClose={() => setLibraryOpen(false)} mine={mine}
+        onPick={(c, name) => preview(c, name)}
+        onGoal={ownCode ? (e, name) => {
+          const asc = e.template.ascendancy || e.template.class;
+          setGoal({ mode: 'switch', name: `${name} · ${classLabel(asc)}`, code: e.code, libraryId: e.id, forCode: ownCode });
+          if (analyzedCode !== ownCode) { setLibPreview(undefined); setCode(ownCode); void run(undefined, ownCode, true); }
+          setTab('goal');
+        } : undefined} />}
+      {error && <div className="error">{error}</div>}
+      {clipCode && (
+        <div className="pob-source stale clip-offer">
+          <span className="small">{t('剪貼簿裡有 PoB 分享碼（從 poe2db 複製的角色？）', 'There is a PoB build code on the clipboard (a character copied from poe2db?)')}</span>
+          <button className="primary small" disabled={busy} onClick={() => { const c = clipCode; setClipCode(undefined); rememberPob(undefined); setCode(c); void run(undefined, c); }}>{t('分析這個角色', 'Analyse it')}</button>
+          <button className="link small" onClick={() => setClipCode(undefined)}>{t('不用', 'Dismiss')}</button>
+        </div>
+      )}
+      {pobSource && (pobLive || pobStale || pobNote) && (
+        <div className={`pob-source `}>
+          <span className="muted small">{t('來源：PoB 存檔', 'Source: PoB save')}</span>
+          <b title={pobSource.file}>{pobSource.name}</b>
+          {pobStale
+            ? <span className="small">{t('PoB 存檔已更新。', 'The PoB save has changed.')}</span>
+            : pobNote ? <span className="faint small">{pobNote}</span>
+              : <span className="faint small">{t('在 PoB 存檔後會自動重新分析', 'Re-analysed automatically when PoB saves it')}</span>}
+          <button className="ghost small" disabled={busy} onClick={() => void reloadPob(pobSource, 'manual')}>{pobStale ? t('重新分析', 'Re-analyse') : t('重新讀取', 'Reload')}</button>
+        </div>
+      )}
+
+      {!result && (
+        <div className="hero">
+          <h1>{t('貼上分享碼，看懂你的 build', 'Paste a build code, understand your build')}</h1>
+          <p>{t('在 Path of Building 按「Import/Export Build → Generate」，把產生的分享碼貼到上方。', 'In Path of Building, click “Import/Export Build → Generate” and paste the code above.')}</p>
+          <p>{tx(<>也可以把遊戲的 Build Planner 規劃檔（<code>.build</code>）拖進這個視窗。</>, <>You can also drop a game Build Planner file (<code>.build</code>) onto this window.</>)}</p>
+          <ol className="hero-steps">
+            <li>{t('讀入你的 build：開啟下方的 PoB 存檔，或貼上分享碼。', 'Load your build: open one of your PoB saves below, or paste a build code.')}</li>
+            <li>{t('看「總覽」和「體檢與加強」：哪裡最弱、下一步該做什麼。', 'Check “Overview” and “Check-up”: what is weakest and what to do next.')}</li>
+            <li>{t('想換流派：右上「流派庫」挑一個「設為目標」，「目標與路線」會列出一步步怎麼換過去。', 'Want another build? Pick one in the library (top right), “Set as goal”, and “Goal & route” lists the steps to get there.')}</li>
+          </ol>
+          <p className="muted">{t('計算用 Path of Building (PoE2) 引擎；PoB 算錯或沒算的機制（觸發寶石、擊殺才觸發的傷害等）會另外修正，並標出和 PoB 面板的差額。', 'Calculations run on the Path of Building (PoE2) engine; mechanics PoB gets wrong or misses (meta gems, on-kill damage…) are corrected, with the difference from the PoB panel shown.')}</p>
+          {window.poe2auto && (
+            <div className="hero-pob">
+              <h3>{t('或直接開啟 PoB 的存檔', 'Or open one of your PoB saves')}</h3>
+              <PobCharacterHelp />
+              <PobBuildList compact busy={busy} onPick={openPobCode} />
+            </div>
+          )}
+          <button
+            className="ghost"
+            disabled={busy}
+            onClick={async () => {
+              try {
+                const c = await sampleCode();
+                setCode(c);
+                await run(undefined, c);
+              } catch (e) {
+                setError((e as Error).message);
+              }
+            }}
+          >
+            {t('試用範例 build', 'Try a sample build')}
+          </button>
+        </div>
+      )}
+
+      {result && info && (
+        <main className={`workspace ${busy ? 'loading' : ''}`}>
+          <nav className="side-nav" aria-label={t('頁面', 'Pages')}>
+            {pages.map((p, i) => (
+              <Fragment key={p.id}>
+              {(i === 0 || pages[i - 1].group !== p.group) && (
+                <div className="side-nav-group" aria-hidden>{p.group === 'build' ? t('我的配裝', 'My build') : p.group === 'improve' ? t('變強', 'Get stronger') : t('工具', 'Tools')}</div>
+              )}
+              <button key={p.id} className={`${p.id}-tab ${tab === p.id ? 'active' : ''}`} onClick={() => setTab(p.id)}>
+                <span className="side-nav-icon" aria-hidden>{p.icon}</span>
+                <span className="side-nav-label">{p.label}</span>
+                {p.count !== undefined && <span className="side-nav-count">{p.count}</span>}
+              </button>
+              </Fragment>
+            ))}
+          </nav>
+
+          <div className="workspace-body">
+            {plan && (
+              <PlanBanner
+                plan={plan}
+                busy={busy}
+                canApply={!!ownCode}
+                onApply={applyPlan}
+                onRestore={() => { setPlan(undefined); setCode(ownCode); setTab('overview'); void run(undefined, ownCode, true); }}
+                onClose={() => { setPlan(undefined); if (tab === 'targets' || tab === 'missing') setTab('overview'); }}
+              />
+            )}
+
+            {libPreview && (
+              <div className="preview-banner">
+                <span className="preview-badge">{t('流派庫', 'Library')}</span>
+                <div>
+                  <b>{libPreview.name}</b>
+                  <div className="faint small">{t('正在看流派庫的 build，你自己的 build 沒有被取代。', 'You are looking at a library build; your own build is kept.')}</div>
+                </div>
+                <button className="ghost small" disabled={busy} onClick={() => setLibraryOpen(true)}>{t('換一個流派', 'Pick another')}</button>
+                {ownCode && <button className="primary small back-own-btn" disabled={busy}
+                  onClick={() => { setLibPreview(undefined); setCode(ownCode); setTab('overview'); void run(undefined, ownCode, true); }}>{t('回到我的 build', 'Back to my build')}</button>}
+              </div>
+            )}
+
+            <section className="character">
+              <Portrait ascendancy={info.ascendancy} cls={info.class} size={64} />
+              <div className="char-info">
+                <div className="char-class">{classLabel(info.ascendancy && info.ascendancy !== 'None' ? info.ascendancy : info.class)}</div>
+                <div className="muted">
+                  {t('等級 {level}', 'Level {level}', { level: info.level })} · {classLabel(info.class)} · {t('天賦 {n} 點', '{n} passives', { n: info.passives })}{info.ascendancyPassives ? ` · ${t('昇華 {n} 點', '{n} ascendancy', { n: info.ascendancyPassives })}` : ''}
+                  {mainSkill && <> · {t('主技能', 'Main skill')} <b className="gem-active">{gemName(mainSkill)}</b></>}
+                </div>
+              </div>
+              <div className="char-actions">
+                {result.sets && <SetsBar sets={result.sets} code={analyzedCode} mainSkill={info.mainSocketGroup} busy={busy}
+                  onCode={c => { setCode(c); void run(info.mainSocketGroup, c); }} onError={setError} />}
+                <button className="ghost copy-code-btn" disabled={busy} onClick={() => void copyCode()}
+                  title={t('複製這個 build 的 PoB 分享碼，可以貼到 PoB（Import/Export Build）或分享給別人', 'Copy this build\'s PoB code: paste it in PoB (Import/Export Build) or share it')}>
+                  {copied ? t('已複製 ✔', 'Copied ✔') : t('複製 PoB 分享碼', 'Copy PoB code')}
+                </button>
+                <button className="ghost ninja-btn" disabled={busy} onClick={() => void openNinjaBuilds({ ascendancy: info.ascendancy && info.ascendancy !== 'None' ? info.ascendancy : info.class, skill: mainSkill })}
+                  title={t('在瀏覽器開啟 poe.ninja，看天梯上同昇華、同技能的人怎麼配', 'Open poe.ninja in your browser: what ladder players with this ascendancy and skill use')}>
+                  {t('poe.ninja 同流派', 'Similar on poe.ninja')}
+                </button>
+                <button className="ghost guide-btn" disabled={busy} onClick={showGuide}
+                  title={t('開一個永遠在最上層的小視窗，照著點天賦、插寶石（遊戲需用視窗或無邊框模式）', 'Open a small always-on-top window to follow while allocating passives and socketing gems (game must be windowed or borderless)')}>
+                  {t('置頂攻略', 'Overlay guide')}
+                </button>
+                <button className="ghost export-btn" disabled={busy} onClick={() => setExporting(true)}>
+                  {t('匯出 .build', 'Export .build')}
+                </button>
+              </div>
+            </section>
+
+            {exporting && (
+              <ExportDialog code={analyzedCode} mainSkill={info.mainSocketGroup} onClose={() => setExporting(false)} />
+            )}
+
+            {tab === 'overview' ? (
+              <>
+                {result.warnings.length > 0 && (
+                  <ul className="warnings">
+                    {result.warnings.map((w, i) => (isWarningInfo(w) ? <li key={i} className="warning-info">ⓘ {buildWarning(w)}</li> : <li key={i}>⚠ {buildWarning(w)}</li>))}
+                  </ul>
+                )}
+                <Overview result={result} onSelect={setSelected} />
+                <div className="columns">
+                  <StatList result={result} selected={selected} onSelect={setSelected} />
+                  <DetailPanel result={result} statKey={selected} />
+                </div>
+              </>
+            ) : (
+              <section className="panel tabs" key={tab === 'settings' ? tab : `${tab}-${configVersion}`}>
+                <h2 className="page-title">{pages.find(p => p.id === tab)?.label}</h2>
+                {tab === 'goal' && ownCode
+                  ? (analyzedCode === ownCode
+                    ? <GoalPanel result={result} ownCode={ownCode} goal={goal} onGoal={setGoal} onOpenLibrary={() => setLibraryOpen(true)}
+                        onPreview={preview} planCode={plan?.data.code} planName={plan?.data.name || plan?.fileName} />
+                    : <p className="muted">{t('目標頁以你自己的 build 為準。', 'The goal page works from your own build.')}{' '}
+                        <button className="ghost small" disabled={busy} onClick={() => { setLibPreview(undefined); setCode(ownCode); void run(undefined, ownCode, true); }}>{t('回到我的 build', 'Back to my build')}</button></p>)
+                  : tab === 'settings'
+                  ? <SettingsPanel code={analyzedCode} busy={busy} />
+                  : tab === 'compare'
+                  ? <ComparePanel result={result} code={analyzedCode} configCount={Object.keys(combatConfig).length}
+                      onLoad={c => { setCode(c); void run(undefined, c); }} />
+                  : tab === 'targets' && plan
+                  ? <TargetGearPanel plan={plan} ownItems={ownItems} tradeCode={ownCode || plan.data.code} />
+                  : tab === 'missing' && plan && ownCode
+                    ? <MissingPanel ownCode={ownCode} targetCode={plan.data.code} />
+                    : tab === 'check'
+                      ? <ItemCheckPanel code={analyzedCode} mainSkill={info.mainSocketGroup} />
+                    : tab === 'workshop'
+                      ? <WorkshopPanel code={analyzedCode} mainSkill={info.mainSocketGroup} />
+                    : tab === 'craft'
+                      ? <CraftPanel code={analyzedCode} mainSkill={info.mainSocketGroup} goal={analyzedCode === ownCode ? goal : undefined} />
+                    : tab === 'leveling'
+                      ? <LevelingPanel code={analyzedCode} mainSkill={info.mainSocketGroup} />
+                    : tab === 'checkup'
+                      ? <CheckupPanel code={analyzedCode} mainSkill={info.mainSocketGroup} overview={result.overview} archetype={result.archetype} onGo={setTab} />
+                      : tab === 'market'
+                        ? <MarketPanel code={analyzedCode} mainSkill={info.mainSocketGroup} items={result.items} archetype={result.archetype} goal={analyzedCode === ownCode ? goal : undefined} />
+                        : tab === 'tree'
+                          ? <PassiveTreePanel code={analyzedCode} targetCode={plan && analyzedCode === ownCode ? plan.data.code : undefined}
+                              mainSkill={info.mainSocketGroup} onApply={c => { setCode(c); void run(info.mainSocketGroup, c); }} />
+                          : tab === 'items'
+                            ? <ItemsPanel result={result} />
+                            : <SkillsPanel result={result} code={analyzedCode} busy={busy} onMainSkill={i => run(i, analyzedCode, true)} />}
+              </section>
+            )}
+          </div>
+        </main>
+      )}
+      <footer className="app-footer faint small">
+        {t('本工具與 Grinding Gear Games 無關，也未獲其認可。', 'This product isn’t affiliated with or endorsed by Grinding Gear Games in any way.')}
+        {' '}<button className="link small" onClick={() => setAboutOpen(true)}>{t('關於、授權與隱私', 'About, licences & privacy')}</button>
+      </footer>
+    </div>
+  );
+}
