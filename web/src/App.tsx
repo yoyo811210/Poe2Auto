@@ -121,7 +121,7 @@ export function App() {
     setPobStale(false);
     setCode(r.value);
     await run(why === 'start' ? undefined : result?.info.mainSocketGroup, r.value);
-    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const time = new Date().toLocaleTimeString(document.documentElement.lang || undefined, { hour: '2-digit', minute: '2-digit' });
     setPobNote(why === 'saved' ? t('PoB 存檔已更新，{h} 自動重新分析。', 'The PoB save changed; re-analysed at {h}.', { h: time }) : undefined);
   }
 

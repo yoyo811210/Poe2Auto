@@ -2,6 +2,7 @@
 // codes ("^xE05030Total Life:"); statLabel keeps the colour and swaps the words.
 // Source list: PathOfBuilding-PoE2/src/Modules/BuildDisplayStats.lua (every `label = "..."`).
 import { getLang } from './i18n.ts';
+import { gemName, itemName } from './names.ts';
 
 const ZH: Record<string, string> = {
   '%Inc Armour from Tree': '天賦樹的護甲增加%', '%Inc ES from Tree': '天賦樹的能量護盾增加%',
@@ -75,8 +76,10 @@ export const STAT_LABEL_COUNT = Object.keys(ZH).length;
 
 const ATTR: Record<string, string> = { Strength: '力量', Dexterity: '敏捷', Intelligence: '智慧' };
 const POOL: Record<string, string> = { Mana: '魔力', Life: '生命', 'Energy Shield': '能量護盾', 'Energy Shield and Mana': '能量護盾與魔力', Spirit: '精魂', Rage: '怒火' };
+// What carries the requirement: a gem, or an item written as "Title, Base".
+const requirer = (x: string) => { const g = gemName(x); return g !== x ? g : itemName({ name: x }); };
 const WARNINGS: Array<[RegExp, (...m: string[]) => string]> = [
-  [/^You do not meet the (Strength|Dexterity|Intelligence) requirement of (.+)$/, (a, x) => `${ATTR[a]}不足，無法滿足「${x}」的需求`],
+  [/^You do not meet the (Strength|Dexterity|Intelligence) requirement of (.+)$/, (a, x) => `${ATTR[a]}不足，無法滿足「${requirer(x)}」的需求`],
   [/^You have too many passive points allocated$/, () => '點的天賦超過可用點數'],
   [/^You have too many ascendancy points allocated$/, () => '點的昇華超過可用點數'],
   [/^You have too many secondary ascendancy points allocated$/, () => '點的第二昇華超過可用點數'],

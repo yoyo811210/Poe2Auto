@@ -10,6 +10,7 @@ import { t, useLang } from '../i18n.ts';
 import { Portrait } from './Portrait.tsx';
 import { baseName, classLabel, gemName, itemName, modLine, passiveName, passiveTitle, slotLabel, uniqueName, areaName, monsterName } from '../names.ts';
 import { jewelEffect } from '../jewels.ts';
+import { libNote } from '../libNote.ts';
 import { analyze, computeGuide, copyBuildCode } from '../api.ts';
 import { gemArt, itemArt } from '../art.ts';
 import { GemHint, GemIcon, ItemHint, ItemIcon, rarityClass } from './Art.tsx';
@@ -95,11 +96,13 @@ function sourceName(d: DamageSource): string {
   return passiveName(d.name, d.id);
 }
 
+const quoted = (name: string) => t('「{x}」', ' "{x}"', { x: name });
+
 /** Short line for the list: the three biggest damage sources. */
 function sourcesLine(e: LibraryEntryView): string {
   const top = (e.damageSources ?? []).slice(0, 3);
   if (!top.length) return '';
-  return t('傷害來自：', 'Damage from: ') + top.map(d => `${t(...SOURCE_LABEL[d.kind])}「${sourceName(d)}」`).join('、');
+  return t('傷害來自：', 'Damage from: ') + top.map(d => `${t(...SOURCE_LABEL[d.kind])}${quoted(sourceName(d))}`).join(t('、', ', '));
 }
 
 const ELEMENT_ZH: Record<string, [string, string]> = {
@@ -131,7 +134,7 @@ function describeBuild(e: LibraryEntryView, kws: Set<string>): string[] {
   if (how.length) out.push(t('主要靠{x}打傷害。', 'Damage comes mostly from {x}.', { x: how.join(t('、', ', ')) }));
   const src = (e.damageSources ?? []).slice(0, 4);
   if (src.length) {
-    out.push(t('少了這些傷害掉最多：', 'What it loses most without: ') + src.map(d => `${t(...SOURCE_LABEL[d.kind])}「${sourceName(d)}」（−${Math.round(d.pct)}%）`).join(t('、', ', ')) + t('。', '.'));
+    out.push(t('少了這些傷害掉最多：', 'What it loses most without: ') + src.map(d => `${t(...SOURCE_LABEL[d.kind])}${quoted(sourceName(d))}${t('（−{p}%）', ' (−{p}%)', { p: Math.round(d.pct) })}`).join(t('、', ', ')) + t('。', '.'));
   }
   if (e.jewels?.length) out.push(t('特殊珠寶：', 'Special jewels: ') + e.jewels.map(j => uniqueName(j.name)).join(t('、', ', ')) + t('（見下方）。', ' (see below).'));
   return out;
@@ -354,8 +357,8 @@ export function LibraryDialog({ onPick, onClose, busy, onGoal, mine }: {
                             </div>
                             <div className="library-tags">
                               {ks.map(k => <span key={k} className={`kw-tag ${picked.includes(k) ? 'on' : ''} el-${k}`}>{t(...KEYWORD_LABEL.get(k)!)}</span>)}
-                              {!!e.uniques?.length && <span className="faint small library-uniques">{e.uniques.slice(0, 2).map(u => itemName({ name: u, title: u, rarity: 'UNIQUE' })).join('、')}</span>}
-                              {!!e.jewels?.length && <span className="small library-jewels">◆ {e.jewels.map(j => uniqueName(j.name)).join('、')}</span>}
+                              {!!e.uniques?.length && <span className="faint small library-uniques">{e.uniques.slice(0, 2).map(u => itemName({ name: u, title: u, rarity: 'UNIQUE' })).join(t('、', ', '))}</span>}
+                              {!!e.jewels?.length && <span className="small library-jewels">◆ {e.jewels.map(j => uniqueName(j.name)).join(t('、', ', '))}</span>}
                             </div>
                             {sourcesLine(e) && <div className="faint small library-how">{sourcesLine(e)}</div>}
                             <div className="library-bar-dps"><span style={{ width: `${Math.max(2, (s.dps / top) * 100)}%` }} /></div>
@@ -405,7 +408,7 @@ export function LibraryDialog({ onPick, onClose, busy, onGoal, mine }: {
                                 <span className={`lib-kind ${e.kind}`}>{t(...KIND_LABEL[e.kind])}</span>
                                 <CheckBadges checks={e.checks} />
                               </div>
-                              {!!e.jewels?.length && <div className="library-tags"><span className="small library-jewels">◆ {e.jewels.map(j => uniqueName(j.name)).join('、')}</span></div>}
+                              {!!e.jewels?.length && <div className="library-tags"><span className="small library-jewels">◆ {e.jewels.map(j => uniqueName(j.name)).join(t('、', ', '))}</span></div>}
                             </div>
                             <div className="library-num">
                               <b className="faint">{hitOnly(e) ? fmt(e.stats.AverageHit ?? e.stats.CombinedDPS ?? 0) : t('無法計算', 'n/a')}</b>
@@ -569,7 +572,7 @@ function LibraryDetail({ entry, name, scenario, busy, onBack, onPick, onGoal, kw
               {describeBuild(entry, kws).map((line, i) => <p key={i}>{line}</p>)}
               {tpl.notes && <p className="lib-notes">{lang === 'en' ? tpl.notes.en : tpl.notes.zh}</p>}
               {/* How PoB was made to compute the damage (companion beast picked, main sub-skill switched). */}
-              {(entry.warnings ?? []).filter(w => /^(同伴：|幽魂：|主技能改算|血統輔助：|Companion: |Spectre: |Main skill set to|Lineage support: )/.test(w)).map((w, i) => <p key={`w${i}`} className="faint small lib-calc-note">ⓘ {w}</p>)}
+              {(entry.warnings ?? []).filter(w => /^(同伴：|幽魂：|主技能改算|血統輔助：|Companion: |Spectre: |Main skill set to|Lineage support: )/.test(w)).map((w, i) => <p key={`w${i}`} className="faint small lib-calc-note">ⓘ {libNote(w, lang !== 'en', { gem: gemName, monster: monsterName })}</p>)}
               {hitOnly(entry) && <p className="faint small lib-calc-note">ⓘ {t('PoB 只算出單次命中 {n}，沒有算出它每秒觸發幾次，所以不能當 DPS 排名。', 'PoB computes one hit of {n} but not how often it triggers, so it is not ranked by DPS.', { n: fmt(entry.stats.AverageHit ?? entry.stats.CombinedDPS ?? 0) })}</p>}
               {!hasDps(entry, scenario) && !hitOnly(entry) && <p className="faint small lib-calc-note">ⓘ {t('PoB 算不出這個流派的主要傷害，所以 DPS 顯示「無法計算」、不參與排名。載入分析後可按「poe.ninja 同類配裝」，看實際有沒有人玩到高等。',
                 'PoB cannot compute this build\'s main damage, so DPS shows n/a and it is not ranked. After loading it, “Similar on poe.ninja” shows whether people play it at high level.')}</p>}
@@ -597,7 +600,7 @@ function LibraryDetail({ entry, name, scenario, busy, onBack, onPick, onGoal, kw
                       <b className="unique">{uniqueName(j.name)}</b>
                       <span className="lib-jewel-gain">{j.dpsPct >= 0.5 && <span className="pos">DPS +{Math.round(j.dpsPct)}%</span>}{Math.abs(j.ehpPct) >= 0.5 && <span className={j.ehpPct > 0 ? 'pos' : 'neg'}> EHP {j.ehpPct > 0 ? '+' : ''}{Math.round(j.ehpPct)}%</span>}</span>
                       <div className="small">{jewelEffect(j)}</div>
-                      {j.added.length > 0 && <div className="faint small">{t('因此多點了：', 'So the tree also takes: ')}{j.added.map(n => passiveName(n)).join('、')}</div>}
+                      {j.added.length > 0 && <div className="faint small">{t('因此多點了：', 'So the tree also takes: ')}{j.added.map(n => passiveName(n)).join(t('、', ', '))}</div>}
                     </li>
                   ))}
                 </ul>
@@ -625,7 +628,7 @@ function LibraryDetail({ entry, name, scenario, busy, onBack, onPick, onGoal, kw
                 ))}
               </ul>
             )}
-            {!!entry.buffs?.length && <p className="small"><span className="muted">{t('光環／增益：', 'Buffs: ')}</span>{entry.buffs.map(gemName).join('、')}</p>}
+            {!!entry.buffs?.length && <p className="small"><span className="muted">{t('光環／增益：', 'Buffs: ')}</span>{entry.buffs.map(gemName).join(t('、', ', '))}</p>}
 
             <h4>{t('天賦', 'Passives')}</h4>
             {!guide ? <p className="muted small">{t('讀取中…', 'Loading…')}</p> : (
@@ -647,7 +650,7 @@ function LibraryDetail({ entry, name, scenario, busy, onBack, onPick, onGoal, kw
                 <p className="faint small">{t('共 {n} 點天賦（另有 {s} 點小天賦與屬性點）。樹上的數字是建議的點法順序（照練功時走得到的順序排），A1、A2… 是昇華；點清單裡的天賦會在樹上定位。', '{n} passives in all ({s} small and attribute nodes). The numbers on the tree are the order to take them (as you reach them while levelling), A1, A2… the ascendancy; click a passive in the list to find it on the tree.', { n: guide.passiveCount, s: Math.max(0, smallCount) })}</p>
               </>
             )}
-            {!!tpl.keystones?.length && !keystones.length && <p className="small"><b>{t('核心天賦：', 'Keystones: ')}</b>{tpl.keystones.map(k => passiveName(k)).join('、')}</p>}
+            {!!tpl.keystones?.length && !keystones.length && <p className="small"><b>{t('核心天賦：', 'Keystones: ')}</b>{tpl.keystones.map(k => passiveName(k)).join(t('、', ', '))}</p>}
           </section>
 
           <section className="lib-sec">
@@ -670,7 +673,7 @@ function LibraryDetail({ entry, name, scenario, busy, onBack, onPick, onGoal, kw
               <ul className="small lib-why">{tpl.uniques.map(u => <li key={u.name}><b className="unique">{itemName({ name: u.name, title: u.name, rarity: 'UNIQUE' })}</b>{u.why && <span className="faint"> — {u.why}</span>}</li>)}</ul>
             )}
             {!!res.checks?.length && (<><h4>{t('生存與可玩性', 'Survival and playability')}</h4><SurvivalChecks checks={res.checks} compactView /></>)}
-            {!!tpl.sources?.length && <p className="faint small">{t('參考：', 'Based on: ')}{tpl.sources.map(u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } }).filter((x, i, a) => a.indexOf(x) === i).join('、')}</p>}
+            {!!tpl.sources?.length && <p className="faint small">{t('參考：', 'Based on: ')}{tpl.sources.map(u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } }).filter((x, i, a) => a.indexOf(x) === i).join(t('、', ', '))}</p>}
             {n('Life') > 0 && <p className="faint small">{t('等級 {l}', 'Level {l}', { l: res.info.level })}</p>}
             {others.length > 0 && (
               <>
