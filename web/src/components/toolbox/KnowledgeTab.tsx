@@ -95,7 +95,7 @@ function useDebounced<T>(value: T, ms = 300): T {
 }
 
 const KIND: Record<string, [string, string]> = {
-  mechanic_fact: ['機制', 'Mechanic'], keyword: ['關鍵字', 'Keyword'], gem: ['寶石', 'Gem'], unique: ['暗金', 'Unique'],
+  mechanic_fact: ['機制', 'Mechanic'], keyword: ['關鍵字', 'Keyword'], gem: ['寶石', 'Gem'], unique: ['傳奇', 'Unique'],
   base_item: ['基底', 'Base'], ascendancy: ['昇華', 'Ascendancy'], class: ['職業', 'Class'], augment: ['符文', 'Augment'],
   crafting_lever: ['做裝手段', 'Crafting'], mod_tier: ['詞綴', 'Affix'], runeforge_recipe: ['符文鍛造', 'Runeforge'],
   spectre: ['幽魂', 'Spectre'], quest_reward: ['任務獎勵', 'Quest reward'], passive: ['天賦', 'Passive'],
@@ -104,7 +104,7 @@ const kindLabel = (k: string) => (KIND[k] ? t(...KIND[k]) : k);
 
 const CATEGORIES: Array<[string, string, string]> = [
   ['', '全部類別', 'All categories'], ['mechanic', '機制', 'Mechanics'], ['keyword', '關鍵字', 'Keywords'], ['gem', '寶石', 'Gems'],
-  ['unique', '暗金', 'Uniques'], ['base', '基底', 'Bases'], ['augment', '符文／靈魂核心', 'Runes / soul cores'],
+  ['unique', '傳奇', 'Uniques'], ['base', '基底', 'Bases'], ['augment', '符文／靈魂核心', 'Runes / soul cores'],
   ['crafting_lever', '做裝手段', 'Crafting'], ['runeforge', '符文鍛造', 'Runeforge'], ['ascendancy', '昇華', 'Ascendancies'], ['class', '職業', 'Classes'],
 ];
 
@@ -181,7 +181,7 @@ function SearchPane() {
       <div className={`kb-split ${open ? 'has-detail' : ''}`}>
         <div>
           <Status loading={res.loading} error={res.error} />
-          {!q && <p className="tb-empty">{t('輸入關鍵字開始搜尋；可以點開寶石、暗金、基底、昇華與機制看詳細資料。', 'Type to search; gems, uniques, bases, ascendancies and mechanics open a detail view.')}</p>}
+          {!q && <p className="tb-empty">{t('輸入關鍵字開始搜尋；可以點開寶石、傳奇、基底、昇華與機制看詳細資料。', 'Type to search; gems, uniques, bases, ascendancies and mechanics open a detail view.')}</p>}
           {res.data && !res.data.results.length && <p className="tb-empty">{t('找不到符合的結果。', 'No matches.')}</p>}
           {res.data?.results.map(r => {
             const openable = OPENABLE.has(r.kind);
@@ -301,7 +301,7 @@ const AffixList = ({ title, list }: { title: string; list: Affix[] }) => (list.l
     <h5>{title}</h5>
     <ul className="kb-affixes">
       {list.map(a => (
-        <li key={a.mod_id}><span className="tb-pill">T{a.display_tier}</span> {modLine(a.stat_text)} <span className="faint small">{a.affix_name} · Lv {a.required_level}</span></li>
+        <li key={a.mod_id}><span className="tb-pill">T{a.display_tier}</span> {modLine(a.stat_text)} <span className="faint small">{a.affix_name} · {t('{n} 級', 'Lv {n}', { n: a.required_level })}</span></li>
       ))}
     </ul>
   </>
@@ -629,7 +629,7 @@ function OtherPane() {
               <li key={r.id}>
                 <div className="kb-title">
                   <b>{t(`第 ${m.act} 章`, `Act ${m.act}`)}・{m.area}</b>
-                  <span className="faint small">{m.source} · Lv {m.area_level}</span>
+                  <span className="faint small">{m.source} · {t('{n} 級', 'Lv {n}', { n: m.area_level })}</span>
                   {kind && <span className={`tb-pill ${m.reward_kind === 'choice' ? 'gold' : 'good'}`}>{t(...kind)}</span>}
                 </div>
                 {m.options?.length

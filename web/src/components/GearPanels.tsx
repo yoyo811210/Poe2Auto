@@ -23,7 +23,7 @@ export function SkillsPanel({ result, onMainSkill, busy, code }: {
   return (
     <>
       {result.info.autoMain && (
-        <p className="muted small">{t('這個 build 存的主技能沒有傷害，已改為顯示傷害最高的技能。', 'The build\x27s saved main skill deals no damage, so the strongest skill is shown instead.')}</p>
+        <p className="muted small">{t('這個配裝存的主技能沒有傷害，已改為顯示傷害最高的技能。', 'The build\x27s saved main skill deals no damage, so the strongest skill is shown instead.')}</p>
       )}
       <div className="skills">
         {skills.map(g => {
@@ -164,7 +164,7 @@ function SupportSuggestions({ code, group, skillName, onClose }: { code: string;
         <button className="link" onClick={onClose} aria-label={t('關閉', 'Close')}>✕</button>
       </div>
       {error && <div className="error">{error}</div>}
-      {!report && !error && <p className="muted small">{t('PoB 正在試算每個可用的輔助寶石（一般 5–15 秒，召喚物流派約 20 秒）…', 'PoB is trying every compatible support gem (usually 5–15 s, about 20 s for minion builds)…')}</p>}
+      {!report && !error && <p className="muted small">{t('PoB 正在試算每個可用的輔助寶石（一般 5–15 秒，召喚物配裝約 20 秒）…', 'PoB is trying every compatible support gem (usually 5–15 s, about 20 s for minion builds)…')}</p>}
       {report && (
         <div className="support-cols">
           <div>
@@ -268,7 +268,7 @@ function RuneLine({ item }: { item: ItemInfo }) {
 
 /** Gear laid out like the in-game character panel; hover an item for its tooltip. */
 export function ItemsPanel({ result }: { result: AnalyzeResult }) {
-  if (result.items.length === 0) return <p className="muted">{t('這個 build 沒有裝備。', 'This build has no items.')}</p>;
+  if (result.items.length === 0) return <p className="muted">{t('這個配裝沒有裝備。', 'This build has no items.')}</p>;
   const bySlot = new Map(result.items.map(it => [it.slot, it]));
   const others = result.items.filter(it => !DOLL[it.slot]);
   const hint = (it: ItemInfo) => <ItemHint name={it.name} rarity={it.rarity} base={it.base} sub={slotLabel(it.slot)} lines={it.mods} />;

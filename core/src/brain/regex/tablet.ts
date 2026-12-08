@@ -689,7 +689,7 @@ function scoreAndEvaluate(parsed: ParsedClipboardItem, rawText: string, rec: Tab
     hints.push(bi('已可放入個人地圖裝置的滿詞綴稀有碑牌（每張地圖最多 3 個碑牌）。', 'Full 2P+2S Rare ready for the personal Map Device (up to 3 Tablets per map).'));
   }
   if (unmatched.length) {
-    hints.push(bi(`${unmatched.length} 行外加詞綴未對應到 ${rec.slug} 的 SQLite mod_tiers（可能是舊版字句或汙染專屬詞綴）。`, `${unmatched.length} explicit line(s) did not match ${rec.slug} SQLite mod_tiers (may be legacy phrasing or corruption-specific).`));
+    hints.push(bi(`${unmatched.length} 行外加詞綴未對應到 ${rec.slug} 的遊戲詞綴資料（可能是舊版字句或汙染專屬詞綴）。`, `${unmatched.length} explicit line(s) did not match ${rec.slug} SQLite mod_tiers (may be legacy phrasing or corruption-specific).`));
   }
   return {
     itemName: parsed.name || parsed.baseType,
@@ -921,7 +921,7 @@ export function planTablets(opts: TabletPlanOptions = {}): TabletPlanReport {
     const core: TabletModOption[] = [];
     const seen = new Set<string>();
     for (const c of priority) if (!seen.has(c.modId)) { seen.add(c.modId); core.push(c); }
-    const coreNote = bi(`核心 ${goal}（${budget}）倉庫搜尋（≤ 50 字元）；完整的逐欄洗詞請使用各欄的 slotRegex。`, `Core ${goal} (${budget}) Stash Search regex fitting <=50 chars; use each slot's \`slot_regex\` for full per-tablet rolling.`);
+    const coreNote = bi(`核心 ${goal}（${budget}）倉庫搜尋（≤ 50 字元）；完整的逐欄洗詞請使用各欄各自的正則。`, `Core ${goal} (${budget}) Stash Search regex fitting <=50 chars; use each slot's \`slot_regex\` for full per-tablet rolling.`);
     const coreRx = compileModsStashRegex(`tablet_plan_${goal}`, core, scopeMods, coreNote, allIds);
     if (coreRx.withinClientLimit && coreRx.falseNegatives === 0) combinedRx = coreRx;
     else {
@@ -942,10 +942,10 @@ export function planTablets(opts: TabletPlanOptions = {}): TabletPlanReport {
     bi('換界石復活規則：4 詞綴稀有換界石有 2 次復活（安全預設），6 詞綴換界石則為 0 次——死一次就毀掉地圖並浪費碑牌使用次數。',
       'Waystone Revive Rule: 4-mod Rare Waystones grant 2 revives (safe default), while 6-mod Waystones have 0 revives — a single death bricks the map and forfeits Tablet uses.'),
     budget === 'juice'
-      ? bi('預算模式（juice）：製作 2 前綴 + 2 後綴的稀有碑牌（富豪石 + 崇高石），只在多餘的基底上考慮遠古注能器汙染。', 'Budget Mode (juice): Craft 2P+2S Rare Tablets (Regal + Exalted) and consider Ancient Infuser corruption only on surplus bases.')
+      ? bi('預算模式（高投入）：製作 2 前綴 + 2 後綴的稀有碑牌（富豪石 + 崇高石），只在多餘的基底上考慮遠古注能器汙染。', 'Budget Mode (juice): Craft 2P+2S Rare Tablets (Regal + Exalted) and consider Ancient Infuser corruption only on surplus bases.')
       : budget === 'starter'
-        ? bi('預算模式（starter）：用蛻變石／增幅石洗 1 前綴 + 1 後綴的魔法碑牌，快速便宜地命中，再升級成 2 前綴 + 2 後綴的稀有。', 'Budget Mode (starter): Roll 1P+1S Magic Tablets with Transmutation/Augmentation for fast, cheap hits before scaling into 2P+2S Rares.')
-        : bi('預算模式（mid）：先追求乾淨的 1 前綴 + 1 後綴魔法碑牌，再把最好的頂級詞綴用富豪石 + 崇高石做成 2 前綴 + 2 後綴的稀有。', 'Budget Mode (mid): Target clean 1P+1S Magic tablets first, then Regal + Exalt your best top-tier rolls to 2P+2S Rares.'),
+        ? bi('預算模式（起步）：用蛻變石／增幅石洗 1 前綴 + 1 後綴的魔法碑牌，快速便宜地命中，再升級成 2 前綴 + 2 後綴的稀有。', 'Budget Mode (starter): Roll 1P+1S Magic Tablets with Transmutation/Augmentation for fast, cheap hits before scaling into 2P+2S Rares.')
+        : bi('預算模式（中等）：先追求乾淨的 1 前綴 + 1 後綴魔法碑牌，再把最好的頂級詞綴用富豪石 + 崇高石做成 2 前綴 + 2 後綴的稀有。', 'Budget Mode (mid): Target clean 1P+1S Magic tablets first, then Regal + Exalt your best top-tier rolls to 2P+2S Rares.'),
   ];
   return {
     patch: POE2_PATCH,

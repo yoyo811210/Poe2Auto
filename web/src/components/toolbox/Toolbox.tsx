@@ -16,7 +16,7 @@ import './toolbox.css';
 export type ToolboxTab = 'kb' | 'regex' | 'craft' | 'econ' | 'filter';
 
 const TABS: Array<{ id: ToolboxTab; icon: string; zh: string; en: string; hint: [string, string] }> = [
-  { id: 'kb', icon: '✧', zh: '知識庫', en: 'Knowledge', hint: ['機制、寶石、暗金、基底、昇華、天梯', 'Mechanics, gems, uniques, bases, ascendancies, ladder'] },
+  { id: 'kb', icon: '✧', zh: '知識庫', en: 'Knowledge', hint: ['機制、寶石、傳奇、基底、昇華、天梯', 'Mechanics, gems, uniques, bases, ascendancies, ladder'] },
   { id: 'regex', icon: '⌕', zh: '正則・碑牌・聖物', en: 'Regex · Tablets · Relics', hint: ['倉庫搜尋正則、換界石避雷、碑牌規劃、聖物祭壇排版', 'Stash regexes, waystone safety, tablet plans, relic altar packing'] },
   { id: 'craft', icon: '⚒', zh: '做裝求解', en: 'Craft solver', hint: ['最佳做裝步驟、成本分位數、手上這件下一步、利潤掃描', 'Optimal crafting policy, cost percentiles, next step for your item, profit scan'] },
   { id: 'econ', icon: '⚖', zh: '物價與搬磚', en: 'Prices & flipping', hint: ['通貨物價、市場掃描、首領期望值、刷圖策略、套利、物品估價與倉庫分類', 'Currency prices, market scan, boss EV, farming, arbitrage, price check and stash triage'] },

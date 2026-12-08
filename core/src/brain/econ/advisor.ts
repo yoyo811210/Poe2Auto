@@ -392,7 +392,7 @@ export class TradeAdvisor {
       } else if (tradeCat === 'map.waystone' && (estEx === null || estEx < Math.max(minSell, 8)) && (item.waystoneTier ?? 0) <= 15) {
         bucket = 'salvage_or_vendor';
         const revEn = item.waystoneRevives === 0 ? ' (0 revives — 1 death bricks map!)' : '';
-        const revZh = item.waystoneRevives === 0 ? '（0 次復活——死一次地圖就毀了！）' : '';
+        const revZh = item.waystoneRevives === 0 ? '（0 次復活——死一次換界石就沒了！）' : '';
         next = t(
           `在藏身處重鑄台以三換一重鑄成 T16 換界石（或在角色夠安全時直接跑${revZh}）；不要個別掛賣。`,
           `Reforge 3-to-1 at the hideout Reforging Bench into a Tier 16 Waystone (or run if build-safe${revEn}); skip individual trade listing.`,

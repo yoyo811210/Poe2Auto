@@ -75,7 +75,7 @@ export function classifyOmenReason(lever: LeverEntry, ops: readonly string[]): [
   if (d.includes('vaal orb') || d.includes('corrupting') || d.includes('sanctif') || ['omen_of_corruption', 'omen_of_putrefaction', 'omen_of_sanctification'].includes(lid)) {
     return [false, bi(
       'Vaal/corrupt-only or Sanctification terminal outcome omen (outside affix-pool MDP).',
-      '瓦爾／汙染（corrupt）或聖化的終局預兆（不在詞綴池計算範圍內）。',
+      '瓦爾／汙染或聖化的終局預兆（不在詞綴池計算範圍內）。',
     )];
   }
   if (d.includes('divine orb') || lid === 'omen_of_the_blessed') {
@@ -97,7 +97,7 @@ export function classifyOmenReason(lever: LeverEntry, ops: readonly string[]): [
     return [false, bi('Expedition Logbook encounter/biome omen (non-crafting mapping utility).', '探險日誌遭遇／地形預兆（非製作用途）。')];
   }
   if (d.includes('when you die') || d.includes('low life')) {
-    return [false, bi('Non-crafting survival/combat trigger omen.', '非製作用的生存／戰鬥觸發預兆（survival）。')];
+    return [false, bi('Non-crafting survival/combat trigger omen.', '非製作用的生存／戰鬥觸發預兆。')];
   }
   return [false, bi('Non-crafting mapping/vendor/encounter utility omen.', '非製作用的地圖／商人／遭遇預兆。')];
 }

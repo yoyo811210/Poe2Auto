@@ -676,7 +676,7 @@ function JewelTip({ jewel }: { jewel: ItemInfo & { radius?: string } }) {
 }
 
 const EDIT_ROWS: Array<[keyof TreeEditStats, string, string, 'pct' | 'num' | 'res']> = [
-  ['CombinedDPS', 'DPS', 'DPS', 'pct'], ['TotalEHP', '有效生命池', 'EHP', 'pct'], ['Life', '生命', 'Life', 'num'],
+  ['CombinedDPS', 'DPS', 'DPS', 'pct'], ['TotalEHP', '有效生命', 'EHP', 'pct'], ['Life', '生命', 'Life', 'num'],
   ['EnergyShield', '能量護盾', 'Energy shield', 'num'], ['Mana', '魔力', 'Mana', 'num'], ['Spirit', '精魂', 'Spirit', 'num'],
   ['Armour', '護甲', 'Armour', 'num'], ['Evasion', '閃避', 'Evasion', 'num'],
   ['FireResist', '火焰抗性', 'Fire res', 'res'], ['ColdResist', '冰冷抗性', 'Cold res', 'res'],
@@ -712,7 +712,7 @@ function EditSummary({ edit, busy, error, clicks, onUndo, onClear, onApply }: {
       <span className="edit-actions">
         <button className="ghost small" disabled={!clicks || busy} onClick={onUndo}>{t('上一步', 'Undo')}</button>
         <button className="ghost small" disabled={!clicks || busy} onClick={onClear}>{t('全部還原', 'Reset')}</button>
-        {onApply && <button className="small primary" disabled={busy} onClick={onApply}>{t('套用成我的 build', 'Use as my build')}</button>}
+        {onApply && <button className="small primary" disabled={busy} onClick={onApply}>{t('套用成我的配裝', 'Use as my build')}</button>}
       </span>
     </div>
   );

@@ -56,12 +56,12 @@ export function PobBuildList({ onPick, busy, compact }: { onPick: (code: string,
         <p className="muted small">
           {found.length === 0
             ? t('找不到 Path of Building (PoE2) 的存檔資料夾。如果 PoB 的存檔在別的位置，按「加入資料夾」選擇它。', 'No Path of Building (PoE2) save folder was found. If PoB saves somewhere else, use "Add folder".')
-            : t('PoB 存檔資料夾裡沒有 PoE2 的 build。', 'The PoB save folder has no PoE2 builds.')}
+            : t('PoB 存檔資料夾裡沒有 PoE2 的配裝。', 'The PoB save folder has no PoE2 builds.')}
         </p>
       )}
       {data && data.builds.length > 0 && (
         <>
-          {!compact && <input type="search" className="pob-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t('搜尋 build 名稱、職業', 'Search name or class')} />}
+          {!compact && <input type="search" className="pob-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t('搜尋配裝名稱、職業', 'Search name or class')} />}
           <ul className="pob-list">
             {shown.map(b => (
               <li key={b.file}>

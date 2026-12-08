@@ -78,9 +78,9 @@ export function ExportDialog({ code, mainSkill, onClose }: {
         </p>
 
         <div className="form">
-          <label>{t('名稱', 'Name')}<input ref={nameRef} {...field('name')} maxLength={100} placeholder={t('Build 名稱', 'Build name')} /></label>
+          <label>{t('名稱', 'Name')}<input ref={nameRef} {...field('name')} maxLength={100} placeholder={t('配裝名稱', 'Build name')} /></label>
           <label>{t('作者', 'Author')}<input {...field('author')} maxLength={60} placeholder={t('（選填）', '(optional)')} /></label>
-          <label>{t('說明', 'Description')}<textarea {...field('description')} rows={3} maxLength={2000} placeholder={t('（選填）會顯示在遊戲內的 build 說明', '(optional) Shown as the build description in game')} /></label>
+          <label>{t('說明', 'Description')}<textarea {...field('description')} rows={3} maxLength={2000} placeholder={t('（選填）會顯示在遊戲內的配裝說明', '(optional) Shown as the build description in game')} /></label>
         </div>
 
         {preview && (

@@ -1100,7 +1100,7 @@ function compileRelicPlanRegex(goal: RelicGoal, placedModTypes: readonly string[
     for (const [mt, s] of samplesBy) if (!neutral.has(mt)) neg.push(...s);
     return compileMinimalStashRegex(`sekhema_relic_${goal}`, groups, neg, {
       maxChars,
-      usageNote: bi(`貼到 PoE2 倉庫／商人搜尋，標記「${goalLabel.zh}」用的瑟克瑪聖物（嚴格 ≤ ${maxChars} 字元，對 SQLite mod_tiers 零漏判）。`,
+      usageNote: bi(`貼到 PoE2 倉庫／商人搜尋，標記「${goalLabel.zh}」用的瑟克瑪聖物（嚴格 ≤ ${maxChars} 字元，依遊戲詞綴資料不漏判）。`,
         `Paste into PoE2 Stash/Vendor Search to highlight ${goal} Sekhema Relics (strictly <= ${maxChars} chars, 0 false negatives against SQLite mod_tiers).`),
     });
   };
@@ -1189,7 +1189,7 @@ export function planRelics(opts: PlanRelicsOptions = {}): RelicPlanReport {
   const sekhemaNotes: Bilingual[] = [
     bi('榮譽抗性上限為 75%（只有大型聖物的「+% 最大榮譽抗性」後綴能提高到最多 90%）；超過上限的榮譽抗性不要再佔用祭壇格子。',
       "Honour Resistance caps at 75% (raisable up to 90% only via Large Relic '+% to Maximum Honour Resistance' suffixes); never spend extra altar cells on Honour Res beyond cap."),
-    bi('詞綴池專屬性（SQLite 0.5.5）：移動速度與怪物聖物數量「只」出現在小型聖物（古甕 1x2、草紙 2x1）；商人 +1 選項與首領承受增加傷害「只」出現在中型聖物（陶罐 1x3、聖經 3x1）。',
+    bi('詞綴池專屬性（0.5.5）：移動速度與怪物聖物數量「只」出現在小型聖物（古甕 1x2、草紙 2x1）；商人 +1 選項與首領承受增加傷害「只」出現在中型聖物（陶罐 1x3、聖經 3x1）。',
       'Mod-pool exclusivity (SQLite 0.5.5): Movement Speed & Monster Relic Quantity roll ONLY on Small Relics (Urn 1x2, Seal 2x1); Merchant +1 Choice & Bosses Take Increased Damage roll ONLY on Medium Relics (Amphora 1x3, Tapestry 3x1).'),
     bi('札洛克刷寶門檻：怪物掉落的聖物數量提高 ≥120%，會讓時光者札洛克掉落雙傳奇聖物（Against the Darkness／The Last Flame）。',
       'Zarokh Farming Breakpoint: >=120% increased Quantity of Relics dropped by Monsters pushes Zarokh, the Temporal into dropping double Unique Relics (Against the Darkness / The Last Flame).'),
@@ -1222,10 +1222,10 @@ export function inspectRelic(relic: string): RelicInspectReport {
       'Large Relic (4 cells): exclusive home of +% Maximum Honour Resistance (raises 75% cap), Avoid Affliction, Monsters Take Increased Damage, and +4 Rooms Revealed.'),
   };
   const notes: Bilingual[] = [
-    bi(`SQLite 的確切不可旋轉佔位（${rec.ddsFile}）：${rec.width} 欄 x ${rec.height} 列（${rec.width * rec.height} 格）。`,
+    bi(`確切的不可旋轉佔位（${rec.ddsFile}）：${rec.width} 欄 x ${rec.height} 列（${rec.width * rec.height} 格）。`,
       `Exact non-rotatable grid footprint from SQLite (${rec.ddsFile}): ${rec.width} cols x ${rec.height} rows (${rec.width * rec.height} cells).`),
     exclusive[rec.sizeClass],
-    bi('非傳奇的瑟克瑪聖物為魔法物品（1 前綴 + 1 後綴）；以下機率為 SQLite 0.5.5 一般詞綴池的確切權重（不含汙染的珠寶詞綴）。',
+    bi('非傳奇的瑟克瑪聖物為魔法物品（1 前綴 + 1 後綴）；以下機率為 0.5.5 一般詞綴池的確切權重（不含汙染的珠寶詞綴）。',
       'Non-Unique Sekhema Relics roll as Magic (1 Prefix + 1 Suffix); roll probabilities below reflect exact SQLite Patch 0.5.5 normal-pool weights (excluding corrupted jewel mods).'),
   ];
   return {

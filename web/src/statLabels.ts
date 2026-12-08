@@ -21,7 +21,7 @@ const ZH: Record<string, string> = {
   'Deflection Rating': '偏斜值', 'Devotion': '奉獻', 'Dexterity Required': '敏捷需求', 'Dexterity': '敏捷', 'DoT DPS': '持續傷害 DPS',
   'ES Cost per second': '每秒能量護盾消耗', 'ES Leech/Gain per Hit': '每次擊中的能量護盾偷取／獲得',
   'ES Leech/On Hit Rate': '能量護盾偷取／擊中回復速率', 'ES Recovery': '能量護盾回復', 'ES Regen': '能量護盾再生',
-  'Effective Crit Chance': '有效暴擊率', 'Effective Hit Pool': '有效生命池', 'Effective Trigger Rate': '有效觸發頻率',
+  'Effective Crit Chance': '有效暴擊率', 'Effective Hit Pool': '有效生命', 'Effective Trigger Rate': '有效觸發頻率',
   'Elemental Max Hit': '元素最大承受傷害', 'Enemy Life Equivalent': '相當敵人生命', 'Energy Shield Cost': '能量護盾消耗',
   'Energy Shield': '能量護盾', 'Evade Chance': '閃避機率', 'Evasion rating': '閃避值', 'Fire Max Hit': '火焰最大承受傷害',
   'Fire Res. Over Max': '火焰抗性溢出', 'Fire Resistance': '火焰抗性', 'Firing Rate': '射擊速度', 'Fork Count': '分岔次數',

@@ -49,14 +49,14 @@ export function ComparePanel({ result, code, configCount, onLoad }: {
 
   return (
     <div className="snapshots compare">
-      <p className="muted small">{t('選一個 Path of Building 存檔（或貼上 PoB 分享碼），和目前分析中的 build 比較數值與裝備。', 'Pick a Path of Building save (or paste a PoB code) to compare it with the build analysed now.')}</p>
+      <p className="muted small">{t('選一個 Path of Building 存檔（或貼上 PoB 分享碼），和目前分析中的配裝比較數值與裝備。', 'Pick a Path of Building save (or paste a PoB code) to compare it with the build analysed now.')}</p>
       <div className="compare-pick">
         <div className="compare-saves">
           <PobBuildList compact busy={busy} onPick={(c, n) => void load(c, n)} />
         </div>
         <div className="compare-paste">
           <textarea rows={3} value={paste} onChange={e => setPaste(e.target.value)} placeholder={t('或貼上 PoB 分享碼…', 'Or paste a PoB build code…')} />
-          <button className="primary" disabled={busy || !paste.trim()} onClick={() => void load(paste, t('貼上的 build', 'Pasted build'))}>
+          <button className="primary" disabled={busy || !paste.trim()} onClick={() => void load(paste, t('貼上的配裝', 'Pasted build'))}>
             {busy ? t('計算中…', 'Calculating…') : t('比較', 'Compare')}
           </button>
         </div>
@@ -66,7 +66,7 @@ export function ComparePanel({ result, code, configCount, onLoad }: {
       {after && (
         <div className="snap-cols">
           <table className="up-table snap-table">
-            <thead><tr><th>{t('數值', 'Stat')}</th><th className="num">{t('目前的 build', 'Current build')}</th><th className="num">{after.name}</th><th className="num">{t('差異', 'Difference')}</th></tr></thead>
+            <thead><tr><th>{t('數值', 'Stat')}</th><th className="num">{t('目前的配裝', 'Current build')}</th><th className="num">{after.name}</th><th className="num">{t('差異', 'Difference')}</th></tr></thead>
             <tbody>
               <tr><td>{t('職業', 'Class')}</td><td className="num">{before.title}</td><td className="num">{after.title}</td><td /></tr>
               <tr><td>{t('主技能', 'Main skill')}</td><td className="num">{gemName(before.mainSkillName) || '—'}</td><td className="num">{gemName(after.mainSkillName) || '—'}</td><td /></tr>
@@ -108,7 +108,7 @@ export function ComparePanel({ result, code, configCount, onLoad }: {
               </ul>
             )}
             {configCount > 0 && (
-              <p className="faint small">{t('注意：目前的 build 有改過 {n} 項戰鬥設定，另一個 build 用它自己的設定。', 'Note: {n} combat settings are changed on the current build; the other build uses its own.', { n: configCount })}</p>
+              <p className="faint small">{t('注意：目前的配裝有改過 {n} 項戰鬥設定，另一個配裝用它自己的設定。', 'Note: {n} combat settings are changed on the current build; the other build uses its own.', { n: configCount })}</p>
             )}
             <button className="ghost small" onClick={() => onLoad(after.code)}>{t('改成分析「{n}」', 'Analyse "{n}" instead', { n: after.name })}</button>
           </div>

@@ -4,7 +4,7 @@ import { compact } from '../format.ts';
 
 // Labels for Poe2Auto's corrections to PoB's number (measured one at a time in the engine).
 const STEP_LABEL: Record<DpsStep['key'], [string, string]> = {
-  autoFull: ['把觸發技能的傷害也算進來（這個 build 沒勾「計入 Full DPS」，PoB／poe.ninja 只算主技能）', "Triggered skills' damage added (the build ticks no \"Include in Full DPS\", so PoB / poe.ninja count only the main skill)"],
+  autoFull: ['把觸發技能的傷害也算進來（這個配裝沒勾「計入 Full DPS」，PoB／poe.ninja 只算主技能）', "Triggered skills' damage added (the build ticks no \"Include in Full DPS\", so PoB / poe.ninja count only the main skill)"],
   sustain: ['召喚物指令技能改算能持續施放的', "Minion's commanded skill replaced by one it can keep up"],
   rotation: ['召喚物輪流使用各個指令技能（冷卻好就用）', "Minion uses each commanded skill whenever it is ready"],
   meta: ['觸發寶石：實際觸發頻率與官方 −20% 傷害', 'Meta gem: real trigger rate and the official 20% less damage'],

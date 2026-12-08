@@ -43,7 +43,7 @@ export function Overview({ result, onSelect }: { result: AnalyzeResult; onSelect
 
   const cards: Array<{ key: string; label: string; value: string; accent: string; sub?: string }> = [
     { key: dpsKey, label: minion ? t('召喚物 DPS', 'Minion DPS') : showBd ? t('可持續 DPS（Poe2Auto）', 'Sustained DPS (Poe2Auto)') : t('總 DPS', 'Total DPS'), value: compact(dps), accent: 'var(--gold)' },
-    { key: 'TotalEHP', label: t('有效生命池 EHP', 'Effective HP (EHP)'), value: compact(o.TotalEHP), accent: 'var(--text)' },
+    { key: 'TotalEHP', label: t('有效生命（EHP）', 'Effective HP (EHP)'), value: compact(o.TotalEHP), accent: 'var(--text)' },
     { key: 'Life', label: t('生命', 'Life'), value: num(o.Life), accent: 'var(--life)' },
     { key: 'EnergyShield', label: t('能量護盾', 'Energy Shield'), value: num(o.EnergyShield), accent: 'var(--es)' },
     // Armour and evasion beside the pools: at a glance, what the build relies on to survive.
@@ -59,7 +59,7 @@ export function Overview({ result, onSelect }: { result: AnalyzeResult; onSelect
       <div className="cards">
         {cards.map(c => (
           <button key={c.label} className="card" onClick={() => onSelect(c.key)} style={{ '--accent': c.accent } as CSSProperties}
-            title={c.key === dpsKey ? bdTitle : undefined}>
+            title={c.key === dpsKey ? bdTitle : c.key === 'TotalEHP' ? t('有效生命（EHP）：把抗性、護甲、閃避、格擋等防禦都算進去後，角色總共承受得住多少傷害。', 'Effective HP (EHP): how much damage the character can take once resistances, armour, evasion, block and other defences are counted.') : undefined}>
             <span className="card-label">{c.label}</span>
             <span className="card-value">{c.value}</span>
             {c.key === dpsKey && showBd && (

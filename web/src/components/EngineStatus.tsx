@@ -92,7 +92,7 @@ export function EngineBadge() {
             )}
           </div>
           <p className="faint small">
-            {t('新版會先用範例 build 自我測試，通過才會換上；失敗會自動退回。資料來源：Path of Building 的 GitHub 發行版、RePoE2。',
+            {t('新版會先用範例配裝自我測試，通過才會換上；失敗會自動退回。資料來源：Path of Building 的 GitHub 發行版、RePoE2。',
               'A new version is self-tested on a sample build before it is used, and rolled back if anything fails. Sources: Path of Building releases on GitHub, RePoE2.')}
           </p>
         </div>

@@ -29,7 +29,7 @@ export const DAY0_TAGS: Record<Day0Tag, { label: Text; advisory: Text }> = {
   universal_chassis: {
     label: { zh: '通用骨架', en: 'Universal chassis' },
     advisory: {
-      zh: '通用的多技能與防禦配裝骨架：法術、攻擊與專家模式交易裝備都適用，不要只綁定單一開荒流派。',
+      zh: '通用的多技能與防禦配裝骨架：法術、攻擊與專家模式交易裝備都適用，不要只綁定單一開荒配裝。',
       en: 'Universal multi-skill & defensive gearing chassis — evaluate across Spells, Attacks, and HC trade gear rather than pigeonholing into one starter archetype.',
     },
   },

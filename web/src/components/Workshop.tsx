@@ -101,7 +101,7 @@ export function WorkshopPanel({ code, mainSkill }: { code: string; mainSkill?: n
   return (
     <div className={`workshop ${loading ? 'loading' : ''}`}>
       <p className="muted small">
-        {t('選欄位和底材，看這個物品等級能出現哪些詞綴、每一條（最高階）對你的 build 值多少；也可以在右邊自己組一件裝備試算，再決定要買還是自己做。',
+        {t('選欄位和底材，看這個物品等級能出現哪些詞綴、每一條（最高階）對你的配裝值多少；也可以在右邊自己組一件裝備試算，再決定要買還是自己做。',
           'Pick a slot and base to see which mods can roll at an item level and what each (best tier) is worth to your build; build a custom item on the right to try it before buying or crafting.')}
       </p>
       <div className="unique-slots">

@@ -179,7 +179,7 @@ export function CheckBadges({ checks }: { checks?: SurvivalCheck[] }) {
   const bad = checks.filter(c => c.status === 'bad');
   const warn = checks.filter(c => c.status === 'warn');
   const tip = [...bad, ...warn].map(c => { const x = checkText(c); return `${ICON[c.status]} ${x.title}：${x.value}`; }).join('\n');
-  if (!bad.length && !warn.length) return <span className="check-badge ok" title={t('生存與可玩性檢查都通過', 'All survival and playability checks pass')}>✔ {t('生存 OK', 'Survival OK')}</span>;
+  if (!bad.length && !warn.length) return <span className="check-badge ok" title={t('生存與可玩性檢查都通過', 'All survival and playability checks pass')}>✔ {t('生存沒問題', 'Survival OK')}</span>;
   return (
     <span className="check-badges" title={tip}>
       {bad.length > 0 && <span className="check-badge bad">✖ {bad.map(c => checkText(c).title).join('、')}</span>}

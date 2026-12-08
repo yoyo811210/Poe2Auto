@@ -667,7 +667,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       ["summary.supportCurrent > 0", () => summary.supportCurrent > 0],
       ["summary.supportUtility >= 1", () => summary.supportUtility >= 1],
       ["summary.supportChanges > 0", () => summary.supportChanges > 0],
-      ["/你的流派/.test(summary.archetypeNote)", () => /你的流派：攻擊/.test(summary.archetypeNote ?? '')],
+      ["/你的配裝/.test(summary.archetypeNote)", () => /你的配裝：攻擊/.test(summary.archetypeNote ?? '')],
       ["summary.checkupTodos > 2", () => summary.checkupTodos > 2 && !(summary.checkupErrors ?? []).length],
       ["!summary.supportError", () => !summary.supportError],
       ["summary.compareRows > 5", () => summary.compareRows > 5],

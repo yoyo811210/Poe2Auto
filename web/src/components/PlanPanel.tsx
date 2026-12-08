@@ -45,15 +45,15 @@ export function PlanBanner({ plan, canApply, busy, onApply, onRestore, onClose }
               className="ghost small apply-btn"
               disabled={busy || !canApply}
               title={canApply
-                ? t('保留你目前 build 的裝備、等級與設定，換上這份規劃的天賦與技能', 'Keep your current build\'s gear, level and config, and swap in this plan\'s passives and skills')
-                : t('先貼上並分析你自己的 build 分享碼', 'Paste and analyze your own build code first')}
+                ? t('保留你目前配裝的裝備、等級與設定，換上這份規劃的天賦與技能', 'Keep your current build\'s gear, level and config, and swap in this plan\'s passives and skills')
+                : t('先貼上並分析你自己的配裝分享碼', 'Paste and analyze your own build code first')}
               onClick={onApply}
             >
               {t('套用到我的裝備', 'Apply to my gear')}
             </button>
           )}
           {canApply && (
-            <button className="ghost small" disabled={busy} onClick={onRestore}>{t('回到我的 build', 'Back to my build')}</button>
+            <button className="ghost small" disabled={busy} onClick={onRestore}>{t('回到我的配裝', 'Back to my build')}</button>
           )}
           <button className="link" disabled={busy} onClick={onClose} title={t('關閉規劃', 'Close plan')}>✕</button>
         </div>

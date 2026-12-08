@@ -581,7 +581,7 @@ function FarmPane({ ctx, build }: { ctx: Ctx; build?: ToolboxBuild }) {
           <button className="primary ec-run" disabled={r.loading} onClick={go}>{t('排出策略', 'Rank strategies')}</button>
         </div>
         {hasBuild && useBuild && build && (
-          <p className="ec-faint">{t('會把配裝的 DPS、有效生命池、物理最大承受、生命／能量護盾與移動速度一起納入評分。', 'Scores in the build\'s DPS, EHP, physical max hit, life / energy shield and movement speed.')}
+          <p className="ec-faint">{t('會把配裝的 DPS、有效生命、物理最大承受、生命／能量護盾與移動速度一起納入評分。', 'Scores in the build\'s DPS, EHP, physical max hit, life / energy shield and movement speed.')}
             {' '}{[build.ascendancyName || build.className, build.mainSkill].filter(Boolean).join(' · ')}</p>
         )}
         <Net />
@@ -596,7 +596,7 @@ function FarmPane({ ctx, build }: { ctx: Ctx; build?: ToolboxBuild }) {
           {d.buildProfile && (
             <div className="ec-stats">
               <Stat k="DPS">{amt(d.buildProfile.effectiveDps)}</Stat>
-              <Stat k={t('有效生命池', 'EHP')}>{amt(d.buildProfile.totalEhp)}</Stat>
+              <Stat k={t('有效生命', 'EHP')}>{amt(d.buildProfile.totalEhp)}</Stat>
               <Stat k={t('物理最大承受', 'Phys max hit')}>{amt(d.buildProfile.physMaxHit)}</Stat>
               <Stat k={t('移動速度', 'Move speed')}>{`${d.buildProfile.movementSpeedMod.toFixed(2)}x`}</Stat>
             </div>

@@ -21,7 +21,10 @@ let map = zhNames as unknown as ZhLookup;
 // Every base and unique name from the official game data (scripts/update-zh-game-names.mjs): used
 // where the trade-site names above have none (bases and runes added in newer patches).
 import zhGameNames from '../../shared/zh-game-names.json';
-const game = zhGameNames as unknown as { bases: Record<string, string>; uniques: Record<string, string> };
+const game = zhGameNames as unknown as {
+  bases: Record<string, string>; uniques: Record<string, string>;
+  monsters: Record<string, string>; areas: Record<string, string>; labels: Record<string, string>;
+};
 // PoB sometimes drops diacritics ("Mjolner" for "Mjölner"): match those too.
 const plain = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '');
 let gamePlain: { bases: Record<string, string>; uniques: Record<string, string> } | undefined;
@@ -110,6 +113,29 @@ export function itemName(it: { name?: string; title?: string; base?: string; rar
     if (tb) return `${title}，${tb}`;
   }
   return zhUnique(name) ?? zhBase(name) ?? name;
+}
+
+/** Monster name (companions, spectres); English when the game data has none. */
+export function monsterName(en: string): string {
+  return zh() ? game.monsters[en] ?? en : en;
+}
+
+/** Spawn area as PoB writes it: "Keth (Act 2)", "Mesa (Map)" or "Found in Maps". */
+export function areaName(en: string): string {
+  if (!zh()) return en;
+  if (en === 'Found in Maps') return '異界中可遇到';
+  const [, name, where] = /^(.*?)\s*(?:\((Act \d+|Map)\))?$/.exec(en) ?? [];
+  const found = name ? game.areas[name] : undefined;
+  const suffix = !where ? '' : where === 'Map' ? '（異界）' : `（第 ${where.slice(4)} 章）`;
+  return `${found ?? name ?? en}${suffix}`;
+}
+
+/** Item property line from the international trade site: "Physical Damage: 10-20". */
+export function propLine(line: string): string {
+  if (!zh()) return line;
+  const [, label, rest] = /^([^:]+)(:.*)?$/.exec(line) ?? [];
+  const found = label ? game.labels[label.trim()] : undefined;
+  return found ? `${found}${rest ?? ''}` : line;
 }
 
 const SLOT_ZH: Record<string, string> = {
