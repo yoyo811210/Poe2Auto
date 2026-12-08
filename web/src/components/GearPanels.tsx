@@ -259,9 +259,9 @@ function RuneLine({ item }: { item: ItemInfo }) {
   return (
     <div className="small gear-row-runes">
       <span className="gear-rune-label">{t('符文 {n} 孔', '{n} sockets', { n: runes.length })}</span>
-      {names.length > 0 ? names.join('、') : null}
+      {names.length > 0 ? names.join(t('、', ', ')) : null}
       {empty > 0 && <span className="neg">{t('{e}空 {n} 孔', '{e}{n} empty', { n: empty, e: names.length ? '・' : '' })}</span>}
-      {!!item.runeMods?.length && <span className="faint">（{item.runeMods.map(modLine).join(' · ')}）</span>}
+      {!!item.runeMods?.length && <span className="faint">{t('（{x}）', ' ({x})', { x: item.runeMods.map(modLine).join(' · ') })}</span>}
     </div>
   );
 }

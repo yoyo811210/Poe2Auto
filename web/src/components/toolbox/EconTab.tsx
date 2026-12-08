@@ -627,7 +627,7 @@ function FarmPane({ ctx, build }: { ctx: Ctx; build?: ToolboxBuild }) {
                 <Stat k={t('7 日趨勢', '7-day trend')}><Chg v={s.marketSummary.volumeWeightedChange7dPct} /></Stat>
               </div>
               <dl className="ec-dl">
-                <dt>{t('異界大師', 'Atlas master')}</dt><dd>{s.atlasMaster}{s.atlasMasterNodes.length > 0 && <span className="ec-faint"> · {s.atlasMasterNodes.join('、')}</span>}</dd>
+                <dt>{t('異界大師', 'Atlas master')}</dt><dd>{s.atlasMaster}{s.atlasMasterNodes.length > 0 && <span className="ec-faint"> · {s.atlasMasterNodes.join(t('、', ', '))}</span>}</dd>
                 <dt>{t('石板', 'Tablets')}</dt><dd>{bi(s.tabletSetup)}</dd>
                 <dt>{t('換界石', 'Waystones')}</dt><dd>{bi(s.waystoneTierPlan)}</dd>
                 <dt>{t('物品稀有度', 'Item rarity')}</dt><dd>{bi(s.iirGuidance)}</dd>

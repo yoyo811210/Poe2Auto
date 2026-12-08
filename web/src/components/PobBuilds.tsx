@@ -82,7 +82,7 @@ export function PobBuildList({ onPick, busy, compact }: { onPick: (code: string,
         <div className="pob-folders small">
           {data.folders.map(f => (
             <div key={f.path} className={f.exists ? '' : 'faint'}>
-              {f.source === 'user' ? t('自訂', 'Added') : f.source === 'pob-settings' ? t('PoB 設定', 'PoB setting') : t('預設', 'Default')}：<code>{f.path}</code>
+              {f.source === 'user' ? t('自訂', 'Added') : f.source === 'pob-settings' ? t('PoB 設定', 'PoB setting') : t('預設', 'Default')}{t('：', ': ')}<code>{f.path}</code>
               {!f.exists && t('（不存在）', ' (not found)')}
               {f.source === 'user' && <button className="link small" onClick={() => void removeFolder(f.path)}>{t('移除', 'Remove')}</button>}
             </div>

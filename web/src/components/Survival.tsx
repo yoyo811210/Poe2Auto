@@ -102,7 +102,7 @@ export function checkText(c: SurvivalCheck): { title: string; value: string; hin
       ].filter(Boolean) as string[];
       return {
         title: t('回復速度', 'Recovery'),
-        value: t('每秒 {n}% 生命池', '{n}% of pool per second', { n: v.toFixed(1) }) + (parts.length ? `（${parts.join('、')}）` : ''),
+        value: t('每秒 {n}% 生命池', '{n}% of pool per second', { n: v.toFixed(1) }) + (parts.length ? t('（{x}）', ' ({x})', { x: parts.join(t('、', ', ')) }) : ''),
         hint: c.status === 'ok' ? undefined : t('受傷後補不回來，只能靠藥劑；加生命再生、吸血或護盾充能。', 'You can’t recover between hits without flasks; add life regen, leech or ES recharge.'),
       };
     }
@@ -123,7 +123,7 @@ export function checkText(c: SurvivalCheck): { title: string; value: string; hin
       const parts = Object.entries(c.short ?? {}).map(([k, n]) => t('{a}差 {n}', '{a} {n} short', { a: t(...(names[k] ?? [k, k])), n: Math.round(n) }));
       return {
         title: t('屬性需求', 'Attribute requirements'),
-        value: parts.length ? parts.join('、') : t('足夠', 'met'),
+        value: parts.length ? parts.join(t('、', ', ')) : t('足夠', 'met'),
         hint: c.status === 'ok' ? undefined : t('屬性不夠的裝備或寶石會失效。', 'Gear and gems with unmet requirements don’t work.'),
       };
     }
@@ -178,12 +178,12 @@ export function CheckBadges({ checks }: { checks?: SurvivalCheck[] }) {
   if (!checks?.length) return null;
   const bad = checks.filter(c => c.status === 'bad');
   const warn = checks.filter(c => c.status === 'warn');
-  const tip = [...bad, ...warn].map(c => { const x = checkText(c); return `${ICON[c.status]} ${x.title}：${x.value}`; }).join('\n');
+  const tip = [...bad, ...warn].map(c => { const x = checkText(c); return `${ICON[c.status]} ${x.title}${t('：', ': ')}${x.value}`; }).join('\n');
   if (!bad.length && !warn.length) return <span className="check-badge ok" title={t('生存與可玩性檢查都通過', 'All survival and playability checks pass')}>✔ {t('生存沒問題', 'Survival OK')}</span>;
   return (
     <span className="check-badges" title={tip}>
-      {bad.length > 0 && <span className="check-badge bad">✖ {bad.map(c => checkText(c).title).join('、')}</span>}
-      {warn.length > 0 && <span className="check-badge warn">! {warn.map(c => checkText(c).title).join('、')}</span>}
+      {bad.length > 0 && <span className="check-badge bad">✖ {bad.map(c => checkText(c).title).join(t('、', ', '))}</span>}
+      {warn.length > 0 && <span className="check-badge warn">! {warn.map(c => checkText(c).title).join(t('、', ', '))}</span>}
     </span>
   );
 }

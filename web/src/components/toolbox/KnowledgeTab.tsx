@@ -289,7 +289,7 @@ function BaseDetail({ name }: { name: string }) {
       {b.warning && <div className="kb-box trap">{b.warning}</div>}
       {props.length > 0 && <dl className="kb-dl">{props.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{String(v)}</dd></div>)}</dl>}
       <Lines lines={b.implicits} />
-      {b.suggested_bases.length > 0 && <p className="small">{t('建議基底：', 'Suggested bases: ')}{b.suggested_bases.join('、')}</p>}
+      {b.suggested_bases.length > 0 && <p className="small">{t('建議基底：', 'Suggested bases: ')}{b.suggested_bases.join(t('、', ', '))}</p>}
       <AffixList title={t(`前綴（物品等級 ${b.ilvl}）`, `Prefixes (ilvl ${b.ilvl})`)} list={b.top_prefixes} />
       <AffixList title={t(`後綴（物品等級 ${b.ilvl}）`, `Suffixes (ilvl ${b.ilvl})`)} list={b.top_suffixes} />
     </>
@@ -461,7 +461,7 @@ function AscView({ a }: { a: AscDetail }) {
                 ))}
               </div>
             )}
-            {n.prereq_notables.length > 0 && <p className="faint small">{t('前置：', 'Requires: ')}{n.prereq_notables.map(p => passiveName(p)).join('、')}</p>}
+            {n.prereq_notables.length > 0 && <p className="faint small">{t('前置：', 'Requires: ')}{n.prereq_notables.map(p => passiveName(p)).join(t('、', ', '))}</p>}
           </div>
         ))}
       </div>
@@ -605,7 +605,7 @@ function OtherPane() {
               <li key={s.id}>
                 <Title zh={s.zh} en={s.title} extra={s.category ? <span className="tb-pill">{s.category}</span> : undefined} />
                 <span className="small">{t('幽魂精魂', 'Spectre spirit')} {m.spectre_spirit ?? '—'} · {t('夥伴', 'Companion')} {m.companion_spirit_pct ?? '—'}%</span>
-                {m.spawn_locations?.length ? <span className="faint small"> · {m.spawn_locations.slice(0, 4).join('、')}</span> : null}
+                {m.spawn_locations?.length ? <span className="faint small"> · {m.spawn_locations.slice(0, 4).join(t('、', ', '))}</span> : null}
               </li>
             );
           })}

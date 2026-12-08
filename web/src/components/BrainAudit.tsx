@@ -23,7 +23,7 @@ const OBJECTIVES: Array<[RuneResult['objective'], string, string]> = [
 export function culpritLabel(c: AuditResult['culprits'][number]): string {
   if (c.category === 'flask' || c.category === 'charm') {
     const [slot, ...rest] = c.label.split(': ');
-    return `${slotLabel(slot)}：${baseName(rest.join(': '))}${t('（開著）', ' (active)')}`;
+    return `${slotLabel(slot)}${t('：', ': ')}${baseName(rest.join(': '))}${t('（開著）', ' (active)')}`;
   }
   const known = CONFIG_LABEL.get(c.key);
   if (known) return t(...known);
@@ -138,7 +138,7 @@ export function RuneSection({ code, mainSkill }: { code: string; mainSkill?: num
             <>
               <ul className="audit-list small">
                 {runes.data.changes.map((c, i) => (
-                  <li key={i}><b>{slotLabel(c.slot)}</b> #{c.socket}：{runeName(c.from)} → <b>{runeName(c.to)}</b>{c.assumedSocket && <span className="faint">{t('（假設的孔）', ' (assumed socket)')}</span>}</li>
+                  <li key={i}><b>{slotLabel(c.slot)}</b> #{c.socket}{t('：', ': ')}{runeName(c.from)} → <b>{runeName(c.to)}</b>{c.assumedSocket && <span className="faint">{t('（假設的孔）', ' (assumed socket)')}</span>}</li>
                 ))}
               </ul>
               <p className="small">DPS {compact(runes.data.before.dps)} → <b>{compact(runes.data.after.dps)}</b> · EHP {compact(runes.data.before.ehp)} → <b>{compact(runes.data.after.ehp)}</b> ·{' '}

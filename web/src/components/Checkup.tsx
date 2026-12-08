@@ -144,7 +144,7 @@ function buildTodos(o: Overview, audit?: AuditResult, report?: UpgradeReport, ad
     add({
       key: 'passive', level: 'improve', cat: 'passives', go: 'passives', dps: p.dpsPct, ehp: p.ehpPct,
       title: t('下一個天賦點「{n}」（{c} 點）', 'Next passive: {n} ({c} pts)', { n: passiveTitle(p), c: p.cost }),
-      detail: more.length ? t('接著：{l}', 'Then: {l}', { l: more.map(x => `${passiveTitle(x)}（${x.cost}）`).join(t('、', ', ')) }) : undefined,
+      detail: more.length ? t('接著：{l}', 'Then: {l}', { l: more.map(x => t('{n}（{c}）', '{n} ({c})', { n: passiveTitle(x), c: x.cost })).join(t('、', ', ')) }) : undefined,
     });
   }
 

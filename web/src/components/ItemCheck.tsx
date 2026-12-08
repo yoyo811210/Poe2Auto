@@ -126,7 +126,7 @@ export function MapCheckView({ res, compactView }: { res: MapCheck; compactView?
       )}
       {!compactView && res.after && <SurvivalChecks checks={res.after} compactView />}
       {res.dropped && res.dropped.length > 0 && (
-        <div className="small warn-text">{t('對不到英文的詞綴（未判斷）：', 'Untranslated lines (not judged):')} {res.dropped.join('、')}</div>
+        <div className="small warn-text">{t('對不到英文的詞綴（未判斷）：', 'Untranslated lines (not judged):')} {res.dropped.join(t('、', ', '))}</div>
       )}
     </div>
   );

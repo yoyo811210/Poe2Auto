@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { AnalyzeResult, BossCheck, BuildGoal, LibraryEntryView, SurvivalCheck, TransitionReport, TransitionStep } from '../../../shared/types.ts';
 import { bossCheck, transition } from '../api.ts';
+import { damageLabel, type DamageType } from '../format.ts';
 import { t, useLang } from '../i18n.ts';
 import { classLabel, gemName, itemName, slotLabel } from '../names.ts';
 import { ARCHETYPE_LABEL } from '../outputStats.ts';
@@ -43,7 +44,7 @@ function stepLabel(s: TransitionStep): string {
     case 'tree': return t('天賦樹（含昇華與珠寶）', 'Passive tree (with ascendancy and jewels)');
     case 'skills': return t('技能與輔助寶石', 'Skills and support gems');
     case 'treeSkills': return t('天賦樹＋技能一起換', 'Passive tree and skills together');
-    default: return `${slotLabel(s.slot)}：${s.name ? gearName(s.name, s.rarity) : t('拿掉', 'remove')}`;
+    default: return `${slotLabel(s.slot)}${t('：', ': ')}${s.name ? gearName(s.name, s.rarity) : t('拿掉', 'remove')}`;
   }
 }
 
@@ -106,7 +107,7 @@ export function GoalPanel({ result, ownCode, goal, onGoal, onOpenLibrary, onPrev
         </div>
         {entries && (closest
           ? <div className="muted small">{t('流派庫裡最接近的：', 'Closest in the library: ')}<b>{entryName(closest)} · {classLabel(ascOf(closest))}</b>
-              {' '}（{t('打王 DPS {d}，EHP {e}', 'boss DPS {d}, EHP {e}', { d: fmt(closest.scenarios.boss.dps), e: fmt(closest.scenarios.boss.ehp) })}）</div>
+              {' '}{t('（打王 DPS {d}，EHP {e}）', '(boss DPS {d}, EHP {e})', { d: fmt(closest.scenarios.boss.dps), e: fmt(closest.scenarios.boss.ehp) })}</div>
           : <div className="muted small">{t('流派庫裡沒有用同一個主技能的流派。', 'No library build uses the same main skill.')}</div>)}
       </section>
 
@@ -167,7 +168,7 @@ export function GoalPanel({ result, ownCode, goal, onGoal, onOpenLibrary, onPrev
 function RouteView({ route: r, onPreview }: { route: TransitionReport; onPreview: (code: string, name: string) => void }) {
   const row = (label: string, n: TransitionReport['start']) => (
     <tr><td>{label}</td><td>{fmt(n.dps)}</td><td>{fmt(n.ehp)}</td><td>{fmt(n.life)}{n.es > 0 ? ` / ${fmt(n.es)}` : ''}</td>
-      <td className="small">{n.bad.length ? n.bad.map(checkTitle).join('、') : '✔'}</td></tr>
+      <td className="small">{n.bad.length ? n.bad.map(checkTitle).join(t('、', ', ')) : '✔'}</td></tr>
   );
   return (
     <>
@@ -185,7 +186,7 @@ function RouteView({ route: r, onPreview }: { route: TransitionReport; onPreview
         {!r.respec.sameClass && <li>{t('目標是不同職業：天賦樹要重練一隻角色，或靠人格分裂之類的珠寶。', 'The goal is another class: a new character (or a jewel such as Split Personality) is needed for its tree.')}</li>}
         {r.respec.sameClass && !r.respec.sameAscendancy && <li>{t('目標是不同昇華：昇華要重新選。', 'The goal uses another ascendancy.')}</li>}
         {(r.respec.refund > 0 || r.respec.add > 0) && <li>{t('天賦要洗掉 {a} 點、改點 {b} 點。', 'Refund {a} passives and allocate {b}.', { a: r.respec.refund, b: r.respec.add })}</li>}
-        {r.kept.length > 0 && <li>{t('已經跟目標一樣：', 'Already matching: ')}{r.kept.map(k => slotLabel(k.slot)).join('、')}</li>}
+        {r.kept.length > 0 && <li>{t('已經跟目標一樣：', 'Already matching: ')}{r.kept.map(k => slotLabel(k.slot)).join(t('、', ', '))}</li>}
         {r.final.dps < r.target.dps * 0.9 && <li>{t('全部換完還是比目標原本的數字低，多半是等級或戰鬥設定不同。', 'Still below the goal\'s own numbers after every step: usually a level or combat-setting difference.')}</li>}
       </ul>
       {r.steps.length === 0
@@ -200,7 +201,7 @@ function RouteView({ route: r, onPreview }: { route: TransitionReport; onPreview
                   <div className="goal-step-num small">
                     DPS {fmt(s.dps)} <span className={(s.dpsPct ?? 0) >= 0 ? 'pos' : 'neg'}>{pct(s.dpsPct)}</span>
                     {' · '}EHP {fmt(s.ehp)} <span className={(s.ehpPct ?? 0) >= 0 ? 'pos' : 'neg'}>{pct(s.ehpPct)}</span>
-                    {s.bad.length > 0 && <span className="neg"> · {s.bad.map(checkTitle).join('、')}</span>}
+                    {s.bad.length > 0 && <span className="neg"> · {s.bad.map(checkTitle).join(t('、', ', '))}</span>}
                     {s.warnings > 0 && <span className="faint"> · {t('有 {n} 個 PoB 警告（需求不足等）', '{n} PoB warnings (requirements…)', { n: s.warnings })}</span>}
                   </div>
                   {s.risky && <div className="neg small">{t('這一步會讓你比較容易死（EHP 下降或多了不及格的檢查），換之前先確認其他防禦。', 'This step makes you easier to kill (less EHP or a new failing check): shore up defences first.')}</div>}
@@ -249,7 +250,7 @@ function BossReadiness({ code, mainSkill, entries }: { code: string; mainSkill?:
   const rows: Array<{ label: string; v: number; list: number[]; tip: string }> = [
     { label: t('打王 DPS', 'Boss DPS'), v: m.dps, list: lib.dps, tip: t('不含敵人死亡才觸發的傷害', 'without on-kill damage') },
     { label: 'EHP', v: m.ehp, list: lib.ehp, tip: t('有效生命', 'effective hit pool') },
-    { label: t('最大可承受一擊', 'Max hit'), v: m.maxHit ?? 0, list: lib.hit, tip: m.maxHitType ? t('最弱的傷害類型：{x}', 'weakest damage type: {x}', { x: m.maxHitType }) : '' },
+    { label: t('最大可承受一擊', 'Max hit'), v: m.maxHit ?? 0, list: lib.hit, tip: m.maxHitType ? t('最弱的傷害類型：{x}', 'weakest damage type: {x}', { x: damageLabel(m.maxHitType as DamageType) }) : '' },
   ];
   const level = (p: number) => (p >= 50 ? 'ok' : p >= 20 ? 'warn' : 'bad');
   const weakest = rows.reduce((a, b) => (percentile(b.list, b.v) < percentile(a.list, a.v) ? b : a));
@@ -268,7 +269,7 @@ function BossReadiness({ code, mainSkill, entries }: { code: string; mainSkill?:
           })}
         </tbody>
       </table>
-      {m.bad.length > 0 && <p className="warn-text small">{t('還沒過的生存檢查：{x}（先處理這些，終局首領的大招才不會秒殺你）', 'Failing survival checks: {x} (fix these first so boss slams do not one-shot you)', { x: m.bad.map(checkTitle).join('、') })}</p>}
+      {m.bad.length > 0 && <p className="warn-text small">{t('還沒過的生存檢查：{x}（先處理這些，終局首領的大招才不會秒殺你）', 'Failing survival checks: {x} (fix these first so boss slams do not one-shot you)', { x: m.bad.map(checkTitle).join(t('、', ', ')) })}</p>}
       <p className="small">{percentile(weakest.list, weakest.v) >= 50
         ? t('三項都在流派庫一半以上，可以開始挑戰終局首領；想更穩就照下面的目標路線繼續強化。', 'All three are above half the library: you can start on the endgame bosses; follow the goal route below to make it safer.')
         : t('最需要補強的是「{x}」。設定目標後，下面的路線會依序告訴你先換什麼。', 'The weakest point is "{x}". Set a goal and the route below tells you what to change first.', { x: weakest.label })}</p>

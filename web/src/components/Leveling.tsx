@@ -82,7 +82,7 @@ export function LevelingPanel({ code, mainSkill }: { code: string; mainSkill?: n
                   <li key={a.trial}>
                     <span className="level-badge">{t('約 {n} 級', '~Lv {n}', { n: a.level })}</span>
                     <b>{t('第 {n} 次試煉', 'Trial {n}', { n: a.trial })}</b>
-                    <div className="small">{a.nodes.map(n => passiveTitle(n)).join('、')}</div>
+                    <div className="small">{a.nodes.map(n => passiveTitle(n)).join(t('、', ', '))}</div>
                   </li>
                 ))}
               </ol>
@@ -183,7 +183,7 @@ export function JewelIdeasPanel({ code, mainSkill }: { code: string; mainSkill?:
     jewelIdeas({ code, mainSkill }).then(setRes).catch(e => setError((e as Error).message)).finally(() => setRunning(false));
   };
   const elapsed = Math.floor((Date.now() - started) / 1000);
-  const names = (list: string[]) => list.map(n => passiveName(n)).join('、');
+  const names = (list: string[]) => list.map(n => passiveName(n)).join(t('、', ', '));
   const maxD = Math.max(0, ...(res?.ideas ?? []).map(j => j.dpsPct));
   const maxE = Math.max(0, ...(res?.ideas ?? []).map(j => j.ehpPct));
   return (
@@ -257,7 +257,7 @@ function TimeLostList({ tl }: { tl: NonNullable<JewelIdeas['timeLost']> }) {
             <li key={i} className="jewel-idea">
               <div>
                 <span className="stat-mod">{m.lines.map(modLine).join(' / ')}</span>
-                <div className="faint small">{m.bases.map(b => baseName(b)).join('、')}</div>
+                <div className="faint small">{m.bases.map(b => baseName(b)).join(t('、', ', '))}</div>
               </div>
               <Metric label="DPS" v={m.dpsPct} max={maxD} kind="dps" />
               <Metric label="EHP" v={m.ehpPct} max={maxE} kind="ehp" def={m.def} maxDef={2} />
