@@ -752,6 +752,12 @@ select:focus, input:focus { outline: none; border-color: var(--gold); }
 .import .ghost.small { border-color: var(--line-2); color: var(--text); background: var(--panel); padding: 9px 13px; white-space: nowrap; }
 .import .ghost.small:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-2); background: #241e15; }
 .import .primary { height: 40px; }
+/* narrow windows: the import bar gets its own row, so no button is pushed off-screen */
+@media (max-width: 1180px) {
+  .topbar { flex-wrap: wrap; row-gap: 10px; }
+  .import { flex-basis: 100%; flex-wrap: wrap; }
+  .import textarea { min-width: 220px; }
+}
 
 /* panels and the character header */
 .panel { box-shadow: var(--shadow); border-radius: 10px; }
