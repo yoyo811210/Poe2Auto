@@ -5236,7 +5236,7 @@ local function evaluateItem(item, slots)
 		local d = delta(base, out)
 		local after = survivalChecks(out)
 		results[#results + 1] = {
-			slot = slotName, current = cur and (cur.title or cur.name) or nil, currentRarity = cur and cur.rarity or nil,
+			slot = slotName, current = cur and (cur.title or cur.name) or nil, currentRarity = cur and cur.rarity or nil, currentBase = cur and cur.baseName or nil,
 			dps = d.dps, dpsPct = d.dpsPct, ehp = d.ehp, ehpPct = d.ehpPct, life = d.life, def = d.def,
 			changes = changes(base, out, GEAR_KEYS), attrShort = { baseShort, attrShort(out) },
 			checkChanges = checkDiff(baseChecks, after),

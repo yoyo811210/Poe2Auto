@@ -4,7 +4,7 @@ import { asList, changeLine } from '../outputStats.ts';
 import { gemArt, itemArt } from '../art.ts';
 import { GemHint, GemIcon, ItemHint, rarityClass, tip } from './Art.tsx';
 import { t } from '../i18n.ts';
-import { compact } from '../format.ts';
+import { arrow, compact } from '../format.ts';
 import { baseName, gemName, gemText, itemName, slotLabel, modLine } from '../names.ts';
 
 /**
@@ -101,7 +101,7 @@ function Changes({ list }: { list: StatChange[] }) {
     <span className="support-changes">
       {list.map(c => {
         const x = changeLine(c);
-        return <span key={c.key} className={c.better ? 'pos' : 'neg'} title={x.detail}>{x.label} {x.diff}</span>;
+        return <span key={c.key} className={c.better ? 'pos' : 'neg'} title={x.detail}>{arrow(c.after - c.before)}{x.label} {x.diff}</span>;
       })}
     </span>
   );
@@ -135,10 +135,10 @@ function SupportTable({ list, utility }: { list: SupportSuggestion[]; utility?: 
               hint={<GemHint name={c.name} support extra={(gemText(c.name) ?? c.description) && <div className="faint small">{gemText(c.name) ?? c.description}</div>} />} />{gemName(c.name)}
               {c.lineage && <span className="support-tag" title={t('血統輔助寶石只能從特定首領取得，數量稀少、價格高', 'Lineage supports only drop from specific bosses; rare and expensive')}>{t('血統（稀有）', 'Lineage (rare)')}</span>}
               {c.conditional && <span className="support-tag warn" title={t('這個輔助有使用條件（例如移動一段距離後才生效），PoB 會當成一直有效，實際效果可能較低', 'This support only works under a condition (e.g. after moving some distance); PoB counts it as always on, so the real gain may be lower')}>{t('有使用條件', 'Conditional')}</span>}</span></td>
-            <td className={`num ${c.pct > 0.05 ? 'pos' : 'faint'}`}>{Math.abs(c.pct) < 0.05 ? '—' : `${c.pct > 0 ? '+' : ''}${c.pct.toFixed(1)}%`}</td>
+            <td className={`num ${c.pct > 0.05 ? 'pos' : 'faint'}`}>{Math.abs(c.pct) < 0.05 ? '—' : `${arrow(c.pct)}${c.pct > 0 ? '+' : ''}${c.pct.toFixed(1)}%`}</td>
             <td className="small support-reason" title={gemText(c.name) ?? c.description}>{supportReason(c, utility)}</td>
             <td className="small"><Changes list={asList(c.changes).filter(x => utility || x.better)} /></td>
-            <td className="small">{c.swap ? <>{t('換掉 {name}', 'replace {name}', { name: gemName(c.swap.replace) })} <b className={c.swap.pct > 0 ? 'pos' : 'neg'}>{c.swap.pct > 0 ? '+' : ''}{c.swap.pct.toFixed(1)}%</b>
+            <td className="small">{c.swap ? <>{t('換掉 {name}', 'replace {name}', { name: gemName(c.swap.replace) })} <b className={c.swap.pct > 0 ? 'pos' : 'neg'}>{arrow(c.swap.pct)}{c.swap.pct > 0 ? '+' : ''}{c.swap.pct.toFixed(1)}%</b>
               {c.swap.losesUtility && <span className="warn-text"> {t('（會失去它的功能效果）', '(loses its utility)')}</span>}</> : '—'}</td>
           </tr>
         ))}
@@ -175,7 +175,7 @@ function SupportSuggestions({ code, group, skillName, onClose }: { code: string;
                   <GemIcon src={gemArt(s.gameId)} name={s.name} size={28} hint={<GemHint name={s.name} support extra={(gemText(s.name) ?? s.description) && <div className="faint small">{gemText(s.name) ?? s.description}</div>} />} />
                   <span>{gemName(s.name)}{s.utility && <span className="support-tag">{t('功能', 'Utility')}</span>}
                     {!s.utility && s.pct < -1 && <span className="support-tag warn" title={t('拿掉它 DPS 反而會變高：這顆輔助在拖累傷害（除非你是為了它的其他效果）', 'DPS goes up without it: this support costs damage (unless you use it for something else)')}>{t('拖累傷害', 'Costs damage')}</span>}</span>
-                  <span className={s.pct > 0 ? 'pos' : 'faint'}>DPS {s.pct > 0 ? '+' : ''}{s.pct.toFixed(1)}%</span>
+                  <span className={s.pct > 0 ? 'pos' : 'faint'}>DPS {arrow(s.pct)}{s.pct > 0 ? '+' : ''}{s.pct.toFixed(1)}%</span>
                   <Changes list={asList(s.changes).filter(c => c.better)} />
                 </li>
               ))}

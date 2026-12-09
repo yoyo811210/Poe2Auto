@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { AuditResult } from '../../../shared/brainTypes.ts';
 import type { Archetype, GearAdvice, UpgradeReport } from '../../../shared/types.ts';
 import { gearAdvice, upgrades } from '../api.ts';
-import { compact } from '../format.ts';
+import { arrow, compact } from '../format.ts';
 import { t, useLang } from '../i18n.ts';
 import { baseName, gemName, itemName, modLine, passiveTitle, slotLabel } from '../names.ts';
 import { ARCHETYPE_LABEL, archetypeAdvice } from '../outputStats.ts';
@@ -53,7 +53,7 @@ interface Todo {
 }
 
 const num = (o: Overview, k: string) => (typeof o[k] === 'number' ? (o[k] as number) : 0);
-const pct = (v: number) => `${v >= 0 ? '+' : ''}${Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(1)}%`;
+const pct = (v: number) => `${arrow(v)}${v >= 0 ? '+' : ''}${Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(1)}%`;
 const value = (x: { dps?: number; ehp?: number }) => (x.dps ?? 0) + (x.ehp ?? 0) * 0.5;
 
 function useLoad<T>(fn: () => Promise<T>, deps: unknown[]) {

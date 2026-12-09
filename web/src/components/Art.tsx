@@ -48,6 +48,17 @@ export function TooltipLayer() {
   return <div className="hint" style={style} role="tooltip">{t.content}</div>;
 }
 
+/** 固定大小的圖框:沒圖、載入失敗(離線無快取)時是同樣大小的虛線佔位框,版面不跳。名稱由旁邊的文字或滑過提示提供。 */
+export function FixedArt({ src, label, size, onFail }: { src?: string; label: string; size: number; onFail?: () => void }) {
+  const [failed, setFailed] = useState<string>();
+  const ok = !!src && failed !== src;
+  return (
+    <span className={`fixed-art ${ok ? '' : 'empty'}`} style={{ width: size, height: size }} title={label}>
+      {ok && <img src={src} alt={label} draggable={false} onError={() => { setFailed(src); onFail?.(); }} />}
+    </span>
+  );
+}
+
 const CELL = 26;
 
 /** Item picture sized by its inventory footprint; falls back to a labelled box. */

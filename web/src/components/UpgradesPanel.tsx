@@ -1,5 +1,6 @@
 // Sensitivity analysis sections (nearby passives, affix values, gear contribution) used by the check-up
 // page, and the "what's missing" comparison against a target build.
+import { arrow } from '../format.ts';
 import { useEffect, useState } from 'react';
 import type { BuildDiff, GuideNode, GuideStep, StatDelta, UpgradeReport } from '../../../shared/types.ts';
 import { compare } from '../api.ts';
@@ -12,7 +13,7 @@ import { itemName, modLine, passiveTitle, slotLabel } from '../names.ts';
 
 function Pct({ v }: { v: number }) {
   if (Math.abs(v) < 0.05) return <span className="faint">—</span>;
-  return <span className={v > 0 ? 'pos' : 'neg'}>{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
+  return <span className={v > 0 ? 'pos' : 'neg'}>{arrow(v)}{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
 }
 
 /** Bar scaled to the biggest value in the table. */

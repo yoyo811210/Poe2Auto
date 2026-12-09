@@ -2,6 +2,7 @@
 // The app only reads PoB's save folders.
 import { useEffect, useMemo, useState } from 'react';
 import type { PobBuildEntry, PobBuildList } from '../../../shared/types.ts';
+import { Portrait } from './Portrait.tsx';
 import { t } from '../i18n.ts';
 import { classLabel } from '../names.ts';
 
@@ -66,6 +67,7 @@ export function PobBuildList({ onPick, busy, compact }: { onPick: (code: string,
             {shown.map(b => (
               <li key={b.file}>
                 <button disabled={busy || !!loading} onClick={() => void pick(b)} title={b.file}>
+                  <Portrait ascendancy={b.ascendancy} cls={b.className} size={32} />
                   <span className="pob-name">{b.folder && <span className="faint">{b.folder}/</span>}{b.name}</span>
                   <span className="muted small">
                     {[classLabel(b.ascendancy ?? b.className), b.level && t('等級 {n}', 'Lv {n}', { n: b.level })].filter(Boolean).join(' · ')}

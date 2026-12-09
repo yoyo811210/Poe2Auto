@@ -2,7 +2,7 @@
 //  - SurvivalChecks: what the build lacks (a resistance, the biggest hit it survives, recovery, mana…)
 //  - DefChanges: which defence numbers an "EHP +3%" actually comes from.
 import type { DefChange, SurvivalCheck } from '../../../shared/types.ts';
-import { compact, damageLabel, DAMAGE_COLORS, type DamageType } from '../format.ts';
+import { arrow, compact, damageLabel, DAMAGE_COLORS, type DamageType } from '../format.ts';
 import { t } from '../i18n.ts';
 import { Icon, type IconName } from './Icons.tsx';
 
@@ -41,7 +41,7 @@ export function DefChanges({ def, max = 4 }: { def?: DefChange[]; max?: number }
   return (
     <span className="def-changes" title={def.map(defText).join('\n')}>
       {shown.map(c => (
-        <span key={c.key} className={c.to >= c.from ? 'pos' : 'neg'}>{defText(c)}</span>
+        <span key={c.key} className={c.to >= c.from ? 'pos' : 'neg'}>{arrow(c.to - c.from)}{defText(c)}</span>
       ))}
       {def.length > max && <span className="faint">…</span>}
     </span>

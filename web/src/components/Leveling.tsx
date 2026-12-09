@@ -1,5 +1,6 @@
 // Levelling route: the build's final tree in the order to take it, by character level, with the
 // ascendancy trials and when each gem becomes usable. Also charms / flasks / jewel advice.
+import { arrow } from '../format.ts';
 import { useEffect, useState } from 'react';
 import type { GearAdvice, JewelIdeas, LevelingPlan, PlanFocus } from '../../../shared/types.ts';
 import { jewelIdeas, levelingPlan } from '../api.ts';
@@ -11,7 +12,7 @@ import { Metric } from './UpgradesPanel.tsx';
 
 function Pct({ v }: { v?: number }) {
   if (v === undefined || Math.abs(v) < 0.05) return <span className="faint">—</span>;
-  return <span className={v > 0 ? 'pos' : 'neg'}>{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
+  return <span className={v > 0 ? 'pos' : 'neg'}>{arrow(v)}{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
 }
 
 const BANDS = [[1, 12], [13, 24], [25, 36], [37, 48], [49, 60], [61, 72], [73, 84], [85, 100]] as const;

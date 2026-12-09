@@ -1026,6 +1026,7 @@ export interface ItemSlotEval {
   /** What is equipped there now. */
   current?: string;
   currentRarity?: string;
+  currentBase?: string;
   dps: number; dpsPct: number; ehp: number; ehpPct: number; life: number; def?: DefChange[];
   changes: StatChange[];
   attrShort: [number, number];

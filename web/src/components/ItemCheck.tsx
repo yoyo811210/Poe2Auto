@@ -7,13 +7,15 @@ import { t, useLang } from '../i18n.ts';
 import { baseName, itemName, modLine, slotLabel } from '../names.ts';
 import { compact } from '../format.ts';
 import { DefChanges, SurvivalChecks, checkText } from './Survival.tsx';
+import { itemArt } from '../art.ts';
+import { FixedArt } from './Art.tsx';
 import { TradeButton } from './Trade.tsx';
 
 const ICON = { ok: '✔', warn: '!', bad: '✖' } as const;
 
 function Pct({ v }: { v: number }) {
   if (Math.abs(v) < 0.05) return <span className="faint">±0%</span>;
-  return <span className={v > 0 ? 'pos' : 'neg'}>{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
+  return <span className={v > 0 ? 'pos' : 'neg'}>{v > 0 ? '▲ +' : '▼ '}{v.toFixed(1)}%</span>;
 }
 
 export function CheckChanges({ list }: { list?: CheckChange[] }) {
@@ -33,6 +35,9 @@ export function CheckChanges({ list }: { list?: CheckChange[] }) {
   );
 }
 
+const currentName = (s: ItemEvaluation['slots'][number]) => (s.current
+  ? itemName({ name: s.current, title: s.current, base: s.currentBase, rarity: s.currentRarity }) : undefined);
+
 /** What an item does in each slot it fits. */
 export function ItemEvalView({ res, compactView }: { res: ItemEvaluation; compactView?: boolean }) {
   const best = res.slots[0];
@@ -45,6 +50,22 @@ export function ItemEvalView({ res, compactView }: { res: ItemEvaluation; compac
         <b className={`rarity-${(res.rarity || 'normal').toLowerCase()}`}>{shown}</b>
         {baseLabel && !shown.includes(baseLabel) && <span className="faint small"> · {baseLabel}</span>}
         {res.levelReq > 0 && <span className={`small ${tooHigh ? 'warn-text' : 'faint'}`}> · {t('需求等級 {n}', 'Level {n}', { n: res.levelReq })}{tooHigh ? t('（你還不能裝）', ' (too high for you)') : ''}</span>}
+      </div>
+      <div className="item-versus">
+        <figure>
+          <FixedArt src={itemArt({ base: res.base, title: res.name, rarity: res.rarity })?.src} label={shown} size={48} />
+          <figcaption><span className="faint">{t('貼上的物品', 'Pasted item')}</span><span>{shown}</span></figcaption>
+        </figure>
+        {best && (
+          <>
+            <span aria-hidden>⇄</span>
+            <figure>
+              <FixedArt src={best.current ? itemArt({ base: best.currentBase, title: best.current, rarity: best.currentRarity })?.src : undefined}
+                label={currentName(best) ?? t('（空）', '(empty)')} size={48} />
+              <figcaption><span className="faint">{t('被替換：{s}', 'Replaced: {s}', { s: slotLabel(best.slot) })}</span><span>{currentName(best) ?? t('（空）', '(empty)')}</span></figcaption>
+            </figure>
+          </>
+        )}
       </div>
       {res.slots.length === 0 && <p className="muted">{t('這件物品放不進這個配裝的任何欄位（例如沒有空的珠寶插槽）。', 'This item fits no slot of this build (e.g. no jewel socket).')}</p>}
       {best && (

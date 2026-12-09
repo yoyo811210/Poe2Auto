@@ -34,3 +34,6 @@ export const DAMAGE_ZH: Record<DamageType, string> = {
 export function damageLabel(type: DamageType): string {
   return t(DAMAGE_ZH[type], type);
 }
+
+/** 漲跌箭頭:顏色之外也看得出方向(色盲友善)。 */
+export const arrow = (v: number) => (v > 0.05 ? '▲ ' : v < -0.05 ? '▼ ' : '');

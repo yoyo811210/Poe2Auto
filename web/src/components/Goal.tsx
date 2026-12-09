@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { AnalyzeResult, BossCheck, BuildGoal, LibraryEntryView, SurvivalCheck, TransitionReport, TransitionStep } from '../../../shared/types.ts';
 import { bossCheck, transition } from '../api.ts';
-import { damageLabel, type DamageType } from '../format.ts';
+import { arrow, damageLabel, type DamageType } from '../format.ts';
 import { t, useLang } from '../i18n.ts';
 import { classLabel, gemName, itemName, slotLabel } from '../names.ts';
 import { ARCHETYPE_LABEL } from '../outputStats.ts';
@@ -26,7 +26,7 @@ export function storeGoal(g: BuildGoal | undefined): void {
 }
 
 const fmt = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : n >= 1e4 ? `${(n / 1e3).toFixed(1)}k` : Math.round(n).toLocaleString());
-const pct = (p?: number) => (p === undefined || !Number.isFinite(p) ? '' : `${p >= 0 ? '+' : ''}${p.toFixed(Math.abs(p) < 10 ? 1 : 0)}%`);
+const pct = (p?: number) => (p === undefined || !Number.isFinite(p) ? '' : `${arrow(p)}${p >= 0 ? '+' : ''}${p.toFixed(Math.abs(p) < 10 ? 1 : 0)}%`);
 const mainGem = (e: LibraryEntryView) => e.template.skills.find(s => s.main)?.gems[0] ?? e.template.skills[0]?.gems[0];
 const entryName = (e: LibraryEntryView) => (e.kind !== 'archetype' ? gemName(e.name.en) : t(e.name.zh, e.name.en));
 const ascOf = (e: LibraryEntryView) => e.template.ascendancy || e.template.class;

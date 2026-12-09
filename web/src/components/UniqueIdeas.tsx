@@ -1,5 +1,6 @@
 // Uniques for one gear slot: what PoB measures (DPS / EHP) plus the special lines that are often
 // the real reason a unique is worn — PoB doesn't model all of them.
+import { arrow } from '../format.ts';
 import { useEffect, useState } from 'react';
 import type { UniqueIdea, UniqueIdeasReport } from '../../../shared/types.ts';
 import { tradeSearch, uniqueIdeas } from '../api.ts';
@@ -23,7 +24,7 @@ const word = (w: string) => t(WORD_ZH[w] ?? w, w);
 
 function Pct({ v }: { v: number }) {
   if (Math.abs(v) < 0.05) return <span className="faint">—</span>;
-  return <span className={v > 0 ? 'pos' : 'neg'}>{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
+  return <span className={v > 0 ? 'pos' : 'neg'}>{arrow(v)}{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
 }
 
 /** Cheapest listings of a unique on the official trade site (on demand: rate limits are strict). */

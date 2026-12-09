@@ -1,5 +1,6 @@
 // Gear workshop: the mod pool of a base (what can roll at an item level and what each mod is
 // worth to this build in the slot), and a custom item to try out before buying or crafting.
+import { arrow } from '../format.ts';
 import { useEffect, useState } from 'react';
 import type { ItemEvaluation, ItemModPool, ModGroup } from '../../../shared/types.ts';
 import { evaluateItem, itemMods } from '../api.ts';
@@ -11,7 +12,7 @@ import { TRADE_SLOT_ORDER } from './Trade.tsx';
 
 function Pct({ v }: { v?: number }) {
   if (v === undefined || Math.abs(v) < 0.05) return <span className="faint">—</span>;
-  return <span className={v > 0 ? 'pos' : 'neg'}>{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
+  return <span className={v > 0 ? 'pos' : 'neg'}>{arrow(v)}{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
 }
 
 const blankItem = (base: string, ilvl: number) => `Rarity: RARE\nCustom Item\n${base}\nItem Level: ${ilvl}\n`;

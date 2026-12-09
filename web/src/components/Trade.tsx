@@ -1,6 +1,8 @@
 // Market tab: pick a gear slot (or a unique from a plan), see what the build has there now and
 // which attributes it should look for (weights from PoB), then search the official trade site
 // from inside the app: listings come back with picture, price and what each does to the build.
+import { arrow } from '../format.ts';
+import { CurrencyIcon, Price } from './Currency.tsx';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type {
   Archetype, BuildGoal, ItemInfo, TradeFocus, TradeLeague, TradeListing, TradePriceCurrency, TradeSearchResult, TradeServer, TradeStatus,
@@ -8,7 +10,7 @@ import type {
 import { tradeLeagues, tradeMore, tradeOpen, tradeSearch } from '../api.ts';
 import { itemArt } from '../art.ts';
 import { getLang, t } from '../i18n.ts';
-import { ItemHint, ItemIcon, rarityClass, tip } from './Art.tsx';
+import { ItemHint, FixedArt, ItemIcon, rarityClass, tip } from './Art.tsx';
 import { baseName, itemName, modLine, slotLabel, uniqueName, propLine } from '../names.ts';
 import { asList, changeLine, keyStats } from '../outputStats.ts';
 import { bestCombo, clearPicks, gain, mainCurrency, togglePick, usePicks, valuePerCost } from '../shortlist.ts';
@@ -119,7 +121,7 @@ const CURRENCY: Record<string, [string, string]> = {
 };
 export const currencyName = (c: string) => (CURRENCY[c] ? t(CURRENCY[c][0], CURRENCY[c][1]) : c);
 
-const pct = (v?: number) => (v === undefined ? '' : `${v > 0 ? '+' : ''}${v.toFixed(1)}%`);
+const pct = (v?: number) => (v === undefined ? '' : `${arrow(v)}${v > 0 ? '+' : ''}${v.toFixed(1)}%`);
 
 function ago(iso?: string): string {
   if (!iso) return '';
@@ -373,6 +375,7 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
             <input type="number" min={0} step="any" inputMode="decimal" aria-label={t('最高價格', 'Max price')} placeholder={t('不限', 'any')}
               value={priceText} onChange={e => { setPriceText(e.target.value); commitPrice(e.target.value); }}
               onKeyDown={e => { if (e.key === 'Enter') void search(); }} />
+            {s.priceCurrency.split('_').map(c => <FixedArt key={c} src={c === 'any' ? undefined : itemArt({ base: c === 'divine' ? 'Divine Orb' : c === 'chaos' ? 'Chaos Orb' : 'Exalted Orb' })?.src} label={c === 'any' ? t('任何通貨', 'Any currency') : currencyName(c)} size={18} />)}
             <select aria-label={t('幣別', 'Currency')} value={s.priceCurrency} onChange={e => update({ priceCurrency: e.target.value as TradePriceCurrency })}>
               <option value="exalted">{t('崇高石', 'Exalted Orb')}</option>
               <option value="divine">{t('神聖石', 'Divine Orb')}</option>
@@ -478,7 +481,7 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
               <div className="listing-body">
                 <div className="listing-head">
                   <span className={rarityClass(l.rarity)}><b>{listingName(l)}</b>{l.name && <span className="muted small"> {listingType(l)}</span>}</span>
-                  {l.price && <span className="listing-price">{l.price.amount} {currencyName(l.price.currency)}</span>}
+                  {l.price && <span className="listing-price"><Price amount={l.price.amount} currency={l.price.currency} name={currencyName(l.price.currency)} /></span>}
                 </div>
                 {l.eval && (l.eval.ok
                   ? <div className="listing-eval">
@@ -578,6 +581,7 @@ function BudgetCombo({ focus, copy, copied }: { focus: TradeSettings['focus']; c
         <span className="trade-price">
           {t('總預算', 'Total budget')}
           <input type="number" min={0} step="any" value={budgetText} placeholder="0" onChange={e => setBudgetText(e.target.value)} />
+          <CurrencyIcon currency={cur} name={currencyName(cur)} />
           <select value={cur} onChange={e => setCurrency(e.target.value)}>
             {(currencies.length ? currencies : ['exalted']).map(c => <option key={c} value={c}>{currencyName(c)}</option>)}
           </select>
@@ -592,7 +596,7 @@ function BudgetCombo({ focus, copy, copied }: { focus: TradeSettings['focus']; c
                 <tr key={p.slot + p.listing.id}>
                   <td>{label(p.slot)}</td>
                   <td className={rarityClass(p.listing.rarity)}>{listingName(p.listing)}</td>
-                  <td className="num">{p.listing.price!.amount} {currencyName(p.listing.price!.currency)}</td>
+                  <td className="num"><Price amount={p.listing.price!.amount} currency={p.listing.price!.currency} name={currencyName(p.listing.price!.currency)} /></td>
                   <td className="num">{pct(p.listing.eval?.dpsPct)}</td>
                   <td className="num">{pct(p.listing.eval?.ehpPct)}</td>
                   <td>{p.listing.whisper && <button className="link small" onClick={() => copy(p.listing.id, p.listing.whisper!)}>{copied === p.listing.id ? t('已複製', 'Copied') : t('複製密語', 'Copy whisper')}</button>}</td>

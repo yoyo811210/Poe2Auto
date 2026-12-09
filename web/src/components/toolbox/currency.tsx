@@ -5,7 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { brain } from '../../api.ts';
 import { itemArt } from '../../art.ts';
 import { t } from '../../i18n.ts';
-import { ItemIcon } from '../Art.tsx';
+import { FixedArt, ItemIcon } from '../Art.tsx';
 
 export type CurUnit = 'ex' | 'div' | 'chaos';
 export interface Rates { divineExalted: number; chaosExalted: number; live?: boolean }
@@ -85,6 +85,7 @@ export function CurrencyPicker() {
   return (
     <div className="tb-currency">
       <label>{t('計價', 'Prices in')}
+        <FixedArt src={itemArt({ base: c.base })?.src} label={c.word} size={18} />
         <select className="tb-input" value={c.unit} onChange={e => c.setUnit(e.target.value as CurUnit)}>
           {UNITS.map(([u, zh, en]) => <option key={u} value={u}>{t(zh, en)}</option>)}
         </select>

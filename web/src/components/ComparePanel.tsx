@@ -5,8 +5,10 @@ import type { AnalyzeResult } from '../../../shared/types.ts';
 import { analyze } from '../api.ts';
 import { t } from '../i18n.ts';
 import { compact } from '../format.ts';
-import { gemName, itemName, slotLabel } from '../names.ts';
-import { rarityClass } from './Art.tsx';
+import { classLabel, gemName, itemName, slotLabel } from '../names.ts';
+import { FixedArt, rarityClass } from './Art.tsx';
+import { Portrait } from './Portrait.tsx';
+import { itemArt } from '../art.ts';
 import { PobBuildList } from './PobBuilds.tsx';
 import { makeSnapshot, SNAPSHOT_STATS, type Snapshot } from '../snapshots.ts';
 
@@ -66,9 +68,9 @@ export function ComparePanel({ result, code, configCount, onLoad }: {
       {after && (
         <div className="snap-cols">
           <table className="up-table snap-table">
-            <thead><tr><th>{t('數值', 'Stat')}</th><th className="num">{t('目前的配裝', 'Current build')}</th><th className="num">{after.name}</th><th className="num">{t('差異', 'Difference')}</th></tr></thead>
+            <thead><tr><th>{t('數值', 'Stat')}</th><th className="num"><Portrait ascendancy={before.title} size={64} /><br />{t('目前的配裝', 'Current build')}</th><th className="num"><Portrait ascendancy={after.title} size={64} /><br />{after.name}</th><th className="num">{t('差異', 'Difference')}</th></tr></thead>
             <tbody>
-              <tr><td>{t('職業', 'Class')}</td><td className="num">{before.title}</td><td className="num">{after.title}</td><td /></tr>
+              <tr><td>{t('職業', 'Class')}</td><td className="num">{classLabel(before.title)}</td><td className="num">{classLabel(after.title)}</td><td /></tr>
               <tr><td>{t('主技能', 'Main skill')}</td><td className="num">{gemName(before.mainSkillName) || '—'}</td><td className="num">{gemName(after.mainSkillName) || '—'}</td><td /></tr>
               <tr><td>{t('等級／天賦點', 'Level / passives')}</td><td className="num">{before.level} / {before.passives}</td><td className="num">{after.level} / {after.passives}</td><td /></tr>
               {SNAPSHOT_STATS.filter(s => before.stats[s.key] !== undefined || after.stats[s.key] !== undefined).map(s => {
@@ -82,8 +84,8 @@ export function ComparePanel({ result, code, configCount, onLoad }: {
                     <td className="num">{fmt(y, s)}</td>
                     <td className={`num ${d === undefined || Math.abs(d) < 1e-9 ? 'faint' : d > 0 ? 'pos' : 'neg'}`}>
                       {d === undefined || Math.abs(d) < 1e-9 ? '—'
-                        : rel !== undefined ? `${rel > 0 ? '+' : ''}${rel.toFixed(1)}%`
-                          : `${d > 0 ? '+' : ''}${d.toFixed(s.dec ?? 0)}${s.pct ? '%' : ''}`}
+                        : `${d > 0 ? '▲' : '▼'} ` + (rel !== undefined ? `${rel > 0 ? '+' : ''}${rel.toFixed(1)}%`
+                          : `${d > 0 ? '+' : ''}${d.toFixed(s.dec ?? 0)}${s.pct ? '%' : ''}`)}
                     </td>
                   </tr>
                 );
@@ -99,9 +101,9 @@ export function ComparePanel({ result, code, configCount, onLoad }: {
                   return (
                     <li key={sl}>
                       <b>{slotLabel(sl)}</b>
-                      <span className={x ? rarityClass(x.rarity) : 'faint'}>{x ? itemName(x) : t('（空）', '(empty)')}</span>
+                      <span className={x ? rarityClass(x.rarity) : 'faint'}><FixedArt src={x && itemArt(x)?.src} label={x ? itemName(x) : t('（空）', '(empty)')} size={48} />{x ? itemName(x) : t('（空）', '(empty)')}</span>
                       <span aria-hidden>→</span>
-                      <span className={y ? rarityClass(y.rarity) : 'faint'}>{y ? itemName(y) : t('（空）', '(empty)')}</span>
+                      <span className={y ? rarityClass(y.rarity) : 'faint'}><FixedArt src={y && itemArt(y)?.src} label={y ? itemName(y) : t('（空）', '(empty)')} size={48} />{y ? itemName(y) : t('（空）', '(empty)')}</span>
                     </li>
                   );
                 })}

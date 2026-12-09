@@ -1,6 +1,7 @@
 // Passive tree view (canvas): pan by dragging, zoom with the wheel, hover a node for its stats.
 // Allocated nodes are gold; with an imported plan, nodes the plan has but you don't are blue
 // and nodes you have that the plan doesn't are red.
+import { arrow } from '../format.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ItemInfo, PassivePlan, PlanFocus, TreeEdit, TreeEditStats, TreeLayout, TreeNode, TreeState } from '../../../shared/types.ts';
 import { itemArt } from '../art.ts';
@@ -663,7 +664,7 @@ function TreeCanvas({ code, layout: rawLayout, state, target, query, setQuery, m
   );
 }
 
-const pct = (n: number) => `${n >= 0 ? '+' : ''}${n.toFixed(1)}%`;
+const pct = (n: number) => `${arrow(n)}${n >= 0 ? '+' : ''}${n.toFixed(1)}%`;
 
 /** The socketed jewel, inside the socket's tooltip. */
 function JewelTip({ jewel }: { jewel: ItemInfo & { radius?: string } }) {
