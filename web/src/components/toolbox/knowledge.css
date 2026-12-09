@@ -35,7 +35,7 @@
 .kb-mods hr { border: 0; border-top: 1px solid var(--line-2); margin: 6px 20%; }
 .kb-dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; margin: 8px 0; }
 .kb-dl > div { background: var(--bg-2); border-radius: 8px; padding: 5px 9px; }
-.kb-dl dt { color: var(--faint); font-size: 11px; }
+.kb-dl dt { color: var(--faint); font-size: 12px; }
 .kb-dl dd { margin: 0; color: var(--gold-2); font-weight: 600; }
 .kb-affixes { list-style: none; padding: 0; margin: 0; font-size: 13px; }
 .kb-affixes li { padding: 3px 0; border-top: 1px dashed var(--line); }
@@ -43,7 +43,7 @@
 /* mechanics */
 .kb-fact .kb-title { margin-bottom: 8px; }
 .kb-box { border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 13px; line-height: 1.5; border: 1px solid; }
-.kb-box-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .05em; margin-bottom: 2px; }
+.kb-box-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .05em; margin-bottom: 2px; }
 .kb-box.trap { background: color-mix(in srgb, var(--neg) 9%, transparent); border-color: color-mix(in srgb, var(--neg) 40%, transparent); }
 .kb-box.trap .kb-box-label { color: var(--neg); }
 .kb-box.live { background: color-mix(in srgb, var(--pos) 8%, transparent); border-color: color-mix(in srgb, var(--pos) 40%, transparent); }

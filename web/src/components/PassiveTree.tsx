@@ -410,7 +410,7 @@ function TreeCanvas({ code, layout: rawLayout, state, target, query, setQuery, m
     // Order badges: the number to take each passive in, a constant size on screen.
     if (order?.length) {
       const br = 10 * px;
-      ctx.font = `bold ${11 * px}px Inter, sans-serif`;
+      ctx.font = `bold ${12 * px}px Inter, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       for (const m of order) {

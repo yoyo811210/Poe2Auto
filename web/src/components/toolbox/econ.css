@@ -28,7 +28,7 @@
 .ec-link:hover { text-decoration: underline; }
 .ec-ico { flex: none; vertical-align: middle; }
 .ec-cur { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ec-cur small { color: var(--muted); font-size: 11px; margin-left: 2px; }
+.ec-cur small { color: var(--muted); font-size: 12px; margin-left: 2px; }
 .ec-tag { margin-left: 6px; }
 .ec-tags { gap: 5px; }
 
@@ -41,7 +41,7 @@
 .ec-suggest li:hover { background: color-mix(in srgb, var(--gold) 14%, transparent); }
 .ec-suggest-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ec-suggest-name small { color: var(--faint); }
-.ec-suggest-cat { color: var(--faint); font-size: 11px; }
+.ec-suggest-cat { color: var(--faint); font-size: 12px; }
 .ec-examples { gap: 5px; margin: 8px 0; }
 .ec-examples .tb-pill { cursor: pointer; background: var(--bg-2); display: inline-flex; align-items: center; gap: 3px; }
 .ec-examples .tb-pill:hover { color: var(--gold-2); border-color: var(--gold); }
@@ -59,24 +59,24 @@
 .ec-spark-area { stroke: none; opacity: .14; }
 .ec-spark-area.up { fill: var(--pos); }
 .ec-spark-area.down { fill: var(--neg); }
-.ec-spark-axis { display: flex; justify-content: space-between; gap: 10px; color: var(--faint); font-size: 11px; }
+.ec-spark-axis { display: flex; justify-content: space-between; gap: 10px; color: var(--faint); font-size: 12px; }
 
 /* Stat tiles */
 .ec-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
 .ec-stat { display: flex; flex-direction: column; gap: 3px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 12px; min-width: 120px; }
-.ec-stat-k { color: var(--muted); font-size: 11px; }
+.ec-stat-k { color: var(--muted); font-size: 12px; }
 .ec-stat-v { display: inline-flex; align-items: center; gap: 4px; font-size: 17px; font-weight: 600; color: var(--text); }
 .ec-stat-v.gold { color: var(--gold-2); }
 .ec-stat-v.pos { color: var(--pos); }
 .ec-stat-v.neg { color: var(--neg); }
-.ec-stat-sub { display: inline-flex; align-items: center; gap: 4px; color: var(--faint); font-size: 11px; }
+.ec-stat-sub { display: inline-flex; align-items: center; gap: 4px; color: var(--faint); font-size: 12px; }
 
 /* Cards and lists */
 .ec-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
 .ec-head h4 { margin: 0; color: var(--gold); font-family: Cinzel, Georgia, serif; }
 .ec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
 .ec-grid .tb-card + .tb-card { margin-top: 0; }
-.ec-sub { color: var(--muted); font-size: 11px; margin: 8px 0 3px; text-transform: uppercase; letter-spacing: .04em; }
+.ec-sub { color: var(--muted); font-size: 12px; margin: 8px 0 3px; text-transform: uppercase; letter-spacing: .04em; }
 .ec-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
 .ec-list li { display: flex; gap: 8px; align-items: center; padding: 3px 6px; border-radius: 6px; background: var(--bg-2); }
 .ec-tip { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
@@ -110,7 +110,7 @@
 .ec-ladder .ec-head h4 { font-family: inherit; font-size: 14px; }
 .ec-progress { position: relative; height: 18px; border-radius: 9px; background: #0b0a08; border: 1px solid var(--line-2); overflow: hidden; margin-top: 8px; }
 .ec-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-2)); }
-.ec-progress small { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text); text-shadow: 0 1px 2px #000; }
+.ec-progress small { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--text); text-shadow: 0 1px 2px #000; }
 
 /* Price check */
 .ec-mods { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; line-height: 1.6; color: #8888ff; }
@@ -127,9 +127,9 @@
 .ec-dist-dot { position: absolute; top: 12px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--muted); opacity: .8; display: inline-block; }
 .ec-dist-dot.sec { background: var(--pos); }
 .ec-legend i.ec-dist-dot { position: static; margin: 0 2px 0 0; vertical-align: -1px; }
-.ec-legend { gap: 14px; font-size: 11px; color: var(--faint); margin-top: 4px; }
+.ec-legend { gap: 14px; font-size: 12px; color: var(--faint); margin-top: 4px; }
 .ec-dist-mark { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--gold-2); }
-.ec-dist-mark small { position: absolute; top: -1px; left: 3px; font-size: 10px; color: var(--gold-2); white-space: nowrap; }
+.ec-dist-mark small { position: absolute; top: -1px; left: 3px; font-size: 12px; color: var(--gold-2); white-space: nowrap; }
 
 /* Triage */
 .ec-tall { min-height: 180px; }
