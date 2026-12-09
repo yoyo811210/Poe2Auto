@@ -22,7 +22,7 @@ const SAMPLE_ITEMS_FOR_TIER: readonly Sample[] = [
   { tier: 's_plus', item: { en: 'Divine Orb', zh: '神聖石' }, subtitle: { en: 'S+ Jackpot Currency', zh: 'S+ 頂級通貨' } },
   { tier: 's', item: { en: 'Azmeri Reliquary Key', zh: '阿茲莫里的寶庫鑰匙' }, subtitle: { en: 'S Tier Vault Key / Chase', zh: 'S 級寶庫鑰匙／追逐物' } },
   { tier: 'a', item: { en: "Greater Jeweller's Orb", zh: '高階工匠石' }, subtitle: { en: 'A Tier High Currency', zh: 'A 級高價通貨' } },
-  { tier: 'build_upgrade', item: { en: 'Slicing Quarterstaff (Tier 4 Unid)', zh: '斬割細杖（未鑑定 階級 4）' }, subtitle: { en: 'PoB2 Build Priority Base (ilvl 82)', zh: 'PoB2 流派優先基底（物品等級 82）' } },
+  { tier: 'build_upgrade', item: { en: 'Slicing Quarterstaff (Tier 4 Unid)', zh: '斬割細杖（未鑑定 階級 4）' }, subtitle: { en: 'PoB2 Build Priority Base (ilvl 82)', zh: 'PoB2 配裝優先基底（物品等級 82）' } },
   { tier: 'waystone_high', item: { en: 'Waystone (Tier 15)', zh: '換界石（階級 15）' }, subtitle: { en: 'Endgame Atlas Sustain', zh: '終局輿圖續航' } },
   { tier: 'b', item: { en: 'Chaos Orb', zh: '混沌石' }, subtitle: { en: 'B Tier Solid Drop', zh: 'B 級實用掉落' } },
   { tier: 'chancing', item: { en: 'Stellar Amulet', zh: '恆星項鍊' }, subtitle: { en: 'Normal Orb of Chance Base', zh: '普通機會石基底' } },
@@ -139,7 +139,7 @@ export function renderFilterPreviewHtml(theme: VisualThemeSpec, opts: PreviewOpt
   if (bc) {
     const off = bc.offhandFilterClasses.length ? ` · ${zh ? '副手' : 'Offhands'}: ${escapeHtml(bc.offhandFilterClasses.join(', '))}` : '';
     const party = bc.partyMembers.length > 1 ? ` · ${zh ? '隊伍' : 'Party'}: ${escapeHtml(bc.partyMembers.join(' & '))}` : '';
-    banner = `<div class="build-banner">${zh ? 'PoB2 流派' : 'PoB2 Build Context'}: <strong>${escapeHtml(bc.ascendancyName || bc.className || 'Custom')}</strong> `
+    banner = `<div class="build-banner">${zh ? 'PoB2 配裝' : 'PoB2 Build Context'}: <strong>${escapeHtml(bc.ascendancyName || bc.className || 'Custom')}</strong> `
       + `(Lv ${bc.level}, ${escapeHtml(bc.mainSkill || 'Active Skill')}) · ${zh ? '武器' : 'Weapons'}: ${escapeHtml(bc.weaponFilterClasses.join(', '))}${off} · `
       + `${zh ? '護甲' : 'Armour'}: ${escapeHtml(bc.preferredArmourTags.join(', '))}${party}</div>`;
   }

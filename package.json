@@ -12,7 +12,7 @@
     "setup:engine": "powershell -NoProfile -ExecutionPolicy Bypass -File engine/setup.ps1",
     "dev": "npm run dev -w desktop",
     "start": "npm run build -w web && npm start -w desktop",
-    "test": "npm test -w core && npm test -w desktop",
+    "test": "npm test -w core && npm test -w web && npm test -w desktop",
     "smoke": "npm run build -w web && npm run smoke -w desktop",
     "pack": "npm run build -w web && npm run pack -w desktop",
     "dist": "npm run build -w web && npm run dist -w desktop",

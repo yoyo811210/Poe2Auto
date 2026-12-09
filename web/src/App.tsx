@@ -1,4 +1,5 @@
 import { buildWarning, isWarningInfo } from './statLabels.ts';
+import { Icon, type IconName } from './components/Icons.tsx';
 import { useEffect, useRef, useState, Fragment } from 'react';
 import type { AnalyzeResult, GuideRequest, ItemInfo } from '../../shared/types.ts';
 import { analyze, importPlan, openGuide, openPlanFile, sampleCode, syncGuide } from './api.ts';
@@ -121,7 +122,7 @@ export function App() {
     setPobStale(false);
     setCode(r.value);
     await run(why === 'start' ? undefined : result?.info.mainSocketGroup, r.value);
-    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const time = new Date().toLocaleTimeString(document.documentElement.lang || undefined, { hour: '2-digit', minute: '2-digit' });
     setPobNote(why === 'saved' ? t('PoB 存檔已更新，{h} 自動重新分析。', 'The PoB save changed; re-analysed at {h}.', { h: time }) : undefined);
   }
 
@@ -282,22 +283,22 @@ export function App() {
   const info = result?.info;
   const mainSkill = info?.skills.find(g => g.index === info.mainSocketGroup)?.gems.find(g => !g.support)?.name;
   // Grouped in the side nav: the build itself, ways to make it stronger, and tools.
-  const pages: Array<{ id: Tab; icon: string; label: string; count?: number; group: 'build' | 'improve' | 'tools' }> = [
-    { id: 'overview', icon: '◈', label: t('總覽', 'Overview'), group: 'build' },
-    ...(ownCode ? [{ id: 'goal' as Tab, icon: '◎', label: t('目標與路線', 'Goal & route'), group: 'build' as const }] : []),
-    { id: 'skills', icon: '✦', label: t('技能', 'Skills'), group: 'build' },
-    { id: 'items', icon: '⛨', label: t('裝備', 'Gear'), group: 'build' },
-    { id: 'tree', icon: '✺', label: t('天賦樹', 'Passive tree'), group: 'build' },
-    { id: 'settings', icon: '⚙', label: t('戰鬥設定', 'Combat settings'), count: Object.keys(combatConfig).length || undefined, group: 'build' },
-    { id: 'checkup', icon: '✚', label: t('體檢與加強', 'Check-up'), group: 'improve' },
-    { id: 'market', icon: '⚖', label: t('市集', 'Market'), group: 'improve' },
-    { id: 'craft', icon: '✦', label: t('做裝指南', 'Crafting guide'), group: 'improve' },
-    { id: 'check', icon: '⌕', label: t('物品檢查', 'Item check'), group: 'improve' },
-    { id: 'workshop', icon: '⚒', label: t('裝備工坊', 'Workshop'), group: 'improve' },
-    { id: 'leveling', icon: '⤴', label: t('練功路線', 'Levelling'), group: 'tools' },
-    { id: 'compare', icon: '⇄', label: t('比較', 'Compare'), group: 'tools' },
-    ...(plan ? [{ id: 'targets' as Tab, icon: '◎', label: t('目標裝備', 'Target gear'), count: plan.data.targets.length, group: 'tools' as const }] : []),
-    ...(plan && ownCode ? [{ id: 'missing' as Tab, icon: '☐', label: t('還缺什麼', 'What’s missing'), group: 'tools' as const }] : []),
+  const pages: Array<{ id: Tab; icon: IconName; label: string; count?: number; group: 'build' | 'improve' | 'tools' }> = [
+    { id: 'overview', icon: 'overview', label: t('總覽', 'Overview'), group: 'build' },
+    ...(ownCode ? [{ id: 'goal' as Tab, icon: 'goal' as const, label: t('目標與路線', 'Goal & route'), group: 'build' as const }] : []),
+    { id: 'skills', icon: 'skills', label: t('技能', 'Skills'), group: 'build' },
+    { id: 'items', icon: 'items', label: t('裝備', 'Gear'), group: 'build' },
+    { id: 'tree', icon: 'tree', label: t('天賦樹', 'Passive tree'), group: 'build' },
+    { id: 'settings', icon: 'settings', label: t('戰鬥設定', 'Combat settings'), count: Object.keys(combatConfig).length || undefined, group: 'build' },
+    { id: 'checkup', icon: 'checkup', label: t('體檢與加強', 'Check-up'), group: 'improve' },
+    { id: 'market', icon: 'market', label: t('市集', 'Market'), group: 'improve' },
+    { id: 'craft', icon: 'craft', label: t('做裝指南', 'Crafting guide'), group: 'improve' },
+    { id: 'check', icon: 'check', label: t('物品檢查', 'Item check'), group: 'improve' },
+    { id: 'workshop', icon: 'workshop', label: t('裝備工坊', 'Workshop'), group: 'improve' },
+    { id: 'leveling', icon: 'leveling', label: t('練功路線', 'Levelling'), group: 'tools' },
+    { id: 'compare', icon: 'compare', label: t('比較', 'Compare'), group: 'tools' },
+    ...(plan ? [{ id: 'targets' as Tab, icon: 'targets' as const, label: t('目標裝備', 'Target gear'), count: plan.data.targets.length, group: 'tools' as const }] : []),
+    ...(plan && ownCode ? [{ id: 'missing' as Tab, icon: 'missing' as const, label: t('還缺什麼', 'What’s missing'), group: 'tools' as const }] : []),
   ];
 
   // The analysed build as the toolbox sees it (regexes and filters tailor themselves to it).
@@ -368,7 +369,7 @@ export function App() {
           </button>
           {window.poe2auto && (
             <button type="button" className="ghost small pob-btn" disabled={busy} onClick={() => setPobOpen(true)}
-              title={t('開啟 Path of Building (PoE2) 存在這台電腦的 build', 'Open a build saved by Path of Building (PoE2) on this computer')}>
+              title={t('開啟 Path of Building (PoE2) 存在這台電腦的配裝', 'Open a build saved by Path of Building (PoE2) on this computer')}>
               {t('PoB 存檔', 'PoB saves')}
             </button>
           )}
@@ -427,13 +428,13 @@ export function App() {
 
       {!result && (
         <div className="hero">
-          <h1>{t('貼上分享碼，看懂你的 build', 'Paste a build code, understand your build')}</h1>
+          <h1>{t('貼上分享碼，看懂你的配裝', 'Paste a build code, understand your build')}</h1>
           <p>{t('在 Path of Building 按「Import/Export Build → Generate」，把產生的分享碼貼到上方。', 'In Path of Building, click “Import/Export Build → Generate” and paste the code above.')}</p>
           <p>{tx(<>也可以把遊戲的 Build Planner 規劃檔（<code>.build</code>）拖進這個視窗。</>, <>You can also drop a game Build Planner file (<code>.build</code>) onto this window.</>)}</p>
           <ol className="hero-steps">
-            <li>{t('讀入你的 build：開啟下方的 PoB 存檔，或貼上分享碼。', 'Load your build: open one of your PoB saves below, or paste a build code.')}</li>
+            <li>{t('讀入你的配裝：開啟下方的 PoB 存檔，或貼上分享碼。', 'Load your build: open one of your PoB saves below, or paste a build code.')}</li>
             <li>{t('看「總覽」和「體檢與加強」：哪裡最弱、下一步該做什麼。', 'Check “Overview” and “Check-up”: what is weakest and what to do next.')}</li>
-            <li>{t('想換流派：右上「流派庫」挑一個「設為目標」，「目標與路線」會列出一步步怎麼換過去。', 'Want another build? Pick one in the library (top right), “Set as goal”, and “Goal & route” lists the steps to get there.')}</li>
+            <li>{t('想換配裝：右上「流派庫」挑一個「設為目標」，「目標與路線」會列出一步步怎麼換過去。', 'Want another build? Pick one in the library (top right), “Set as goal”, and “Goal & route” lists the steps to get there.')}</li>
           </ol>
           <p className="muted">{t('計算用 Path of Building (PoE2) 引擎；PoB 算錯或沒算的機制（觸發寶石、擊殺才觸發的傷害等）會另外修正，並標出和 PoB 面板的差額。', 'Calculations run on the Path of Building (PoE2) engine; mechanics PoB gets wrong or misses (meta gems, on-kill damage…) are corrected, with the difference from the PoB panel shown.')}</p>
           {window.poe2auto && (
@@ -456,7 +457,7 @@ export function App() {
               }
             }}
           >
-            {t('試用範例 build', 'Try a sample build')}
+            {t('試用範例配裝', 'Try a sample build')}
           </button>
         </div>
       )}
@@ -470,7 +471,7 @@ export function App() {
                 <div className="side-nav-group" aria-hidden>{p.group === 'build' ? t('我的配裝', 'My build') : p.group === 'improve' ? t('變強', 'Get stronger') : t('工具', 'Tools')}</div>
               )}
               <button key={p.id} className={`${p.id}-tab ${tab === p.id ? 'active' : ''}`} onClick={() => setTab(p.id)}>
-                <span className="side-nav-icon" aria-hidden>{p.icon}</span>
+                <span className="side-nav-icon" aria-hidden><Icon name={p.icon} /></span>
                 <span className="side-nav-label">{p.label}</span>
                 {p.count !== undefined && <span className="side-nav-count">{p.count}</span>}
               </button>
@@ -495,11 +496,11 @@ export function App() {
                 <span className="preview-badge">{t('流派庫', 'Library')}</span>
                 <div>
                   <b>{libPreview.name}</b>
-                  <div className="faint small">{t('正在看流派庫的 build，你自己的 build 沒有被取代。', 'You are looking at a library build; your own build is kept.')}</div>
+                  <div className="faint small">{t('正在看流派庫的配裝，你自己的配裝沒有被取代。', 'You are looking at a library build; your own build is kept.')}</div>
                 </div>
-                <button className="ghost small" disabled={busy} onClick={() => setLibraryOpen(true)}>{t('換一個流派', 'Pick another')}</button>
+                <button className="ghost small" disabled={busy} onClick={() => setLibraryOpen(true)}>{t('換一個配裝', 'Pick another')}</button>
                 {ownCode && <button className="primary small back-own-btn" disabled={busy}
-                  onClick={() => { setLibPreview(undefined); setCode(ownCode); setTab('overview'); void run(undefined, ownCode, true); }}>{t('回到我的 build', 'Back to my build')}</button>}
+                  onClick={() => { setLibPreview(undefined); setCode(ownCode); setTab('overview'); void run(undefined, ownCode, true); }}>{t('回到我的配裝', 'Back to my build')}</button>}
               </div>
             )}
 
@@ -516,12 +517,12 @@ export function App() {
                 {result.sets && <SetsBar sets={result.sets} code={analyzedCode} mainSkill={info.mainSocketGroup} busy={busy}
                   onCode={c => { setCode(c); void run(info.mainSocketGroup, c); }} onError={setError} />}
                 <button className="ghost copy-code-btn" disabled={busy} onClick={() => void copyCode()}
-                  title={t('複製這個 build 的 PoB 分享碼，可以貼到 PoB（Import/Export Build）或分享給別人', 'Copy this build\'s PoB code: paste it in PoB (Import/Export Build) or share it')}>
+                  title={t('複製這個配裝的 PoB 分享碼，可以貼到 PoB（Import/Export Build）或分享給別人', 'Copy this build\'s PoB code: paste it in PoB (Import/Export Build) or share it')}>
                   {copied ? t('已複製 ✔', 'Copied ✔') : t('複製 PoB 分享碼', 'Copy PoB code')}
                 </button>
                 <button className="ghost ninja-btn" disabled={busy} onClick={() => void openNinjaBuilds({ ascendancy: info.ascendancy && info.ascendancy !== 'None' ? info.ascendancy : info.class, skill: mainSkill })}
                   title={t('在瀏覽器開啟 poe.ninja，看天梯上同昇華、同技能的人怎麼配', 'Open poe.ninja in your browser: what ladder players with this ascendancy and skill use')}>
-                  {t('poe.ninja 同流派', 'Similar on poe.ninja')}
+                  {t('poe.ninja 同類配裝', 'Similar on poe.ninja')}
                 </button>
                 <button className="ghost guide-btn" disabled={busy} onClick={showGuide}
                   title={t('開一個永遠在最上層的小視窗，照著點天賦、插寶石（遊戲需用視窗或無邊框模式）', 'Open a small always-on-top window to follow while allocating passives and socketing gems (game must be windowed or borderless)')}>
@@ -544,7 +545,10 @@ export function App() {
                     {result.warnings.map((w, i) => (isWarningInfo(w) ? <li key={i} className="warning-info">ⓘ {buildWarning(w)}</li> : <li key={i}>⚠ {buildWarning(w)}</li>))}
                   </ul>
                 )}
-                <Overview result={result} onSelect={setSelected} />
+                <Overview result={result} onGo={setTab} onSelect={key => {
+                  setSelected(key);
+                  requestAnimationFrame(() => document.querySelector('.columns')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+                }} />
                 <div className="columns">
                   <StatList result={result} selected={selected} onSelect={setSelected} />
                   <DetailPanel result={result} statKey={selected} />
@@ -557,8 +561,8 @@ export function App() {
                   ? (analyzedCode === ownCode
                     ? <GoalPanel result={result} ownCode={ownCode} goal={goal} onGoal={setGoal} onOpenLibrary={() => setLibraryOpen(true)}
                         onPreview={preview} planCode={plan?.data.code} planName={plan?.data.name || plan?.fileName} />
-                    : <p className="muted">{t('目標頁以你自己的 build 為準。', 'The goal page works from your own build.')}{' '}
-                        <button className="ghost small" disabled={busy} onClick={() => { setLibPreview(undefined); setCode(ownCode); void run(undefined, ownCode, true); }}>{t('回到我的 build', 'Back to my build')}</button></p>)
+                    : <p className="muted">{t('目標頁以你自己的配裝為準。', 'The goal page works from your own build.')}{' '}
+                        <button className="ghost small" disabled={busy} onClick={() => { setLibPreview(undefined); setCode(ownCode); void run(undefined, ownCode, true); }}>{t('回到我的配裝', 'Back to my build')}</button></p>)
                   : tab === 'settings'
                   ? <SettingsPanel code={analyzedCode} busy={busy} />
                   : tab === 'compare'

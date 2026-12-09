@@ -1,4 +1,5 @@
 // Class / ascendancy portrait: the game's own ascendancy artwork (bundled with the passive tree art).
+import { useState } from 'react';
 import { classLabel } from '../names.ts';
 
 const ASCENDANCIES = new Set(['Abyssal Lich', 'Acolyte of Chayula', 'Amazon', 'Blood Mage', 'Chronomancer', 'Deadeye', 'Disciple of Varashta',
@@ -13,6 +14,10 @@ export function portraitUrl(ascendancy?: string | null, cls?: string | null): st
 
 export function Portrait({ ascendancy, cls, size = 28 }: { ascendancy?: string | null; cls?: string | null; size?: number }) {
   const src = portraitUrl(ascendancy, cls);
-  if (!src) return null;
-  return <img className="portrait" src={src} width={size} height={size} alt={classLabel(ascendancy || cls || '')} loading="lazy" draggable={false} />;
+  // PoB 對沒昇華的角色給字串 "None",不能拿來當名稱。
+  const label = classLabel([ascendancy, cls].find(x => x && x !== 'None') ?? '');
+  const [failed, setFailed] = useState<string>();
+  // 沒有立繪(不認得的職業)或載入失敗時留同樣大小的佔位框,清單不會跳。
+  if (!src || failed === src) return <span className="fixed-art empty portrait" style={{ width: size, height: size }} title={label} />;
+  return <img className="portrait" src={src} width={size} height={size} alt={label} loading="lazy" draggable={false} onError={() => setFailed(src)} />;
 }

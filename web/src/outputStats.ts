@@ -44,7 +44,7 @@ const DEFS: Record<string, StatDef> = {
   KnockbackChance: { zh: '擊退機率', en: 'Knockback', unit: '%', pctValue: true },
   CullPercent: { zh: '終結門檻', en: 'Culling', unit: '%', pctValue: true },
   ImpaleChance: { zh: '穿刺機率', en: 'Impale chance', unit: '%', pctValue: true },
-  TotalEHP: { zh: '有效生命池', en: 'EHP' },
+  TotalEHP: { zh: '有效生命', en: 'EHP' },
 };
 
 export function statName(key: string): string {

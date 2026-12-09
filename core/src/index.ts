@@ -23,7 +23,7 @@ export function friendlyError(err: Error, lang: 'zh' | 'en' = 'zh'): string {
   if (err instanceof UserError) return msg;
   if (msg.startsWith('!')) return msg.slice(1).split('\n')[0];
   // Messages the engine already wrote for people (they start with a non-ASCII letter, or are tagged).
-  if (/bad json: empty build code/i.test(msg)) return L('請先貼上或載入一個 build。', 'Paste or load a build first.');
+  if (/bad json: empty build code/i.test(msg)) return L('請先貼上或載入一個配裝。', 'Paste or load a build first.');
   if (/zlib uncompress|base64|bad json/i.test(msg)) {
     return L('無法解析這個分享碼，請確認是完整的 PoB (PoE2) 分享碼。', 'Could not read this build code. Make sure it is a complete PoB (PoE2) code.');
   }

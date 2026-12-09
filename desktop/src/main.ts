@@ -281,7 +281,7 @@ function registerIpc(p: PobPool): void {
     }
   }));
   ipcMain.handle('pobBuilds:addFolder', () => handle(async () => {
-    const r = await dialog.showOpenDialog({ title: L('選擇 Path of Building 的 build 資料夾', 'Choose a Path of Building build folder'), properties: ['openDirectory'] });
+    const r = await dialog.showOpenDialog({ title: L('選擇 Path of Building 的配裝資料夾', 'Choose a Path of Building build folder'), properties: ['openDirectory'] });
     if (r.canceled || !r.filePaths[0]) return false;
     saveUserPobFolders([...new Set([...userPobFolders(), r.filePaths[0]])]);
     pobWatch.refresh();

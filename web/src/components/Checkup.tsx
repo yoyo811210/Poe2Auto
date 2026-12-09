@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { AuditResult } from '../../../shared/brainTypes.ts';
 import type { Archetype, GearAdvice, UpgradeReport } from '../../../shared/types.ts';
 import { gearAdvice, upgrades } from '../api.ts';
-import { compact } from '../format.ts';
+import { arrow, compact } from '../format.ts';
 import { t, useLang } from '../i18n.ts';
 import { baseName, gemName, itemName, modLine, passiveTitle, slotLabel } from '../names.ts';
 import { ARCHETYPE_LABEL, archetypeAdvice } from '../outputStats.ts';
@@ -53,7 +53,7 @@ interface Todo {
 }
 
 const num = (o: Overview, k: string) => (typeof o[k] === 'number' ? (o[k] as number) : 0);
-const pct = (v: number) => `${v >= 0 ? '+' : ''}${Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(1)}%`;
+const pct = (v: number) => `${arrow(v)}${v >= 0 ? '+' : ''}${Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(1)}%`;
 const value = (x: { dps?: number; ehp?: number }) => (x.dps ?? 0) + (x.ehp ?? 0) * 0.5;
 
 function useLoad<T>(fn: () => Promise<T>, deps: unknown[]) {
@@ -144,7 +144,7 @@ function buildTodos(o: Overview, audit?: AuditResult, report?: UpgradeReport, ad
     add({
       key: 'passive', level: 'improve', cat: 'passives', go: 'passives', dps: p.dpsPct, ehp: p.ehpPct,
       title: t('下一個天賦點「{n}」（{c} 點）', 'Next passive: {n} ({c} pts)', { n: passiveTitle(p), c: p.cost }),
-      detail: more.length ? t('接著：{l}', 'Then: {l}', { l: more.map(x => `${passiveTitle(x)}（${x.cost}）`).join(t('、', ', ')) }) : undefined,
+      detail: more.length ? t('接著：{l}', 'Then: {l}', { l: more.map(x => t('{n}（{c}）', '{n} ({c})', { n: passiveTitle(x), c: x.cost })).join(t('、', ', ')) }) : undefined,
     });
   }
 
@@ -192,7 +192,7 @@ function ArchetypeNote({ a }: { a: Archetype }) {
   const triggered = a.tags.includes('coc') || a.tags.includes('trigger');
   return (
     <section className="advice-card ok">
-      <header><h4>{t('你的流派：{s}', 'Your build: {s}', { s: a.tags.map(x => t(...ARCHETYPE_LABEL[x])).join('・') })}</h4></header>
+      <header><h4>{t('你的配裝：{s}', 'Your build: {s}', { s: a.tags.map(x => t(...ARCHETYPE_LABEL[x])).join('・') })}</h4></header>
       <div className="advice-body">
         <ul>{archetypeAdvice(a.tags).map((line, i) => <li key={i}>{line}</li>)}</ul>
         {a.skills && a.skills.length > 1 && (
@@ -268,7 +268,7 @@ export function CheckupPanel({ code, mainSkill, overview, archetype, onGo }: {
       <section className="panel ck-todo">
         <h3>{t('該先做的事', 'What to do first')}</h3>
         <p className="faint small">
-          {t('把體檢、提升建議、護符與珠寶的結論排成一張清單：先處理會出事的，再依提升幅度排。數字都是 PoB 用你的 build 實際算的。',
+          {t('把體檢、提升建議、護符與珠寶的結論排成一張清單：先處理會出事的，再依提升幅度排。數字都是 PoB 用你的配裝實際算的。',
             'The audit, upgrade and charm / jewel findings in one list: what breaks the build first, then the biggest gains. Every number is calculated by PoB on your build.')}
           {loading && <span className="muted"> {t('（還在計算，清單會陸續補上）', '(still calculating; more items will appear)')}</span>}
         </p>

@@ -48,26 +48,49 @@ export function TooltipLayer() {
   return <div className="hint" style={style} role="tooltip">{t.content}</div>;
 }
 
+/** 固定大小的圖框:沒圖、載入失敗(離線無快取)時是同樣大小的虛線佔位框,版面不跳。名稱由旁邊的文字或滑過提示提供。 */
+export function FixedArt({ src, label, size, onFail }: { src?: string; label: string; size: number; onFail?: () => void }) {
+  const [failed, setFailed] = useState<string>();
+  const ok = !!src && failed !== src;
+  return (
+    <span className={`fixed-art ${ok ? '' : 'empty'}`} style={{ width: size, height: size }} title={label}>
+      {ok && <img src={src} alt={label} draggable={false} onError={() => { setFailed(src); onFail?.(); }} />}
+    </span>
+  );
+}
+
 const CELL = 26;
 
-/** Item picture sized by its inventory footprint; falls back to a labelled box. */
-export function ItemIcon({ art, label, scale = 1, className = '', hint }: {
+/** Item picture sized by its inventory footprint; falls back to a labelled box (or, for small boxes, a placeholder glyph: the name is in the hover hint). */
+export function ItemIcon({ art, label, scale = 1, className = '', hint, onFail }: {
   art?: Art;
   label: string;
   scale?: number;
   className?: string;
   hint?: ReactNode;
+  onFail?: () => void;
 }) {
-  const [failed, setFailed] = useState(false);
+  // 記住失敗的是哪張圖:同一個框換了物品時要重新載入。
+  const [failed, setFailed] = useState<string>();
   const w = (art?.w ?? 2) * CELL * scale;
   const h = (art?.h ?? 2) * CELL * scale;
   return (
     <span className={`item-icon ${className}`} style={{ width: w, height: h }} {...tip(hint ?? label)}>
-      {art && !failed
-        ? <img src={art.src} alt={label} draggable={false} onError={() => setFailed(true)} />
-        : <span className="icon-fallback">{label}</span>}
+      {art && failed !== art.src
+        ? <img src={art.src} alt={label} draggable={false} onError={() => { setFailed(art.src); onFail?.(); }} />
+        : Math.min(w, h) <= 2 * CELL && label.length > 1
+          ? <svg className="icon-placeholder" viewBox="0 0 24 24" role="img" aria-label={label}><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M4 18l5-5 4 4 3-3 4 4" /></svg>
+          : <span className="icon-fallback">{label}</span>}
     </span>
   );
+}
+
+/** 金額後面的幣別圖:圖拿不到時改顯示幣別名稱,不然看不出單位。 */
+export function UnitIcon({ art, word, scale }: { art?: Art; word: string; scale: number }) {
+  const [failed, setFailed] = useState<string>();
+  return art && failed !== art.src
+    ? <ItemIcon art={art} label={word} scale={scale} className="ec-ico" onFail={() => setFailed(art.src)} />
+    : <small> {word}</small>;
 }
 
 export function GemIcon({ src, name, size = 34, badge, className = '', hint, dim }: {

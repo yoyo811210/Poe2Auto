@@ -2,6 +2,7 @@
 // relic regexes, loot filter workshop…). When a build is analysed, its numbers are passed in so the
 // tools can tailor their output.
 // Ported from poe2brain (GPL-3.0-only). Based on poe2brain by lifan-builds (https://github.com/lifan-builds/poe2brain)
+import { Icon, type IconName } from '../Icons.tsx';
 import { useEffect, useState } from 'react';
 import { t, useLang } from '../../i18n.ts';
 import { KnowledgeTab } from './KnowledgeTab.tsx';
@@ -15,12 +16,12 @@ import './toolbox.css';
 
 export type ToolboxTab = 'kb' | 'regex' | 'craft' | 'econ' | 'filter';
 
-const TABS: Array<{ id: ToolboxTab; icon: string; zh: string; en: string; hint: [string, string] }> = [
-  { id: 'kb', icon: '✧', zh: '知識庫', en: 'Knowledge', hint: ['機制、寶石、暗金、基底、昇華、天梯', 'Mechanics, gems, uniques, bases, ascendancies, ladder'] },
-  { id: 'regex', icon: '⌕', zh: '正則・碑牌・聖物', en: 'Regex · Tablets · Relics', hint: ['倉庫搜尋正則、換界石避雷、碑牌規劃、聖物祭壇排版', 'Stash regexes, waystone safety, tablet plans, relic altar packing'] },
-  { id: 'craft', icon: '⚒', zh: '做裝求解', en: 'Craft solver', hint: ['最佳做裝步驟、成本分位數、手上這件下一步、利潤掃描', 'Optimal crafting policy, cost percentiles, next step for your item, profit scan'] },
-  { id: 'econ', icon: '⚖', zh: '物價與搬磚', en: 'Prices & flipping', hint: ['通貨物價、市場掃描、首領期望值、刷圖策略、套利、物品估價與倉庫分類', 'Currency prices, market scan, boss EV, farming, arbitrage, price check and stash triage'] },
-  { id: 'filter', icon: '✶', zh: '過濾器工坊', en: 'Filter workshop', hint: ['產生、換風格、檢查、修復並安裝物品過濾器', 'Generate, restyle, validate, heal and install loot filters'] },
+const TABS: Array<{ id: ToolboxTab; icon: IconName; zh: string; en: string; hint: [string, string] }> = [
+  { id: 'kb', icon: 'kb', zh: '知識庫', en: 'Knowledge', hint: ['機制、寶石、傳奇、基底、昇華、天梯', 'Mechanics, gems, uniques, bases, ascendancies, ladder'] },
+  { id: 'regex', icon: 'regex', zh: '正則・碑牌・聖物', en: 'Regex · Tablets · Relics', hint: ['倉庫搜尋正則、換界石避雷、碑牌規劃、聖物祭壇排版', 'Stash regexes, waystone safety, tablet plans, relic altar packing'] },
+  { id: 'craft', icon: 'solver', zh: '做裝求解', en: 'Craft solver', hint: ['最佳做裝步驟、成本分位數、手上這件下一步、利潤掃描', 'Optimal crafting policy, cost percentiles, next step for your item, profit scan'] },
+  { id: 'econ', icon: 'prices', zh: '物價與搬磚', en: 'Prices & flipping', hint: ['通貨物價、市場掃描、首領期望值、刷圖策略、套利、物品估價與倉庫分類', 'Currency prices, market scan, boss EV, farming, arbitrage, price check and stash triage'] },
+  { id: 'filter', icon: 'filter', zh: '過濾器工坊', en: 'Filter workshop', hint: ['產生、換風格、檢查、修復並安裝物品過濾器', 'Generate, restyle, validate, heal and install loot filters'] },
 ];
 
 export function ToolboxDialog({ onClose, build, initial = 'kb' }: { onClose: () => void; build?: ToolboxBuild; initial?: ToolboxTab }) {
@@ -46,7 +47,7 @@ export function ToolboxDialog({ onClose, build, initial = 'kb' }: { onClose: () 
         <nav className="tb-tabs">
           {TABS.map(x => (
             <button key={x.id} className={`tb-tab ${tab === x.id ? 'active' : ''}`} onClick={() => setTab(x.id)} title={t(...x.hint)}>
-              <span className="tb-tab-icon" aria-hidden>{x.icon}</span>{t(x.zh, x.en)}
+              <span className="tb-tab-icon" aria-hidden><Icon name={x.icon} /></span>{t(x.zh, x.en)}
             </button>
           ))}
         </nav>

@@ -22,7 +22,7 @@ export interface Snapshot {
 export const SNAPSHOT_STATS: Array<{ key: string; zh: string; en: string; pct?: boolean; dec?: number }> = [
   { key: 'DPS', zh: '可持續 DPS（Poe2Auto）', en: 'Sustained DPS (Poe2Auto)' },
   { key: 'PobDPS', zh: 'PoB 原始 DPS（同 PoB／poe.ninja）', en: 'Raw PoB DPS (as PoB / poe.ninja)' },
-  { key: 'TotalEHP', zh: '有效生命池 EHP', en: 'Effective HP' },
+  { key: 'TotalEHP', zh: '有效生命（EHP）', en: 'Effective HP' },
   { key: 'Life', zh: '生命', en: 'Life' },
   { key: 'EnergyShield', zh: '能量護盾', en: 'Energy Shield' },
   { key: 'Mana', zh: '魔力', en: 'Mana' },

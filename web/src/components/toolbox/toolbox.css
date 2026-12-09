@@ -1,5 +1,5 @@
 /* 工具箱 shell — dark & gold, rounded cards (layout after poe2brain's site). */
-.modal.toolbox { width: min(1180px, 100%); height: calc(100vh - 32px); max-height: none; grid-template-rows: auto auto 1fr auto; padding: 16px 20px 10px; }
+.modal.toolbox { width: min(1180px, 100%); height: calc(100vh - 32px); max-height: none; grid-template-rows: auto auto auto 1fr; padding: 16px 20px 10px; }
 .tb-tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
 .tb-tab { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); background: var(--bg-2); display: inline-flex; gap: 6px; align-items: center; }
 .tb-tab:hover { color: var(--text); border-color: var(--gold); }
@@ -22,7 +22,7 @@
 .tb-subtabs button.active { color: var(--gold-2); border-color: var(--line-2); background: var(--panel-2); }
 .tb-regex { display: flex; gap: 8px; align-items: center; background: #0b0a08; border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 10px; font: 13px Consolas, 'Cascadia Mono', monospace; color: var(--gold-2); word-break: break-all; }
 .tb-regex code { flex: 1; }
-.tb-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line-2); color: var(--muted); }
+.tb-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line-2); color: var(--muted); }
 .tb-pill.good { color: var(--pos); border-color: color-mix(in srgb, var(--pos) 45%, transparent); }
 .tb-pill.bad { color: var(--neg); border-color: color-mix(in srgb, var(--neg) 45%, transparent); }
 .tb-pill.gold { color: var(--gold-2); border-color: var(--gold); }

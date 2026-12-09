@@ -1,6 +1,8 @@
 // Market tab: pick a gear slot (or a unique from a plan), see what the build has there now and
 // which attributes it should look for (weights from PoB), then search the official trade site
 // from inside the app: listings come back with picture, price and what each does to the build.
+import { arrow } from '../format.ts';
+import { CurrencyIcon, Price } from './Currency.tsx';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type {
   Archetype, BuildGoal, ItemInfo, TradeFocus, TradeLeague, TradeListing, TradePriceCurrency, TradeSearchResult, TradeServer, TradeStatus,
@@ -8,8 +10,8 @@ import type {
 import { tradeLeagues, tradeMore, tradeOpen, tradeSearch } from '../api.ts';
 import { itemArt } from '../art.ts';
 import { getLang, t } from '../i18n.ts';
-import { ItemHint, ItemIcon, rarityClass, tip } from './Art.tsx';
-import { baseName, itemName, modLine, slotLabel, uniqueName } from '../names.ts';
+import { ItemHint, FixedArt, ItemIcon, rarityClass, tip } from './Art.tsx';
+import { baseName, itemName, modLine, slotLabel, uniqueName, propLine } from '../names.ts';
 import { asList, changeLine, keyStats } from '../outputStats.ts';
 import { bestCombo, clearPicks, gain, mainCurrency, togglePick, usePicks, valuePerCost } from '../shortlist.ts';
 export { slotLabel };
@@ -101,7 +103,7 @@ function useRequestedTarget(): TradeTarget | undefined {
 export function TradeButton({ target, unique }: { target: TradeTarget; unique?: boolean }) {
   return (
     <button className="trade-btn" onClick={() => requestTrade(target)}
-      title={unique ? t('在市集分頁搜尋這件傳奇', 'Search this unique in the Market tab') : t('在市集分頁依你的 build 搜尋這個欄位', 'Search this slot in the Market tab, weighted by your build')}>
+      title={unique ? t('在市集分頁搜尋這件傳奇', 'Search this unique in the Market tab') : t('在市集分頁依你的配裝搜尋這個欄位', 'Search this slot in the Market tab, weighted by your build')}>
       {unique ? t('市集找這件', 'Find on trade') : t('市集找替代', 'Find upgrade')}
     </button>
   );
@@ -119,7 +121,7 @@ const CURRENCY: Record<string, [string, string]> = {
 };
 export const currencyName = (c: string) => (CURRENCY[c] ? t(CURRENCY[c][0], CURRENCY[c][1]) : c);
 
-const pct = (v?: number) => (v === undefined ? '' : `${v > 0 ? '+' : ''}${v.toFixed(1)}%`);
+const pct = (v?: number) => (v === undefined ? '' : `${arrow(v)}${v > 0 ? '+' : ''}${v.toFixed(1)}%`);
 
 function ago(iso?: string): string {
   if (!iso) return '';
@@ -169,7 +171,7 @@ function ListingChanges({ l, keys }: { l: TradeListing; keys: Set<string> }) {
       {[...list].sort((a, b) => Number(keys.has(b.key)) - Number(keys.has(a.key))).map(c => {
         const x = changeLine(c);
         return (
-          <li key={c.key} className={`${c.better ? 'up' : 'down'} ${keys.has(c.key) ? 'key' : ''}`} title={keys.has(c.key) ? t('這個流派的重點屬性', 'A key stat for this build') : undefined}>
+          <li key={c.key} className={`${c.better ? 'up' : 'down'} ${keys.has(c.key) ? 'key' : ''}`} title={keys.has(c.key) ? t('這個配裝的重點屬性', 'A key stat for this build') : undefined}>
             {x.label} <b>{x.diff}</b> <span className="faint">（{x.detail}）</span>
           </li>
         );
@@ -373,6 +375,7 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
             <input type="number" min={0} step="any" inputMode="decimal" aria-label={t('最高價格', 'Max price')} placeholder={t('不限', 'any')}
               value={priceText} onChange={e => { setPriceText(e.target.value); commitPrice(e.target.value); }}
               onKeyDown={e => { if (e.key === 'Enter') void search(); }} />
+            {s.priceCurrency !== 'any' && s.priceCurrency.split('_').map(c => <FixedArt key={c} src={itemArt({ base: c === 'divine' ? 'Divine Orb' : c === 'chaos' ? 'Chaos Orb' : 'Exalted Orb' })?.src} label={currencyName(c)} size={18} />)}
             <select aria-label={t('幣別', 'Currency')} value={s.priceCurrency} onChange={e => update({ priceCurrency: e.target.value as TradePriceCurrency })}>
               <option value="exalted">{t('崇高石', 'Exalted Orb')}</option>
               <option value="divine">{t('神聖石', 'Divine Orb')}</option>
@@ -395,7 +398,7 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
         )}
         {useGoalCode && (
           <p className="faint small">
-            {t('目標屬性依目標 build 計算。每件會標示「達到目標裝備的幾成」：接近目標 ≥ 90%、過渡 60–90%；並列出它裝在你現在的 build 上的變化。',
+            {t('目標屬性依目標配裝計算。每件會標示「達到目標裝備的幾成」：接近目標 ≥ 90%、過渡 60–90%；並列出它裝在你現在的配裝上的變化。',
               'Weights come from the goal build. Each listing shows how close it gets to the goal item (near goal ≥ 90%, stepping stone 60–90%) and what it does for your build now.')}
           </p>
         )}
@@ -448,9 +451,9 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
             <select className="market-sort" aria-label={t('排序', 'Sort')} value={sortBy} onChange={e => setSortBy(e.target.value as SortBy)}>
               {result?.slotValue && searchCode !== code && <option value="goal">{t('依接近目標程度，再依價格', 'By closeness to goal, then price')}</option>}
               <option value="site">{result?.kind === 'unique' ? t('依價格（市集）', 'By price (site)') : t('依最重要詞綴（市集）', 'By top mod (site)')}</option>
-              <option value="overall">{t('依綜合評估（流派重點、抗性、屬性需求）', 'Overall (build focus, resistances, requirements)')}</option>
+              <option value="overall">{t('依綜合評估（配裝重點、抗性、屬性需求）', 'Overall (build focus, resistances, requirements)')}</option>
               <option value="dps">{t('依 DPS 提升', 'By DPS gain')}</option>
-              <option value="ehp">{t('依 EHP（有效生命池）提升', 'By EHP gain')}</option>
+              <option value="ehp">{t('依有效生命（EHP）提升', 'By EHP gain')}</option>
               <option value="price">{t('依價格數字', 'By price number')}</option>
               <option value="value">{t('依 CP 值（提升 ÷ 價格）', 'By value (gain ÷ price)')}</option>
             </select>
@@ -478,7 +481,7 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
               <div className="listing-body">
                 <div className="listing-head">
                   <span className={rarityClass(l.rarity)}><b>{listingName(l)}</b>{l.name && <span className="muted small"> {listingType(l)}</span>}</span>
-                  {l.price && <span className="listing-price">{l.price.amount} {currencyName(l.price.currency)}</span>}
+                  {l.price && <span className="listing-price"><Price amount={l.price.amount} currency={l.price.currency} name={currencyName(l.price.currency)} /></span>}
                 </div>
                 {l.eval && (l.eval.ok
                   ? <div className="listing-eval">
@@ -496,7 +499,7 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
                 {l.eval?.ok && <ListingChanges l={l} keys={keys} />}
                 <div className="faint small">
                   {[l.ilvl && t('物品等級 {n}', 'iLvl {n}', { n: l.ilvl }), l.levelReq && t('需求等級 {n}', 'Req. level {n}', { n: l.levelReq }),
-                    l.quality && t('品質 {n}%', 'Quality {n}%', { n: l.quality }), ...l.props.filter(p => /\d/.test(p))].filter(Boolean).join(' · ')}
+                    l.quality && t('品質 {n}%', 'Quality {n}%', { n: l.quality }), ...l.props.filter(p => /\d/.test(p)).map(propLine)].filter(Boolean).join(' · ')}
                 </div>
                 <ul className="mod-lines">
                   {l.mods.map((m, i) => <li key={i} className={`mod-${m.kind}`}>{modLine(m.text)}</li>)}
@@ -522,9 +525,9 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
         )}
         {picks.length > 0 && <BudgetCombo focus={s.focus} copy={copy} copied={copied} />}
         {result && <p className="faint small">{searchCode !== code
-          ? t('價格與資料來自官方市集；上面的 DPS／EHP 是裝在目標 build 上的變化，「你現在」是裝在你目前 build 上的變化（PoB 計算）。',
+          ? t('價格與資料來自官方市集；上面的 DPS／EHP 是裝在目標配裝上的變化，「你現在」是裝在你目前配裝上的變化（PoB 計算）。',
             'Prices and items from the official trade site; DPS / EHP above are on the goal build, "your build now" is on your current build (PoB).')
-          : t('價格與資料來自官方市集；DPS／EHP（有效生命池）變化由 PoB 以你目前的 build 計算。', 'Prices and items from the official trade site; DPS / EHP changes computed by PoB for your current build.')}</p>}
+          : t('價格與資料來自官方市集；DPS／有效生命（EHP）變化由 PoB 以你目前的配裝計算。', 'Prices and items from the official trade site; DPS / EHP changes computed by PoB for your current build.')}</p>}
       </div>
     </div>
   );
@@ -538,7 +541,7 @@ function GoalBadge({ l, v }: { l: TradeListing; v?: TradeSearchResult['slotValue
   return (
     <div className="listing-goal small">
       {c !== undefined && (
-        <span className={`goal-tier goal-tier-${tier}`} {...tip(t('這件裝在目標 build 上，提供目標裝備價值的幾成（DPS 與 EHP 依目標裝備各自的貢獻加權）',
+        <span className={`goal-tier goal-tier-${tier}`} {...tip(t('這件裝在目標配裝上，提供目標裝備價值的幾成（DPS 與 EHP 依目標裝備各自的貢獻加權）',
           'Share of the goal item\'s worth this listing gives on the goal build (DPS and EHP weighted by what the goal item contributes)'))}>
           {tier === 3 ? t('接近目標', 'Near goal') : tier === 2 ? t('過渡', 'Stepping stone') : t('太弱', 'Too weak')} {Math.round(Math.max(0, c) * 100)}%
         </span>
@@ -578,6 +581,7 @@ function BudgetCombo({ focus, copy, copied }: { focus: TradeSettings['focus']; c
         <span className="trade-price">
           {t('總預算', 'Total budget')}
           <input type="number" min={0} step="any" value={budgetText} placeholder="0" onChange={e => setBudgetText(e.target.value)} />
+          <CurrencyIcon currency={cur} name={currencyName(cur)} />
           <select value={cur} onChange={e => setCurrency(e.target.value)}>
             {(currencies.length ? currencies : ['exalted']).map(c => <option key={c} value={c}>{currencyName(c)}</option>)}
           </select>
@@ -592,7 +596,7 @@ function BudgetCombo({ focus, copy, copied }: { focus: TradeSettings['focus']; c
                 <tr key={p.slot + p.listing.id}>
                   <td>{label(p.slot)}</td>
                   <td className={rarityClass(p.listing.rarity)}>{listingName(p.listing)}</td>
-                  <td className="num">{p.listing.price!.amount} {currencyName(p.listing.price!.currency)}</td>
+                  <td className="num"><Price amount={p.listing.price!.amount} currency={p.listing.price!.currency} name={currencyName(p.listing.price!.currency)} /></td>
                   <td className="num">{pct(p.listing.eval?.dpsPct)}</td>
                   <td className="num">{pct(p.listing.eval?.ehpPct)}</td>
                   <td>{p.listing.whisper && <button className="link small" onClick={() => copy(p.listing.id, p.listing.whisper!)}>{copied === p.listing.id ? t('已複製', 'Copied') : t('複製密語', 'Copy whisper')}</button>}</td>

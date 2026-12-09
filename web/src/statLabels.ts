@@ -2,6 +2,7 @@
 // codes ("^xE05030Total Life:"); statLabel keeps the colour and swaps the words.
 // Source list: PathOfBuilding-PoE2/src/Modules/BuildDisplayStats.lua (every `label = "..."`).
 import { getLang } from './i18n.ts';
+import { gemName, itemName } from './names.ts';
 
 const ZH: Record<string, string> = {
   '%Inc Armour from Tree': '天賦樹的護甲增加%', '%Inc ES from Tree': '天賦樹的能量護盾增加%',
@@ -21,7 +22,7 @@ const ZH: Record<string, string> = {
   'Deflection Rating': '偏斜值', 'Devotion': '奉獻', 'Dexterity Required': '敏捷需求', 'Dexterity': '敏捷', 'DoT DPS': '持續傷害 DPS',
   'ES Cost per second': '每秒能量護盾消耗', 'ES Leech/Gain per Hit': '每次擊中的能量護盾偷取／獲得',
   'ES Leech/On Hit Rate': '能量護盾偷取／擊中回復速率', 'ES Recovery': '能量護盾回復', 'ES Regen': '能量護盾再生',
-  'Effective Crit Chance': '有效暴擊率', 'Effective Hit Pool': '有效生命池', 'Effective Trigger Rate': '有效觸發頻率',
+  'Effective Crit Chance': '有效暴擊率', 'Effective Hit Pool': '有效生命', 'Effective Trigger Rate': '有效觸發頻率',
   'Elemental Max Hit': '元素最大承受傷害', 'Enemy Life Equivalent': '相當敵人生命', 'Energy Shield Cost': '能量護盾消耗',
   'Energy Shield': '能量護盾', 'Evade Chance': '閃避機率', 'Evasion rating': '閃避值', 'Fire Max Hit': '火焰最大承受傷害',
   'Fire Res. Over Max': '火焰抗性溢出', 'Fire Resistance': '火焰抗性', 'Firing Rate': '射擊速度', 'Fork Count': '分岔次數',
@@ -75,8 +76,10 @@ export const STAT_LABEL_COUNT = Object.keys(ZH).length;
 
 const ATTR: Record<string, string> = { Strength: '力量', Dexterity: '敏捷', Intelligence: '智慧' };
 const POOL: Record<string, string> = { Mana: '魔力', Life: '生命', 'Energy Shield': '能量護盾', 'Energy Shield and Mana': '能量護盾與魔力', Spirit: '精魂', Rage: '怒火' };
+// What carries the requirement: a gem, or an item written as "Title, Base".
+const requirer = (x: string) => { const g = gemName(x); return g !== x ? g : itemName({ name: x }); };
 const WARNINGS: Array<[RegExp, (...m: string[]) => string]> = [
-  [/^You do not meet the (Strength|Dexterity|Intelligence) requirement of (.+)$/, (a, x) => `${ATTR[a]}不足，無法滿足「${x}」的需求`],
+  [/^You do not meet the (Strength|Dexterity|Intelligence) requirement of (.+)$/, (a, x) => `${ATTR[a]}不足，無法滿足「${requirer(x)}」的需求`],
   [/^You have too many passive points allocated$/, () => '點的天賦超過可用點數'],
   [/^You have too many ascendancy points allocated$/, () => '點的昇華超過可用點數'],
   [/^You have too many secondary ascendancy points allocated$/, () => '點的第二昇華超過可用點數'],

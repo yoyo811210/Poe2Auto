@@ -1,5 +1,6 @@
 // Uniques for one gear slot: what PoB measures (DPS / EHP) plus the special lines that are often
 // the real reason a unique is worn — PoB doesn't model all of them.
+import { arrow } from '../format.ts';
 import { useEffect, useState } from 'react';
 import type { UniqueIdea, UniqueIdeasReport } from '../../../shared/types.ts';
 import { tradeSearch, uniqueIdeas } from '../api.ts';
@@ -23,7 +24,7 @@ const word = (w: string) => t(WORD_ZH[w] ?? w, w);
 
 function Pct({ v }: { v: number }) {
   if (Math.abs(v) < 0.05) return <span className="faint">—</span>;
-  return <span className={v > 0 ? 'pos' : 'neg'}>{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
+  return <span className={v > 0 ? 'pos' : 'neg'}>{arrow(v)}{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
 }
 
 /** Cheapest listings of a unique on the official trade site (on demand: rate limits are strict). */
@@ -85,7 +86,7 @@ function BestUniques({ code, mainSkill, onSlot }: { code: string; mainSkill?: nu
   const top = state.list.slice(0, 15);
   return (
     <div className="best-uniques">
-      <p className="muted small">{t('把每個欄位能穿的傳奇都換上你的 build 試算，只留下「DPS 或 EHP 真的有提升」或「特殊效果和你的技能、元素有關」的，依提升幅度排序。',
+      <p className="muted small">{t('把每個欄位能穿的傳奇都換上你的配裝試算，只留下「DPS 或 EHP 真的有提升」或「特殊效果和你的技能、元素有關」的，依提升幅度排序。',
         'Every unique that fits each slot is tried on your build; only the ones that measurably raise DPS or EHP, or whose special effect names your skill or element, are kept, best first.')}</p>
       <button className="primary small" disabled={state.busy} onClick={() => void run()}>
         {state.busy ? t('試算中… {d}/{n} 個欄位', 'Trying… {d}/{n} slots', { d: state.done, n: TRADE_SLOT_ORDER.length })
@@ -130,7 +131,7 @@ function Row({ u, slot, code, showSlot }: { u: UniqueIdea; slot: string; code: s
       <td className="num"><Pct v={u.dpsPct} /></td>
       <td className="num"><Pct v={u.ehpPct} /><DefChanges def={u.def} max={3} /></td>
       <td className="small">
-        {u.matches && <div className="unique-match">{t('和你的 build 有關：', 'Relevant to your build: ')}{u.matches.map(word).join(t('、', ', '))}</div>}
+        {u.matches && <div className="unique-match">{t('和你的配裝有關：', 'Relevant to your build: ')}{u.matches.map(word).join(t('、', ', '))}</div>}
         <ul className="unique-special">
           {u.special.map((line, i) => (
             <li key={i} className={unsupported.has(line) ? 'unsupported' : ''}>
@@ -191,7 +192,7 @@ export function UniqueIdeas({ code, mainSkill }: { code: string; mainSkill?: num
           <p className="faint small">
             {t('試了 {n} 件傳奇（{s} 秒）。', 'Tried {n} uniques ({s}s). ', { n: report.tried, s: report.seconds.toFixed(1) })}
             {report.current && t('目前：{name}。', 'Current: {name}. ', { name: itemName({ name: report.current.name, rarity: report.current.rarity, title: report.current.name.split(',')[0] }) })}
-            {report.words.length > 0 && t('你的 build 關鍵字：{w}。', 'Your build\x27s keywords: {w}.', { w: report.words.map(word).join(t('、', ', ')) })}
+            {report.words.length > 0 && t('你的配裝關鍵字：{w}。', 'Your build\x27s keywords: {w}.', { w: report.words.map(word).join(t('、', ', ')) })}
             {slot.startsWith('Weapon') && t('武器只列出和目前同類型的，換類型會讓技能不能用。', ' Weapons are limited to your current weapon type, since other types would disable your skills.')}
           </p>
           {list.length === 0 ? <p className="muted">{onlyRelevant ? t('這個欄位沒有比你目前裝備更好的傳奇（取消勾選「只看能提升的」可以看全部）。', 'No unique beats your current item in this slot (untick "Only improvements" to see all).') : t('沒有找到。', 'Nothing found.')}</p> : (

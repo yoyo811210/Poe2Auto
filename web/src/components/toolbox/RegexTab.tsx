@@ -361,8 +361,8 @@ function WaystoneCheckView({ c }: { c: WaystoneCheck }) {
           <span>{t('復活次數', 'Revives')} <b className={c.revivesAvailable === 0 ? 'neg' : ''}>{c.revivesAvailable}</b></span>
           <span>{t('換界石掉落', 'Waystone drop')} <b>{c.waystoneDropChancePct == null ? '—' : `+${c.waystoneDropChancePct}%`}</b></span>
         </div>
-        {c.brickModsHit.length > 0 && <p className="rx-hit bad">{t('毀圖詞綴：', 'Brick mods: ')}{c.brickModsHit.map(bi).join('、')}</p>}
-        {c.dangerousModsHit.length > 0 && <p className="rx-hit gold">{t('危險詞綴：', 'Dangerous mods: ')}{c.dangerousModsHit.map(bi).join('、')}</p>}
+        {c.brickModsHit.length > 0 && <p className="rx-hit bad">{t('毀圖詞綴：', 'Brick mods: ')}{c.brickModsHit.map(bi).join(t('、', ', '))}</p>}
+        {c.dangerousModsHit.length > 0 && <p className="rx-hit gold">{t('危險詞綴：', 'Dangerous mods: ')}{c.dangerousModsHit.map(bi).join(t('、', ', '))}</p>}
         {c.reviveWarning && <p className="rx-note">{bi(c.reviveWarning)}</p>}
       </div>
     </div>
@@ -443,7 +443,7 @@ function TabletPlanView() {
           <div className="tb-card">
             <h4>{t('合併正則（全部欄位）', 'Combined regex (all slots)')}</h4>
             <RegexLine rx={plan.stashRegex} />
-            <p className="small faint">{t('輿圖大師：', 'Atlas master: ')}<b className="gold">{plan.atlasMaster}</b>{plan.atlasMasterNodes.length ? ` — ${plan.atlasMasterNodes.map(bi).join('、')}` : ''}</p>
+            <p className="small faint">{t('輿圖大師：', 'Atlas master: ')}<b className="gold">{plan.atlasMaster}</b>{plan.atlasMasterNodes.length ? ` — ${plan.atlasMasterNodes.map(bi).join(t('、', ', '))}` : ''}</p>
             <Notes items={plan.warnings} />
           </div>
           <div className="tb-grid rx-slots">
@@ -625,8 +625,8 @@ function TabletRegexView({ presets }: { presets?: Presets }) {
             <RegexLine title={t('想要', 'Want')} rx={r.wantRegex} />
             {r.avoidRegex && <RegexLine title={t('避開', 'Avoid')} rx={r.avoidRegex} />}
           </div>
-          <p className="small faint">{t('適用碑牌：', 'Tablets: ')}{r.tablets.join('、')}</p>
-          {r.unmatchedQueries.length > 0 && <p className="rx-hit gold">{t('找不到的關鍵字：', 'Unmatched keywords: ')}{r.unmatchedQueries.join('、')}</p>}
+          <p className="small faint">{t('適用碑牌：', 'Tablets: ')}{r.tablets.join(t('、', ', '))}</p>
+          {r.unmatchedQueries.length > 0 && <p className="rx-hit gold">{t('找不到的關鍵字：', 'Unmatched keywords: ')}{r.unmatchedQueries.join(t('、', ', '))}</p>}
           <div className="tb-grid rx-two">
             <ModList title={t('命中的想要詞綴', 'Matched wanted mods')} mods={r.matchedWantMods} />
             <ModList title={t('命中的避開詞綴', 'Matched avoided mods')} mods={r.matchedAvoidMods} />

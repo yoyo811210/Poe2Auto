@@ -1,5 +1,6 @@
 // Levelling route: the build's final tree in the order to take it, by character level, with the
 // ascendancy trials and when each gem becomes usable. Also charms / flasks / jewel advice.
+import { arrow } from '../format.ts';
 import { useEffect, useState } from 'react';
 import type { GearAdvice, JewelIdeas, LevelingPlan, PlanFocus } from '../../../shared/types.ts';
 import { jewelIdeas, levelingPlan } from '../api.ts';
@@ -11,7 +12,7 @@ import { Metric } from './UpgradesPanel.tsx';
 
 function Pct({ v }: { v?: number }) {
   if (v === undefined || Math.abs(v) < 0.05) return <span className="faint">—</span>;
-  return <span className={v > 0 ? 'pos' : 'neg'}>{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
+  return <span className={v > 0 ? 'pos' : 'neg'}>{arrow(v)}{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
 }
 
 const BANDS = [[1, 12], [13, 24], [25, 36], [37, 48], [49, 60], [61, 72], [73, 84], [85, 100]] as const;
@@ -33,7 +34,7 @@ export function LevelingPanel({ code, mainSkill }: { code: string; mainSkill?: n
   return (
     <div className={`leveling ${busy ? 'loading' : ''}`}>
       <p className="muted small">
-        {t('把這個 build 最後的天賦樹排成練功時的點法：每一步先點提升最多的（DPS／EHP 每點效益），並標出大約幾等可以點到。昇華依試煉順序、每次 2 點；寶石列出幾等能用。等級是估計值（任務給的天賦點依路線不同），裝備用的是目前的裝備，練功時實際數字會比較低。',
+        {t('把這個配裝最後的天賦樹排成練功時的點法：每一步先點提升最多的（DPS／EHP 每點效益），並標出大約幾等可以點到。昇華依試煉順序、每次 2 點；寶石列出幾等能用。等級是估計值（任務給的天賦點依路線不同），裝備用的是目前的裝備，練功時實際數字會比較低。',
           'Your final tree in the order to take it while levelling: each step takes what gains the most per point (DPS / EHP), with the approximate character level. Ascendancy comes two points per trial; gems show when they can be used. Levels are estimates (quest points depend on your route) and the numbers use your current gear, so real levelling numbers are lower.')}
       </p>
       <div className="row">
@@ -62,7 +63,7 @@ export function LevelingPanel({ code, mainSkill }: { code: string; mainSkill?: n
                     <ol className="level-steps">
                       {steps.map((s, i) => (
                         <li key={i}>
-                          <span className="level-badge">Lv {s.level}</span>
+                          <span className="level-badge">{t('{n} 級', 'Lv {n}', { n: s.level })}</span>
                           {s.target ? <b>{passiveTitle(s.target)}</b> : <span>{t('剩下的小天賦 {n} 點', '{n} remaining small passives', { n: s.cost })}</span>}
                           {s.path.length > 0 && s.target && <span className="faint small"> {t('（路上 {n} 點）', ' ({n} on the way)', { n: s.path.length })}</span>}
                           <span className="small"> DPS <Pct v={s.dpsPct} /> · EHP <Pct v={s.ehpPct} /></span>
@@ -80,20 +81,20 @@ export function LevelingPanel({ code, mainSkill }: { code: string; mainSkill?: n
               <ol className="level-steps">
                 {plan.ascendancy.map(a => (
                   <li key={a.trial}>
-                    <span className="level-badge">{t('約 Lv {n}', '~Lv {n}', { n: a.level })}</span>
+                    <span className="level-badge">{t('約 {n} 級', '~Lv {n}', { n: a.level })}</span>
                     <b>{t('第 {n} 次試煉', 'Trial {n}', { n: a.trial })}</b>
-                    <div className="small">{a.nodes.map(n => passiveTitle(n)).join('、')}</div>
+                    <div className="small">{a.nodes.map(n => passiveTitle(n)).join(t('、', ', '))}</div>
                   </li>
                 ))}
               </ol>
               <h3>{t('寶石', 'Gems')}</h3>
               <table className="up-table">
-                <thead><tr><th>{t('寶石', 'Gem')}</th><th className="num">{t('幾等能用', 'Usable at')}</th><th className="num">{t('build 的等級', 'Build level')}</th></tr></thead>
+                <thead><tr><th>{t('寶石', 'Gem')}</th><th className="num">{t('幾等能用', 'Usable at')}</th><th className="num">{t('配裝的等級', 'Build level')}</th></tr></thead>
                 <tbody>
                   {plan.gems.map((g, i) => (
                     <tr key={i}>
                       <td className={g.support ? 'gem-support' : 'gem-active'}>{gemName(g.name)}</td>
-                      <td className="num">Lv {g.availableAt}</td>
+                      <td className="num">{t('{n} 級', 'Lv {n}', { n: g.availableAt })}</td>
                       <td className="num faint small">{g.support ? '' : t('{l} 級需角色 {c} 等', 'gem {l} at char {c}', { l: g.level, c: g.fullAt })}</td>
                     </tr>
                   ))}
@@ -183,14 +184,14 @@ export function JewelIdeasPanel({ code, mainSkill }: { code: string; mainSkill?:
     jewelIdeas({ code, mainSkill }).then(setRes).catch(e => setError((e as Error).message)).finally(() => setRunning(false));
   };
   const elapsed = Math.floor((Date.now() - started) / 1000);
-  const names = (list: string[]) => list.map(n => passiveName(n)).join('、');
+  const names = (list: string[]) => list.map(n => passiveName(n)).join(t('、', ', '));
   const maxD = Math.max(0, ...(res?.ideas ?? []).map(j => j.dpsPct));
   const maxE = Math.max(0, ...(res?.ideas ?? []).map(j => j.ehpPct));
   return (
     <div className="jewel-ideas-panel">
       <h3>{t('特殊傳奇珠寶（改變天賦規劃）', 'Special unique jewels (they change the tree plan)')}</h3>
       <p className="faint small">{t(
-        '人格分裂、從無到有、受控的蛻變能讓天賦不用連線就點到；妄想症直接給核心天賦；信仰棱鏡加技能等級。逐一插上你的 build，並把最弱的幾點天賦改點到珠寶開放的位置，看值不值得。',
+        '人格分裂、從無到有、受控的蛻變能讓天賦不用連線就點到；妄想症直接給核心天賦；信仰棱鏡加技能等級。逐一插上你的配裝，並把最弱的幾點天賦改點到珠寶開放的位置，看值不值得。',
         'Split Personality, From Nothing and Controlled Metamorphosis let the tree reach passives without a path; Megalomaniac grants notables; Prism of Belief adds skill levels. Each is tried on your build, moving your weakest points to what the jewel opens up.')}</p>
       {!res && (
         <button className="ghost small jewel-ideas-run" disabled={running} onClick={run}>
@@ -213,7 +214,7 @@ export function JewelIdeasPanel({ code, mainSkill }: { code: string; mainSkill?:
               </div>
             </div>
           )}
-          {res.ideas.length === 0 ? <p className="muted small">{t('這個 build 插特殊珠寶沒有明顯好處。', 'None of the special jewels clearly helps this build.')}</p> : (
+          {res.ideas.length === 0 ? <p className="muted small">{t('這個配裝插特殊珠寶沒有明顯好處。', 'None of the special jewels clearly helps this build.')}</p> : (
             <ul className="jewel-ideas">
               {res.ideas.map((j, i) => (
                 <li key={i} className="jewel-idea">
@@ -257,7 +258,7 @@ function TimeLostList({ tl }: { tl: NonNullable<JewelIdeas['timeLost']> }) {
             <li key={i} className="jewel-idea">
               <div>
                 <span className="stat-mod">{m.lines.map(modLine).join(' / ')}</span>
-                <div className="faint small">{m.bases.map(b => baseName(b)).join('、')}</div>
+                <div className="faint small">{m.bases.map(b => baseName(b)).join(t('、', ', '))}</div>
               </div>
               <Metric label="DPS" v={m.dpsPct} max={maxD} kind="dps" />
               <Metric label="EHP" v={m.ehpPct} max={maxE} kind="ehp" def={m.def} maxDef={2} />

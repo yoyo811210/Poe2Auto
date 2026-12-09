@@ -2,6 +2,7 @@
 // The app only reads PoB's save folders.
 import { useEffect, useMemo, useState } from 'react';
 import type { PobBuildEntry, PobBuildList } from '../../../shared/types.ts';
+import { Portrait } from './Portrait.tsx';
 import { t } from '../i18n.ts';
 import { classLabel } from '../names.ts';
 
@@ -56,16 +57,17 @@ export function PobBuildList({ onPick, busy, compact }: { onPick: (code: string,
         <p className="muted small">
           {found.length === 0
             ? t('找不到 Path of Building (PoE2) 的存檔資料夾。如果 PoB 的存檔在別的位置，按「加入資料夾」選擇它。', 'No Path of Building (PoE2) save folder was found. If PoB saves somewhere else, use "Add folder".')
-            : t('PoB 存檔資料夾裡沒有 PoE2 的 build。', 'The PoB save folder has no PoE2 builds.')}
+            : t('PoB 存檔資料夾裡沒有 PoE2 的配裝。', 'The PoB save folder has no PoE2 builds.')}
         </p>
       )}
       {data && data.builds.length > 0 && (
         <>
-          {!compact && <input type="search" className="pob-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t('搜尋 build 名稱、職業', 'Search name or class')} />}
+          {!compact && <input type="search" className="pob-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t('搜尋配裝名稱、職業', 'Search name or class')} />}
           <ul className="pob-list">
             {shown.map(b => (
               <li key={b.file}>
                 <button disabled={busy || !!loading} onClick={() => void pick(b)} title={b.file}>
+                  <Portrait ascendancy={b.ascendancy} cls={b.className} size={32} />
                   <span className="pob-name">{b.folder && <span className="faint">{b.folder}/</span>}{b.name}</span>
                   <span className="muted small">
                     {[classLabel(b.ascendancy ?? b.className), b.level && t('等級 {n}', 'Lv {n}', { n: b.level })].filter(Boolean).join(' · ')}
@@ -82,7 +84,7 @@ export function PobBuildList({ onPick, busy, compact }: { onPick: (code: string,
         <div className="pob-folders small">
           {data.folders.map(f => (
             <div key={f.path} className={f.exists ? '' : 'faint'}>
-              {f.source === 'user' ? t('自訂', 'Added') : f.source === 'pob-settings' ? t('PoB 設定', 'PoB setting') : t('預設', 'Default')}：<code>{f.path}</code>
+              {f.source === 'user' ? t('自訂', 'Added') : f.source === 'pob-settings' ? t('PoB 設定', 'PoB setting') : t('預設', 'Default')}{t('：', ': ')}<code>{f.path}</code>
               {!f.exists && t('（不存在）', ' (not found)')}
               {f.source === 'user' && <button className="link small" onClick={() => void removeFolder(f.path)}>{t('移除', 'Remove')}</button>}
             </div>

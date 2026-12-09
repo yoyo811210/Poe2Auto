@@ -1,5 +1,6 @@
 // Gear workshop: the mod pool of a base (what can roll at an item level and what each mod is
 // worth to this build in the slot), and a custom item to try out before buying or crafting.
+import { arrow } from '../format.ts';
 import { useEffect, useState } from 'react';
 import type { ItemEvaluation, ItemModPool, ModGroup } from '../../../shared/types.ts';
 import { evaluateItem, itemMods } from '../api.ts';
@@ -11,7 +12,7 @@ import { TRADE_SLOT_ORDER } from './Trade.tsx';
 
 function Pct({ v }: { v?: number }) {
   if (v === undefined || Math.abs(v) < 0.05) return <span className="faint">—</span>;
-  return <span className={v > 0 ? 'pos' : 'neg'}>{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
+  return <span className={v > 0 ? 'pos' : 'neg'}>{arrow(v)}{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>;
 }
 
 const blankItem = (base: string, ilvl: number) => `Rarity: RARE\nCustom Item\n${base}\nItem Level: ${ilvl}\n`;
@@ -101,7 +102,7 @@ export function WorkshopPanel({ code, mainSkill }: { code: string; mainSkill?: n
   return (
     <div className={`workshop ${loading ? 'loading' : ''}`}>
       <p className="muted small">
-        {t('選欄位和底材，看這個物品等級能出現哪些詞綴、每一條（最高階）對你的 build 值多少；也可以在右邊自己組一件裝備試算，再決定要買還是自己做。',
+        {t('選欄位和底材，看這個物品等級能出現哪些詞綴、每一條（最高階）對你的配裝值多少；也可以在右邊自己組一件裝備試算，再決定要買還是自己做。',
           'Pick a slot and base to see which mods can roll at an item level and what each (best tier) is worth to your build; build a custom item on the right to try it before buying or crafting.')}
       </p>
       <div className="unique-slots">

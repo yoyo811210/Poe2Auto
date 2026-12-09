@@ -337,7 +337,7 @@ function PlanView({ plan }: { plan: PlanResult }) {
           <div>
             <h4>{bi(plan.baseTypeText)} <span className="cr-faint">{t('物品等級 {n}', 'ilvl {n}', { n: plan.itemLevel })}</span></h4>
             <div className="cr-targets-out">{plan.targetDescriptions.map((d, i) => <span key={i} className="tb-pill gold">{d}</span>)}</div>
-            {plan.droppedTargets?.length ? <p className="cr-faint">{t('這個底材擲不出、已略過：{l}', 'Left out (this base cannot roll them): {l}', { l: plan.droppedTargets.join('、') })}</p> : null}
+            {plan.droppedTargets?.length ? <p className="cr-faint">{t('這個底材擲不出、已略過：{l}', 'Left out (this base cannot roll them): {l}', { l: plan.droppedTargets.join(t('、', ', ')) })}</p> : null}
           </div>
         </div>
         <div className="cr-stats">

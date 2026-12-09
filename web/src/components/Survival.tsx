@@ -2,8 +2,9 @@
 //  - SurvivalChecks: what the build lacks (a resistance, the biggest hit it survives, recovery, mana…)
 //  - DefChanges: which defence numbers an "EHP +3%" actually comes from.
 import type { DefChange, SurvivalCheck } from '../../../shared/types.ts';
-import { compact, damageLabel, type DamageType } from '../format.ts';
+import { arrow, compact, damageLabel, DAMAGE_COLORS, type DamageType } from '../format.ts';
 import { t } from '../i18n.ts';
+import { Icon, type IconName } from './Icons.tsx';
 
 const PCT_KEYS = new Set(['FireResist', 'ColdResist', 'LightningResist', 'ChaosResist', 'BlockChance', 'SpellBlockChance',
   'DeflectChance', 'EvadeChance', 'PhysicalDamageReduction']);
@@ -40,7 +41,7 @@ export function DefChanges({ def, max = 4 }: { def?: DefChange[]; max?: number }
   return (
     <span className="def-changes" title={def.map(defText).join('\n')}>
       {shown.map(c => (
-        <span key={c.key} className={c.to >= c.from ? 'pos' : 'neg'}>{defText(c)}</span>
+        <span key={c.key} className={c.to >= c.from ? 'pos' : 'neg'}>{arrow(c.to - c.from)}{defText(c)}</span>
       ))}
       {def.length > max && <span className="faint">…</span>}
     </span>
@@ -102,7 +103,7 @@ export function checkText(c: SurvivalCheck): { title: string; value: string; hin
       ].filter(Boolean) as string[];
       return {
         title: t('回復速度', 'Recovery'),
-        value: t('每秒 {n}% 生命池', '{n}% of pool per second', { n: v.toFixed(1) }) + (parts.length ? `（${parts.join('、')}）` : ''),
+        value: t('每秒 {n}% 生命池', '{n}% of pool per second', { n: v.toFixed(1) }) + (parts.length ? t('（{x}）', ' ({x})', { x: parts.join(t('、', ', ')) }) : ''),
         hint: c.status === 'ok' ? undefined : t('受傷後補不回來，只能靠藥劑；加生命再生、吸血或護盾充能。', 'You can’t recover between hits without flasks; add life regen, leech or ES recharge.'),
       };
     }
@@ -123,7 +124,7 @@ export function checkText(c: SurvivalCheck): { title: string; value: string; hin
       const parts = Object.entries(c.short ?? {}).map(([k, n]) => t('{a}差 {n}', '{a} {n} short', { a: t(...(names[k] ?? [k, k])), n: Math.round(n) }));
       return {
         title: t('屬性需求', 'Attribute requirements'),
-        value: parts.length ? parts.join('、') : t('足夠', 'met'),
+        value: parts.length ? parts.join(t('、', ', ')) : t('足夠', 'met'),
         hint: c.status === 'ok' ? undefined : t('屬性不夠的裝備或寶石會失效。', 'Gear and gems with unmet requirements don’t work.'),
       };
     }
@@ -135,6 +136,12 @@ export function checkText(c: SurvivalCheck): { title: string; value: string; hin
   }
   return { title: String(c.id), value: String(v) };
 }
+
+/** 抗性檢查列:元素圖示。 */
+const ELEMENT: Partial<Record<string, [IconName, string]>> = {
+  fireResist: ['fire', DAMAGE_COLORS.Fire], coldResist: ['cold', DAMAGE_COLORS.Cold],
+  lightningResist: ['lightning', DAMAGE_COLORS.Lightning], chaosResist: ['chaos', DAMAGE_COLORS.Chaos],
+};
 
 const ICON = { ok: '✔', warn: '!', bad: '✖' } as const;
 
@@ -156,11 +163,15 @@ export function SurvivalChecks({ checks, compactView }: { checks?: SurvivalCheck
             <ul>
               {list.map(c => {
                 const x = checkText(c);
+                const el = ELEMENT[c.id];
+                // 進度條:-100% 到上限(混沌沒有目標值時用 75%)。
+                const fill = el ? Math.max(0, Math.min(100, (((c.value ?? 0) + 100) / ((c.target || 75) + 100)) * 100)) : 0;
                 return (
                   <li key={c.id} className={`check ${c.status}`} title={x.hint}>
                     <span className="check-icon">{ICON[c.status]}</span>
-                    <span className="check-title">{x.title}</span>
+                    <span className="check-title">{el && <Icon name={el[0]} size={16} color={el[1]} />}{x.title}</span>
                     <span className="check-value">{x.value}</span>
+                    {el && <span className="check-bar" aria-hidden><i style={{ width: `${fill}%`, background: el[1] }} /></span>}
                     {!compactView && x.hint && <span className="check-hint">{x.hint}</span>}
                   </li>
                 );
@@ -178,12 +189,12 @@ export function CheckBadges({ checks }: { checks?: SurvivalCheck[] }) {
   if (!checks?.length) return null;
   const bad = checks.filter(c => c.status === 'bad');
   const warn = checks.filter(c => c.status === 'warn');
-  const tip = [...bad, ...warn].map(c => { const x = checkText(c); return `${ICON[c.status]} ${x.title}：${x.value}`; }).join('\n');
-  if (!bad.length && !warn.length) return <span className="check-badge ok" title={t('生存與可玩性檢查都通過', 'All survival and playability checks pass')}>✔ {t('生存 OK', 'Survival OK')}</span>;
+  const tip = [...bad, ...warn].map(c => { const x = checkText(c); return `${ICON[c.status]} ${x.title}${t('：', ': ')}${x.value}`; }).join('\n');
+  if (!bad.length && !warn.length) return <span className="check-badge ok" title={t('生存與可玩性檢查都通過', 'All survival and playability checks pass')}>✔ {t('生存沒問題', 'Survival OK')}</span>;
   return (
     <span className="check-badges" title={tip}>
-      {bad.length > 0 && <span className="check-badge bad">✖ {bad.map(c => checkText(c).title).join('、')}</span>}
-      {warn.length > 0 && <span className="check-badge warn">! {warn.map(c => checkText(c).title).join('、')}</span>}
+      {bad.length > 0 && <span className="check-badge bad">✖ {bad.map(c => checkText(c).title).join(t('、', ', '))}</span>}
+      {warn.length > 0 && <span className="check-badge warn">! {warn.map(c => checkText(c).title).join(t('、', ', '))}</span>}
     </span>
   );
 }

@@ -1,6 +1,7 @@
 // Passive tree view (canvas): pan by dragging, zoom with the wheel, hover a node for its stats.
 // Allocated nodes are gold; with an imported plan, nodes the plan has but you don't are blue
 // and nodes you have that the plan doesn't are red.
+import { arrow } from '../format.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ItemInfo, PassivePlan, PlanFocus, TreeEdit, TreeEditStats, TreeLayout, TreeNode, TreeState } from '../../../shared/types.ts';
 import { itemArt } from '../art.ts';
@@ -410,7 +411,7 @@ function TreeCanvas({ code, layout: rawLayout, state, target, query, setQuery, m
     // Order badges: the number to take each passive in, a constant size on screen.
     if (order?.length) {
       const br = 10 * px;
-      ctx.font = `bold ${11 * px}px Inter, sans-serif`;
+      ctx.font = `bold ${12 * px}px Inter, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       for (const m of order) {
@@ -663,7 +664,7 @@ function TreeCanvas({ code, layout: rawLayout, state, target, query, setQuery, m
   );
 }
 
-const pct = (n: number) => `${n >= 0 ? '+' : ''}${n.toFixed(1)}%`;
+const pct = (n: number) => `${arrow(n)}${n >= 0 ? '+' : ''}${n.toFixed(1)}%`;
 
 /** The socketed jewel, inside the socket's tooltip. */
 function JewelTip({ jewel }: { jewel: ItemInfo & { radius?: string } }) {
@@ -676,7 +677,7 @@ function JewelTip({ jewel }: { jewel: ItemInfo & { radius?: string } }) {
 }
 
 const EDIT_ROWS: Array<[keyof TreeEditStats, string, string, 'pct' | 'num' | 'res']> = [
-  ['CombinedDPS', 'DPS', 'DPS', 'pct'], ['TotalEHP', '有效生命池', 'EHP', 'pct'], ['Life', '生命', 'Life', 'num'],
+  ['CombinedDPS', 'DPS', 'DPS', 'pct'], ['TotalEHP', '有效生命', 'EHP', 'pct'], ['Life', '生命', 'Life', 'num'],
   ['EnergyShield', '能量護盾', 'Energy shield', 'num'], ['Mana', '魔力', 'Mana', 'num'], ['Spirit', '精魂', 'Spirit', 'num'],
   ['Armour', '護甲', 'Armour', 'num'], ['Evasion', '閃避', 'Evasion', 'num'],
   ['FireResist', '火焰抗性', 'Fire res', 'res'], ['ColdResist', '冰冷抗性', 'Cold res', 'res'],
@@ -712,7 +713,7 @@ function EditSummary({ edit, busy, error, clicks, onUndo, onClear, onApply }: {
       <span className="edit-actions">
         <button className="ghost small" disabled={!clicks || busy} onClick={onUndo}>{t('上一步', 'Undo')}</button>
         <button className="ghost small" disabled={!clicks || busy} onClick={onClear}>{t('全部還原', 'Reset')}</button>
-        {onApply && <button className="small primary" disabled={busy} onClick={onApply}>{t('套用成我的 build', 'Use as my build')}</button>}
+        {onApply && <button className="small primary" disabled={busy} onClick={onApply}>{t('套用成我的配裝', 'Use as my build')}</button>}
       </span>
     </div>
   );

@@ -2,7 +2,8 @@ import { statLabel } from '../statLabels.ts';
 import type { AnalyzeResult, Breakdown, ModSource } from '../../../shared/types.ts';
 import { PobText, stripCodes } from '../pobText.tsx';
 import { DAMAGE_TYPES, DAMAGE_COLORS, damageLabel, num, type DamageType } from '../format.ts';
-import { t } from '../i18n.ts';
+import { getLang, t } from '../i18n.ts';
+import { gemName, itemName, passiveName } from '../names.ts';
 
 const DPS_KEYS = new Set(['FullDPS', 'CombinedDPS', 'TotalDPS', 'AverageHit', 'AverageDamage']);
 
@@ -25,6 +26,34 @@ const KIND_ZH: Record<string, [string, string]> = {
 const TYPE_ZH: Record<'BASE' | 'INC' | 'MORE', [string, string]> = {
   BASE: ['固定值', 'Flat'], INC: ['增加 / 減少', 'Increased / reduced'], MORE: ['更多 / 更少', 'More / less'],
 };
+
+/** PoB's internal modifier names, as listed beside each bonus source. */
+const MOD_NAME: Record<string, [string, string]> = {
+  Life: ['生命', 'Life'], Mana: ['魔力', 'Mana'], EnergyShield: ['能量護盾', 'Energy Shield'], Spirit: ['精魂', 'Spirit'],
+  Armour: ['護甲值', 'Armour'], Evasion: ['閃避值', 'Evasion'], Str: ['力量', 'Strength'], Dex: ['敏捷', 'Dexterity'], Int: ['智慧', 'Intelligence'],
+  FireResist: ['火焰抗性', 'Fire resistance'], ColdResist: ['冰冷抗性', 'Cold resistance'], LightningResist: ['閃電抗性', 'Lightning resistance'],
+  ChaosResist: ['混沌抗性', 'Chaos resistance'], ElementalResist: ['元素抗性', 'Elemental resistance'],
+  Damage: ['傷害', 'Damage'], PhysicalDamage: ['物理傷害', 'Physical damage'], FireDamage: ['火焰傷害', 'Fire damage'], ColdDamage: ['冰冷傷害', 'Cold damage'],
+  LightningDamage: ['閃電傷害', 'Lightning damage'], ChaosDamage: ['混沌傷害', 'Chaos damage'], ElementalDamage: ['元素傷害', 'Elemental damage'],
+  Speed: ['速度', 'Speed'], CritChance: ['暴擊率', 'Critical hit chance'], CritMultiplier: ['暴擊傷害加成', 'Critical damage bonus'],
+};
+
+/** Name of the item, passive or skill a bonus comes from. */
+function modSourceName(r: ModSource): string {
+  if (r.kind === 'Item') return itemName({ name: r.source });
+  if (r.kind === 'Tree') return passiveName(r.source).replace(/^Node /, t('天賦節點 ', 'Node '));
+  if (r.kind === 'Skill') return gemName(r.source);
+  return KIND_ZH[r.source] ? t(...KIND_ZH[r.source]) : r.source;
+}
+
+const damageType = (s?: string) => s && (DAMAGE_TYPES as readonly string[]).includes(s) ? damageLabel(s as DamageType) : s;
+
+/** The notes PoB appends to its formula lines. */
+const NOTES: Array<[RegExp, string]> = [
+  [/\(base\)/g, '（基礎）'], [/\(increased\/reduced\)/g, '（增加／減少）'], [/\(more\/less\)/g, '（更多／更少）'],
+  [/Portion of total damage:/g, '占總傷害：'],
+];
+const calcLine = (l: string) => getLang() === 'zh' ? NOTES.reduce((s, [re, to]) => s.replace(re, to), l) : l;
 
 export function DetailPanel({ result, statKey }: { result: AnalyzeResult; statKey?: string }) {
   if (!statKey) {
@@ -76,7 +105,7 @@ export function DetailPanel({ result, statKey }: { result: AnalyzeResult; statKe
 
 // Keys the overview cards open that don't appear in PoB's sidebar.
 const KEY_LABELS: Record<string, [string, string]> = {
-  FullDPS: ['總 DPS', 'Total DPS'], CombinedDPS: ['總 DPS', 'Total DPS'], TotalEHP: ['有效生命池 EHP', 'Effective HP (EHP)'],
+  FullDPS: ['總 DPS', 'Total DPS'], CombinedDPS: ['總 DPS', 'Total DPS'], TotalEHP: ['有效生命（EHP）', 'Effective HP (EHP)'],
   Life: ['生命', 'Life'], EnergyShield: ['能量護盾', 'Energy Shield'], Mana: ['魔力', 'Mana'], Spirit: ['精魂', 'Spirit'],
 };
 
@@ -97,7 +126,7 @@ function BreakdownView({ bd }: { bd: Breakdown }) {
     <>
       {bd.lines.length > 0 && (
         <ol className="calc-lines">
-          {bd.lines.map((l, i) => <li key={i} className={l.startsWith('=') ? 'total' : ''}><PobText text={l} /></li>)}
+          {bd.lines.map((l, i) => <li key={i} className={l.startsWith('=') ? 'total' : ''}><PobText text={calcLine(l)} /></li>)}
         </ol>
       )}
       {bd.damageTypes && bd.damageTypes.length > 0 && (
@@ -106,7 +135,7 @@ function BreakdownView({ bd }: { bd: Breakdown }) {
           <tbody>
             {bd.damageTypes.map((d, i) => (
               <tr key={i}>
-                <td>{d.source}{d.convSrc ? <small className="muted"> ← {d.convSrc}</small> : null}</td>
+                <td>{damageType(d.source)}{d.convSrc ? <small className="muted"> ← {damageType(d.convSrc)}</small> : null}</td>
                 <td>{d.base ?? ''}</td><td>{d.inc || ''}</td><td>{d.more || ''}</td><td><b>{d.total ?? ''}</b></td>
               </tr>
             ))}
@@ -140,8 +169,8 @@ function SourcesView({ rows }: { rows: ModSource[] }) {
                   <tr key={i}>
                     <td className={`val ${r.value < 0 ? 'neg' : 'pos'}`}>{fmtVal(r.type, r.value)}</td>
                     <td><span className={`kind kind-${r.kind.toLowerCase()}`}>{KIND_ZH[r.kind] ? t(...KIND_ZH[r.kind]) : r.kind}</span></td>
-                    <td className="src">{r.source || '—'}</td>
-                    <td className="modname muted">{r.name}</td>
+                    <td className="src">{r.source ? modSourceName(r) : '—'}</td>
+                    <td className="modname muted">{MOD_NAME[r.name] ? t(...MOD_NAME[r.name]) : r.name}</td>
                   </tr>
                 ))}
               </tbody>

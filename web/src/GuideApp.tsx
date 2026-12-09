@@ -49,7 +49,7 @@ export function GuideApp() {
   }
 
   function resetProgress() {
-    if (!data || !confirm(t('清除這個 build 的進度？', 'Clear the progress for this build?'))) return;
+    if (!data || !confirm(t('清除這個配裝的進度？', 'Clear the progress for this build?'))) return;
     setDone(new Set());
     saveDone(data.id, new Set());
   }
@@ -78,7 +78,7 @@ export function GuideApp() {
       </header>
 
       {error && <div className="error">{error}</div>}
-      {!data && !error && <p className="muted guide-empty">{t('在主視窗分析一個 build，再按「置頂攻略」。', 'Analyze a build in the main window, then click “Overlay guide”.')}</p>}
+      {!data && !error && <p className="muted guide-empty">{t('在主視窗分析一個配裝，再按「置頂攻略」。', 'Analyze a build in the main window, then click “Overlay guide”.')}</p>}
 
       {data && (
         <>
@@ -153,7 +153,7 @@ function Passives({ data, done, hideDone, onToggle, onHideDone, onReset }: {
           <ol className="guide-steps">{renderSteps(data.ascendancySteps)}</ol>
         </>
       )}
-      {data.steps.length === 0 && data.ascendancySteps.length === 0 && <p className="muted">{t('這個 build 沒有點天賦。', 'This build has no passives allocated.')}</p>}
+      {data.steps.length === 0 && data.ascendancySteps.length === 0 && <p className="muted">{t('這個配裝沒有點天賦。', 'This build has no passives allocated.')}</p>}
     </div>
   );
 }

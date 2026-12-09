@@ -230,6 +230,9 @@ local function sourceLabel(source)
 	elseif kind == "Item" then
 		local _, name = rest:match("^(%d+):(.*)$")
 		return "Item", name or rest
+	elseif kind == "Skill" then
+		local effect = data.skills[rest]
+		return kind, effect and effect.name or rest
 	elseif kind then
 		return kind, rest
 	end
@@ -5233,7 +5236,7 @@ local function evaluateItem(item, slots)
 		local d = delta(base, out)
 		local after = survivalChecks(out)
 		results[#results + 1] = {
-			slot = slotName, current = cur and (cur.title or cur.name) or nil, currentRarity = cur and cur.rarity or nil,
+			slot = slotName, current = cur and (cur.title or cur.name) or nil, currentRarity = cur and cur.rarity or nil, currentBase = cur and cur.baseName or nil,
 			dps = d.dps, dpsPct = d.dpsPct, ehp = d.ehp, ehpPct = d.ehpPct, life = d.life, def = d.def,
 			changes = changes(base, out, GEAR_KEYS), attrShort = { baseShort, attrShort(out) },
 			checkChanges = checkDiff(baseChecks, after),
@@ -5702,7 +5705,7 @@ local MAP_RULES = {
 			string.format("No regeneration: %d%% of your recovery is regeneration.", math.floor(share * 100))
 	end },
 	{ "break armour", function(ctx)
-		return ctx.armour >= 25 and "warn" or "info", "怪物會破甲：靠護甲減傷的 build 會越打越痛。", "Monsters break armour: armour builds take more damage over time."
+		return ctx.armour >= 25 and "warn" or "info", "怪物會破甲：靠護甲減傷的配裝會越打越痛。", "Monsters break armour: armour builds take more damage over time."
 	end },
 	{ "flask", function(ctx)
 		local pct = ctx.pool > 0 and ctx.recovery / ctx.pool * 100 or 0
@@ -5793,7 +5796,7 @@ function commands.map_check(req)
 			for _, m in ipairs(mods) do
 				if m.applied and (m.level == "info" or m.level == "unknown") then
 					m.level = worst
-					m.reason = m.reason or L("已套用到你的 build，影響見下方檢查。", "Applied to your build; see the checks below.")
+					m.reason = m.reason or L("已套用到你的配裝，影響見下方檢查。", "Applied to your build; see the checks below.")
 				end
 			end
 		end

@@ -85,9 +85,9 @@ function PlanView({ plan }: { plan: CraftPlan }) {
     steps.push(t('用蛻變石、增幅石做出魔法物品，再用富豪石升成稀有（這幾步便宜，多試幾次挑一個開頭有用詞綴的）。', 'Use Transmutation and Augmentation for a magic item, then a Regal Orb to make it rare (cheap steps: retry until it starts with a useful mod).'));
   }
   if (pre.length) steps.push(t('前綴還要：{m}。用崇高石加詞綴；只差前綴時搭配「左旋崇高預兆」（Omen of Sinistral Exaltation）只加前綴。', 'Prefixes still needed: {m}. Add mods with Exalted Orbs; when only prefixes are missing use an Omen of Sinistral Exaltation (prefix only).',
-    { m: pre.map(m => m.lines.map(modLine).join(' / ')).join('、') }));
+    { m: pre.map(m => m.lines.map(modLine).join(' / ')).join(t('、', ', ')) }));
   if (suf.length) steps.push(t('後綴還要：{m}。只差後綴時搭配「右旋崇高預兆」（Omen of Dextral Exaltation）只加後綴。', 'Suffixes still needed: {m}. When only suffixes are missing use an Omen of Dextral Exaltation (suffix only).',
-    { m: suf.map(m => m.lines.map(modLine).join(' / ')).join('、') }));
+    { m: suf.map(m => m.lines.map(modLine).join(' / ')).join(t('、', ', ')) }));
   if (rest.length) steps.push(t('擲到沒用的詞綴：用混沌石（隨機拿掉一條、再加一條）或無效石（隨機拿掉一條）清掉，再繼續加。', 'If you roll a useless mod, use a Chaos Orb (removes one at random and adds one) or an Orb of Annulment (removes one at random), then keep adding.'));
   const exP = expected(pre), exS = expected(suf);
   return (
@@ -105,13 +105,13 @@ function PlanView({ plan }: { plan: CraftPlan }) {
                 <td>{m.type === 'Prefix' ? t('前綴', 'Prefix') : t('後綴', 'Suffix')}</td>
                 <td className="num">{m.impossible ? t('擲不出', 'cannot roll') : m.needLevel}</td>
                 <td className="num">{m.impossible ? '—' : pc(m.chanceType)}</td>
-                <td className="small">{m.essences?.length ? m.essences.map(e => e.name).join('、')
-                  : m.essencesLower?.length ? <span className="faint">{t('只有較低階：', 'Lower tier only: ')}{m.essencesLower.map(e => e.name).join('、')}</span> : '—'}</td>
+                <td className="small">{m.essences?.length ? m.essences.map(e => e.name).join(t('、', ', '))
+                  : m.essencesLower?.length ? <span className="faint">{t('只有較低階：', 'Lower tier only: ')}{m.essencesLower.map(e => e.name).join(t('、', ', '))}</span> : '—'}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        {plan.unmatched.length > 0 && <p className="faint small">{t('這些詞綴不是這個底材能擲出的一般詞綴（可能是符文、腐化或特殊來源），不列入做法：', 'These are not ordinary mods of this base (runes, corruption or special sources) and are left out: ')}{plan.unmatched.map(modLine).join('、')}</p>}
+        {plan.unmatched.length > 0 && <p className="faint small">{t('這些詞綴不是這個底材能擲出的一般詞綴（可能是符文、腐化或特殊來源），不列入做法：', 'These are not ordinary mods of this base (runes, corruption or special sources) and are left out: ')}{plan.unmatched.map(modLine).join(t('、', ', '))}</p>}
         {impossible.length > 0 && <p className="warn-text small">{t('有 {n} 條的數值超過這個底材能擲出的最高階，照抄做不出來；以最高階為目標即可。', '{n} mod(s) exceed the best tier this base can roll; aim for the best tier instead.', { n: impossible.length })}</p>}
       </section>
       <section className="craft-card">

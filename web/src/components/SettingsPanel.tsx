@@ -13,8 +13,8 @@ export const GROUPS: Array<{ zh: string; en: string; opts: Opt[] }> = [
   {
     zh: '敵人', en: 'Enemy', opts: [
       { key: 'enemyIsBoss', kind: 'list', zh: '敵人類型', en: 'Enemy type', options: [
-        ['None', '一般怪物', 'Normal enemy'], ['Boss', '一般 Boss', 'Standard boss'],
-        ['Pinnacle', '守衛／巔峰 Boss', 'Guardian / pinnacle boss'], ['Uber', '強化巔峰 Boss', 'Uber pinnacle boss']] },
+        ['None', '一般怪物', 'Normal enemy'], ['Boss', '一般首領', 'Standard boss'],
+        ['Pinnacle', '守衛／巔峰首領', 'Guardian / pinnacle boss'], ['Uber', '強化巔峰首領', 'Uber pinnacle boss']] },
       { key: 'enemyLevel', kind: 'number', zh: '敵人等級', en: 'Enemy level', min: 1, max: 100 },
       { key: 'enemyFireResist', kind: 'number', zh: '火焰抗性', en: 'Fire resistance', min: -200, max: 100, suffix: '%' },
       { key: 'enemyColdResist', kind: 'number', zh: '冰冷抗性', en: 'Cold resistance', min: -200, max: 100, suffix: '%' },
@@ -85,11 +85,11 @@ export function SettingsPanel({ code, busy }: { code: string; busy: boolean }) {
     <div className="settings">
       <div className="settings-head">
         <p className="muted small">
-          {t('這些設定會套用到所有計算（總覽、體檢與加強、市集評分…）。「依 build」表示沿用匯入的 PoB build 原本的設定。',
+          {t('這些設定會套用到所有計算（總覽、體檢與加強、市集評分…）。「依配裝」表示沿用匯入的 PoB 配裝原本的設定。',
             'These settings apply to every calculation (overview, upgrades, market scores…). "Build" keeps the imported PoB build\'s own value.')}
         </p>
         <button className="ghost small" disabled={!count || busy} onClick={resetConfig}>
-          {t('全部改回依 build（{n}）', 'Reset all to build ({n})', { n: count })}
+          {t('全部改回依配裝（{n}）', 'Reset all to build ({n})', { n: count })}
         </button>
       </div>
       {GROUPS.map(g => (
@@ -99,7 +99,7 @@ export function SettingsPanel({ code, busy }: { code: string; busy: boolean }) {
             {g.opts.map(o => {
               const set = o.key in cfg;
               const v = cfg[o.key];
-              const def = t('依 build（{v}）', 'Build ({v})', { v: fmtDefault(own[o.key], o) });
+              const def = t('依配裝（{v}）', 'Build ({v})', { v: fmtDefault(own[o.key], o) });
               return (
                 <label key={o.key} className={`settings-row ${set ? 'changed' : ''}`}>
                   <span>{t(o.zh, o.en)}</span>

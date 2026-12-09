@@ -9,7 +9,7 @@ import { brain } from '../../api.ts';
 import { itemArt } from '../../art.ts';
 import { getLang, t, useLang } from '../../i18n.ts';
 import { itemName, modLine } from '../../names.ts';
-import { ItemIcon } from '../Art.tsx';
+import { ItemIcon, UnitIcon } from '../Art.tsx';
 import type { Bilingual, ToolboxBuild } from './types.ts';
 import './econ.css';
 
@@ -149,7 +149,7 @@ function Cur({ v, unit = 'ex', scale = 0.42, keep, alt }: { v: number | null | u
   return (
     <span className="ec-cur" title={word}>
       {unit === 'gold' ? gold(v) : amt(v)}
-      {art ? <ItemIcon art={art} label={word} scale={scale} className="ec-ico" /> : <small>{word}</small>}
+      <UnitIcon art={art} word={word} scale={scale} />
     </span>
   );
 }
@@ -581,7 +581,7 @@ function FarmPane({ ctx, build }: { ctx: Ctx; build?: ToolboxBuild }) {
           <button className="primary ec-run" disabled={r.loading} onClick={go}>{t('排出策略', 'Rank strategies')}</button>
         </div>
         {hasBuild && useBuild && build && (
-          <p className="ec-faint">{t('會把配裝的 DPS、有效生命池、物理最大承受、生命／能量護盾與移動速度一起納入評分。', 'Scores in the build\'s DPS, EHP, physical max hit, life / energy shield and movement speed.')}
+          <p className="ec-faint">{t('會把配裝的 DPS、有效生命、物理最大承受、生命／能量護盾與移動速度一起納入評分。', 'Scores in the build\'s DPS, EHP, physical max hit, life / energy shield and movement speed.')}
             {' '}{[build.ascendancyName || build.className, build.mainSkill].filter(Boolean).join(' · ')}</p>
         )}
         <Net />
@@ -596,7 +596,7 @@ function FarmPane({ ctx, build }: { ctx: Ctx; build?: ToolboxBuild }) {
           {d.buildProfile && (
             <div className="ec-stats">
               <Stat k="DPS">{amt(d.buildProfile.effectiveDps)}</Stat>
-              <Stat k={t('有效生命池', 'EHP')}>{amt(d.buildProfile.totalEhp)}</Stat>
+              <Stat k={t('有效生命', 'EHP')}>{amt(d.buildProfile.totalEhp)}</Stat>
               <Stat k={t('物理最大承受', 'Phys max hit')}>{amt(d.buildProfile.physMaxHit)}</Stat>
               <Stat k={t('移動速度', 'Move speed')}>{`${d.buildProfile.movementSpeedMod.toFixed(2)}x`}</Stat>
             </div>
@@ -627,7 +627,7 @@ function FarmPane({ ctx, build }: { ctx: Ctx; build?: ToolboxBuild }) {
                 <Stat k={t('7 日趨勢', '7-day trend')}><Chg v={s.marketSummary.volumeWeightedChange7dPct} /></Stat>
               </div>
               <dl className="ec-dl">
-                <dt>{t('異界大師', 'Atlas master')}</dt><dd>{s.atlasMaster}{s.atlasMasterNodes.length > 0 && <span className="ec-faint"> · {s.atlasMasterNodes.join('、')}</span>}</dd>
+                <dt>{t('異界大師', 'Atlas master')}</dt><dd>{s.atlasMaster}{s.atlasMasterNodes.length > 0 && <span className="ec-faint"> · {s.atlasMasterNodes.join(t('、', ', '))}</span>}</dd>
                 <dt>{t('石板', 'Tablets')}</dt><dd>{bi(s.tabletSetup)}</dd>
                 <dt>{t('換界石', 'Waystones')}</dt><dd>{bi(s.waystoneTierPlan)}</dd>
                 <dt>{t('物品稀有度', 'Item rarity')}</dt><dd>{bi(s.iirGuidance)}</dd>
