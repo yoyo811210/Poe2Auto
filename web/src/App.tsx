@@ -1,4 +1,5 @@
 import { buildWarning, isWarningInfo } from './statLabels.ts';
+import { Icon, type IconName } from './components/Icons.tsx';
 import { useEffect, useRef, useState, Fragment } from 'react';
 import type { AnalyzeResult, GuideRequest, ItemInfo } from '../../shared/types.ts';
 import { analyze, importPlan, openGuide, openPlanFile, sampleCode, syncGuide } from './api.ts';
@@ -282,22 +283,22 @@ export function App() {
   const info = result?.info;
   const mainSkill = info?.skills.find(g => g.index === info.mainSocketGroup)?.gems.find(g => !g.support)?.name;
   // Grouped in the side nav: the build itself, ways to make it stronger, and tools.
-  const pages: Array<{ id: Tab; icon: string; label: string; count?: number; group: 'build' | 'improve' | 'tools' }> = [
-    { id: 'overview', icon: '◈', label: t('總覽', 'Overview'), group: 'build' },
-    ...(ownCode ? [{ id: 'goal' as Tab, icon: '◎', label: t('目標與路線', 'Goal & route'), group: 'build' as const }] : []),
-    { id: 'skills', icon: '✦', label: t('技能', 'Skills'), group: 'build' },
-    { id: 'items', icon: '⛨', label: t('裝備', 'Gear'), group: 'build' },
-    { id: 'tree', icon: '✺', label: t('天賦樹', 'Passive tree'), group: 'build' },
-    { id: 'settings', icon: '⚙', label: t('戰鬥設定', 'Combat settings'), count: Object.keys(combatConfig).length || undefined, group: 'build' },
-    { id: 'checkup', icon: '✚', label: t('體檢與加強', 'Check-up'), group: 'improve' },
-    { id: 'market', icon: '⚖', label: t('市集', 'Market'), group: 'improve' },
-    { id: 'craft', icon: '✦', label: t('做裝指南', 'Crafting guide'), group: 'improve' },
-    { id: 'check', icon: '⌕', label: t('物品檢查', 'Item check'), group: 'improve' },
-    { id: 'workshop', icon: '⚒', label: t('裝備工坊', 'Workshop'), group: 'improve' },
-    { id: 'leveling', icon: '⤴', label: t('練功路線', 'Levelling'), group: 'tools' },
-    { id: 'compare', icon: '⇄', label: t('比較', 'Compare'), group: 'tools' },
-    ...(plan ? [{ id: 'targets' as Tab, icon: '◎', label: t('目標裝備', 'Target gear'), count: plan.data.targets.length, group: 'tools' as const }] : []),
-    ...(plan && ownCode ? [{ id: 'missing' as Tab, icon: '☐', label: t('還缺什麼', 'What’s missing'), group: 'tools' as const }] : []),
+  const pages: Array<{ id: Tab; icon: IconName; label: string; count?: number; group: 'build' | 'improve' | 'tools' }> = [
+    { id: 'overview', icon: 'overview', label: t('總覽', 'Overview'), group: 'build' },
+    ...(ownCode ? [{ id: 'goal' as Tab, icon: 'goal' as const, label: t('目標與路線', 'Goal & route'), group: 'build' as const }] : []),
+    { id: 'skills', icon: 'skills', label: t('技能', 'Skills'), group: 'build' },
+    { id: 'items', icon: 'items', label: t('裝備', 'Gear'), group: 'build' },
+    { id: 'tree', icon: 'tree', label: t('天賦樹', 'Passive tree'), group: 'build' },
+    { id: 'settings', icon: 'settings', label: t('戰鬥設定', 'Combat settings'), count: Object.keys(combatConfig).length || undefined, group: 'build' },
+    { id: 'checkup', icon: 'checkup', label: t('體檢與加強', 'Check-up'), group: 'improve' },
+    { id: 'market', icon: 'market', label: t('市集', 'Market'), group: 'improve' },
+    { id: 'craft', icon: 'craft', label: t('做裝指南', 'Crafting guide'), group: 'improve' },
+    { id: 'check', icon: 'check', label: t('物品檢查', 'Item check'), group: 'improve' },
+    { id: 'workshop', icon: 'workshop', label: t('裝備工坊', 'Workshop'), group: 'improve' },
+    { id: 'leveling', icon: 'leveling', label: t('練功路線', 'Levelling'), group: 'tools' },
+    { id: 'compare', icon: 'compare', label: t('比較', 'Compare'), group: 'tools' },
+    ...(plan ? [{ id: 'targets' as Tab, icon: 'targets' as const, label: t('目標裝備', 'Target gear'), count: plan.data.targets.length, group: 'tools' as const }] : []),
+    ...(plan && ownCode ? [{ id: 'missing' as Tab, icon: 'missing' as const, label: t('還缺什麼', 'What’s missing'), group: 'tools' as const }] : []),
   ];
 
   // The analysed build as the toolbox sees it (regexes and filters tailor themselves to it).
@@ -470,7 +471,7 @@ export function App() {
                 <div className="side-nav-group" aria-hidden>{p.group === 'build' ? t('我的配裝', 'My build') : p.group === 'improve' ? t('變強', 'Get stronger') : t('工具', 'Tools')}</div>
               )}
               <button key={p.id} className={`${p.id}-tab ${tab === p.id ? 'active' : ''}`} onClick={() => setTab(p.id)}>
-                <span className="side-nav-icon" aria-hidden>{p.icon}</span>
+                <span className="side-nav-icon" aria-hidden><Icon name={p.icon} /></span>
                 <span className="side-nav-label">{p.label}</span>
                 {p.count !== undefined && <span className="side-nav-count">{p.count}</span>}
               </button>
@@ -544,7 +545,10 @@ export function App() {
                     {result.warnings.map((w, i) => (isWarningInfo(w) ? <li key={i} className="warning-info">ⓘ {buildWarning(w)}</li> : <li key={i}>⚠ {buildWarning(w)}</li>))}
                   </ul>
                 )}
-                <Overview result={result} onSelect={setSelected} />
+                <Overview result={result} onGo={setTab} onSelect={key => {
+                  setSelected(key);
+                  requestAnimationFrame(() => document.querySelector('.columns')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+                }} />
                 <div className="columns">
                   <StatList result={result} selected={selected} onSelect={setSelected} />
                   <DetailPanel result={result} statKey={selected} />

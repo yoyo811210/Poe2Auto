@@ -1156,3 +1156,23 @@ h4 { font-size: 14px; }
 .ghost { padding: 4px 16px; }
 .primary { padding: 4px 16px; }
 .primary.small, .ghost.small, .cr-btn.small, .ec-btn.small, .tb-btn.small { min-height: 28px; padding: 2px 12px; font-size: 12px; }
+
+/* 圖示、總覽首屏(C2/C3) */
+.ui-icon { flex: none; vertical-align: -3px; }
+.side-nav-icon { width: 20px; height: 20px; display: inline-flex; }
+.tb-tab-icon { display: inline-flex; vertical-align: -5px; }
+.resist-label, .check-title { display: inline-flex; align-items: center; gap: 4px; }
+.resist { grid-template-columns: 72px 1fr 90px; }
+.resist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+.resist-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.resist-chip.neg { color: var(--neg); }
+.resist-chip.cap { color: var(--pos); }
+.todo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.todo-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 12px; background: var(--bg-2); border-radius: 6px; border-left: 3px solid #c9a13b; }
+.todo-list li.bad { border-left-color: var(--neg); }
+.todo-value { margin-left: 8px; font-variant-numeric: tabular-nums; }
+.empty-state { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--muted); }
+.overview-more > summary { cursor: pointer; color: var(--gold-2); padding: 4px 0; }
+.overview-more[open] { display: grid; gap: 16px; }
+.check-bar { display: block; grid-column: 1 / -1; width: 100%; height: 4px; border-radius: 4px; background: var(--bg-2); overflow: hidden; }
+.check-bar i { display: block; height: 100%; }

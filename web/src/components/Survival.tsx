@@ -2,8 +2,9 @@
 //  - SurvivalChecks: what the build lacks (a resistance, the biggest hit it survives, recovery, mana…)
 //  - DefChanges: which defence numbers an "EHP +3%" actually comes from.
 import type { DefChange, SurvivalCheck } from '../../../shared/types.ts';
-import { compact, damageLabel, type DamageType } from '../format.ts';
+import { compact, damageLabel, DAMAGE_COLORS, type DamageType } from '../format.ts';
 import { t } from '../i18n.ts';
+import { Icon, type IconName } from './Icons.tsx';
 
 const PCT_KEYS = new Set(['FireResist', 'ColdResist', 'LightningResist', 'ChaosResist', 'BlockChance', 'SpellBlockChance',
   'DeflectChance', 'EvadeChance', 'PhysicalDamageReduction']);
@@ -136,6 +137,12 @@ export function checkText(c: SurvivalCheck): { title: string; value: string; hin
   return { title: String(c.id), value: String(v) };
 }
 
+/** 抗性檢查列:元素圖示。 */
+const ELEMENT: Partial<Record<string, [IconName, string]>> = {
+  fireResist: ['fire', DAMAGE_COLORS.Fire], coldResist: ['cold', DAMAGE_COLORS.Cold],
+  lightningResist: ['lightning', DAMAGE_COLORS.Lightning], chaosResist: ['chaos', DAMAGE_COLORS.Chaos],
+};
+
 const ICON = { ok: '✔', warn: '!', bad: '✖' } as const;
 
 /** Survival + playability checklist. */
@@ -156,11 +163,15 @@ export function SurvivalChecks({ checks, compactView }: { checks?: SurvivalCheck
             <ul>
               {list.map(c => {
                 const x = checkText(c);
+                const el = ELEMENT[c.id];
+                // 進度條:-100% 到上限(混沌沒有目標值時用 75%)。
+                const fill = el ? Math.max(0, Math.min(100, (((c.value ?? 0) + 100) / ((c.target || 75) + 100)) * 100)) : 0;
                 return (
                   <li key={c.id} className={`check ${c.status}`} title={x.hint}>
                     <span className="check-icon">{ICON[c.status]}</span>
-                    <span className="check-title">{x.title}</span>
+                    <span className="check-title">{el && <Icon name={el[0]} size={16} color={el[1]} />}{x.title}</span>
                     <span className="check-value">{x.value}</span>
+                    {el && <span className="check-bar" aria-hidden><i style={{ width: `${fill}%`, background: el[1] }} /></span>}
                     {!compactView && x.hint && <span className="check-hint">{x.hint}</span>}
                   </li>
                 );
