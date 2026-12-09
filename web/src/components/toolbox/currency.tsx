@@ -5,7 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { brain } from '../../api.ts';
 import { itemArt } from '../../art.ts';
 import { t } from '../../i18n.ts';
-import { FixedArt, ItemIcon } from '../Art.tsx';
+import { FixedArt, UnitIcon } from '../Art.tsx';
 
 export type CurUnit = 'ex' | 'div' | 'chaos';
 export interface Rates { divineExalted: number; chaosExalted: number; live?: boolean }
@@ -74,7 +74,7 @@ export function Money({ v, from = 'ex', scale = 0.42, plain }: { v: number | nul
   return (
     <span className="ec-cur" title={c.word}>
       {amt(shown)}
-      {art ? <ItemIcon art={art} label={c.word} scale={scale} className="ec-ico" /> : <small> {c.word}</small>}
+      <UnitIcon art={art} word={c.word} scale={scale} />
     </span>
   );
 }

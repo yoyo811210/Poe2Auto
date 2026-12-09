@@ -62,13 +62,13 @@ export function FixedArt({ src, label, size, onFail }: { src?: string; label: st
 const CELL = 26;
 
 /** Item picture sized by its inventory footprint; falls back to a labelled box (or, for small boxes, a placeholder glyph: the name is in the hover hint). */
-export function ItemIcon({ art, label, scale = 1, className = '', hint, iconFallback }: {
+export function ItemIcon({ art, label, scale = 1, className = '', hint, onFail }: {
   art?: Art;
   label: string;
   scale?: number;
   className?: string;
   hint?: ReactNode;
-  iconFallback?: boolean;
+  onFail?: () => void;
 }) {
   // 記住失敗的是哪張圖:同一個框換了物品時要重新載入。
   const [failed, setFailed] = useState<string>();
@@ -77,12 +77,20 @@ export function ItemIcon({ art, label, scale = 1, className = '', hint, iconFall
   return (
     <span className={`item-icon ${className}`} style={{ width: w, height: h }} {...tip(hint ?? label)}>
       {art && failed !== art.src
-        ? <img src={art.src} alt={label} draggable={false} onError={() => setFailed(art.src)} />
-        : iconFallback
+        ? <img src={art.src} alt={label} draggable={false} onError={() => { setFailed(art.src); onFail?.(); }} />
+        : Math.min(w, h) < 48 && label.length > 1
           ? <svg className="icon-placeholder" viewBox="0 0 24 24" role="img" aria-label={label}><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M4 18l5-5 4 4 3-3 4 4" /></svg>
           : <span className="icon-fallback">{label}</span>}
     </span>
   );
+}
+
+/** 金額後面的幣別圖:圖拿不到時改顯示幣別名稱,不然看不出單位。 */
+export function UnitIcon({ art, word, scale }: { art?: Art; word: string; scale: number }) {
+  const [failed, setFailed] = useState<string>();
+  return art && failed !== art.src
+    ? <ItemIcon art={art} label={word} scale={scale} className="ec-ico" onFail={() => setFailed(art.src)} />
+    : <small> {word}</small>;
 }
 
 export function GemIcon({ src, name, size = 34, badge, className = '', hint, dim }: {

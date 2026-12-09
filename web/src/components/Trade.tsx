@@ -333,7 +333,7 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
           const active = !target.unique && target.slot === slot && !target.code;
           return (
             <button key={slot} className={`market-slot ${active ? 'active' : ''}`} onClick={() => setTarget({ slot, label: slot })}>
-              <ItemIcon art={it ? itemArt({ base: it.base, title: it.title, rarity: it.rarity }) : undefined} label={it?.name ?? '—'} scale={0.75} iconFallback={!!it}
+              <ItemIcon art={it ? itemArt({ base: it.base, title: it.title, rarity: it.rarity }) : undefined} label={it?.name ?? '—'} scale={0.75}
                 className={rarityClass(it?.rarity)} hint={it ? <ItemHint name={it.name} rarity={it.rarity} base={it.base} lines={it.mods} /> : slotLabel(slot)} />
               <span>
                 <b>{slotLabel(slot)}</b>

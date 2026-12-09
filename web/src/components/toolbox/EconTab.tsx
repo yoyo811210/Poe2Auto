@@ -9,7 +9,7 @@ import { brain } from '../../api.ts';
 import { itemArt } from '../../art.ts';
 import { getLang, t, useLang } from '../../i18n.ts';
 import { itemName, modLine } from '../../names.ts';
-import { ItemIcon } from '../Art.tsx';
+import { ItemIcon, UnitIcon } from '../Art.tsx';
 import type { Bilingual, ToolboxBuild } from './types.ts';
 import './econ.css';
 
@@ -149,7 +149,7 @@ function Cur({ v, unit = 'ex', scale = 0.42, keep, alt }: { v: number | null | u
   return (
     <span className="ec-cur" title={word}>
       {unit === 'gold' ? gold(v) : amt(v)}
-      {art ? <ItemIcon art={art} label={word} scale={scale} className="ec-ico" /> : <small>{word}</small>}
+      <UnitIcon art={art} word={word} scale={scale} />
     </span>
   );
 }

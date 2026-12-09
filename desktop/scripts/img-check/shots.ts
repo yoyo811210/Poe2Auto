@@ -26,8 +26,6 @@ const LISTINGS = [
   listing('b', '示範二', 'Sapphire Ring', 2, 'divine'),
   listing('c', '示範三', 'Topaz Ring', 30, 'chaos'),
 ];
-// 每筆放不同欄位的預算組合才會同時列出三種幣別。
-const PICKS = [['Ring 1', LISTINGS[0]], ['Ring 2', LISTINGS[1]], ['Amulet', LISTINGS[2]]].map(([slot, l]) => ({ slot, listing: l }));
 
 const HELPERS = `
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -103,6 +101,11 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, _sample: 
       ($('.check-title svg')?.closest('li') ?? $('.ck-detail')).scrollIntoView();`);
     await shot('resist-checkup');
   });
+  await step('resist-detail', async () => {
+    await run(`nav('總覽'); await sleep(500); $$('details summary').find(s => s.textContent.includes('詳細數值'))?.click(); await sleep(500);
+      ($('.check-title svg') ?? $('.resist-label')).scrollIntoView({ block: 'center' });`);
+    await shot('resist-detail');
+  });
   await step('market', async () => {
     await run(`$('.checkup-tab').click(); await waitFor(() => $('.ck-subs'));
       $$('.ck-subs button').find(b => b.textContent === '裝備與符文').click();
@@ -125,10 +128,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, _sample: 
   });
   await step('budget', async () => {
     await run(`const buttons = $$('.listing-foot button').filter(b => b.textContent.includes('加入預算組合'));
-      buttons.forEach(b => b.click()); await waitFor(() => $('.budget-combo'));
-      // 三種幣別各放一個欄位。
-      const key = Object.keys(localStorage).find(k => /pick|shortlist/i.test(k));
-      return key ?? null;`).then(key => { report.picksKey = key; });
+      buttons.forEach(b => b.click()); await waitFor(() => $('.budget-combo'));`);
     await run(`setVal($('.budget-combo input'), '1000'); await waitFor(() => $('.budget-combo table')); $('.budget-combo').scrollIntoView({ block: 'center' });`);
     await shot('budget-combo');
   });
@@ -146,6 +146,11 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, _sample: 
       setVal($('.item-check textarea'), 'Item Class: Rings\\nRarity: Rare\\nDoom Loop\\nRuby Ring\\n--------\\nItem Level: 75\\n--------\\n+25% to Fire Resistance (implicit)\\n--------\\n+80 to maximum Life\\n+40% to Cold Resistance');
       await sleep(100); $('.item-check .row .primary').click(); await waitFor(() => $('.item-eval-table tbody tr'));`);
     await shot('itemcheck');
+    // 腰帶欄有裝備:左右兩邊都要有圖。
+    await run(`setVal($('.item-check textarea'), 'Item Class: Belts\nRarity: Rare\nDemo Cord\nHeavy Belt\n--------\nItem Level: 75\n--------\n+80 to maximum Life');
+      await sleep(100); $('.item-check .row .primary').click(); await waitFor(() => $('.item-check').innerText.includes('Demo Cord，') && $('.item-eval-table tbody tr'));
+      $('.item-verdict').scrollIntoView({ block: 'center' });`);
+    await shot('itemcheck-belt');
   });
   await step('popup', async () => {
     const code: string = await run(`return $('.import textarea').value;`);
@@ -154,6 +159,10 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, _sample: 
     const popup = await items?.smokePopup(ring, code);
     if (!popup) throw new Error('no popup');
     await shot('popup', popup);
+    const belt = ['Item Class: Belts', 'Rarity: Rare', 'Demo Cord', 'Heavy Belt', '--------', 'Item Level: 75', '--------', '+80 to maximum Life'].join('
+');
+    const second = await items?.smokePopup(belt, code);
+    if (second) { await new Promise(r => setTimeout(r, 2000)); await shot('popup-belt', second); }
   });
   await step('toolbox', async () => {
     await run(`$('.toolbox-btn').click(); await waitFor(() => $('.tb-tab'));`);
@@ -162,11 +171,14 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, _sample: 
       await run(`$$('.tb-tab')[${i}].click(); await sleep(2000);`);
       await shot(`toolbox-${i}`);
     }
+    // 做裝求解與物價頁的數字卡(.cr-stat / .ec-stat)和金額幣別圖。
+    await run(`$$('.tb-tab')[3].click(); await sleep(500);
+      $$('.tb-body > div:not([hidden]) button').find(b => b.textContent === '只看匯率')?.click(); await sleep(6000);`);
+    await shot('toolbox-econ-rates');
   });
 
   report.failed = failed;
   report.blockedOfficialRequests = blocked;
-  report.picks = PICKS.length;
   fs.writeFileSync(path.join(dir, `${prefix}-report.json`), JSON.stringify(report, null, 1));
   console.log('[img-check]', prefix, failed.length ? failed.join(' | ') : 'all steps ok');
   return failed.length ? 1 : 0;

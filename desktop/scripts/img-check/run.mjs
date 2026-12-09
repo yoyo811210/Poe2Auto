@@ -25,7 +25,7 @@ const xml = inflateSync(Buffer.from(sample.replace(/-/g, '+').replace(/_/g, '/')
 const asc = (id, name) => xml.replace(/ascendClassId="0"/, `ascendClassId="${id}"`)
   .replace(/ascendancyInternalId="[^"]*"/, `ascendancyInternalId="Ranger${id}"`).replace(/ascendClassName="[^"]*"/, `ascendClassName="${name}"`);
 // 比較對象換掉一枚戒指等裝備,才看得到「不同裝備」的圖。
-const deadeye = asc(1, 'Deadeye').replace(/(Ruby|Topaz|Sapphire|Iron|Gold) Ring/, 'Amethyst Ring').replace(/(\w+) Amulet/, 'Jade Amulet');
+const deadeye = asc(1, 'Deadeye').replace('Fine Belt', 'Heavy Belt').replace('Biostatic Ring', 'Amethyst Ring');
 
 const electron = createRequire(import.meta.url)('electron');
 let status = 0;
