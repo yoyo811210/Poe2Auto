@@ -11,6 +11,7 @@
     "dev": "node scripts/dev.mjs",
     "start": "npm run build:main && electron .",
     "smoke": "npm run build:main && node scripts/smoke.mjs",
+    "shots:images": "npm run build:main && node scripts/img-check/run.mjs",
     "pack": "npm run build:main && electron-builder --dir --config.directories.output=../../Poe2Auto-app",
     "dist": "npm run build:main && electron-builder --config.directories.output=../../Poe2Auto-release",
     "typecheck": "tsc --noEmit",
