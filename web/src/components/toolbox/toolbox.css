@@ -1,5 +1,5 @@
 /* 工具箱 shell — dark & gold, rounded cards (layout after poe2brain's site). */
-.modal.toolbox { width: min(1180px, 100%); height: calc(100vh - 32px); max-height: none; grid-template-rows: auto auto 1fr auto; padding: 16px 20px 10px; }
+.modal.toolbox { width: min(1180px, 100%); height: calc(100vh - 32px); max-height: none; grid-template-rows: auto auto auto 1fr; padding: 16px 20px 10px; }
 .tb-tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
 .tb-tab { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); background: var(--bg-2); display: inline-flex; gap: 6px; align-items: center; }
 .tb-tab:hover { color: var(--text); border-color: var(--gold); }
