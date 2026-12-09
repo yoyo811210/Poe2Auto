@@ -44,7 +44,7 @@
 .cr-cur { flex: none; vertical-align: middle; }
 
 .cr-stats { display: flex; flex-wrap: wrap; gap: 10px; }
-.cr-stat { display: flex; flex-direction: column; gap: 3px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 12px; min-width: 150px; }
+.cr-stat { display: flex; flex-direction: column; gap: 3px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 12px; min-width: 150px; }
 .cr-stat-wide { flex: 1 1 320px; }
 .cr-stat-k { color: var(--muted); font-size: 12px; }
 .cr-stat-v { display: inline-flex; align-items: center; gap: 4px; font-size: 20px; font-weight: 600; color: var(--text); }

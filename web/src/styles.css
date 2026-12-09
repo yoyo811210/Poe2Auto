@@ -307,6 +307,7 @@ code { font-family: 'JetBrains Mono', monospace; font-size: max(.92em, 12px); ba
 .gem-support { color: #9db4ff; }
 .item-icon { position: relative; display: inline-grid; place-items: center; flex: none; background: radial-gradient(circle at 50% 40%, #1f1b15, #11100d); border: 1px solid var(--line-2); border-radius: 4px; overflow: hidden; cursor: default; }
 .item-icon img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.item-icon .icon-placeholder { width: 60%; height: 60%; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linejoin: round; }
 .item-icon.rarity-unique { border-color: #6b3d1c; }
 .item-icon.rarity-rare { border-color: #5c5a2a; }
 .item-icon.rarity-magic { border-color: #33336b; }
@@ -465,7 +466,7 @@ main.workspace { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap
 .side-nav-icon { width: 18px; text-align: center; font-size: 15px; opacity: .85; }
 .side-nav-label { flex: 1; }
 .side-nav-count { font-size: 12px; color: var(--faint); background: var(--bg-2); border-radius: 8px; padding: 0 6px; }
-.page-title { margin: 0 0 12px; font-size: 16px; color: var(--gold-2); font-weight: 600; }
+.page-title { margin: 0 0 12px; font-size: 20px; color: var(--gold-2); font-weight: 600; }
 @media (max-width: 800px) {
   main.workspace { grid-template-columns: 1fr; }
   .side-nav { position: static; flex-direction: row; flex-wrap: wrap; }
@@ -762,7 +763,7 @@ select:focus, input:focus { outline: none; border-color: var(--gold); }
 /* panels and the character header */
 .panel { box-shadow: var(--shadow); border-radius: 10px; }
 .panel.tabs { padding: 18px 20px 22px; }
-.page-title { font-size: 18px; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.page-title { font-size: 20px; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
 .character { background: linear-gradient(180deg, #1d1914, #17140f); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; box-shadow: var(--shadow); }
 .char-actions { align-items: center; gap: 8px; }
 .char-actions .ghost { padding: 8px 14px; font-size: 13px; border-color: var(--line-2); color: var(--text); background: var(--panel); }

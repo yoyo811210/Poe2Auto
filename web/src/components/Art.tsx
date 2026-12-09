@@ -61,22 +61,26 @@ export function FixedArt({ src, label, size, onFail }: { src?: string; label: st
 
 const CELL = 26;
 
-/** Item picture sized by its inventory footprint; falls back to a labelled box. */
-export function ItemIcon({ art, label, scale = 1, className = '', hint }: {
+/** Item picture sized by its inventory footprint; falls back to a labelled box (or, for small boxes, a placeholder glyph: the name is in the hover hint). */
+export function ItemIcon({ art, label, scale = 1, className = '', hint, iconFallback }: {
   art?: Art;
   label: string;
   scale?: number;
   className?: string;
   hint?: ReactNode;
+  iconFallback?: boolean;
 }) {
-  const [failed, setFailed] = useState(false);
+  // 記住失敗的是哪張圖:同一個框換了物品時要重新載入。
+  const [failed, setFailed] = useState<string>();
   const w = (art?.w ?? 2) * CELL * scale;
   const h = (art?.h ?? 2) * CELL * scale;
   return (
     <span className={`item-icon ${className}`} style={{ width: w, height: h }} {...tip(hint ?? label)}>
-      {art && !failed
-        ? <img src={art.src} alt={label} draggable={false} onError={() => setFailed(true)} />
-        : <span className="icon-fallback">{label}</span>}
+      {art && failed !== art.src
+        ? <img src={art.src} alt={label} draggable={false} onError={() => setFailed(art.src)} />
+        : iconFallback
+          ? <svg className="icon-placeholder" viewBox="0 0 24 24" role="img" aria-label={label}><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M4 18l5-5 4 4 3-3 4 4" /></svg>
+          : <span className="icon-fallback">{label}</span>}
     </span>
   );
 }

@@ -63,7 +63,7 @@
 
 /* Stat tiles */
 .ec-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
-.ec-stat { display: flex; flex-direction: column; gap: 3px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 12px; min-width: 120px; }
+.ec-stat { display: flex; flex-direction: column; gap: 3px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 7px 12px; min-width: 120px; }
 .ec-stat-k { color: var(--muted); font-size: 12px; }
 .ec-stat-v { display: inline-flex; align-items: center; gap: 4px; font-size: 17px; font-weight: 600; color: var(--text); }
 .ec-stat-v.gold { color: var(--gold-2); }

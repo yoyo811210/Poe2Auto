@@ -333,7 +333,7 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
           const active = !target.unique && target.slot === slot && !target.code;
           return (
             <button key={slot} className={`market-slot ${active ? 'active' : ''}`} onClick={() => setTarget({ slot, label: slot })}>
-              <ItemIcon art={it ? itemArt({ base: it.base, title: it.title, rarity: it.rarity }) : undefined} label={it?.name ?? '—'} scale={0.75}
+              <ItemIcon art={it ? itemArt({ base: it.base, title: it.title, rarity: it.rarity }) : undefined} label={it?.name ?? '—'} scale={0.75} iconFallback={!!it}
                 className={rarityClass(it?.rarity)} hint={it ? <ItemHint name={it.name} rarity={it.rarity} base={it.base} lines={it.mods} /> : slotLabel(slot)} />
               <span>
                 <b>{slotLabel(slot)}</b>
@@ -375,7 +375,7 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
             <input type="number" min={0} step="any" inputMode="decimal" aria-label={t('最高價格', 'Max price')} placeholder={t('不限', 'any')}
               value={priceText} onChange={e => { setPriceText(e.target.value); commitPrice(e.target.value); }}
               onKeyDown={e => { if (e.key === 'Enter') void search(); }} />
-            {s.priceCurrency.split('_').map(c => <FixedArt key={c} src={c === 'any' ? undefined : itemArt({ base: c === 'divine' ? 'Divine Orb' : c === 'chaos' ? 'Chaos Orb' : 'Exalted Orb' })?.src} label={c === 'any' ? t('任何通貨', 'Any currency') : currencyName(c)} size={18} />)}
+            {s.priceCurrency !== 'any' && s.priceCurrency.split('_').map(c => <FixedArt key={c} src={itemArt({ base: c === 'divine' ? 'Divine Orb' : c === 'chaos' ? 'Chaos Orb' : 'Exalted Orb' })?.src} label={currencyName(c)} size={18} />)}
             <select aria-label={t('幣別', 'Currency')} value={s.priceCurrency} onChange={e => update({ priceCurrency: e.target.value as TradePriceCurrency })}>
               <option value="exalted">{t('崇高石', 'Exalted Orb')}</option>
               <option value="divine">{t('神聖石', 'Divine Orb')}</option>
