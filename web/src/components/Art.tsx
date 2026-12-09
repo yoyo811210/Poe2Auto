@@ -78,7 +78,7 @@ export function ItemIcon({ art, label, scale = 1, className = '', hint, onFail }
     <span className={`item-icon ${className}`} style={{ width: w, height: h }} {...tip(hint ?? label)}>
       {art && failed !== art.src
         ? <img src={art.src} alt={label} draggable={false} onError={() => { setFailed(art.src); onFail?.(); }} />
-        : Math.min(w, h) < 48 && label.length > 1
+        : Math.min(w, h) <= 2 * CELL && label.length > 1
           ? <svg className="icon-placeholder" viewBox="0 0 24 24" role="img" aria-label={label}><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M4 18l5-5 4 4 3-3 4 4" /></svg>
           : <span className="icon-fallback">{label}</span>}
     </span>

@@ -132,6 +132,22 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, _sample: 
     await run(`setVal($('.budget-combo input'), '1000'); await waitFor(() => $('.budget-combo table')); $('.budget-combo').scrollIntoView({ block: 'center' });`);
     await shot('budget-combo');
   });
+  // 逐欄位點左側清單,記錄「目前裝備」圖框內有沒有被裁掉的文字;頭盔/手套/鞋子另外截圖。
+  await step('current-item', async () => {
+    const count: number = await run(`return $$('.market-slot').length;`);
+    const slots: unknown[] = [];
+    for (let i = 0; i < count; i++) {
+      const info: { label: string; box: number[] | null; clipped: boolean } = await run(`const b = $$('.market-slot')[${i}]; b.click(); await sleep(800); window.scrollTo(0, 0);
+        const el = $('.market-item .item-icon'); const text = el?.querySelector('.icon-fallback');
+        return { label: b.querySelector('b').textContent, box: el ? [el.clientWidth, el.clientHeight] : null,
+          clipped: !!el && !!text && (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight) };`);
+      slots.push(info);
+      if (info.clipped) failed.push(`current-item ${info.label}: clipped`);
+      const name = ({ 頭盔: 'helmet', 手套: 'gloves', 鞋子: 'boots' } as Record<string, string>)[info.label];
+      if (name) await shot(`current-${name}`);
+    }
+    report.currentItemSlots = slots;
+  });
   await step('compare', async () => {
     await run(`$('.compare-tab').click(); await waitFor(() => $$('.compare .pob-list button').length >= 3); window.scrollTo(0, 0);`);
     await shot('pob-list');

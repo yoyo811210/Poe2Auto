@@ -2,8 +2,8 @@
  "pob-start": {
   "images": [],
   "placeholders": [
-   "追獵者",
    "銳眼",
+   "追獵者",
    "遊俠"
   ]
  },
@@ -223,12 +223,148 @@
    "崇高石"
   ]
  },
+ "current-helmet": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "Storm Song, Fanatic Bow",
+   "Thorn Sheaf, Visceral Quiver",
+   "Gale Cap, Freebooter Cap",
+   "Dread Shell, Corsair Coat",
+   "Hollow Grip, Polished Bracers",
+   "Swift Stride, Runeforged Drakeskin Boots",
+   "—",
+   "Storm Band, Biostatic Ring",
+   "—",
+   "Coil Clasp, Fine Belt",
+   "混沌石",
+   "Gale Cap, Freebooter Cap",
+   "崇高石",
+   "崇高石"
+  ]
+ },
+ "current-gloves": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "Storm Song, Fanatic Bow",
+   "Thorn Sheaf, Visceral Quiver",
+   "Gale Cap, Freebooter Cap",
+   "Dread Shell, Corsair Coat",
+   "Hollow Grip, Polished Bracers",
+   "Swift Stride, Runeforged Drakeskin Boots",
+   "—",
+   "Storm Band, Biostatic Ring",
+   "—",
+   "Coil Clasp, Fine Belt",
+   "混沌石",
+   "Hollow Grip, Polished Bracers",
+   "崇高石",
+   "崇高石"
+  ]
+ },
+ "current-boots": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "Storm Song, Fanatic Bow",
+   "Thorn Sheaf, Visceral Quiver",
+   "Gale Cap, Freebooter Cap",
+   "Dread Shell, Corsair Coat",
+   "Hollow Grip, Polished Bracers",
+   "Swift Stride, Runeforged Drakeskin Boots",
+   "—",
+   "Storm Band, Biostatic Ring",
+   "—",
+   "Coil Clasp, Fine Belt",
+   "混沌石",
+   "Swift Stride, Runeforged Drakeskin Boots",
+   "崇高石",
+   "崇高石"
+  ]
+ },
+ "currentItemSlots": [
+  {
+   "label": "主手",
+   "box": [
+    50,
+    102
+   ],
+   "clipped": false
+  },
+  {
+   "label": "副手",
+   "box": [
+    50,
+    76
+   ],
+   "clipped": false
+  },
+  {
+   "label": "頭盔",
+   "box": [
+    50,
+    50
+   ],
+   "clipped": false
+  },
+  {
+   "label": "胸甲",
+   "box": [
+    50,
+    76
+   ],
+   "clipped": false
+  },
+  {
+   "label": "手套",
+   "box": [
+    50,
+    50
+   ],
+   "clipped": false
+  },
+  {
+   "label": "鞋子",
+   "box": [
+    50,
+    50
+   ],
+   "clipped": false
+  },
+  {
+   "label": "項鍊",
+   "box": null,
+   "clipped": false
+  },
+  {
+   "label": "戒指 1",
+   "box": [
+    24,
+    24
+   ],
+   "clipped": false
+  },
+  {
+   "label": "戒指 2",
+   "box": null,
+   "clipped": false
+  },
+  {
+   "label": "腰帶",
+   "box": [
+    50,
+    24
+   ],
+   "clipped": false
+  }
+ ],
  "pob-list": {
   "images": [],
   "placeholders": [
    "遊俠",
-   "追獵者",
    "銳眼",
+   "追獵者",
    "遊俠"
   ]
  },
@@ -236,8 +372,8 @@
   "images": [],
   "placeholders": [
    "遊俠",
-   "追獵者",
    "銳眼",
+   "追獵者",
    "遊俠",
    "遊俠",
    "銳眼",
@@ -251,8 +387,8 @@
   "images": [],
   "placeholders": [
    "遊俠",
-   "追獵者",
    "銳眼",
+   "追獵者",
    "遊俠",
    "遊俠",
    "銳眼",
