@@ -5,6 +5,7 @@ import { t } from '../i18n.ts';
 import { SurvivalChecks, checkText } from './Survival.tsx';
 import { Icon, type IconName } from './Icons.tsx';
 import { breakdownMatters, stepLabel } from './DpsBreakdown.tsx';
+import { topTodos, type Todo } from '../todo.ts';
 
 const RES_CAP = 75;
 const RESISTS = [
@@ -34,6 +35,20 @@ const GO_LABEL: Record<GoPage, [string, string]> = {
   checkup: ['前往體檢與加強', 'Open check-up'], items: ['前往裝備', 'Open gear'], skills: ['前往技能', 'Open skills'], tree: ['前往天賦樹', 'Open passive tree'],
 };
 
+/** 合併的抗性項:一行列出各缺多少;其他項沿用檢查清單的文字。 */
+function todoText({ check, resists }: Todo): { title: string; value: string; hint?: string } {
+  if (!resists) return checkText(check);
+  const parts = resists.map(r => {
+    const el = r.id.replace('Resist', '');
+    return t('{e}差 {n}%', '{e} {n}% short', { e: damageLabel((el[0].toUpperCase() + el.slice(1)) as DamageType), n: Math.round((r.target ?? 0) - (r.value ?? 0)) });
+  });
+  return {
+    title: t('元素抗性', 'Elemental resistances'),
+    value: parts.join(t('、', ', ')),
+    hint: t('抗性不足，元素傷害會多吃很多；戒指、項鍊、腰帶、鞋子最容易補。', 'Elemental damage hurts a lot more while short. Rings, amulet, belt and boots are the easiest places to add resistance.'),
+  };
+}
+
 export function Overview({ result, onSelect, onGo }: { result: AnalyzeResult; onSelect: (key: string) => void; onGo: (page: GoPage) => void }) {
   const o = result.overview;
   const minion = !o.FullDPS && !o.CombinedDPS && !o.TotalDPS && !!o.MinionDPS;
@@ -50,8 +65,7 @@ export function Overview({ result, onSelect, onGo }: { result: AnalyzeResult; on
     t('= 可持續 DPS {v}（Poe2Auto，目前戰鬥設定）', '= sustained DPS {v} (Poe2Auto, current combat settings)', { v: compact(bd!.final) }),
   ].join('\n') : undefined;
 
-  const todo = [...(result.checks ?? [])].filter(c => c.status !== 'ok')
-    .sort((a, b) => Number(b.status === 'bad') - Number(a.status === 'bad')).slice(0, 3);
+  const todo = topTodos(result.checks ?? []);
 
   type Card = { key: string; label: string; value: string; accent: string; sub?: string };
   const main: Card[] = [
@@ -112,8 +126,9 @@ export function Overview({ result, onSelect, onGo }: { result: AnalyzeResult; on
           </div>
         ) : (
           <ol className="todo-list">
-            {todo.map(c => {
-              const x = checkText(c);
+            {todo.map(item => {
+              const c = item.check;
+              const x = todoText(item);
               const page = GO[c.id] ?? 'checkup';
               return (
                 <li key={c.id} className={c.status}>
