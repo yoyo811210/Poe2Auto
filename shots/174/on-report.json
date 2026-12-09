@@ -1,0 +1,1251 @@
+{
+ "pob-start": {
+  "images": [
+   [
+    "銳眼",
+    "ClassesDeadeye.webp",
+    true
+   ],
+   [
+    "追獵者",
+    "ClassesPathfinder.webp",
+    true
+   ],
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "overview-sidebar-resist": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "resist-checkup": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "resist-detail": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "market-top": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Storm Song, Fanatic Bow",
+    "Bow07.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Gale Cap, Freebooter Cap",
+    "HelmetDex07.webp",
+    true
+   ],
+   [
+    "Dread Shell, Corsair Coat",
+    "BodyDex10.webp",
+    true
+   ],
+   [
+    "Hollow Grip, Polished Bracers",
+    "GlovesDex06.webp",
+    true
+   ],
+   [
+    "Swift Stride, Runeforged Drakeskin Boots",
+    "BootsDex06.webp",
+    true
+   ],
+   [
+    "Storm Band, Biostatic Ring",
+    "BreachlordRing_Tul.webp",
+    true
+   ],
+   [
+    "Coil Clasp, Fine Belt",
+    "Belt11.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Ruby Ring",
+    "RubyRing.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ],
+   [
+    "Sapphire Ring",
+    "SapphireRing.webp",
+    true
+   ],
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "Topaz Ring",
+    "TopazRing.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ]
+  ],
+  "placeholders": [
+   "—",
+   "—"
+  ]
+ },
+ "market-price": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Storm Song, Fanatic Bow",
+    "Bow07.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Gale Cap, Freebooter Cap",
+    "HelmetDex07.webp",
+    true
+   ],
+   [
+    "Dread Shell, Corsair Coat",
+    "BodyDex10.webp",
+    true
+   ],
+   [
+    "Hollow Grip, Polished Bracers",
+    "GlovesDex06.webp",
+    true
+   ],
+   [
+    "Swift Stride, Runeforged Drakeskin Boots",
+    "BootsDex06.webp",
+    true
+   ],
+   [
+    "Storm Band, Biostatic Ring",
+    "BreachlordRing_Tul.webp",
+    true
+   ],
+   [
+    "Coil Clasp, Fine Belt",
+    "Belt11.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Ruby Ring",
+    "RubyRing.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ],
+   [
+    "Sapphire Ring",
+    "SapphireRing.webp",
+    true
+   ],
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "Topaz Ring",
+    "TopazRing.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ]
+  ],
+  "placeholders": [
+   "—",
+   "—"
+  ]
+ },
+ "currency-any": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Storm Song, Fanatic Bow",
+    "Bow07.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Gale Cap, Freebooter Cap",
+    "HelmetDex07.webp",
+    true
+   ],
+   [
+    "Dread Shell, Corsair Coat",
+    "BodyDex10.webp",
+    true
+   ],
+   [
+    "Hollow Grip, Polished Bracers",
+    "GlovesDex06.webp",
+    true
+   ],
+   [
+    "Swift Stride, Runeforged Drakeskin Boots",
+    "BootsDex06.webp",
+    true
+   ],
+   [
+    "Storm Band, Biostatic Ring",
+    "BreachlordRing_Tul.webp",
+    true
+   ],
+   [
+    "Coil Clasp, Fine Belt",
+    "Belt11.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Ruby Ring",
+    "RubyRing.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ],
+   [
+    "Sapphire Ring",
+    "SapphireRing.webp",
+    true
+   ],
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "Topaz Ring",
+    "TopazRing.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ]
+  ],
+  "placeholders": [
+   "—",
+   "—"
+  ]
+ },
+ "currencyIcons-any": 0,
+ "currency-exalted_divine": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Storm Song, Fanatic Bow",
+    "Bow07.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Gale Cap, Freebooter Cap",
+    "HelmetDex07.webp",
+    true
+   ],
+   [
+    "Dread Shell, Corsair Coat",
+    "BodyDex10.webp",
+    true
+   ],
+   [
+    "Hollow Grip, Polished Bracers",
+    "GlovesDex06.webp",
+    true
+   ],
+   [
+    "Swift Stride, Runeforged Drakeskin Boots",
+    "BootsDex06.webp",
+    true
+   ],
+   [
+    "Storm Band, Biostatic Ring",
+    "BreachlordRing_Tul.webp",
+    true
+   ],
+   [
+    "Coil Clasp, Fine Belt",
+    "Belt11.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ],
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Ruby Ring",
+    "RubyRing.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ],
+   [
+    "Sapphire Ring",
+    "SapphireRing.webp",
+    true
+   ],
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "Topaz Ring",
+    "TopazRing.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ]
+  ],
+  "placeholders": [
+   "—",
+   "—"
+  ]
+ },
+ "currencyIcons-exalted_divine": 2,
+ "currency-divine": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Storm Song, Fanatic Bow",
+    "Bow07.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Gale Cap, Freebooter Cap",
+    "HelmetDex07.webp",
+    true
+   ],
+   [
+    "Dread Shell, Corsair Coat",
+    "BodyDex10.webp",
+    true
+   ],
+   [
+    "Hollow Grip, Polished Bracers",
+    "GlovesDex06.webp",
+    true
+   ],
+   [
+    "Swift Stride, Runeforged Drakeskin Boots",
+    "BootsDex06.webp",
+    true
+   ],
+   [
+    "Storm Band, Biostatic Ring",
+    "BreachlordRing_Tul.webp",
+    true
+   ],
+   [
+    "Coil Clasp, Fine Belt",
+    "Belt11.webp",
+    true
+   ],
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Ruby Ring",
+    "RubyRing.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ],
+   [
+    "Sapphire Ring",
+    "SapphireRing.webp",
+    true
+   ],
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "Topaz Ring",
+    "TopazRing.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ]
+  ],
+  "placeholders": [
+   "—",
+   "—"
+  ]
+ },
+ "currencyIcons-divine": 1,
+ "currency-chaos": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Storm Song, Fanatic Bow",
+    "Bow07.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Gale Cap, Freebooter Cap",
+    "HelmetDex07.webp",
+    true
+   ],
+   [
+    "Dread Shell, Corsair Coat",
+    "BodyDex10.webp",
+    true
+   ],
+   [
+    "Hollow Grip, Polished Bracers",
+    "GlovesDex06.webp",
+    true
+   ],
+   [
+    "Swift Stride, Runeforged Drakeskin Boots",
+    "BootsDex06.webp",
+    true
+   ],
+   [
+    "Storm Band, Biostatic Ring",
+    "BreachlordRing_Tul.webp",
+    true
+   ],
+   [
+    "Coil Clasp, Fine Belt",
+    "Belt11.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Ruby Ring",
+    "RubyRing.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ],
+   [
+    "Sapphire Ring",
+    "SapphireRing.webp",
+    true
+   ],
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "Topaz Ring",
+    "TopazRing.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ]
+  ],
+  "placeholders": [
+   "—",
+   "—"
+  ]
+ },
+ "currencyIcons-chaos": 1,
+ "market-slot-hover": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Storm Song, Fanatic Bow",
+    "Bow07.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Gale Cap, Freebooter Cap",
+    "HelmetDex07.webp",
+    true
+   ],
+   [
+    "Dread Shell, Corsair Coat",
+    "BodyDex10.webp",
+    true
+   ],
+   [
+    "Hollow Grip, Polished Bracers",
+    "GlovesDex06.webp",
+    true
+   ],
+   [
+    "Swift Stride, Runeforged Drakeskin Boots",
+    "BootsDex06.webp",
+    true
+   ],
+   [
+    "Storm Band, Biostatic Ring",
+    "BreachlordRing_Tul.webp",
+    true
+   ],
+   [
+    "Coil Clasp, Fine Belt",
+    "Belt11.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Ruby Ring",
+    "RubyRing.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ],
+   [
+    "Sapphire Ring",
+    "SapphireRing.webp",
+    true
+   ],
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "Topaz Ring",
+    "TopazRing.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ]
+  ],
+  "placeholders": [
+   "—",
+   "—"
+  ]
+ },
+ "budget-combo": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Storm Song, Fanatic Bow",
+    "Bow07.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Gale Cap, Freebooter Cap",
+    "HelmetDex07.webp",
+    true
+   ],
+   [
+    "Dread Shell, Corsair Coat",
+    "BodyDex10.webp",
+    true
+   ],
+   [
+    "Hollow Grip, Polished Bracers",
+    "GlovesDex06.webp",
+    true
+   ],
+   [
+    "Swift Stride, Runeforged Drakeskin Boots",
+    "BootsDex06.webp",
+    true
+   ],
+   [
+    "Storm Band, Biostatic Ring",
+    "BreachlordRing_Tul.webp",
+    true
+   ],
+   [
+    "Coil Clasp, Fine Belt",
+    "Belt11.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ],
+   [
+    "Thorn Sheaf, Visceral Quiver",
+    "QuiverVisceral.webp",
+    true
+   ],
+   [
+    "Ruby Ring",
+    "RubyRing.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ],
+   [
+    "Sapphire Ring",
+    "SapphireRing.webp",
+    true
+   ],
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "Topaz Ring",
+    "TopazRing.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ]
+  ],
+  "placeholders": [
+   "—",
+   "—"
+  ]
+ },
+ "pob-list": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "銳眼",
+    "ClassesDeadeye.webp",
+    true
+   ],
+   [
+    "追獵者",
+    "ClassesPathfinder.webp",
+    true
+   ],
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "compare": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "銳眼",
+    "ClassesDeadeye.webp",
+    true
+   ],
+   [
+    "追獵者",
+    "ClassesPathfinder.webp",
+    true
+   ],
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "銳眼",
+    "ClassesDeadeye.webp",
+    true
+   ],
+   [
+    "Coil Clasp，精良腰帶",
+    "Belt11.webp",
+    true
+   ],
+   [
+    "Coil Clasp，重革腰帶",
+    "Belt09.webp",
+    true
+   ],
+   [
+    "Storm Band，恆生之戒",
+    "BreachlordRing_Tul.webp",
+    true
+   ],
+   [
+    "Storm Band，紫晶戒指",
+    "AmethystRing.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "compare-gear": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "銳眼",
+    "ClassesDeadeye.webp",
+    true
+   ],
+   [
+    "追獵者",
+    "ClassesPathfinder.webp",
+    true
+   ],
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "銳眼",
+    "ClassesDeadeye.webp",
+    true
+   ],
+   [
+    "Coil Clasp，精良腰帶",
+    "Belt11.webp",
+    true
+   ],
+   [
+    "Coil Clasp，重革腰帶",
+    "Belt09.webp",
+    true
+   ],
+   [
+    "Storm Band，恆生之戒",
+    "BreachlordRing_Tul.webp",
+    true
+   ],
+   [
+    "Storm Band，紫晶戒指",
+    "AmethystRing.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "itemcheck": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Doom Loop，紅玉戒指",
+    "RubyRing.webp",
+    true
+   ]
+  ],
+  "placeholders": [
+   "（空）"
+  ]
+ },
+ "itemcheck-belt": {
+  "images": [
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Demo Cord，重革腰帶",
+    "Belt09.webp",
+    true
+   ],
+   [
+    "Coil Clasp，精良腰帶",
+    "Belt11.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "popup": {
+  "images": [
+   [
+    "Doom Loop，紅玉戒指",
+    "RubyRing.webp",
+    true
+   ]
+  ],
+  "placeholders": [
+   "（空）"
+  ]
+ },
+ "popup-belt": {
+  "images": [
+   [
+    "Demo Cord，重革腰帶",
+    "Belt09.webp",
+    true
+   ],
+   [
+    "Coil Clasp，精良腰帶",
+    "Belt11.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "toolbox-0": {
+  "images": [
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Demo Cord，重革腰帶",
+    "Belt09.webp",
+    true
+   ],
+   [
+    "Coil Clasp，精良腰帶",
+    "Belt11.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "toolbox-1": {
+  "images": [
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Demo Cord，重革腰帶",
+    "Belt09.webp",
+    true
+   ],
+   [
+    "Coil Clasp，精良腰帶",
+    "Belt11.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "toolbox-2": {
+  "images": [
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "Attuned Wand",
+    "Wand03.webp",
+    true
+   ],
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Demo Cord，重革腰帶",
+    "Belt09.webp",
+    true
+   ],
+   [
+    "Coil Clasp，精良腰帶",
+    "Belt11.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "toolbox-3": {
+  "images": [
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ],
+   [
+    "無效石",
+    "AnnullOrb.webp",
+    true
+   ],
+   [
+    "削切之兆",
+    "VoodooOmens1Dark.webp",
+    true
+   ],
+   [
+    "破裂石",
+    "FracturingOrb.webp",
+    true
+   ],
+   [
+    "卡蘭德的魔鏡",
+    "CurrencyDuplicate.webp",
+    true
+   ],
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Demo Cord，重革腰帶",
+    "Belt09.webp",
+    true
+   ],
+   [
+    "Coil Clasp，精良腰帶",
+    "Belt11.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "toolbox-4": {
+  "images": [
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Demo Cord，重革腰帶",
+    "Belt09.webp",
+    true
+   ],
+   [
+    "Coil Clasp，精良腰帶",
+    "Belt11.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "toolbox-econ-rates": {
+  "images": [
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ],
+   [
+    "無效石",
+    "AnnullOrb.webp",
+    true
+   ],
+   [
+    "削切之兆",
+    "VoodooOmens1Dark.webp",
+    true
+   ],
+   [
+    "破裂石",
+    "FracturingOrb.webp",
+    true
+   ],
+   [
+    "卡蘭德的魔鏡",
+    "CurrencyDuplicate.webp",
+    true
+   ],
+   [
+    "神聖石",
+    "CurrencyModValues.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ],
+   [
+    "崇高石",
+    "CurrencyAddModToRare.webp",
+    true
+   ],
+   [
+    "混沌石",
+    "CurrencyRerollRare.webp",
+    true
+   ],
+   [
+    "遊俠",
+    "ClassesRanger.webp",
+    true
+   ],
+   [
+    "Demo Cord，重革腰帶",
+    "Belt09.webp",
+    true
+   ],
+   [
+    "Coil Clasp，精良腰帶",
+    "Belt11.webp",
+    true
+   ]
+  ],
+  "placeholders": []
+ },
+ "failed": [],
+ "blockedOfficialRequests": []
+}

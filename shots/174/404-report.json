@@ -1,0 +1,366 @@
+{
+ "pob-start": {
+  "images": [],
+  "placeholders": [
+   "追獵者",
+   "銳眼",
+   "遊俠"
+  ]
+ },
+ "overview-sidebar-resist": {
+  "images": [],
+  "placeholders": [
+   "遊俠"
+  ]
+ },
+ "resist-checkup": {
+  "images": [],
+  "placeholders": [
+   "遊俠"
+  ]
+ },
+ "resist-detail": {
+  "images": [],
+  "placeholders": [
+   "遊俠"
+  ]
+ },
+ "market-top": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "Storm Song, Fanatic Bow",
+   "Thorn Sheaf, Visceral Quiver",
+   "Gale Cap, Freebooter Cap",
+   "Dread Shell, Corsair Coat",
+   "Hollow Grip, Polished Bracers",
+   "Swift Stride, Runeforged Drakeskin Boots",
+   "—",
+   "Storm Band, Biostatic Ring",
+   "—",
+   "Coil Clasp, Fine Belt",
+   "崇高石",
+   "Thorn Sheaf, Visceral Quiver",
+   "Ruby Ring",
+   "崇高石",
+   "Sapphire Ring",
+   "神聖石",
+   "Topaz Ring",
+   "混沌石"
+  ]
+ },
+ "market-price": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "Storm Song, Fanatic Bow",
+   "Thorn Sheaf, Visceral Quiver",
+   "Gale Cap, Freebooter Cap",
+   "Dread Shell, Corsair Coat",
+   "Hollow Grip, Polished Bracers",
+   "Swift Stride, Runeforged Drakeskin Boots",
+   "—",
+   "Storm Band, Biostatic Ring",
+   "—",
+   "Coil Clasp, Fine Belt",
+   "崇高石",
+   "Thorn Sheaf, Visceral Quiver",
+   "Ruby Ring",
+   "崇高石",
+   "Sapphire Ring",
+   "神聖石",
+   "Topaz Ring",
+   "混沌石"
+  ]
+ },
+ "currency-any": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "Storm Song, Fanatic Bow",
+   "Thorn Sheaf, Visceral Quiver",
+   "Gale Cap, Freebooter Cap",
+   "Dread Shell, Corsair Coat",
+   "Hollow Grip, Polished Bracers",
+   "Swift Stride, Runeforged Drakeskin Boots",
+   "—",
+   "Storm Band, Biostatic Ring",
+   "—",
+   "Coil Clasp, Fine Belt",
+   "Thorn Sheaf, Visceral Quiver",
+   "Ruby Ring",
+   "崇高石",
+   "Sapphire Ring",
+   "神聖石",
+   "Topaz Ring",
+   "混沌石"
+  ]
+ },
+ "currencyIcons-any": 0,
+ "currency-exalted_divine": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "Storm Song, Fanatic Bow",
+   "Thorn Sheaf, Visceral Quiver",
+   "Gale Cap, Freebooter Cap",
+   "Dread Shell, Corsair Coat",
+   "Hollow Grip, Polished Bracers",
+   "Swift Stride, Runeforged Drakeskin Boots",
+   "—",
+   "Storm Band, Biostatic Ring",
+   "—",
+   "Coil Clasp, Fine Belt",
+   "崇高石",
+   "神聖石",
+   "Thorn Sheaf, Visceral Quiver",
+   "Ruby Ring",
+   "崇高石",
+   "Sapphire Ring",
+   "神聖石",
+   "Topaz Ring",
+   "混沌石"
+  ]
+ },
+ "currencyIcons-exalted_divine": 2,
+ "currency-divine": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "Storm Song, Fanatic Bow",
+   "Thorn Sheaf, Visceral Quiver",
+   "Gale Cap, Freebooter Cap",
+   "Dread Shell, Corsair Coat",
+   "Hollow Grip, Polished Bracers",
+   "Swift Stride, Runeforged Drakeskin Boots",
+   "—",
+   "Storm Band, Biostatic Ring",
+   "—",
+   "Coil Clasp, Fine Belt",
+   "神聖石",
+   "Thorn Sheaf, Visceral Quiver",
+   "Ruby Ring",
+   "崇高石",
+   "Sapphire Ring",
+   "神聖石",
+   "Topaz Ring",
+   "混沌石"
+  ]
+ },
+ "currencyIcons-divine": 1,
+ "currency-chaos": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "Storm Song, Fanatic Bow",
+   "Thorn Sheaf, Visceral Quiver",
+   "Gale Cap, Freebooter Cap",
+   "Dread Shell, Corsair Coat",
+   "Hollow Grip, Polished Bracers",
+   "Swift Stride, Runeforged Drakeskin Boots",
+   "—",
+   "Storm Band, Biostatic Ring",
+   "—",
+   "Coil Clasp, Fine Belt",
+   "混沌石",
+   "Thorn Sheaf, Visceral Quiver",
+   "Ruby Ring",
+   "崇高石",
+   "Sapphire Ring",
+   "神聖石",
+   "Topaz Ring",
+   "混沌石"
+  ]
+ },
+ "currencyIcons-chaos": 1,
+ "market-slot-hover": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "Storm Song, Fanatic Bow",
+   "Thorn Sheaf, Visceral Quiver",
+   "Gale Cap, Freebooter Cap",
+   "Dread Shell, Corsair Coat",
+   "Hollow Grip, Polished Bracers",
+   "Swift Stride, Runeforged Drakeskin Boots",
+   "—",
+   "Storm Band, Biostatic Ring",
+   "—",
+   "Coil Clasp, Fine Belt",
+   "混沌石",
+   "Thorn Sheaf, Visceral Quiver",
+   "Ruby Ring",
+   "崇高石",
+   "Sapphire Ring",
+   "神聖石",
+   "Topaz Ring",
+   "混沌石"
+  ]
+ },
+ "budget-combo": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "Storm Song, Fanatic Bow",
+   "Thorn Sheaf, Visceral Quiver",
+   "Gale Cap, Freebooter Cap",
+   "Dread Shell, Corsair Coat",
+   "Hollow Grip, Polished Bracers",
+   "Swift Stride, Runeforged Drakeskin Boots",
+   "—",
+   "Storm Band, Biostatic Ring",
+   "—",
+   "Coil Clasp, Fine Belt",
+   "混沌石",
+   "Thorn Sheaf, Visceral Quiver",
+   "Ruby Ring",
+   "崇高石",
+   "Sapphire Ring",
+   "神聖石",
+   "Topaz Ring",
+   "混沌石",
+   "崇高石",
+   "崇高石"
+  ]
+ },
+ "pob-list": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "追獵者",
+   "銳眼",
+   "遊俠"
+  ]
+ },
+ "compare": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "追獵者",
+   "銳眼",
+   "遊俠",
+   "遊俠",
+   "銳眼",
+   "Coil Clasp，精良腰帶",
+   "Coil Clasp，重革腰帶",
+   "Storm Band，恆生之戒",
+   "Storm Band，紫晶戒指"
+  ]
+ },
+ "compare-gear": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "追獵者",
+   "銳眼",
+   "遊俠",
+   "遊俠",
+   "銳眼",
+   "Coil Clasp，精良腰帶",
+   "Coil Clasp，重革腰帶",
+   "Storm Band，恆生之戒",
+   "Storm Band，紫晶戒指"
+  ]
+ },
+ "itemcheck": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "Doom Loop，紅玉戒指",
+   "（空）"
+  ]
+ },
+ "itemcheck-belt": {
+  "images": [],
+  "placeholders": [
+   "遊俠",
+   "Demo Cord，重革腰帶",
+   "Coil Clasp，精良腰帶"
+  ]
+ },
+ "popup": {
+  "images": [],
+  "placeholders": [
+   "Doom Loop，紅玉戒指",
+   "（空）"
+  ]
+ },
+ "popup-belt": {
+  "images": [],
+  "placeholders": [
+   "Demo Cord，重革腰帶",
+   "Coil Clasp，精良腰帶"
+  ]
+ },
+ "toolbox-0": {
+  "images": [],
+  "placeholders": [
+   "神聖石",
+   "遊俠",
+   "Demo Cord，重革腰帶",
+   "Coil Clasp，精良腰帶"
+  ]
+ },
+ "toolbox-1": {
+  "images": [],
+  "placeholders": [
+   "神聖石",
+   "遊俠",
+   "Demo Cord，重革腰帶",
+   "Coil Clasp，精良腰帶"
+  ]
+ },
+ "toolbox-2": {
+  "images": [],
+  "placeholders": [
+   "神聖石",
+   "Attuned Wand",
+   "遊俠",
+   "Demo Cord，重革腰帶",
+   "Coil Clasp，精良腰帶"
+  ]
+ },
+ "toolbox-3": {
+  "images": [],
+  "placeholders": [
+   "神聖石",
+   "神聖石",
+   "混沌石",
+   "無效石",
+   "削切之兆",
+   "破裂石",
+   "卡蘭德的魔鏡",
+   "遊俠",
+   "Demo Cord，重革腰帶",
+   "Coil Clasp，精良腰帶"
+  ]
+ },
+ "toolbox-4": {
+  "images": [],
+  "placeholders": [
+   "神聖石",
+   "遊俠",
+   "Demo Cord，重革腰帶",
+   "Coil Clasp，精良腰帶"
+  ]
+ },
+ "toolbox-econ-rates": {
+  "images": [],
+  "placeholders": [
+   "神聖石",
+   "神聖石",
+   "混沌石",
+   "無效石",
+   "削切之兆",
+   "破裂石",
+   "卡蘭德的魔鏡",
+   "神聖石",
+   "混沌石",
+   "遊俠",
+   "Demo Cord，重革腰帶",
+   "Coil Clasp，精良腰帶"
+  ]
+ },
+ "failed": [],
+ "blockedOfficialRequests": []
+}

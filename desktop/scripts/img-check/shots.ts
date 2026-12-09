@@ -147,7 +147,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, _sample: 
       await sleep(100); $('.item-check .row .primary').click(); await waitFor(() => $('.item-eval-table tbody tr'));`);
     await shot('itemcheck');
     // 腰帶欄有裝備:左右兩邊都要有圖。
-    await run(`setVal($('.item-check textarea'), 'Item Class: Belts\nRarity: Rare\nDemo Cord\nHeavy Belt\n--------\nItem Level: 75\n--------\n+80 to maximum Life');
+    await run(`setVal($('.item-check textarea'), 'Item Class: Belts\\nRarity: Rare\\nDemo Cord\\nHeavy Belt\\n--------\\nItem Level: 75\\n--------\\n+80 to maximum Life');
       await sleep(100); $('.item-check .row .primary').click(); await waitFor(() => $('.item-check').innerText.includes('Demo Cord，') && $('.item-eval-table tbody tr'));
       $('.item-verdict').scrollIntoView({ block: 'center' });`);
     await shot('itemcheck-belt');
@@ -159,8 +159,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, _sample: 
     const popup = await items?.smokePopup(ring, code);
     if (!popup) throw new Error('no popup');
     await shot('popup', popup);
-    const belt = ['Item Class: Belts', 'Rarity: Rare', 'Demo Cord', 'Heavy Belt', '--------', 'Item Level: 75', '--------', '+80 to maximum Life'].join('
-');
+    const belt = ['Item Class: Belts', 'Rarity: Rare', 'Demo Cord', 'Heavy Belt', '--------', 'Item Level: 75', '--------', '+80 to maximum Life'].join('\n');
     const second = await items?.smokePopup(belt, code);
     if (second) { await new Promise(r => setTimeout(r, 2000)); await shot('popup-belt', second); }
   });
