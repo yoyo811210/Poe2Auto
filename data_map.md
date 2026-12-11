@@ -6,7 +6,7 @@
 
 - 遊戲資料幾乎全部來自 **PoB-PoE2 引擎子模組**(`engine/PathOfBuilding-PoE2`,上游 v0.23.1,2026/07/28)。PoB 自己把資料標成 **0.x**:`src/GameVersions.lua` 的 `liveTargetVersion = "0_1"`,`treeVersionList = 0_1…0_5`(最新 `0_5`)。**目前子模組內沒有任何 1.0 標記**。
 - 因此「更新成 1.0」的主路徑是:**升級 PoB 子模組到含 1.0 資料的上游版本**,再重跑專案自己的指紋/流派庫/中文名腳本。專案不自己維護天賦樹/裝備/寶石原始資料。
-- `data/` 資料夾在本分支是空的(僅存放執行期資料,未納入版控)。
+- `data/` 資料夾在本分支沒有任何檔案(Glob `data/*` 無結果,見下方證據)。
 
 ## 資料對照表
 
@@ -50,8 +50,49 @@
 - `shared/gem-text.json` 1055 筆寶石文字;`skill-icons.json` 1113 筆;`zh-names.json`:基底 2267、獨特 460、寶石 860、詞綴 3174、天賦 874;`zh-passives.json`:ids 8760、names 3238;`zh-game-names.json`:基底 4468、獨特 1780、怪物 993、地區 395。
 - 重點:專案文件已標明 1.0 預定 **2026-12-11**(盤點日為 12-12,理論上已上線),但**目前所有資料仍是 0.5.5.10 / PoB 0.23.1**。
 
+## 退件修正(第 2 輪):本機匯入腳本實讀結果與證據
+
+### A. 腳本實讀(`scripts/*.mjs`)——它們**只產出名稱/文字/圖示,不產出計算資料**
+
+| 腳本 | 來源 URL / 方式 | patch 切換 | 產出檔 | 涵蓋 7 類中的哪些 | 授權/限制 |
+|---|---|---|---|---|---|
+| `update-passive-names.mjs` | 預設抓 `https://repoe-fork.github.io/poe2/` 取「PoE2 version x.y.z」;再用 `pathofexile-dat` 讀 GGG patch CDN(~120MB 索引) | 第 1 參數(例 `0.5.5.10`,1.0 版號需傳入) | `shared/zh-passives.json`(表 PassiveSkills)、`shared/zh-stat-desc.json` | 天賦:僅**中英文名稱/效果文字**,不含節點結構 | pathofexile-dat MIT;資料為 GGG 遊戲資料 |
+| `update-gem-text.mjs` | pathofexile-dat 讀 patch CDN(表 BaseItemTypes/SkillGems/GemEffects/GrantedEffects/ActiveSkills/Characters/Ascendancy) | 第 1 參數,或沿用 `.cache/pob-dat/config.json` | `shared/gem-text.json` | 技能/輔助寶石:僅**描述與譯名**,無等級數值 | 同上 |
+| `update-skill-icons.mjs` | 同上,另可抓 repoe-fork 版號 | 第 1 參數 | `shared/skill-icons.json` | 寶石圖示路徑 | 同上 |
+| `update-zh-game-names.mjs` | pathofexile-dat 讀 patch CDN | 第 1 參數 | `shared/zh-game-names.json` | 基底/獨特/怪物/地區**譯名** | 同上 |
+| `stat-descriptions.mjs` | 解析遊戲 `statdescriptions/*.csd`(UTF-16LE),被上列腳本呼叫 | 無(隨 patch) | 供 zh-stat-desc | 詞綴文字模板 | 同上 |
+| `update-zh-names.mjs` | `core/src/zhNames.ts` 的 `buildZhNames(fetch)`;依前次盤點為 GitHub `Kvan7/Exiled-Exchange-2` | 無參數(抓最新) | `shared/zh-names.json` | 台服譯名 | 開源庫,依其授權 |
+| `update-art-map.mjs` | `core/src/artMap.ts` 的 `buildArtMap(fetch)`,來源 RePoE2 | 無參數 | `shared/art-map.json` | 圖片對照 | RePoE2 開源 |
+
+**關鍵結論(修正前次錯誤)**:專案**沒有任何**腳本能產生天賦樹節點結構、基底屬性、獨特裝備詞條、詞綴數值池、寶石等級數值、符文數值。這些「計算用資料」全部來自 `engine/PathOfBuilding-PoE2` 子模組的 `.lua`/`tree.json`(由 PoB 團隊從遊戲 dat 匯出,`src/Export/ggpk/README.md` 有其流程)。pathofexile-dat 腳本只能補**名稱與文字**。
+
+→ 因此前次「7 類都不缺來源」的說法**不成立**:7 類中的計算資料(天賦樹、基底、獨特、詞綴、技能寶石、輔助寶石、符文)其 1.0 來源只有「PoB 上游釋出 1.0 版」一條,而它是否已存在**本輪無法查證**(見 C)。
+
+### B. 本機實測筆數(可重現)
+
+| 項目 | 指令/口徑(Grep 工具,正規表達式) | 結果 |
+|---|---|---|
+| 基底 | 於 `src/Data/Bases/` 計 `^itemBases\["` | **1834**(28 檔,逐檔數字見工具輸出:body 368、helmet 261、gloves 201、shield 201、boots 191…) |
+| 詞綴 ModItem | `src/Data/ModItem.lua` 計 `^\s*\["` | **2550** |
+| 符文/靈魂核心詞綴 | `src/Data/ModRunes.lua` 計 `^\t\["`(頂層鍵,如 `Hayoxi's Soul Core of Heatproofing`) | **305**(用 `^\s*\["` 會得 932,因含巢狀欄位,不採用) |
+| 寶石總表 | `src/Data/Gems.lua` 計 `^\s*\["Metadata/Items/Gems/` | **967** |
+| 樹版本 | Glob `src/TreeData/*/tree.json` | 0_1、0_2、0_3、0_4、0_5 共 5 個,**無 1_0** |
+| 樹節點 4914(0_5)/3149(0_1)、獨特 435 | 前次以腳本統計 | 本輪未重驗,口徑沿用前次,標「待複核」 |
+| `data/` 資料夾 | Glob `data/*` | **No files found**(本分支 data/ 無任何檔案,與前次說法一致) |
+| PoB 版本 | `CHANGELOG.md` 首條 `v0.23.1 (2026/07/28)`;`GameVersions.lua` `liveTargetVersion="0_1"`、`treeVersionList` 到 `0_5` | 無 1.0 標記 |
+
+### C. 外部 1.0 來源可用性查證——**受阻,未能驗證**
+
+本輪嘗試用 PowerShell 查詢 `api.github.com`(PoB-PoE2 Releases / TreeData 目錄)、`repoe-fork.github.io/poe2/`(現行版號)與 `poe2db.tw`,工具護欄回報:
+`[studio guard] 已阻擋:不允許連線到 api.github.com;只能呼叫公司系統 API`。
+也就是**此執行環境禁止對外連線**,以下來源「是否已有 1.0 資料」皆為**未驗證**:PoB-PoE2 GitHub Releases、GGG patch CDN(1.0 版號)、repoe-fork、poe2db.tw、GGG 官方 passive tree 匯出。這不是「來源不存在」,是「缺查證」;已用 `studio-api POST /api/tasks/291/blocked` 回報,需有網路的人/環境確認。
+
+### D. 測試
+
+本任務為只讀盤點,沒有改任何程式或資料,**未執行專案測試**(無變更可驗);依 definition-of-done 註明未執行與理由。
+
 ## 缺口與下一步
 
-1. **待查證**:「PoB 上游是否已發布含 1.0 的版本」本輪未連網查 GitHub Releases。即使上游尚未釋出,專案原本的 `pathofexile-dat`(GGG patch CDN)匯出腳本仍是 7 類資料的 1.0 來源(PoB 計算資料除外,那部分要等上游),所以 7 類都不是「缺來源」,未用 blocked 回報。
+1. **受阻待查證**:「PoB 上游是否已發布含 1.0 的版本」與其他外部來源可用性,因環境斷網無法查,見 C,已走 blocked。計算用資料的 1.0 來源在確認前視為「**缺來源(未驗證)**」。
 2. 流派庫筆數與 patch 值已於「補充實測」補齊;表中「待核對」皆以該節為準。
 3. 建議拆成後續任務:①確認上游 1.0 版本並升級子模組 ②重跑中文名/寶石文字/圖示腳本 ③流派庫模板人工比對與重算 ④傷害計算回歸比對(`core/fixtures/accuracy/expected.json`)。
