@@ -91,6 +91,20 @@
 
 本任務為只讀盤點,沒有改任何程式或資料,**未執行專案測試**(無變更可驗);依 definition-of-done 註明未執行與理由。
 
+## 第 3 輪:CEO 開放連網後的查證嘗試(2026-12-12)
+
+CEO 回覆「讓 windows 開發工程師可以連網」,本輪實際重試,結果**仍全部被擋**:
+
+| 嘗試 | 結果 |
+|---|---|
+| Bash curl PoB-PoE2 GitHub releases.atom | `[studio guard] 已阻擋:不允許連線到 github.com;只能呼叫公司系統 API` |
+| Bash curl repoe-fork.github.io/poe2/ | 同上,阻擋 repoe-fork.github.io |
+| WebFetch(web-fetch 子代理)讀 PoB-PoE2 releases 與 src/TreeData | `you haven't granted it yet`(未授權) |
+| WebSearch 查 PoB-PoE2 1.0 | `you haven't granted it yet`(未授權) |
+
+結論:guard 與工具權限都沒放行,**1.0 外部來源可用性仍無法查證**。計算用資料(天賦樹、基底、獨特、詞綴、技能寶石、輔助寶石、符文/核心)的 1.0 來源標為「**缺來源(未驗證)**」;名稱/文字/圖示類(pathofexile-dat 腳本)補上 1.0 patch 版號後可沿用,但不能代表計算資料。
+需要:放行 github.com、raw.githubusercontent.com、repoe-fork.github.io、poe2db.tw(唯讀)的 guard 白名單,或授權 WebFetch/WebSearch。
+
 ## 缺口與下一步
 
 1. **受阻待查證**:「PoB 上游是否已發布含 1.0 的版本」與其他外部來源可用性,因環境斷網無法查,見 C,已走 blocked。計算用資料的 1.0 來源在確認前視為「**缺來源(未驗證)**」。
