@@ -6,6 +6,10 @@
 
 - 遊戲資料幾乎全部來自 **PoB-PoE2 引擎子模組**(`engine/PathOfBuilding-PoE2`,上游 v0.23.1,2026/07/28)。PoB 自己把資料標成 **0.x**:`src/GameVersions.lua` 的 `liveTargetVersion = "0_1"`,`treeVersionList = 0_1…0_5`(最新 `0_5`)。**目前子模組內沒有任何 1.0 標記**。
 - 因此「更新成 1.0」的主路徑是:**升級 PoB 子模組到含 1.0 資料的上游版本**,再重跑專案自己的指紋/流派庫/中文名腳本。專案不自己維護天賦樹/裝備/寶石原始資料。
+- **計算資料的 1.0 來源(已確認存在)**:PoB-PoE2 官方 Releases <https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases> 最新 **v0.25.0(2026-12-11,Latest)**,release notes 有「1.0 Updates」段落(Add 1.0 passive tree #2699、第三武器組支援、新增多項 1.0 詞綴與條件)。v0.24.0(12/08)是 BuildPlanner 匯出與交易改進。本機子模組為 v0.23.1(07/28)。**動作 = 把子模組升級到 v0.25.0 以上**(本任務只讀,不升級)。
+- **證據出處**:以上外部查證由 windows_lead 於 2026-12-12 用 WebFetch 唯讀代查;本工程師環境無法連網,未自行重現(見 C 節)。
+- **名稱/文字/圖示的 1.0 來源**:poe2db.tw/tw(首頁標示「Release (台服) 1.0」,有「版本 1.0.0」頁面;CEO 在 #290 指定以此站為最新資料依據)+ 原本 `pathofexile-dat` 腳本把 patch 版號改成 1.0 的版號。
+- 各類狀態一覽:天賦樹、詞綴 = **已確認 v0.25.0 有 1.0 更新**;基底、獨特、技能寶石、輔助寶石、符文 = **來源已確認為 PoB v0.25.0,但 release notes 沒寫明是否已完整改成 1.0,須升級後比對,不可視為已完成**;流派庫 = 專案自己的腳本,升級後重跑。
 - `data/` 資料夾在本分支沒有任何檔案(Glob `data/*` 無結果,見下方證據)。
 
 ## 資料對照表
@@ -26,7 +30,7 @@
 
 | 來源 | 取得方式 | 授權/限制 | 備註 |
 |---|---|---|---|
-| PathOfBuilding-PoE2 上游 | 更新子模組 `engine/PathOfBuilding-PoE2` 到含 1.0 的 tag | 專案本來就沿用;MIT(PoB-PoE2 授權,請以其 LICENSE.md 為準) | **首選**。本分支子模組停在 v0.23.1(2026/07/28),**尚未確認上游是否已發布 1.0 資料**,需下一步到 GitHub Releases 查證 |
+| PathOfBuilding-PoE2 上游 | 更新子模組 `engine/PathOfBuilding-PoE2` 到含 1.0 的 tag | 專案本來就沿用;MIT(PoB-PoE2 授權,請以其 LICENSE.md 為準) | **首選**。本分支子模組停在 v0.23.1(2026/07/28);上游 v0.25.0(2026-12-11)已含 1.0 更新(windows_lead 2026-12-12 代查),需升級子模組 |
 | 專案既有匯入腳本 | `scripts/update-*.mjs`、`core/scripts/library.ts`、`day0.ts` | 專案內部 | 沿用,不另寫新管道 |
 | GGG 官方公開資料 | 官方 patch notes、passive tree 匯出(GitHub `grindinggear`) | 依 GGG 開發者條款;不得對官方市集 API 做壓力或自動化測試 | 僅作增刪對照;PoE2 完整物品資料無官方公開 dump(未確認) |
 | poe2db.tw | 手動查頁面對照 | 站方條款未確認;不建議大量爬取 | 只做抽查/QA 對照 |
@@ -81,9 +85,18 @@
 | `data/` 資料夾 | Glob `data/*` | **No files found**(本分支 data/ 無任何檔案,與前次說法一致) |
 | PoB 版本 | `CHANGELOG.md` 首條 `v0.23.1 (2026/07/28)`;`GameVersions.lua` `liveTargetVersion="0_1"`、`treeVersionList` 到 `0_5` | 無 1.0 標記 |
 
-### C. 外部 1.0 來源可用性查證——**受阻,未能驗證**
+### C. 外部 1.0 來源可用性查證(第 4 輪已由 windows_lead 代查,以此為準)
 
-本輪嘗試用 PowerShell 查詢 `api.github.com`(PoB-PoE2 Releases / TreeData 目錄)、`repoe-fork.github.io/poe2/`(現行版號)與 `poe2db.tw`,工具護欄回報:
+**查證結果(windows_lead,2026-12-12,WebFetch 唯讀;非本工程師自行重現):**
+
+| 來源 | 結果 | 對應資料類別 |
+|---|---|---|
+| <https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases> | 最新 **v0.25.0(12/11,Latest)**;notes 有「1.0 Updates」:Add 1.0 passive tree(#2699)、第三武器組、新增多項 1.0 詞綴與條件。v0.24.0(12/08)BuildPlanner 匯出與交易改進。本機子模組 v0.23.1(07/28) | 天賦樹、詞綴:**已確認有 1.0 更新**。基底/獨特/技能寶石/輔助寶石/符文:來源確認為 PoB v0.25.0,**notes 未寫明是否完整改成 1.0,升級後比對** |
+| <https://poe2db.tw/tw/> | 首頁標示「Release (台服) 1.0」,有「版本 1.0.0」頁面;CEO #290 指定為最新資料依據 | 名稱/文字/圖示、升級後抽查對照 |
+
+→ 因此計算資料**不是「缺來源」**,來源 = PoB-PoE2 v0.25.0 以上。下方為前幾輪本工程師環境被擋的紀錄(保留作歷史):
+
+(歷史)本輪嘗試用 PowerShell 查詢 `api.github.com`(PoB-PoE2 Releases / TreeData 目錄)、`repoe-fork.github.io/poe2/`(現行版號)與 `poe2db.tw`,工具護欄回報:
 `[studio guard] 已阻擋:不允許連線到 api.github.com;只能呼叫公司系統 API`。
 也就是**此執行環境禁止對外連線**,以下來源「是否已有 1.0 資料」皆為**未驗證**:PoB-PoE2 GitHub Releases、GGG patch CDN(1.0 版號)、repoe-fork、poe2db.tw、GGG 官方 passive tree 匯出。這不是「來源不存在」,是「缺查證」;已用 `studio-api POST /api/tasks/291/blocked` 回報,需有網路的人/環境確認。
 
@@ -105,8 +118,24 @@ CEO 回覆「讓 windows 開發工程師可以連網」,本輪實際重試,結�
 結論:guard 與工具權限都沒放行,**1.0 外部來源可用性仍無法查證**。計算用資料(天賦樹、基底、獨特、詞綴、技能寶石、輔助寶石、符文/核心)的 1.0 來源標為「**缺來源(未驗證)**」;名稱/文字/圖示類(pathofexile-dat 腳本)補上 1.0 patch 版號後可沿用,但不能代表計算資料。
 需要:放行 github.com、raw.githubusercontent.com、repoe-fork.github.io、poe2db.tw(唯讀)的 guard 白名單,或授權 WebFetch/WebSearch。
 
+## 第 4 輪:7 類逐類 1.0 來源與狀態(以此節為最新結論,取代上方「缺來源(未驗證)」說法)
+
+| # | 資料類別 | 本機檔案(見上表) | 1.0 來源 | 狀態 | 做法 |
+|---|---|---|---|---|---|
+| 1 | 天賦樹(含升華/天賦點) | `src/TreeData/0_1…0_5/tree.json`(最新 0_5,4914 節點) | PoB-PoE2 v0.25.0(Add 1.0 passive tree #2699) | **已確認 v0.25.0 有 1.0 更新** | 升級子模組後確認出現 1_0 樹且 worker 的 `latestTreeVersion` 取到;重產樹圖與 zh-passives |
+| 2 | 基底裝備 | `src/Data/Bases/*.lua`(1834) | PoB-PoE2 v0.25.0 | 來源已確認,**notes 未寫明是否完整 1.0,升級後比對** | 升級後比對筆數與名稱;名稱以 poe2db.tw/tw 1.0.0 抽查 |
+| 3 | 傳奇/獨特裝備 | `src/Data/Uniques/*.lua`(435) | 同上 | 同上 | 同上 |
+| 4 | 裝備詞綴 | `src/Data/ModItem.lua`(2550)等 | PoB-PoE2 v0.25.0(notes:新增多項 1.0 詞綴與條件) | **已確認 v0.25.0 有 1.0 更新** | 升級後重生 `ModCache.lua`、重產 zh-stat-desc |
+| 5 | 技能寶石 | `src/Data/Skills/*.lua`、`Gems.lua`(967) | 同上 | 來源已確認,**升級後比對** | 升級後重跑 gem-text/skill-icons/zh-names |
+| 6 | 輔助寶石 | `sup_*.lua`(588) | 同上 | 同上 | 同上 |
+| 7 | 符文/靈魂核心 | `ModRunes.lua`(305) | 同上 | 來源已確認,**升級後比對**(新類型 PoB 是否支援需確認) | 同上 |
+| 8 | 流派庫 | `shared/archetypes.json`(60)、`library/library.json`(721) | 專案自己的腳本(`core/scripts/library.ts`、`day0.ts`) | **升級後重跑**,非外部來源 | 指紋比對標出受影響流派 → 重算;模板內寶石/獨特名人工比對 |
+| — | 名稱/文字/圖示 | `shared/zh-*.json`、`gem-text.json`、`skill-icons.json` | poe2db.tw/tw 1.0.0 + `pathofexile-dat` 腳本改成 1.0 patch 版號(現為 0.5.5.10) | 需知道 1.0 的 patch 版號 | 腳本第 1 參數傳入 1.0 版號 |
+
+> 以上「已確認」僅指 release notes 的文字描述;**沒有任何類別被我宣稱為已完成**。
+
 ## 缺口與下一步
 
-1. **受阻待查證**:「PoB 上游是否已發布含 1.0 的版本」與其他外部來源可用性,因環境斷網無法查,見 C,已走 blocked。計算用資料的 1.0 來源在確認前視為「**缺來源(未驗證)**」。
+1. 外部來源已由 windows_lead 代查(見 C),**不再因網路回報 blocked**。待辦是升級後比對(基底/獨特/寶石/符文是否完整 1.0)。
 2. 流派庫筆數與 patch 值已於「補充實測」補齊;表中「待核對」皆以該節為準。
 3. 建議拆成後續任務:①確認上游 1.0 版本並升級子模組 ②重跑中文名/寶石文字/圖示腳本 ③流派庫模板人工比對與重算 ④傷害計算回歸比對(`core/fixtures/accuracy/expected.json`)。
