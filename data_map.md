@@ -65,7 +65,7 @@
 | `update-skill-icons.mjs` | 同上,另可抓 repoe-fork 版號 | 第 1 參數 | `shared/skill-icons.json` | 寶石圖示路徑 | 同上 |
 | `update-zh-game-names.mjs` | pathofexile-dat 讀 patch CDN | 第 1 參數 | `shared/zh-game-names.json` | 基底/獨特/怪物/地區**譯名** | 同上 |
 | `stat-descriptions.mjs` | 解析遊戲 `statdescriptions/*.csd`(UTF-16LE),被上列腳本呼叫 | 無(隨 patch) | 供 zh-stat-desc | 詞綴文字模板 | 同上 |
-| `update-zh-names.mjs` | `core/src/zhNames.ts` 的 `buildZhNames(fetch)`;依前次盤點為 GitHub `Kvan7/Exiled-Exchange-2` | 無參數(抓最新) | `shared/zh-names.json` | 台服譯名 | 開源庫,依其授權 |
+| `update-zh-names.mjs` | `core/src/zhNames.ts` 的 `buildZhNames(fetch)`;**第 5 輪實讀**:`zhNames.ts:5-8` 寫死 `EE2_DATA = https://raw.githubusercontent.com/Kvan7/Exiled-Exchange-2/master/renderer/public/data/`,取 `cmn-Hant/items.ndjson`、`cmn-Hant/stats.ndjson`、`en/stats.ndjson`;`update-zh-names.mjs:6,11` 匯入並呼叫 `buildZhNames`;`shared/zh-names.json` 的 `source` 欄位同為該 items.ndjson URL | 無參數(抓最新) | `shared/zh-names.json` | 台服譯名 | 開源庫,依其授權 |
 | `update-art-map.mjs` | `core/src/artMap.ts` 的 `buildArtMap(fetch)`,來源 RePoE2 | 無參數 | `shared/art-map.json` | 圖片對照 | RePoE2 開源 |
 
 **關鍵結論(修正前次錯誤)**:專案**沒有任何**腳本能產生天賦樹節點結構、基底屬性、獨特裝備詞條、詞綴數值池、寶石等級數值、符文數值。這些「計算用資料」全部來自 `engine/PathOfBuilding-PoE2` 子模組的 `.lua`/`tree.json`(由 PoB 團隊從遊戲 dat 匯出,`src/Export/ggpk/README.md` 有其流程)。pathofexile-dat 腳本只能補**名稱與文字**。
@@ -81,7 +81,7 @@
 | 符文/靈魂核心詞綴 | `src/Data/ModRunes.lua` 計 `^\t\["`(頂層鍵,如 `Hayoxi's Soul Core of Heatproofing`) | **305**(用 `^\s*\["` 會得 932,因含巢狀欄位,不採用) |
 | 寶石總表 | `src/Data/Gems.lua` 計 `^\s*\["Metadata/Items/Gems/` | **967** |
 | 樹版本 | Glob `src/TreeData/*/tree.json` | 0_1、0_2、0_3、0_4、0_5 共 5 個,**無 1_0** |
-| 樹節點 4914(0_5)/3149(0_1)、獨特 435 | 前次以腳本統計 | 本輪未重驗,口徑沿用前次,標「待複核」 |
+| 樹節點 4914(0_5)/3149(0_1)、獨特 435 | 見 E 節 `_count.py`(tree.json 以 JSON 載入計 `nodes`/`classes`/含 `ascendancyName` 者) | **第 5 輪已重驗**:0_5 節點 4914、0_1 節點 3149、獨特 435(`^\]\],` 計),不再「待複核」 |
 | `data/` 資料夾 | Glob `data/*` | **No files found**(本分支 data/ 無任何檔案,與前次說法一致) |
 | PoB 版本 | `CHANGELOG.md` 首條 `v0.23.1 (2026/07/28)`;`GameVersions.lua` `liveTargetVersion="0_1"`、`treeVersionList` 到 `0_5` | 無 1.0 標記 |
 
@@ -139,3 +139,38 @@ CEO 回覆「讓 windows 開發工程師可以連網」,本輪實際重試,結�
 1. 外部來源已由 windows_lead 代查(見 C),**不再因網路回報 blocked**。待辦是升級後比對(基底/獨特/寶石/符文是否完整 1.0)。
 2. 流派庫筆數與 patch 值已於「補充實測」補齊;表中「待核對」皆以該節為準。
 3. 建議拆成後續任務:①確認上游 1.0 版本並升級子模組 ②重跑中文名/寶石文字/圖示腳本 ③流派庫模板人工比對與重算 ④傷害計算回歸比對(`core/fixtures/accuracy/expected.json`)。
+
+## 第 5 輪:補證據(可重現統計、QA 可抽查)
+
+### E. 本機筆數統計指令與實際輸出(2026-12-12 本輪實跑)
+
+在工作目錄根執行(唯讀):`python -I _count.py`、`python -I _count2.py`(兩支為未納入版控的暫存統計腳本,不屬交付程式)。
+
+`_count.py` 口徑:基底 = `Data/Bases/*.lua` 中 `^itemBases\["`;獨特 = `Data/Uniques/*.lua` 中 `^\]\],`;技能/輔助 = 各 `Data/Skills/<檔>.lua` 中 `^skills\["`;寶石 = `Gems.lua` 中 `^\t\["Metadata`;詞綴 = `ModItem.lua`/`ModRunes.lua` 中 `^\t\["`;ModCache = `ModCache.lua` 中 `^c\["`;樹 = 載入 `TreeData/*/tree.json` 取 `nodes`、`classes`、含 `ascendancyName` 的節點數。
+
+```
+bases 1834
+uniques 435
+skills act_dex 64 / act_int 154 / act_str 143   (=361)
+skills sup_dex 162 / sup_int 206 / sup_str 220  (=588)
+skills minion 52 / other 171 / spectre 260
+gems 967
+moditem 2550  modrunes 305
+modcache 10022
+tree 0_1 nodes 3149 classes 6 ascend 228
+tree 0_2 nodes 3404 classes 7 ascend 338
+tree 0_3 nodes 4118 classes 7 ascend 338
+tree 0_4 nodes 4701 classes 8 ascend 392
+tree 0_5 nodes 4914 classes 8 ascend 431     (無 1_0)
+```
+
+`_count2.py`(讀 `shared/*.json` 取 `len`)輸出重點:`archetypes` version 1、patch「0.5.5 … PoE2 1.0 scheduled for 2026-12-11」、60 模板;`library` pobVersion 0.23.1、updatedAt 2026-12-06、721 entries;`day0` treeVersion 0_5、pobVersion 0.23.1、23 probes、0 failed;`research` 50 模板;`gem-text` patch 0.5.5.10、1055 gems;`zh-names` bases 2267 / uniques 460 / gems 860 / stats 3174 / passiveIds 875 / passives 874;`zh-passives` patch 0.5.5.10、ids 8760、names 3238;`zh-game-names` bases 4468 / uniques 1780 / monsters 993 / areas 395 / labels 28;`skill-icons` patch 0.5.5.10、1113 gems。
+
+> 先前標「待複核」的項目(樹節點 4914/3149、獨特 435、ModCache 10022、技能/輔助細項、shared/zh-*.json 筆數)皆已由上述指令本輪重算,數字相同。尚缺的只有 QA 獨立抽查。
+
+### F. 外部 1.0 來源證據的性質(誠實聲明)
+
+- 依 windows_lead 指示本輪不連網,**未自行重現外部頁面**;以下是 windows_lead 2026-12-12 以 WebFetch 唯讀查證的摘要,不是我取得的原始頁面摘錄:
+  - <https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases>:Latest = v0.25.0(2026-12-11);「1.0 Updates」含 Add 1.0 passive tree(**#2699**)、第三武器組支援、新增多項 1.0 詞綴與條件;v0.24.0(12-08)。本機子模組 v0.23.1(07-28,可由 `CHANGELOG.md` 首條重現)。
+  - <https://poe2db.tw/tw/>:首頁「Release (台服) 1.0」,「版本 1.0.0」頁面。
+- QA 重現方式:開上述網址核對版號與 PR #2699;升級子模組後以 E 節指令重算,預期 `TreeData/` 出現 `1_0`、`GameVersions.lua` 出現 1.0 標記,作為最終驗證。
