@@ -41,8 +41,17 @@
 - 符文/靈魂核心:可能新增類型,需確認 PoB 支援度。
 - 流派庫:模板中的寶石/獨特名稱可能失效,需整批重算。
 
+## 補充實測(流派庫與中文/圖鑑檔)
+
+- 專案**原本的取得方式**:`scripts/update-gem-text.mjs`、`update-skill-icons.mjs`、`update-passive-names.mjs`、`update-zh-game-names.mjs` 從 **GGG 遊戲資料(patch CDN)經 `pathofexile-dat`** 匯出,現有資料版本 **0.5.5.10**(2026-12-03 產出)。1.0 資料可沿用同一腳本,把 patch 指到 1.0 的 CDN 版本即可(需讀腳本確認參數)。`zh-names.json` 的來源是 GitHub `Kvan7/Exiled-Exchange-2`(`cmn-Hant/items.ndjson`)。
+- `shared/archetypes.json`:版本 1、patch 標記「0.5.5(The Forbidden Rites…),**PoE2 1.0 scheduled for 2026-12-11**」、研究日 2026-12-04、**60** 個流派模板(`archetypes-research.json` 為 50 個研究稿)。
+- `shared/library/library.json`:**721** 筆流派計算結果,`pobVersion` = 0.23.1,更新 2026-12-06。
+- `shared/day0/day0.json`:`treeVersion` 0_5、`pobVersion` 0.23.1、**23** 個 probe、失敗 0。
+- `shared/gem-text.json` 1055 筆寶石文字;`skill-icons.json` 1113 筆;`zh-names.json`:基底 2267、獨特 460、寶石 860、詞綴 3174、天賦 874;`zh-passives.json`:ids 8760、names 3238;`zh-game-names.json`:基底 4468、獨特 1780、怪物 993、地區 395。
+- 重點:專案文件已標明 1.0 預定 **2026-12-11**(盤點日為 12-12,理論上已上線),但**目前所有資料仍是 0.5.5.10 / PoB 0.23.1**。
+
 ## 缺口與下一步
 
-1. **缺來源(待確認)**:「1.0 版 PoB 資料是否已上游發布」本輪無法查證(任務限制不打外網市集 API,且本輪未連網查 GitHub)。若上游尚未釋出 1.0,則 7 類資料的 1.0 皆「缺可用來源」,只能退而用 poe2db.tw 人工對照。已用 blocked 回報此點。
-2. 流派庫/day0 的逐項筆數與 `patch` 欄位值、zh-* 檔的筆數:已寫好統計腳本 `_count2.py`(工作目錄內,可直接 `python -I _count2.py` 執行),本輪因步驟額度被擋未取得輸出。
+1. **待查證**:「PoB 上游是否已發布含 1.0 的版本」本輪未連網查 GitHub Releases。即使上游尚未釋出,專案原本的 `pathofexile-dat`(GGG patch CDN)匯出腳本仍是 7 類資料的 1.0 來源(PoB 計算資料除外,那部分要等上游),所以 7 類都不是「缺來源」,未用 blocked 回報。
+2. 流派庫筆數與 patch 值已於「補充實測」補齊;表中「待核對」皆以該節為準。
 3. 建議拆成後續任務:①確認上游 1.0 版本並升級子模組 ②重跑中文名/寶石文字/圖示腳本 ③流派庫模板人工比對與重算 ④傷害計算回歸比對(`core/fixtures/accuracy/expected.json`)。
