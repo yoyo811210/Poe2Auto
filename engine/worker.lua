@@ -3013,7 +3013,12 @@ function gemFingerprints()
 	return gems
 end
 
+-- Fingerprints are taken once at start-up, before any build is loaded: loading builds can change
+-- PoB's data tables in place (cached fields, a 1.0 choice notable's picked option on the shared tree
+-- nodes), which made the app see every library result as out of date although nothing changed.
+local FINGERPRINTS
 function commands.fingerprints(req)
+	if FINGERPRINTS then return FINGERPRINTS end
 	if not build then newBuild() end
 	local gems = GEM_FINGERPRINTS or gemFingerprints()
 	local nodes = {}
@@ -7990,6 +7995,7 @@ ilInstall()
 metaInstall()
 installFullDpsGuard()
 GEM_FINGERPRINTS = gemFingerprints()
+FINGERPRINTS = commands.fingerprints()
 respond({ id = "ready", ok = true, result = { bootSeconds = os.clock() - t0 } })
 
 for line in io.stdin:lines() do
