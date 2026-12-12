@@ -62,10 +62,11 @@ export class LibraryService {
     let pending = 0;
     for (const id of ids) {
       const e = lib.entries[id];
-      if (!e || e.error || e.dataHash !== depHash(fp, e.deps)) pending++;
+      if (!e || (e.error && !e.dataHash) || e.dataHash !== depHash(fp, e.deps)) pending++;
     }
     for (const e of Object.values(lib.entries)) {
-      if ((e.kind === 'skill' || e.kind === 'auto') && (e.error || e.dataHash !== depHash(fp, e.deps))) pending++;
+      // A build that failed on this same data fails again: it is not "to compute" until something changes.
+      if ((e.kind === 'skill' || e.kind === 'auto') && ((e.error && !e.dataHash) || e.dataHash !== depHash(fp, e.deps))) pending++;
     }
     return {
       pobVersion: fp.pobVersion,

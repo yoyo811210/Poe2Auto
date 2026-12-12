@@ -462,7 +462,9 @@ export async function runLibrary(opts: RunOptions): Promise<RunSummary> {
       const hash = templateHash(t);
       if (opts.force) plan.push({ id: t.id, reason: 'force' });
       else if (!e) plan.push({ id: t.id, reason: 'new' });
-      else if (e.error) plan.push({ id: t.id, reason: 'retry' });
+      // A failure is retried once the data, engine, template or composer changed (it carries the
+      // dataHash of the run that failed); older failures without one are retried as before.
+      else if (e.error && !e.dataHash) plan.push({ id: t.id, reason: 'retry' });
       else if (e.templateHash !== hash) plan.push({ id: t.id, reason: 'template' });
       else if ((e.composer ?? 1) < COMPOSER_VERSION) plan.push({ id: t.id, reason: 'composer' });
       else if (engineDrift) plan.push({ id: t.id, reason: 'engine' });
@@ -519,9 +521,11 @@ export async function runLibrary(opts: RunOptions): Promise<RunSummary> {
         } catch (err) {
           const msg = (err as Error).message.split('\n')[0];
           failed.push({ id: t.id, error: msg });
+          const deps = { gems: t.skills.flatMap(s => s.gems) };
           lib.entries[t.id] = {
             id: t.id, kind: t.id.startsWith('skill:') ? 'skill' : t.id.startsWith('auto:') ? 'auto' : 'archetype', name: t.name, template: t, templateHash: templateHash(t),
-            code: '', scenarios: {}, stats: {}, supports: [], gearFixes: [], warnings: [], deps: { gems: t.skills.flatMap(s => s.gems) },
+            code: '', scenarios: {}, stats: {}, supports: [], gearFixes: [], warnings: [], deps,
+            composer: COMPOSER_VERSION, dataHash: depHash(fp, deps),
             pobVersion: fp.pobVersion, computedAt: new Date().toISOString(), seconds: (Date.now() - started) / 1000, error: msg,
           };
           if (w.exited) w = await respawn();

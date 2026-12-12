@@ -15,7 +15,9 @@ export function libNote(w: string, zh: boolean, names: NoteNames): string {
     return zh ? `幽魂：${n}（${gem}綁定的怪物）` : `Spectre: ${n} (the monster bound to Summon Spectre)`;
   }
   if ((m = /^(?:主技能改算「(.+?)」|Main skill set to "(.+?)")/.exec(w))) {
-    const n = names.gem(m[1] ?? m[2]);
+    // A minion's skill is stored as "<gem>：<minion skill>" (full-width colon from the engine).
+    const parts = (m[1] ?? m[2]).split(/\s*[：:]\s*/).map(p => names.gem(p));
+    const n = parts.join(zh ? '：' : ': ');
     return zh ? `主技能改算「${n}」（原本的技能本身沒有傷害）` : `Main skill set to "${n}" (the first one deals no damage itself)`;
   }
   if ((m = /^(?:血統輔助：|Lineage support: )(.+?) (?:取代|replaces) (.+?)\s*[（(]DPS \+(\d+)%[）)]/.exec(w))) {
