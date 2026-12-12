@@ -17,10 +17,11 @@ import type { Day0EvalResult, LiveBases, ProbeStats } from '../src/brain/day0/in
 import type { PobWorker } from '../src/worker.ts';
 
 const hasDb = fs.existsSync(path.join(brainDataDir(), 'poe2_0.5.5.sqlite'));
-const hasTree = listTreeVersions().includes('0_5');
+// PoE2 1.0: PoB's 0_5 folder now also carries 1.0 ascendancy content, so these tests use the 1_0 tree.
+const hasTree = listTreeVersions().includes('1_0');
 const treeTest = hasTree ? test : test.skip;
 const fullTest = hasTree && hasDb ? test : test.skip;
-const TREE = '0_5';
+const TREE = '1_0';
 
 const BASES = Object.fromEntries(['wand', 'staff', 'focus', 'es_chest', 'es_helm', 'es_gloves', 'es_boots', 'eva_es_chest', 'eva_es_helm', 'eva_es_gloves',
   'eva_es_boots', 'arm_chest', 'arm_helm', 'arm_gloves', 'arm_boots', 'bow', 'warstaff', 'mace1h', 'shield', 'amulet', 'ring', 'belt'].map(k => [k, `Base ${k}`])) as LiveBases;
@@ -41,6 +42,7 @@ function fakeEvaluate(ascName: string, effects: Record<string, Partial<Record<'d
   const evaluate = async (xml: string): Promise<ProbeStats> => {
     xmls.push(xml);
     const nodes = /nodes="([^"]*)"/.exec(xml)![1]!.split(',').filter(Boolean).map(Number);
+    for (const m of xml.matchAll(/<VariantOverride nodeId="\d+" effectId="(\d+)"\/>/g)) nodes.push(Number(m[1]));
     const withAsc = !/ascendClassName="None"/.test(xml);
     const s = { ...STATS0 };
     if (withAsc) {
@@ -58,7 +60,9 @@ function fakeEvaluate(ascName: string, effects: Record<string, Partial<Record<'d
 
 fullTest('synergy classifier: notable tags, point economy, payload highlights (poe2brain test_day0)', () => {
   const inf = analyzeAscendancySynergies(inspectAscendancy('Infernalist', { blind: true, treeVersion: TREE }).primary!);
-  for (const f of ['resource_replacement', 'ailment_bridge', 'crit_engine'] as const) assert.ok(inf.synergyFlags.includes(f), f);
+  // 1.0 Infernalist: Infernal Flame / Bringer of Flame are gone, the class is built on granted skills.
+  assert.ok(inf.synergyFlags.includes('granted_skill_payload'));
+  assert.ok(!inf.synergyFlags.includes('resource_replacement'));
   const ma = analyzeAscendancySynergies(inspectAscendancy('Martial Artist', { blind: true, treeVersion: TREE }).primary!);
   assert.ok(ma.synergyFlags.includes('universal_chassis'));
   assert.ok(ma.synergyFlags.includes('granted_skill_payload'));
@@ -185,7 +189,7 @@ test('mana sustain from a day0_eval result', () => {
 
 fullTest('Infernalist probe on a fake PoB: deltas, inflation, unmodelled tags, best 8-point combos', async () => {
   const { evaluate, xmls } = fakeEvaluate('Infernalist', {
-    'Grinning Immolation': { dps: 1.309 },
+    "Vassal of K'Tash": { dps: 1.309 },
     'Mastered Darkness': { dps: 2.5 },
     'Altered Flesh': { ehp: 1.2, physMaxHit: 1.1 },
   });
@@ -197,20 +201,20 @@ fullTest('Infernalist probe on a fake PoB: deltas, inflation, unmodelled tags, b
   assert.match(xmls[0]!, /ascendancyInternalId=""/);
   assert.equal(p.evaluations, xmls.length);
   const by = new Map(p.notableDeltas.map(d => [d.name, d]));
-  assert.equal(by.get('Grinning Immolation')!.dpsMult, 1.309);
-  assert.equal(by.get('Grinning Immolation')!.inflationWarning, null);
+  assert.equal(by.get("Vassal of K'Tash")!.dpsMult, 1.309);
+  assert.equal(by.get("Vassal of K'Tash")!.inflationWarning, null);
   const md = by.get('Mastered Darkness')!;
   assert.equal(md.dpsMult, 2.5);
   assert.ok(md.inflationWarning && md.inflationWarning.zh && md.inflationWarning.en.includes('2.50x'));
   assert.deepEqual(p.inflationWarnings.map(w => w.notable), ['Mastered Darkness']);
-  assert.ok(by.get('Pyromantic Pact')!.unmodeledTags.some(t => t.tag === 'resource_replacement' && t.label.zh && t.label.en));
-  assert.deepEqual(by.get('Grinning Immolation')!.unmodeledTags, []);
+  assert.ok(by.get('Demonic Possession')!.unmodeledTags.some(t => t.tag === 'granted_skill_payload' && t.label.zh && t.label.en));
+  assert.deepEqual(by.get("Vassal of K'Tash")!.unmodeledTags, []);
   assert.equal(by.get('Altered Flesh')!.ehpMult, 1.2);
   for (const d of p.notableDeltas) assert.ok(d.minPoints >= 1 && Number.isFinite(d.dpsMult));
 
   // DPS combo: inflated notable capped at 1.55x in the score, but the combo is evaluated for real.
   assert.ok(p.best8ptDps!.notables.some(n => n.name === 'Mastered Darkness'));
-  assert.ok(p.best8ptDps!.notables.some(n => n.name === 'Grinning Immolation'));
+  assert.ok(p.best8ptDps!.notables.some(n => n.name === "Vassal of K'Tash"));
   assert.equal(p.best8ptDps!.dpsMult, Math.round(1.309 * 2.5 * 1000) / 1000);
   assert.ok(p.best8ptDps!.pointsSpent <= 8);
   assert.ok(p.best8ptEhp!.notables.some(n => n.name === 'Altered Flesh'));
@@ -234,8 +238,10 @@ fullTest('choice options and multiple bridges: the best option is kept and reuse
   assert.equal(p.best8ptDps!.dpsMult, 1.8);
   // Every option of the notable was tried (x every shortest path).
   const paths = allShortestPaths(tree, 'Acolyte of Chayula').get(notable)!.length;
-  assert.ok(xmls.filter(x => opts.some(o => x.includes(`,${o.node_id}"`) || x.includes(`,${o.node_id},`))).length >= paths * opts.length);
-  assert.equal(p.hcTailRisk.zeroSpiritTax, true);
+  // 1.0 choice notables: the option is saved as a VariantOverride on the notable, not as a node.
+  assert.ok(xmls.filter(x => opts.some(o => x.includes(`<VariantOverride nodeId="${o.variant_of}" effectId="${o.node_id}"/>`))).length >= paths * opts.length);
+  // 1.0 Acolyte of Chayula no longer removes Spirit.
+  assert.equal(p.hcTailRisk.zeroSpiritTax, false);
 });
 
 fullTest('item adaptation: rune sockets only for notables that unlock them', async () => {

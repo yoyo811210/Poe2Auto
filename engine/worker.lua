@@ -7843,6 +7843,15 @@ function commands.day0_eval(req)
 			for _, node in pairs(build.spec and build.spec.allocNodes or {}) do if node.ascendancyName then n = n + 1 end end
 			return n
 		end)(),
+		-- Allocated ascendancy notables by their effective name (a 1.0 choice notable shows the picked option).
+		ascendancyNotables = (function()
+			local names = {}
+			for _, node in pairs(build.spec and build.spec.allocNodes or {}) do
+				if node.ascendancyName and node.isNotable then names[#names + 1] = node.dn end
+			end
+			table.sort(names)
+			return names
+		end)(),
 	}
 end
 

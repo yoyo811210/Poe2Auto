@@ -274,17 +274,22 @@ export interface ProbeXmlArgs {
   skillName: string;
   items: ProbeItem[];
   runeSlots?: boolean;
+  /** PoE2 1.0 choice notables: option effectId -> its notable's node id (saved as a VariantOverride, not a node). */
+  variants?: Map<number, number>;
 }
 
 /** PoB build XML of one probe: level 90, the given nodes, the template gear, one level 20/20 gem, pinnacle boss. */
 export function buildProbeXml(a: ProbeXmlArgs): string {
-  const nodes = [...new Set(a.nodeIds)].join(',');
+  const ids = [...new Set(a.nodeIds)];
+  const overrides = ids.filter(id => a.variants?.has(id)).map(id => `      <VariantOverride nodeId="${a.variants!.get(id)}" effectId="${id}"/>`);
+  const nodes = ids.filter(id => !a.variants?.has(id)).join(',');
+  const spec = `    <Spec treeVersion=${attr(a.treeVersion)} classId="${a.classId}" ascendClassId="${a.ascendClassId}" classInternalId="${a.classInternalId}" ascendancyInternalId=${attr(a.ascendInternalId)} nodes="${nodes}"`;
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<PathOfBuilding2>',
     `  <Build level="90" targetVersion="0_1" className=${attr(a.className)} ascendClassName=${attr(a.ascendancyName)} mainSocketGroup="1" characterLevelAutoMode="false"/>`,
     '  <Tree activeSpec="1">',
-    `    <Spec treeVersion=${attr(a.treeVersion)} classId="${a.classId}" ascendClassId="${a.ascendClassId}" classInternalId="${a.classInternalId}" ascendancyInternalId=${attr(a.ascendInternalId)} nodes="${nodes}"/>`,
+    overrides.length ? `${spec}>\n      <Overrides>\n${overrides.join('\n')}\n      </Overrides>\n    </Spec>` : `${spec}/>`,
     '  </Tree>',
     '  <Items activeItemSet="1">',
   ];
@@ -374,6 +379,8 @@ export async function probeAscendancy(name: string, opts: ProbeOptions): Promise
   if (!asc) throw new Error(`Ascendancy ${detail.name} not found in passive tree ${ver}`);
   const startNode = asc.start_node_id ?? 0;
   const freeEntry = asc.free_entry_node_ids;
+  const variants = new Map<number, number>();
+  for (const os of asc.choice_options_by_notable.values()) for (const o of os) if (o.variant_of !== undefined) variants.set(o.node_id, o.variant_of);
   const choiceOpts = new Map([...asc.choice_options_by_notable].map(([nm, os]) => [nm, os.map(o => [o.name, o.node_id] as [string, number])]));
   const notablePaths = allShortestPaths(tree, detail.name);
   const smallNodes = connectedSmallNodes(tree, detail.class_name, 60);
@@ -406,7 +413,7 @@ export async function probeAscendancy(name: string, opts: ProbeOptions): Promise
       classId: asc.class_index, classInternalId: asc.class_internal_id,
       ascendClassId: withAscendancy ? asc.ascendancy_id : 0,
       ascendInternalId: withAscendancy ? asc.internal_id ?? '' : '',
-      nodeIds: [...smallNodes, ...ascNodes], skillName: skill, items, runeSlots: runes,
+      nodeIds: [...smallNodes, ...ascNodes], skillName: skill, items, runeSlots: runes, variants,
     }));
   };
 

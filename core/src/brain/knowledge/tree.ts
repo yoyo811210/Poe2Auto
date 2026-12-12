@@ -42,9 +42,12 @@ export interface TreeNode {
   stats: string[];
   flavour_text: string[];
   options: Record<string, Record<string, unknown>>;
+  /** 1.0 inline choice option: the choice notable it belongs to. */
+  variant_of?: number;
 }
 
-export interface AscendancyChoiceView { node_id: number; name: string; stats: string[] }
+/** variant_of: PoE2 1.0 inline choice (node_id is the option's effectId, picked on the parent node via a VariantOverride). */
+export interface AscendancyChoiceView { node_id: number; name: string; stats: string[]; variant_of?: number }
 
 export interface AscendancyNodeView {
   node_id: number;
@@ -233,7 +236,7 @@ function buildAscendancyInfo(args: {
     let prereqs: string[] = [];
     if (b.is_notable) {
       const opts = [...(args.mcOptionsForParent.get(nid)?.values() ?? [])].sort((x, y) => (x.name < y.name ? -1 : x.name > y.name ? 1 : 0));
-      choice = opts.map(o => ({ node_id: o.node_id, name: o.name, stats: o.stats }));
+      choice = opts.map(o => ({ node_id: o.node_id, name: o.name, stats: o.stats, ...(o.variant_of !== undefined ? { variant_of: o.variant_of } : {}) }));
       if (!stats.length && choice.length) stats = [`Choose one: ${choice.map(o => o.name).join(', ')}`];
       const list: string[] = [];
       let cur = parent.get(nid);
@@ -347,6 +350,25 @@ export function passiveTreeFromRaw(raw: Raw, treeVersion: string, sourcePath: st
   }
 
   const mcOptionsForParent = new Map<number, Map<number, TreeNode>>();
+  // PoE2 1.0 trees: a choice notable carries its options inline (isMultipleChoiceVariant + an options
+  // list of { effectId, name, stats }) instead of separate option nodes linked to it. The options are
+  // kept off the node map (an effectId may equal a real node id) and only listed as choices.
+  for (const [, nid, v] of parsed) {
+    if (!v['isMultipleChoiceVariant'] || !Array.isArray(v['options'])) continue;
+    const parentNode = nodes.get(nid);
+    if (!parentNode) continue;
+    parentNode.is_multiple_choice = true;
+    let m = mcOptionsForParent.get(nid);
+    if (!m) { m = new Map(); mcOptionsForParent.set(nid, m); }
+    (v['options'] as unknown[]).forEach((o, i) => {
+      if (!isObj(o)) return;
+      const id = Number(o['effectId'] ?? o['id'] ?? -(nid * 100 + i + 1));
+      m.set(id, {
+        ...parentNode, node_id: id, name: String(o['name'] ?? '').trim(), stats: strList(o['stats']),
+        is_notable: false, is_multiple_choice: false, is_multiple_choice_option: true, options: {}, variant_of: nid,
+      });
+    });
+  }
   for (const [nid, n] of nodes) {
     if (!n.is_multiple_choice_option) continue;
     for (const nbr of adj.get(nid) ?? []) {

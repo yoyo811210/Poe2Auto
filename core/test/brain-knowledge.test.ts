@@ -222,13 +222,15 @@ dbTest('Chinese: Traditional input, Traditional output', () => {
   assert.throws(() => searchKnowledge('6孔大雞腿'), SocketedItemTextRequired);
 });
 
-treeTest('classes and all 23 ascendancies', () => {
+// PoE2 1.0 (TreeData/1_0): Duelist and Shadow joined, 27 ascendancies (was 8 classes / 23 in 0.5).
+treeTest('classes and all 27 ascendancies', () => {
   const classes = listClasses();
-  assert.deepEqual(new Set(classes.map(c => c.name)), new Set(['Ranger', 'Huntress', 'Warrior', 'Mercenary', 'Druid', 'Witch', 'Sorceress', 'Monk']));
+  assert.deepEqual(new Set(classes.map(c => c.name)), new Set(['Ranger', 'Huntress', 'Warrior', 'Mercenary', 'Druid', 'Witch', 'Sorceress', 'Monk', 'Duelist', 'Shadow']));
   const ascs = listAscendancies();
-  assert.equal(ascs.length, 23);
+  assert.equal(ascs.length, 27);
   for (const a of ascs) {
-    assert.ok(a.notable_count >= 8, a.name);
+    // 1.0 Knight has 7 notables (two of them choice notables); every other ascendancy has 8+.
+    assert.ok(a.notable_count >= 7, a.name);
     const d = inspectAscendancy(a.name).primary!;
     for (const n of d.notables) assert.ok(n.stats.length, `${a.name} -> ${n.name}`);
   }
@@ -258,14 +260,17 @@ treeTest('abyssal lich overrides, multiple choice notables, aliases, traps', () 
   assert.equal(inspectAscendancy('gemling').primary!.name, 'Gemling Legionnaire');
   assert.equal(inspectAscendancy('stonefist').primary!.name, 'Martial Artist');
   assert.equal(inspectAscendancy('風暴編織者').primary!.name, 'Stormweaver');
-  for (const trap of ['Shadow', 'Duelist', 'Assassin', 'Necromancer', 'Scion', 'Marauder']) {
+  assert.deepEqual(listAscendancies('Duelist').map(a => a.name), ['Master at Arms', 'Knight']);
+  assert.deepEqual(listAscendancies('Shadow').map(a => a.name), ['Assassin', 'Infiltrator']);
+  assert.equal(inspectAscendancy('Assassin').primary!.class_name, 'Shadow');
+  for (const trap of ['Necromancer', 'Scion', 'Marauder']) {
     assert.throws(() => inspectAscendancy(trap), (e: Error) => /PoE2|exist|playable/.test(e.message));
   }
 });
 
 treeTest('blind mode, prereq topology, granted skills and patch diff', () => {
   const blind = listAscendancies(null, { blind: true });
-  assert.equal(blind.length, 23);
+  assert.equal(blind.length, 27);
   assert.ok(blind.every(a => a.archetype_summary === ''));
   const gem = inspectAscendancy('Gemling Legionnaire', { blind: true }).primary!;
   assert.equal(gem.archetype_summary, '');
@@ -340,7 +345,7 @@ treeTest('GGG ladder meta via injected http (no network)', async () => {
   assert.equal(rep.primary_mode.xp_leaders[0]!.character_name, 'VarashtaImmortal');
   assert.equal(rep.primary_mode.delve_leaders[0]!.delve_depth, 620);
   assert.equal(rep.primary_mode.ascendancy_shares[0]!.share_pct, 33.33);
-  assert.equal(rep.ascendancy_rankings.length, 23);
+  assert.equal(rep.ascendancy_rankings.length, 27);
   // 30 minute in-memory cache
   await getLadderMeta({ http, league: 'HC Forbidden Rites', topN: 20 });
   assert.equal(calls, 1);
