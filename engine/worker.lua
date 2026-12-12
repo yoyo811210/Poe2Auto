@@ -2487,11 +2487,14 @@ local function supportSuggestions(groupIndex, limit)
 			resetInex()
 			if ok then
 				c.dps = dpsOf(res, full) - base
+				-- PoE2 1.0 data can give an infinite/NaN number for a support PoB can't model yet: keep
+				-- the screening number instead of ranking it first (or crashing below).
+				if c.dps ~= c.dps or c.dps == math.huge or c.dps == -math.huge then c.dps = c.fastDps end
 				c.pct = pct(c.dps)
 				c.changes = changes(baseOut, res, SKILL_KEYS)
 			end
 		end
-		for _, c in ipairs(list) do if c.dps == math.huge then c.dps = c.forced; c.pct = pct(c.dps) end; c.forced = nil end
+		for _, c in ipairs(list) do if c.dps == math.huge then c.dps = c.forced or c.fastDps or 0; c.pct = pct(c.dps) end; c.forced = nil end
 		-- Near-ties (within 0.05% of the base) by name, so the order never depends on table iteration.
 		local step = base * 0.0005
 		local function key(c) return math.floor(c.dps / step + 0.5) end
@@ -3093,9 +3096,18 @@ end
 -- ---------------------------------------------------------------------------
 local ELEMENT_WORD = { fire = "Fire", cold = "Cold", lightning = "Lightning", chaos = "Chaos", physical = "Physical" }
 
+-- PoB-PoE2 1.0 keys data.itemBases by metadata id (display name in base.name); earlier PoB keyed it by
+-- name. These two work with both (the auto-updater can run either). Globals: main chunk local limit.
+function itemBaseByName(name)
+	if not name then return nil end
+	if data.getItemBase then return data.getItemBase(name) end
+	return data.itemBases[name]
+end
+
 local function pickBase(kind, subType, noImplicit)
 	local best
-	for name, b in pairs(data.itemBases) do
+	for key, b in pairs(data.itemBases) do
+		local name = b.name or key
 		local subOk = subType == "*" or (subType == nil and not b.subType) or b.subType == subType
 		if b.type == kind and subOk and not b.hidden and not name:match("^Runemastered") and not name:match("^Runeforged") then
 			local lvl = b.req and b.req.level or 0
@@ -5304,7 +5316,8 @@ local function basesForSlot(slotName)
 	local list = {}
 	local want = SLOT_TYPE[slotName]
 	local isJewel = slotName:match("^Jewel")
-	for name, b in pairs(data.itemBases) do
+	for key, b in pairs(data.itemBases) do
+		local name = b.name or key
 		local ok = false
 		if b.hidden or (b.tags and b.tags.not_for_sale) then
 			ok = false
@@ -5369,7 +5382,7 @@ function timeLostIdeas(limit)
 	local base = calcFunc({})
 	local byLine = {}
 	for _, baseName in ipairs(TIME_LOST_BASES) do
-		local tags = data.itemBases[baseName] and data.itemBases[baseName].tags or {}
+		local tags = itemBaseByName(baseName) and itemBaseByName(baseName).tags or {}
 		local best = {}
 		for id, mod in pairs(data.itemMods.Jewel or {}) do
 			if (mod.type == "Prefix" or mod.type == "Suffix") and modWeight(mod, tags) > 0 then
@@ -5425,9 +5438,9 @@ function commands.item_mods(req)
 	if not build.itemsTab.slots[slotName] then error("!" .. L("找不到裝備欄位：", "Unknown gear slot: ") .. slotName, 0) end
 	local cur = equippedIn(slotName)
 	local bases = basesForSlot(slotName)
-	local baseName = req.base and data.itemBases[req.base] and req.base or (cur and data.itemBases[cur.baseName] and cur.baseName) or (bases[1] and bases[1].name)
+	local baseName = req.base and itemBaseByName(req.base) and req.base or (cur and itemBaseByName(cur.baseName) and cur.baseName) or (bases[1] and bases[1].name)
 	if not baseName then error("!" .. L("這個欄位沒有可用的底材。", "No bases fit this slot."), 0) end
-	local base = data.itemBases[baseName]
+	local base = itemBaseByName(baseName)
 	local ilvl = math.max(1, math.min(100, math.floor(tonumber(req.ilvl) or 82)))
 	local groups = {}
 	for id, mod in pairs(modSource(base) or {}) do
@@ -5515,7 +5528,7 @@ function commands.craft_plan(req)
 	if item.rarity == "UNIQUE" or item.rarity == "RELIC" then
 		return { slot = slotName, name = item.title or item.name, base = item.baseName, rarity = item.rarity, unique = true, mods = {}, unmatched = {} }
 	end
-	local base = data.itemBases[item.baseName]
+	local base = itemBaseByName(item.baseName)
 	if not base then error("!" .. L("不認得這件裝備的底材。", "Unknown base for this item."), 0) end
 	local maxIlvl = 82
 	-- Every tier on this base (any item level), grouped.
@@ -6098,7 +6111,7 @@ function commands.gear_advice(req)
 		local b0 = copyOut(calcFunc({ repSlotName = "Belt", repItem = plain }))
 		local seen = {}
 		for _, jb in ipairs({ "Ruby", "Emerald", "Sapphire" }) do
-			local tags = data.itemBases[jb] and data.itemBases[jb].tags or {}
+			local tags = itemBaseByName(jb) and itemBaseByName(jb).tags or {}
 			local best = {}
 			for id, mod in pairs(data.itemMods.Jewel or {}) do
 				if (mod.type == "Prefix" or mod.type == "Suffix") and modWeight(mod, tags) > 0 and not (mod.group or ""):match("Radius") then
