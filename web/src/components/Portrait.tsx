@@ -5,6 +5,8 @@ import { classLabel } from '../names.ts';
 const ASCENDANCIES = new Set(['Abyssal Lich', 'Acolyte of Chayula', 'Amazon', 'Blood Mage', 'Chronomancer', 'Deadeye', 'Disciple of Varashta',
   'Gemling Legionnaire', 'Infernalist', 'Invoker', 'Lich', 'Martial Artist', 'Oracle', 'Pathfinder', 'Ritualist', 'Shaman', 'Smith of Kitava',
   'Spirit Walker', 'Stormweaver', 'Tactician', 'Titan', 'Warbringer', 'Witchhunter',
+  // PoE2 1.0 (Duelist, Shadow); art comes from npm run update:tree-art, missing art shows the placeholder.
+  'Assassin', 'Infiltrator', 'Knight', 'Master at Arms',
   'Druid', 'Duelist', 'Huntress', 'Marauder', 'Mercenary', 'Monk', 'Ranger', 'Shadow', 'Sorceress', 'Templar', 'Warrior', 'Witch']);
 
 export function portraitUrl(ascendancy?: string | null, cls?: string | null): string | undefined {

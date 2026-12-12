@@ -242,6 +242,12 @@ const AUTO_CLASS: Record<string, { cls: string; defence: string; pick: (el: stri
   'One Hand Mace': { cls: 'Warrior', defence: 'Armour', pick: (el, tags) => (tags.includes('totem') ? 'Warbringer' : el === 'fire' ? 'Smith of Kitava' : 'Titan') },
   'Two Hand Mace': { cls: 'Warrior', defence: 'Armour', pick: (el, tags) => (tags.includes('totem') ? 'Warbringer' : el === 'fire' ? 'Smith of Kitava' : 'Titan') },
   Talisman: { cls: 'Druid', defence: 'Armour/Energy Shield', pick: el => (el === 'lightning' || el === 'fire' ? 'Shaman' : 'Oracle') },
+  // PoE2 1.0 classes. No element rule: the first ascendancy in the 1.0 tree is built and the other one
+  // is the alt build (attackAlt), so the library compares both. Defence follows the class's base
+  // attributes in the tree (Duelist Str/Dex, Shadow Dex/Int), like Mercenary and Monk above.
+  'One Hand Sword': { cls: 'Duelist', defence: 'Armour/Evasion', pick: () => 'Master at Arms' },
+  'Two Hand Sword': { cls: 'Duelist', defence: 'Armour/Evasion', pick: () => 'Master at Arms' },
+  Dagger: { cls: 'Shadow', defence: 'Evasion/Energy Shield', pick: () => 'Assassin' },
 };
 const SPELL_ASC: Record<string, [string, string]> = {
   fire: ['Witch', 'Infernalist'], chaos: ['Witch', 'Lich'], physical: ['Witch', 'Blood Mage'],
@@ -258,6 +264,7 @@ const CLASS_OF: Record<string, string> = {
   Deadeye: 'Ranger', Pathfinder: 'Ranger', 'Gemling Legionnaire': 'Mercenary', Witchhunter: 'Mercenary', Tactician: 'Mercenary',
   'Spirit Walker': 'Huntress', Amazon: 'Huntress', Ritualist: 'Huntress', Invoker: 'Monk', 'Martial Artist': 'Monk', 'Acolyte of Chayula': 'Monk',
   Titan: 'Warrior', 'Smith of Kitava': 'Warrior', Warbringer: 'Warrior', Shaman: 'Druid', Oracle: 'Druid',
+  'Master at Arms': 'Duelist', Knight: 'Duelist', Assassin: 'Shadow', Infiltrator: 'Shadow',
 };
 function attackAlt(weapon: string, primary: string): string | null {
   switch (weapon) {
@@ -268,6 +275,8 @@ function attackAlt(weapon: string, primary: string): string | null {
     case 'Claw': return primary === 'Martial Artist' ? 'Acolyte of Chayula' : 'Martial Artist';
     case 'One Hand Mace': case 'Two Hand Mace': return primary === 'Titan' ? 'Smith of Kitava' : 'Titan';
     case 'Talisman': return primary === 'Shaman' ? 'Oracle' : 'Shaman';
+    case 'One Hand Sword': case 'Two Hand Sword': return primary === 'Master at Arms' ? 'Knight' : 'Master at Arms';
+    case 'Dagger': return primary === 'Assassin' ? 'Infiltrator' : 'Assassin';
     default: return null;
   }
 }
