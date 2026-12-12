@@ -176,7 +176,7 @@ local function buildInfo()
 end
 
 local function summary(keys)
-	local out = build.calcsTab.mainOutput
+	local out = build.calcsTab and build.calcsTab.mainOutput or {}
 	local stats
 	if keys then
 		stats = {}
@@ -4338,11 +4338,17 @@ function commands.compose(req)
 	for _, g in ipairs(groups) do
 		local slots = math.max(0, (tonumber(g.spec.supports) or 0) - (g.fixed or 0))
 		if quick then slots = math.min(slots, 2) end
+		-- The template's own supports count too (a build with only fixed supports showed none).
+		local all = {}
+		for _, name in ipairs(g.spec.fixedSupports or {}) do
+			local gd = gemByName(name)
+			if gd and gd.grantedEffect and gd.grantedEffect.support then all[#all + 1] = name end
+		end
 		if slots > 0 then
 			local picked = fillSupports(g.index, slots, warnings)
-			for _, n in ipairs(picked) do deps[n] = true end
-			supportsPicked[#supportsPicked + 1] = { group = g.index, supports = picked }
+			for _, n in ipairs(picked) do deps[n] = true; all[#all + 1] = n end
 		end
+		if #all > 0 then supportsPicked[#supportsPicked + 1] = { group = g.index, supports = all } end
 	end
 	SUPPORT_EXCLUDE = nil
 	dbg("supports")
@@ -6558,7 +6564,20 @@ end
 -- attack / melee base flags (statSets[n].baseFlags is empty), so PoB does not apply the weapon's
 -- damage, speed or crit to them and their DPS is far too low. Not fixed here (that is PoB's data);
 -- the build says so instead. Returns the names of enabled attack skills in that state.
+-- PoB #2731 falls back to the skill type in the calculation itself when the data has no attack
+-- flag: with that PoB nothing is missing any more.
+local POB_ATTACK_FALLBACK
+local function pobDerivesAttackFlag()
+	if POB_ATTACK_FALLBACK == nil then
+		local f = io.open("Modules/CalcActiveSkill.lua", "r")
+		local s = f and f:read("*a") or ""
+		if f then f:close() end
+		POB_ATTACK_FALLBACK = s:find("skillFlags.attack = skillFlags.attack or", 1, true) ~= nil
+	end
+	return POB_ATTACK_FALLBACK
+end
 function incompleteAttackSkills()
+	if pobDerivesAttackFlag() then return {} end
 	local env = build and build.calcsTab and build.calcsTab.mainEnv
 	local names, seen = {}, {}
 	for _, s in ipairs(env and env.player and env.player.activeSkillList or {}) do

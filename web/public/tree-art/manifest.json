@@ -1,6 +1,6 @@
 {
- "treeVersion": "0_5",
- "generated": "2026-12-03",
+ "treeVersion": "1_0",
+ "generated": "2026-12-12",
  "source": "Path of Building (PoE2) tree textures (game art)",
  "sprites": {
   "ClassesAbyssal Lich": {
@@ -1095,6 +1095,42 @@
    "file": "PSStartNodeBackgroundInactive.webp",
    "w": 526,
    "h": 526
+  },
+  "ClassesMaster at Arms": {
+   "file": "ClassesMaster_at_Arms.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesKnight": {
+   "file": "ClassesKnight.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesAssassin": {
+   "file": "ClassesAssassin.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "ClassesInfiltrator": {
+   "file": "ClassesInfiltrator.webp",
+   "w": 1500,
+   "h": 1500,
+   "scaled": {
+    "w": 1024,
+    "h": 1024
+   }
   }
  }
 }

@@ -42,7 +42,7 @@ export interface ArchetypeTemplate {
 }
 
 /** Bump when compose() changes in a way that changes results (forces a recompute). */
-export const COMPOSER_VERSION = 11; // 11: PoE2 1.0 data (PoB dev 65d40e4)
+export const COMPOSER_VERSION = 12; // 11: PoE2 1.0 data (PoB dev 65d40e4); 12: PoB dev 3a815eb (1.0 fixes), fixed supports listed, zh names
 
 export interface ScenarioResult { dps: number; fullDps: boolean; ehp: number; life: number; es: number; pobDps?: number; steps?: Array<{ key: 'autoFull' | 'sustain' | 'rotation' | 'meta' | 'inex' | 'glory' | 'il' | 'apparition' | 'onKill'; delta: number }> }
 
@@ -109,6 +109,8 @@ export interface RunOptions {
   /** library.json to read and update. */
   file: string;
   templates: ArchetypeTemplate[];
+  /** Chinese gem names (zh-names.json "gems"): name.zh of generated skill/auto entries. Default: shared/zh-names.json when found. */
+  zhGems?: Record<string, string>;
   /** PoE2 1.0 rename data (shared/migration-1.0.json): renamed gems in templates are mapped to their new names. */
   migration?: Migration | null;
   /** Also compose every damage skill (skill baseline). */
@@ -184,6 +186,16 @@ function writeLibrary(file: string, lib: LibraryFile): void {
   fs.renameSync(tmp, file);
 }
 
+/** Chinese gem names from the repository's shared/zh-names.json, when it is there. */
+function defaultZhGems(): Record<string, string> {
+  try {
+    const file = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', '..', 'shared', 'zh-names.json');
+    return (JSON.parse(fs.readFileSync(file, 'utf8')) as { gems?: Record<string, string> }).gems ?? {};
+  } catch {
+    return {};
+  }
+}
+
 /** Stable hash of a template (key order independent). */
 export function templateHash(t: unknown): string {
   const norm = (v: unknown): unknown =>
@@ -205,6 +217,8 @@ export function skillTemplate(g: CatalogGem): ArchetypeTemplate | null {
   if (g.support || (g.gemType !== 'Spell' && g.gemType !== 'Attack')) return null;
   if (g.tags.includes('meta') || g.tags.includes('persistent') || g.tags.includes('minion')) return null;
   if (g.name.startsWith('[')) return null;
+  // Pure curses are not damage builds; "{0}" names are unformatted templates (Soul Crystal: {0}).
+  if (g.tags.includes('curse') || g.name.includes('{')) return null;
   const attack = g.gemType === 'Attack';
   const weapons = (g.weaponTypes ?? []).filter(w => w !== 'None');
   let weapon: ArchetypeTemplate['weapon'];
@@ -447,13 +461,19 @@ export async function runLibrary(opts: RunOptions): Promise<RunSummary> {
       return m.template;
     });
     const gemTags = new Map(cat.gems.map(g => [g.name, g.tags] as [string, string[]]));
+    const zhGems = opts.zhGems ?? defaultZhGems();
     const seen = new Set<string>();
     for (const g of cat.gems) {
       // Second ascendancy only for skills whose first build does damage (not curses / buffs).
       const first = lib.entries[`auto:${g.name}`];
       const useful = !first || first.error || (first.scenarios?.boss?.dps ?? 0) > 0 || (first.scenarios?.mapping?.dps ?? 0) > 0;
       const made = [opts.skills ? skillTemplate(g) : null, opts.autos ? autoTemplate(g) : null, opts.autos && useful ? autoTemplate(g, true) : null];
-      for (const t of made) if (t && !seen.has(t.id)) { seen.add(t.id); templates.push(t); }
+      for (const t of made) if (t && !seen.has(t.id)) {
+        const zh = zhGems[g.name];
+        if (zh) t.name = { ...t.name, zh };
+        seen.add(t.id);
+        templates.push(t);
+      }
     }
     const wanted = opts.only ? templates.filter(t => opts.only!.includes(t.id)) : templates;
     const plan: Array<{ id: string; reason: string }> = [];
