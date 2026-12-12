@@ -6785,7 +6785,21 @@ META_MAPS = {}
 function metaStatMap(on)
 	for _, m in ipairs(META_MAPS) do m.map["trigger_meta_gem_damage_+%_final"] = on and m.entry or nil end
 end
+-- PoB-PoE2 added its own energy-trigger calculation (CalcTriggers.lua metaGemConfigs, PRs #2589/#2623,
+-- shipped with the 1.0 data). When it is there, Poe2Auto's model above is switched off so the trigger
+-- rate and the meta gem's "less damage" are not applied twice; older PoB copies keep using ours.
+function pobHasNativeMetaTriggers()
+	local f = io.open("Modules/CalcTriggers.lua", "r")
+	if not f then return false end
+	local s = f:read("*a")
+	f:close()
+	return s:find("metaGemConfigs", 1, true) ~= nil and s:find("SupportMetaCastOnCritPlayer", 1, true) ~= nil
+end
+POB_NATIVE_META = false
+
 function metaInstall()
+	POB_NATIVE_META = pobHasNativeMetaTriggers()
+	if POB_NATIVE_META then return end
 	for id, ge in pairs(data.skills) do
 		if type(id) == "string" and id:match("^SupportMeta") and ge.statSets then
 			for _, set in ipairs(ge.statSets) do
@@ -6868,6 +6882,7 @@ end
 
 function metaAugment()
 	if META_BUSY then return end
+	if POB_NATIVE_META then META_RATES = nil; META_INFO = nil; return end
 	local env = build.calcsTab and build.calcsTab.mainEnv
 	if not env or not env.player then return end
 	-- Energy meta gems and the spells they trigger.
