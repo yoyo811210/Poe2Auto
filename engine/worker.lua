@@ -123,6 +123,7 @@ if not data.buildFileInventorySlotMap then
 end
 
 local function recalc()
+	if installFullDpsGuard then installFullDpsGuard() end
 	runCallback("OnFrame")
 	local off = AUG_OFF or {}
 	if sustainAugment and not off.sustain then sustainAugment() end
@@ -626,6 +627,15 @@ local function analyze(autoMain)
 					warnings[#warnings + 1] = L("PoB 無法識別寶石「" .. gem.name .. "」，計算時已忽略", "PoB does not recognise the gem \"" .. gem.name .. "\"; it is ignored in calculations")
 				end
 			end
+		end
+	end
+	do
+		local bad = {}
+		for nm in pairs(FULLDPS_NAN_SKILLS) do bad[#bad + 1] = nm end
+		table.sort(bad)
+		if #bad > 0 then
+			warnings[#warnings + 1] = L("PoB 算不出「" .. table.concat(bad, "、") .. "」的傷害（1.0 新資料尚未完整支援），Full DPS 已不計入這些技能",
+				"PoB cannot compute the damage of " .. table.concat(bad, ", ") .. " yet (new 1.0 data); Full DPS leaves them out")
 		end
 	end
 	-- PoE2 1.0: a build saved on an Early Access tree (0_x) still loads on that tree. Say so, and
@@ -3003,7 +3013,11 @@ function commands.fingerprints(req)
 	if not build then newBuild() end
 	local gems = GEM_FINGERPRINTS or gemFingerprints()
 	local nodes = {}
-	for id, n in pairs(build.spec.tree.nodes or {}) do
+	-- The newest tree, not the loaded build's: an Early Access build (0_x tree) loaded before must not
+	-- change the fingerprint (it did once PoE2 1.0 made 1_0 the default while old builds keep 0_5).
+	local okTree, fpTree = pcall(function() return _G.main:LoadTree(latestTreeVersion) end)
+	local tree = okTree and fpTree or build.spec.tree
+	for id, n in pairs(tree.nodes or {}) do
 		local links = {}
 		for _, o in ipairs(n.linked or {}) do links[#links + 1] = o.id end
 		table.sort(links)
@@ -6619,9 +6633,45 @@ function commands.audit_dps(req)
 	}
 end
 
+-- PoE2 1.0 data in PoB dev can give a NaN DPS for a skill it does not fully model yet (seen with
+-- Living Bolt from Living Lightning). One NaN turned the whole Full DPS into NaN, so every
+-- comparison silently fell back to the main skill. Rebuild the total from the finite parts, the
+-- same way Calcs.lua sums it, and remember which skills were left out (reported in analyze).
+FULLDPS_NAN_SKILLS = {}
+local function finite(v) return type(v) == "number" and v == v and v ~= math.huge and v ~= -math.huge end
+function installFullDpsGuard()
+	-- Calcs.lua is loaded again with every new build (LoadModule), which puts PoB's own
+	-- calcFullDPS back on the shared CalcBase table: wrap whatever is there now, once.
+	local cb = require("Modules.CalcBase")
+	if not cb.calcFullDPS or cb.calcFullDPS == cb.poe2autoFullDpsGuard then return end
+	local orig = cb.calcFullDPS
+	cb.poe2autoFullDpsGuard = function(...)
+		local r = orig(...)
+		if r and not finite(r.combinedDPS) then
+			local total = 0
+			for _, s in ipairs(r.skills or {}) do
+				local nm = tostring(s.name or "")
+				if not finite(s.dps) then
+					FULLDPS_NAN_SKILLS[nm] = true
+					s.dps = 0
+				elseif not nm:match("^Best ") and not nm:match("^Full ") then
+					total = total + s.dps * (s.count or 1)
+				end
+			end
+			if finite(r.impaleDPS) and r.impaleDPS > 0 then total = total + r.impaleDPS end
+			if finite(r.TotalDotDPS) then total = total + r.TotalDotDPS end
+			if finite(r.cullingMulti) and r.cullingMulti > 0 then total = total * r.cullingMulti end
+			r.combinedDPS = total
+		end
+		return r
+	end
+	cb.calcFullDPS = cb.poe2autoFullDpsGuard
+end
+
 function loadBuildFromXML(xml, name)
-	META_RATES = nil; INEX_AUTO = nil; SUSTAIN_NOTE = nil
+	META_RATES = nil; INEX_AUTO = nil; SUSTAIN_NOTE = nil; FULLDPS_NAN_SKILLS = {}
 	loadBuildFromXMLRaw(xml, name)
+	installFullDpsGuard()
 	applyConfig(CONFIG)
 	autoFullDps()
 end
@@ -7895,6 +7945,7 @@ end
 
 ilInstall()
 metaInstall()
+installFullDpsGuard()
 GEM_FINGERPRINTS = gemFingerprints()
 respond({ id = "ready", ok = true, result = { bootSeconds = os.clock() - t0 } })
 
