@@ -76,7 +76,11 @@ test('sample fixture build is valid and deals damage', async () => {
   const r = await w.call<AnalyzeResult>('analyze', { code: sample });
   assert.ok((r.overview.TotalDPS as number) > 0, 'sample DPS > 0');
   assert.equal(r.items.length, 8, 'all sample items equipped');
-  assert.ok(!r.info.skills.some(s => s.gems.some(g => g.unknown)), 'no unknown gems in sample');
+  // The sample is an Early Access (0.x) build: its only unknown gem is Lightning Penetration, which
+  // PoE2 1.0 merged into Elemental Penetration. It is flagged (renamedTo) with a warning, never a crash.
+  const unknown = r.info.skills.flatMap(s => s.gems.filter(g => g.unknown));
+  assert.deepEqual(unknown.map(g => [g.name, g.renamedTo]), [['Lightning Penetration', 'Elemental Penetration']]);
+  assert.ok(r.warnings.some(x => /Lightning Penetration/.test(x) && /1\.0/.test(x)), 'removed-gem warning');
 });
 
 const POB_SRC = fileURLToPath(new URL('../../engine/PathOfBuilding-PoE2/src/', import.meta.url));
@@ -98,7 +102,8 @@ test('export_plan produces a valid .build plan with real game ids', async () => 
   const skills = (r.plan.skills ?? []).map(s => (typeof s === 'string' ? { id: s } : s));
   const la = skills.find(s => s.id === 'Metadata/Items/Gems/SkillGemLightningArrow');
   assert.ok(la, 'Lightning Arrow exported');
-  assert.equal(la.support_skills?.length, 3, 'three supports on Lightning Arrow');
+  // The 0.x sample's third support (Lightning Penetration) no longer exists in 1.0, so it can't be exported.
+  assert.equal(la.support_skills?.length, 2, 'Lightning Arrow keeps its two 1.0 supports');
   const gemIds = skills.flatMap(s => [s.id, ...(s.support_skills ?? []).map(x => (typeof x === 'string' ? x : x.id))]);
   for (const id of gemIds) assert.ok(gemsLua.includes(`gameId = "${id}"`), `unknown gem id ${id}`);
   assert.ok(!gemIds.some(id => id.includes('BowShot')), 'weapon-granted skills are not exported');
@@ -150,7 +155,7 @@ test('import_plan round-trips an exported plan (tree, gems, attributes)', async 
   assert.equal(attr(again.plan), attr(exported.plan), 'same attribute choices');
   const la = again.plan.skills!.find(s => typeof s !== 'string' && s.id.endsWith('LightningArrow'));
   assert.equal(typeof la !== 'string' && la?.additional_text, 'Lv 20');
-  assert.equal(typeof la !== 'string' && la?.support_skills?.length, 3);
+  assert.equal(typeof la !== 'string' && la?.support_skills?.length, 2);
 });
 
 test('import_plan onto a base build keeps its gear and reproduces its numbers', async () => {
@@ -175,7 +180,7 @@ test('import_plan tolerates hand-written and external files', async () => {
     passives: [...ids, 'not_a_real_node'],
     skills: [
       { id: 'Metadata/Items/Gems/SkillGemLightningArrow', additional_text: '<b>{Level 18, 10% Quality}',
-        support_skills: ['Metadata/Items/Gems/SupportGemLightningPenetration', 'Metadata/Items/Gems/NotAGem'] },
+        support_skills: ['Metadata/Items/Gems/SupportGemElementalPenetration', 'Metadata/Items/Gems/NotAGem'] },
     ],
     inventory_slots: [{ inventory_id: 'Flask1', slot_x: 2, additional_text: '<rgb(255,0,0)>{Any charm}' }],
   };
@@ -189,7 +194,7 @@ test('import_plan tolerates hand-written and external files', async () => {
   const la = gems.find(g => g.name === 'Lightning Arrow');
   assert.equal(la?.level, 18);
   assert.equal(la?.quality, 10);
-  assert.ok(gems.some(g => g.name.startsWith('Lightning Penetration')));
+  assert.ok(gems.some(g => g.name === 'Elemental Penetration'), gems.map(g => g.name).join(','));
   await assert.rejects(w.call('import_plan', { json: '{not json' }), /JSON/);
   // Messages follow the request language; the next call without lang is Chinese again.
   const en = await w.call<PlanImport>('import_plan', { json: JSON.stringify(plan), lang: 'en' });

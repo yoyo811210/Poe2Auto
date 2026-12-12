@@ -41,12 +41,25 @@ for (const [id, n] of Object.entries(oldTree)) {
 }
 const notableOrKeystone = (id) => oldTree[id].notable || oldTree[id].keystone;
 
-// 寶石(以 gameId 為準)
+// 寶石:先以 Gems.lua 的鍵比對;鍵消失時再找同一個遊戲 gameId 的新寶石(1.0 把數顆寶石合併成一顆,
+// 例如 Lightning/Cold/Fire Penetration 都成了 Elemental Penetration,gameId 沿用)。都找不到才算移除。
 const og = O.stats.gems.byId, ng = N.stats.gems.byId;
+const newByGameId = new Map();
+for (const g of Object.values(ng)) if (g.gameId) newByGameId.set(g.gameId, [...(newByGameId.get(g.gameId) ?? []), g]);
+// Gems.lua 有重複的鍵(同一顆新寶石在舊 gameId 下各寫一次),載入後只剩最後一筆;直接掃原始文字補上這些 gameId。
+{
+  const text = fs.readFileSync(path.join(CACHE, 'refs', newSha, 'src', 'Data', 'Gems.lua'), 'utf8');
+  for (const mm of text.matchAll(/name = "([^"]+)",\s*\r?\n\s*gameId = "([^"]+)"/g)) {
+    const [, name, gameId] = mm;
+    const list = newByGameId.get(gameId) ?? [];
+    if (!list.some((g) => g.name === name)) newByGameId.set(gameId, [...list, { name, gameId }]);
+  }
+}
 const gemsRenamed = {}, gemsRemoved = {};
 for (const [id, g] of Object.entries(og)) {
-  if (!ng[id]) gemsRemoved[id] = g.name;
-  else if (ng[id].name !== g.name) gemsRenamed[id] = { from: g.name, to: ng[id].name };
+  const same = ng[id] ?? ((newByGameId.get(g.gameId) ?? []).length === 1 ? newByGameId.get(g.gameId)[0] : null);
+  if (!same) gemsRemoved[id] = g.name;
+  else if (same.name !== g.name) gemsRenamed[id] = { from: g.name, to: same.name, ...(ng[id] ? {} : { merged: true }) };
 }
 const gemsAdded = Object.keys(ng).filter((id) => !og[id]).length;
 

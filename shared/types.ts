@@ -12,6 +12,10 @@ export interface GemInfo {
   support: boolean;
   /** PoB could not match this gem name; it has no effect on calculations. */
   unknown: boolean;
+  /** PoE2 1.0: the gem was removed in that version (from shared/migration-1.0.json). */
+  removedIn?: string;
+  /** PoE2 1.0: the gem's new name, when it was renamed. */
+  renamedTo?: string;
 }
 
 export interface SkillGroup {

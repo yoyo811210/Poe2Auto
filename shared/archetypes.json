@@ -222,7 +222,7 @@
       "skills": [
         {
           "gems": [
-            "Galvanic Shards"
+            "Shockburst Shards"
           ],
           "main": true,
           "supports": 5
@@ -584,7 +584,7 @@
           ],
           "supports": 1,
           "fixedSupports": [
-            "Mark of Siphoning"
+            "Mark of Siphoning I"
           ]
         },
         {
@@ -615,7 +615,7 @@
         },
         {
           "gems": [
-            "Mirage Archer"
+            "Projected Mirage"
           ]
         }
       ],
@@ -1326,7 +1326,7 @@
           "supports": 5,
           "fixedSupports": [
             "Zenith II",
-            "Projectile Acceleration III",
+            "Ballistics",
             "Pierce III"
           ]
         },
@@ -1338,7 +1338,7 @@
           "supports": 3,
           "fixedSupports": [
             "Spell Cascade",
-            "Cold Penetration"
+            "Elemental Penetration"
           ]
         },
         {
@@ -1765,7 +1765,7 @@
         },
         {
           "gems": [
-            "Mirage Archer"
+            "Projected Mirage"
           ],
           "supports": 2
         },
@@ -2091,7 +2091,7 @@
           "main": true,
           "supports": 5,
           "fixedSupports": [
-            "Projectile Acceleration III",
+            "Ballistics",
             "Prolonged Duration II",
             "Spell Cascade"
           ]
@@ -3325,7 +3325,7 @@
           "main": true,
           "supports": 4,
           "fixedSupports": [
-            "Accelerated Growth II"
+            "Malignant Growth"
           ]
         },
         {
@@ -3780,7 +3780,7 @@
           "supports": 5,
           "fixedSupports": [
             "Salvo",
-            "Projectile Acceleration III",
+            "Ballistics",
             "Prolonged Duration II"
           ]
         },
@@ -3810,7 +3810,7 @@
           ],
           "supports": 2,
           "fixedSupports": [
-            "Mark of Siphoning"
+            "Mark of Siphoning I"
           ]
         },
         {
@@ -4648,7 +4648,7 @@
           "supports": 5,
           "fixedSupports": [
             "Culmination II",
-            "Nova Projectiles I",
+            "Nova Projectiles",
             "Pinpoint Critical",
             "Ailith's Chimes"
           ]

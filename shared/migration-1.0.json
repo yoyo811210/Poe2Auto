@@ -1723,6 +1723,11 @@
     "from": "Inhibitor",
     "to": "Charge Inhibitor"
    },
+   "Metadata/Items/Gems/SkillGemColdPenetrationSupport": {
+    "from": "Cold Penetration",
+    "to": "Elemental Penetration",
+    "merged": true
+   },
    "Metadata/Items/Gems/SkillGemCrescendoSupportThree": {
     "from": "Crescendo III",
     "to": "Ancestral Crescendo"
@@ -1747,6 +1752,11 @@
     "from": "Fan The Flames",
     "to": "Fan The Flames I"
    },
+   "Metadata/Items/Gems/SkillGemFirePenetrationSupport": {
+    "from": "Fire Penetration I",
+    "to": "Elemental Penetration",
+    "merged": true
+   },
    "Metadata/Items/Gems/SkillGemFlamepierceSupport": {
     "from": "Flamepierce",
     "to": "Innocence's Ambition"
@@ -1762,6 +1772,11 @@
    "Metadata/Items/Gems/SkillGemFreshClipSupportTwo": {
     "from": "Fresh Clip II",
     "to": "Rapid Clip"
+   },
+   "Metadata/Items/Gems/SkillGemGalvanicShards": {
+    "from": "Galvanic Shards",
+    "to": "Shockburst Shards",
+    "merged": true
    },
    "Metadata/Items/Gems/SkillGemIgniteDurationSupportThree": {
     "from": "Eternal Flame III",
@@ -1782,6 +1797,11 @@
    "Metadata/Items/Gems/SkillGemJaggedGroundSupportTwo": {
     "from": "Jagged Ground II",
     "to": "Tectonic Ground"
+   },
+   "Metadata/Items/Gems/SkillGemLightningPenetrationSupport": {
+    "from": "Lightning Penetration",
+    "to": "Elemental Penetration",
+    "merged": true
    },
    "Metadata/Items/Gems/SkillGemLivingLightningSupport": {
     "from": "Living Lightning",
@@ -1875,6 +1895,11 @@
     "from": "Shock Conduction",
     "to": "Shock Conduction I"
    },
+   "Metadata/Items/Gems/SkillGemShockburstRounds": {
+    "from": "Shockburst Rounds",
+    "to": "Galvanic Rounds",
+    "merged": true
+   },
    "Metadata/Items/Gems/SkillGemSpiralingConspiracy": {
     "from": "Spiraling Conspiracy",
     "to": "Spiralling Conspiracy"
@@ -1900,13 +1925,7 @@
     "to": "Seismic Upheaval"
    }
   },
-  "removed": {
-   "Metadata/Items/Gems/SkillGemColdPenetrationSupport": "Cold Penetration",
-   "Metadata/Items/Gems/SkillGemFirePenetrationSupport": "Fire Penetration I",
-   "Metadata/Items/Gems/SkillGemGalvanicShards": "Galvanic Shards",
-   "Metadata/Items/Gems/SkillGemLightningPenetrationSupport": "Lightning Penetration",
-   "Metadata/Items/Gems/SkillGemShockburstRounds": "Shockburst Rounds"
-  }
+  "removed": {}
  },
  "bases": {
   "removed": [

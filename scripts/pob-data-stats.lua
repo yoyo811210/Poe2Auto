@@ -145,7 +145,7 @@ try("gems", function()
 	local gems = dofile(src .. "/Data/Gems.lua")
 	if detail then result.gems.byId = {} end
 	for id, g in pairs(gems) do
-		if detail then result.gems.byId[id] = { name = g.name or "?", support = (g.tags or {}).support or false } end
+		if detail then result.gems.byId[id] = { name = g.name or "?", gameId = g.gameId, support = (g.tags or {}).support or false } end
 		result.gems.total = result.gems.total + 1
 		local tags = g.tags or {}
 		if tags.support then

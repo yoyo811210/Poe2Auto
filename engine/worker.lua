@@ -69,6 +69,33 @@ end
 
 local dkjson = require("dkjson")
 
+-- PoE2 1.0 rename/removal table (shared/migration-1.0.json, made by scripts/update-migration-1.0.mjs).
+-- Dev layout: engine/worker.lua + shared/; packaged app: engine/worker.lua + library/. Missing file:
+-- nil, and the app simply does not add the 1.0 notes.
+local function loadMigrationTable()
+	local dir = (arg and arg[0] or ""):match("^(.*)[/\\][^/\\]*$") or "."
+	for _, p in ipairs({ dir .. "/../shared/migration-1.0.json", dir .. "/../library/migration-1.0.json" }) do
+		local fh = io.open(p, "r")
+		if fh then
+			local s = fh:read("*a")
+			fh:close()
+			local ok, t = pcall(dkjson.decode, s)
+			if ok and type(t) == "table" then return t end
+		end
+	end
+	return nil
+end
+MIGRATION = loadMigrationTable()
+-- Gem name -> { removed = true } or { to = "new name" } for gems PoE2 1.0 removed or renamed.
+function migrationGemNote(name)
+	if not MIGRATION or not name then return nil end
+	local g = MIGRATION.gems or {}
+	for _, old in pairs(g.removed or {}) do if old == name then return { removed = true } end end
+	for _, r in pairs(g.renamed or {}) do if type(r) == "table" and r.from == name then return { to = r.to } end end
+	for _, r in ipairs(MIGRATION.patchNoteRenames or {}) do if r.from == name then return { to = r.to } end end
+	return nil
+end
+
 -- PoB builds objects with new("X"):X(args); releases before 0.23 used new("X", args).
 -- (The auto-updater may run either, so support both.)
 function construct(className, ...)
@@ -586,7 +613,18 @@ local function analyze(autoMain)
 				warnings[#warnings + 1] = L("技能組「" .. tostring(group.label or "") .. "」裡有一顆已經被遊戲移除的寶石（PoB 顯示為 Removed Skill），計算時已忽略；在 PoB 刪掉或換成現有的寶石即可",
 					"A gem the game has removed (PoB shows \"Removed Skill\") is in group \"" .. tostring(group.label or "") .. "\"; it is ignored. Remove or replace it in PoB")
 			elseif gem.unknown and gem.name and gem.name ~= "" then
-				warnings[#warnings + 1] = L("PoB 無法識別寶石「" .. gem.name .. "」，計算時已忽略", "PoB does not recognise the gem \"" .. gem.name .. "\"; it is ignored in calculations")
+				local note = migrationGemNote(gem.name)
+				if note and note.removed then
+					gem.removedIn = "1.0"
+					warnings[#warnings + 1] = L("寶石「" .. gem.name .. "」在 1.0 正式版已移除，計算時已忽略；請在 PoB 換成現有的寶石",
+						"The gem \"" .. gem.name .. "\" was removed in 1.0; it is ignored in calculations. Replace it in PoB")
+				elseif note and note.to then
+					gem.renamedTo = note.to
+					warnings[#warnings + 1] = L("寶石「" .. gem.name .. "」在 1.0 改名為「" .. note.to .. "」，計算時已忽略；請在 PoB 換成新名稱的寶石",
+						"The gem \"" .. gem.name .. "\" was renamed to \"" .. note.to .. "\" in 1.0; it is ignored in calculations. Replace it in PoB")
+				else
+					warnings[#warnings + 1] = L("PoB 無法識別寶石「" .. gem.name .. "」，計算時已忽略", "PoB does not recognise the gem \"" .. gem.name .. "\"; it is ignored in calculations")
+				end
 			end
 		end
 	end
