@@ -225,7 +225,10 @@ export function skillTemplate(g: CatalogGem): ArchetypeTemplate | null {
     element,
     defence: 'Armour/Evasion',
     weapon,
-    offhand: !attack ? { type: 'Focus' } : weapon?.type === 'Bow' ? { type: 'Quiver' } : undefined,
+    // PoE2 1.0 DualWieldOnly attacks (Dagger Stab…) cannot be used with one weapon: a second one of
+    // the same type goes in the off hand.
+    offhand: !attack ? { type: 'Focus' } : weapon?.type === 'Bow' ? { type: 'Quiver' }
+      : (g.skillTypes ?? []).includes('DualWieldOnly') && weapon ? { type: weapon.type } : undefined,
     skills: [{ gems: [g.name], main: true, supports: 5 }],
   };
 }

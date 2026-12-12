@@ -630,6 +630,10 @@ local function analyze(autoMain)
 		end
 	end
 	do
+		local w = incompleteAttackWarning(incompleteAttackSkills())
+		if w then warnings[#warnings + 1] = w end
+	end
+	do
 		local bad = {}
 		for nm in pairs(FULLDPS_NAN_SKILLS) do bad[#bad + 1] = nm end
 		table.sort(bad)
@@ -3213,7 +3217,12 @@ local function gearPlan(t)
 		local o = t.offhand
 		local mods = { lifeOr(80), "+30% to Cold Resistance" }
 		if o.type == "Focus" then mods = { "100% increased Energy Shield", "80% increased Spell Damage", "+30% to Cold Resistance" }
-		elseif o.type == "Quiver" then mods = { "Adds 8 to 15 Physical Damage to Attacks", "30% increased Critical Damage Bonus", "+30% to Cold Resistance" } end
+		elseif o.type == "Quiver" then mods = { "Adds 8 to 15 Physical Damage to Attacks", "30% increased Critical Damage Bonus", "+30% to Cold Resistance" }
+		elseif damage == "attack" and o.type == w.type then
+			-- Dual wielding (PoE2 1.0 DualWieldOnly skills): the off-hand weapon gets the same weapon mods.
+			mods = {}
+			for _, m in ipairs(weaponMods) do mods[#mods + 1] = m end
+		end
 		plan[#plan + 1] = { slot = "Weapon 2", kind = o.type, subType = o.subType, mods = mods }
 	end
 	local life = lifeOr(90)
@@ -4510,7 +4519,12 @@ function commands.compose(req)
 		buffs = buffs,
 		checks = survivalChecks(o),
 		deps = { gems = depList, bases = true, uniques = (#uniquesUsed > 0 or #jewels > 0) or nil },
-		warnings = warnings,
+		warnings = (function()
+			local w = incompleteAttackWarning(incompleteAttackSkills())
+			if w then warnings[#warnings + 1] = w end
+			return warnings
+		end)(),
+		incompleteSkills = (function() local n = incompleteAttackSkills() return #n > 0 and n or nil end)(),
 		seconds = os.clock() - t0,
 	}
 end
@@ -6535,6 +6549,35 @@ function unsupStat(name)
 	for _, p in ipairs(UNSUP_IGNORE) do if name:find(p) then return false end end
 	return true
 end
+-- PoE2 1.0: PoB dev's automatic 1.0 export left most new sword / dagger attacks without their
+-- attack / melee base flags (statSets[n].baseFlags is empty), so PoB does not apply the weapon's
+-- damage, speed or crit to them and their DPS is far too low. Not fixed here (that is PoB's data);
+-- the build says so instead. Returns the names of enabled attack skills in that state.
+function incompleteAttackSkills()
+	local env = build and build.calcsTab and build.calcsTab.mainEnv
+	local names, seen = {}, {}
+	for _, s in ipairs(env and env.player and env.player.activeSkillList or {}) do
+		local g = s.socketGroup
+		local ge = s.activeEffect and s.activeEffect.grantedEffect
+		if g and g.enabled ~= false and ge and not ge.support and ge.skillTypes and ge.skillTypes[SkillType.Attack] then
+			local set = ge.statSets and ge.statSets[s.activeEffect.statSetIndex or 1] or (ge.statSets and ge.statSets[1])
+			local bf = set and set.baseFlags
+			if bf and not bf.attack and not seen[ge.name] then
+				seen[ge.name] = true
+				names[#names + 1] = ge.name
+			end
+		end
+	end
+	table.sort(names)
+	return names
+end
+function incompleteAttackWarning(names)
+	if #names == 0 then return nil end
+	local list = table.concat(names, ", ")
+	return L("PoB 的 1.0 資料還沒標好「" .. list .. "」的攻擊屬性，武器傷害、速度與暴擊不會算進去，DPS 會嚴重偏低，請勿參考",
+		"PoB's 1.0 data does not mark " .. list .. " as an attack yet, so weapon damage, speed and crit are not applied; its DPS is far too low")
+end
+
 function unsupportedOf(activeSkill)
 	local out = {}
 	for _, eff in ipairs(activeSkill.effectList or {}) do

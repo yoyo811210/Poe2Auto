@@ -83,3 +83,25 @@ test('shared/migration-1.0.json comes from data and includes the patch-note rena
   assert.equal(map.get('Ambush'), 'Find Weakness');
   assert.ok(Object.keys(m.passives?.removed ?? {}).length > 0);
 });
+
+// PoE2 1.0: PoB dev's export left many new attacks without their attack base flag; such builds warn
+// instead of showing a DPS that silently ignores the weapon. Dual-wield-only attacks get a second weapon.
+test('1.0 attacks PoB has no attack flag for are flagged; dual-wield attacks get an off-hand weapon', async () => {
+  const { PobWorker } = await import('../src/worker.ts');
+  const { autoTemplate } = await import('../src/libraryRunner.ts');
+  const w = new PobWorker({ engineDir: fileURLToPath(new URL('../../engine', import.meta.url)), timeoutMs: 600_000 });
+  try {
+    await w.ready;
+    const cat = await w.call<{ gems: Array<Parameters<typeof autoTemplate>[0]> }>('catalog');
+    const stab = cat.gems.find(g => g.name === 'Dagger Stab' && (g.skillTypes ?? []).includes('DualWieldOnly'))!;
+    const t = autoTemplate(stab)!;
+    assert.equal(t.class, 'Shadow');
+    assert.deepEqual(t.offhand, { type: 'Dagger' }, 'Dagger Stab is DualWieldOnly');
+    const r = await w.call<{ warnings: string[]; incompleteSkills?: string[]; items: Array<{ slot: string; base?: string }> }>('compose', { template: t, quick: true, points: 4 });
+    assert.ok(r.items.some(i => i.slot === 'Weapon 2'), 'off-hand dagger equipped');
+    assert.deepEqual(r.incompleteSkills, ['Dagger Stab']);
+    assert.ok(r.warnings.some(x => x.includes('Dagger Stab') && x.includes('1.0')));
+  } finally {
+    await w.close();
+  }
+});
