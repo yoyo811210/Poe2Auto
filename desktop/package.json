@@ -65,6 +65,10 @@
         "to": "library/archetypes.json"
       },
       {
+        "from": "../shared/migration-1.0.json",
+        "to": "library/migration-1.0.json"
+      },
+      {
         "from": "../shared/day0/day0.json",
         "to": "library/day0.json"
       },

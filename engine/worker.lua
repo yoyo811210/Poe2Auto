@@ -590,6 +590,27 @@ local function analyze(autoMain)
 			end
 		end
 	end
+	-- PoE2 1.0: a build saved on an Early Access tree (0_x) still loads on that tree. Say so, and
+	-- count allocated passives the newest tree no longer has (missing id or different name).
+	info.treeVersion = build.spec and build.spec.treeVersion or nil
+	info.latestTreeVersion = latestTreeVersion
+	if info.treeVersion and latestTreeVersion and info.treeVersion ~= latestTreeVersion then
+		local okTree, latest = pcall(function() return _G.main:LoadTree(latestTreeVersion) end)
+		local total, gone = 0, 0
+		for id, node in pairs(build.spec.allocNodes or {}) do
+			if node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
+				total = total + 1
+				local n = okTree and latest and latest.nodes and latest.nodes[id]
+				if not n or n.dn ~= node.dn then gone = gone + 1 end
+			end
+		end
+		info.treeOutdated = { from = info.treeVersion, to = latestTreeVersion, allocated = total, missing = okTree and gone or nil }
+		local cnt = okTree and string.format("已配置的 %d 點中有 %d 點在新版樹已不存在或已改名", total, gone) or "無法載入新版樹比對"
+		local cntEn = okTree and string.format("%d of %d allocated passives no longer exist or were renamed on the new tree", gone, total) or "the new tree could not be loaded for comparison"
+		warnings[#warnings + 1] = L(
+			string.format("這個 build 用的是 %s 版天賦樹（搶先體驗），目前最新是 %s 版；%s。計算仍照舊版樹進行，請在 PoB 天賦樹頁轉換到 %s 後重新配點", info.treeVersion, latestTreeVersion, cnt, latestTreeVersion),
+			string.format("This build uses the %s passive tree (Early Access); the newest is %s — %s. Calculations still use the old tree; convert to %s in PoB's tree tab and re-allocate", info.treeVersion, latestTreeVersion, cntEn, latestTreeVersion))
+	end
 	-- A group whose own main skill deals nothing (a Cast on Critical group: the meta gem) gets the
 	-- Full DPS share of the skills in it (e.g. the triggered Comet).
 	local archetype = buildArchetype()

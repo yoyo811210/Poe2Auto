@@ -15,17 +15,10 @@
 // 之後重跑都讀快取;兩次請求間隔 2 秒。不碰 GGG 官方市集 API。
 // 本腳本只讀 git 物件與網頁快取,不改專案資料轉換、不改傷害計算。
 
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { ROOT, SUB, CACHE, git, tryGit, pinAt, resolveRef as resolveRefRaw, extract } from './lib/pob-ref.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SUB = path.join(ROOT, 'engine', 'PathOfBuilding-PoE2');
-const SUB_PATH = 'engine/PathOfBuilding-PoE2';
-const GITHUB = 'https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2.git';
-const CACHE = path.join(ROOT, '.cache', 'pob-1.0-audit');
-const LUA_HELPER = path.join(ROOT, 'scripts', 'pob-data-stats.lua');
 const PAGES = {
   versionUs: 'https://poe2db.tw/us/Version_1.0.0',
   versionTw: 'https://poe2db.tw/tw/Version_1.0.0',
@@ -37,49 +30,11 @@ const args = process.argv.slice(2);
 const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
 const flag = (k) => args.includes(k);
 
-const git = (cwd, a, extra = {}) => execFileSync('git', a, { cwd, encoding: 'utf8', maxBuffer: 1 << 30, ...extra });
-const tryGit = (cwd, a) => { try { return git(cwd, a, { stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } };
 
 const log = [];
 const out = (s = '') => { log.push(s); };
 
-// ---------- 版本解析 ----------
-function pinAt(rev) {
-  // rev 為 null 時讀 superproject 的 index(含已 git add 尚未 commit 的子模組指標)
-  const line = rev ? tryGit(ROOT, ['ls-tree', rev, SUB_PATH]) : tryGit(ROOT, ['ls-files', '--stage', SUB_PATH]);
-  return line ? (line.match(/\b[0-9a-f]{40}\b/) || [null])[0] : null;
-}
-function resolveRef(ref) {
-  let sha = tryGit(SUB, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`]);
-  if (!sha && flag('--fetch') && /^v\d/.test(ref)) {
-    git(SUB, ['fetch', '--no-tags', GITHUB, `refs/tags/${ref}:refs/tags/${ref}`], { stdio: 'inherit' });
-    sha = tryGit(SUB, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`]);
-  }
-  if (!sha) throw new Error(`子模組內找不到 ${ref};請加 --fetch 從 GitHub 取得該 tag`);
-  return sha;
-}
-
-// ---------- 解出資料並交給 luajit 統計 ----------
-function extract(sha) {
-  const dir = path.join(CACHE, 'refs', sha);
-  const files = git(SUB, ['ls-tree', '-r', '--name-only', sha, '--', 'src/Data', 'src/TreeData', 'manifest.xml'])
-    .split('\n').filter((f) => /^src\/Data\/(Bases|Uniques)\/[^/]+\.lua$/.test(f)
-      || /^src\/Data\/(ModItem|Gems|ModRunes)\.lua$/.test(f)
-      || /^src\/TreeData\/[^/]+\/tree\.lua$/.test(f) || f === 'manifest.xml');
-  if (!fs.existsSync(path.join(dir, '.filelist'))) {
-    for (const f of files) {
-      const p = path.join(dir, f);
-      fs.mkdirSync(path.dirname(p), { recursive: true });
-      fs.writeFileSync(p, execFileSync('git', ['show', `${sha}:${f}`], { cwd: SUB, maxBuffer: 1 << 30 }));
-    }
-    fs.writeFileSync(path.join(dir, '.filelist'), files.join('\n') + '\n');
-  }
-  const treeFolders = git(SUB, ['ls-tree', '--name-only', sha, 'src/TreeData/']).split('\n').filter(Boolean).map((p) => path.basename(p));
-  const manifest = fs.existsSync(path.join(dir, 'manifest.xml')) ? fs.readFileSync(path.join(dir, 'manifest.xml'), 'utf8') : '';
-  const version = (manifest.match(/<Version number="([^"]+)"/) || [])[1] || '?';
-  const json = execFileSync('luajit', [LUA_HELPER, dir, treeFolders.join(',')], { encoding: 'utf8', maxBuffer: 1 << 30 });
-  return { treeFolders, version, stats: JSON.parse(json) };
-}
+const resolveRef = (ref) => resolveRefRaw(ref, { fetch: flag('--fetch') });
 
 // ---------- 網頁快取(每頁只抓一次) ----------
 async function page(key) {

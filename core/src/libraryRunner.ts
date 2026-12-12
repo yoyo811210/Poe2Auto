@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { PobWorker } from './worker.ts';
+import { gemRenameMap, migrateTemplate, type Migration } from './migration.ts';
 import { affectedReason, depHash, diffFingerprints, referenceDrift, type FingerprintDiff, type Fingerprints, type ResultDeps } from './library.ts';
 
 export interface ArchetypeSkill {
@@ -108,6 +109,8 @@ export interface RunOptions {
   /** library.json to read and update. */
   file: string;
   templates: ArchetypeTemplate[];
+  /** PoE2 1.0 rename data (shared/migration-1.0.json): renamed gems in templates are mapped to their new names. */
+  migration?: Migration | null;
   /** Also compose every damage skill (skill baseline). */
   skills?: boolean;
   /** Recompute everything. */
@@ -423,8 +426,14 @@ export async function runLibrary(opts: RunOptions): Promise<RunSummary> {
     const engineDrift = drift.length > 0;
 
     // Jobs: templates and (optionally) one per damage skill.
-    const templates: ArchetypeTemplate[] = [...opts.templates];
     const cat = await workers[0].call<{ gems: CatalogGem[] }>('catalog');
+    const renames = gemRenameMap(opts.migration);
+    const knownGems = new Set(cat.gems.map(g => g.name));
+    const templates: ArchetypeTemplate[] = opts.templates.map(t => {
+      const m = migrateTemplate(t, renames, knownGems);
+      for (const r of m.renamed) opts.onLog?.(`template ${t.id}: gem "${r.from}" renamed to "${r.to}" (PoE2 1.0)`);
+      return m.template;
+    });
     const gemTags = new Map(cat.gems.map(g => [g.name, g.tags] as [string, string[]]));
     const seen = new Set<string>();
     for (const g of cat.gems) {

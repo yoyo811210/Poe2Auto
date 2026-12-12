@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runLibrary, type ArchetypeTemplate } from '../src/index.ts';
+import { loadMigration, runLibrary, type ArchetypeTemplate } from '../src/index.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..', '..');
@@ -16,6 +16,7 @@ const value = (name: string) => {
 };
 
 const templates = (JSON.parse(fs.readFileSync(path.join(root, 'shared', 'archetypes.json'), 'utf8')) as { templates: ArchetypeTemplate[] }).templates;
+const migration = loadMigration(path.join(root, 'shared', 'migration-1.0.json'));
 const file = path.resolve(value('out') ?? path.join(root, 'shared', 'library', 'library.json'));
 const controller = new AbortController();
 process.on('SIGINT', () => {
@@ -28,6 +29,7 @@ const summary = await runLibrary({
   engineDir: path.join(root, 'engine'),
   file,
   templates,
+  migration,
   skills: flag('skills'),
   autos: flag('autos'),
   force: flag('force'),

@@ -1,12 +1,13 @@
 // Ported from poe2brain (GPL-3.0-only). Based on poe2brain by lifan-builds (https://github.com/lifan-builds/poe2brain)
 // Passive tree loading and per-ascendancy node views from poe2brain knowledge/tree.py
-// (PassiveTree.from_raw_dict + _build_ascendancy_info). Reads PoB2 TreeData/<ver>/tree.json.
-// Not ported: the Lua tree parser (every bundled TreeData version ships tree.json) and the tree-edit
-// helpers. The path helpers (all_shortest_paths, connected_small_nodes, the legal ascendancy path
+// (PassiveTree.from_raw_dict + _build_ascendancy_info). Reads PoB2 TreeData/<ver>/tree.json, or
+// tree.lua when there is no tree.json (PoE2 1.0's TreeData/1_0 ships only tree.lua; see luaTable.ts).
+// Not ported: the tree-edit helpers. The path helpers (all_shortest_paths, connected_small_nodes, the legal ascendancy path
 // enumerator) live in ../day0/paths.ts; this file keeps the graph data they need.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseLuaTable } from './luaTable.ts';
 
 // Lazy: the bundled app (CJS, no import.meta.url) calls setTreeDataDir before first use.
 let treeDataDir: string | undefined;
@@ -112,24 +113,30 @@ export function listTreeVersions(): string[] {
   const treeDataDir = getTreeDataDir();
   if (!fs.existsSync(treeDataDir)) return [];
   return fs.readdirSync(treeDataDir, { withFileTypes: true })
-    .filter(d => d.isDirectory() && /^\d/.test(d.name) && fs.existsSync(path.join(treeDataDir, d.name, 'tree.json')))
+    .filter(d => d.isDirectory() && /^\d/.test(d.name) && treeFileIn(path.join(treeDataDir, d.name)) !== null)
     .map(d => d.name)
     .sort(cmpVersion);
 }
 
-/** Resolve a version ('0.4', '0_4') or a tree.json / version directory path. */
+/** tree.json if present, else tree.lua, else null. */
+function treeFileIn(dir: string): string | null {
+  for (const f of ['tree.json', 'tree.lua']) { const p = path.join(dir, f); if (fs.existsSync(p)) return p; }
+  return null;
+}
+
+/** Resolve a version ('0.4', '0_4') or a tree.json / tree.lua / version directory path. */
 export function resolveTreeSource(versionOrPath?: string): [string, string] {
   const treeDataDir = getTreeDataDir();
-  if (versionOrPath && (versionOrPath.endsWith('.json') || /[\\/]/.test(versionOrPath))) {
-    const p = versionOrPath.endsWith('.json') ? versionOrPath : path.join(versionOrPath, 'tree.json');
+  if (versionOrPath && (/\.(json|lua)$/.test(versionOrPath) || /[\\/]/.test(versionOrPath))) {
+    const p = /\.(json|lua)$/.test(versionOrPath) ? versionOrPath : treeFileIn(versionOrPath) ?? path.join(versionOrPath, 'tree.json');
     if (!fs.existsSync(p)) throw new Error(`PoB2 tree file does not exist: ${p}`);
     return [path.basename(path.dirname(p)), p];
   }
   const versions = listTreeVersions();
   if (!versions.length) throw new Error(`No PoB2 TreeData versions found under ${treeDataDir}`);
   const ver = versionOrPath ? versionOrPath.trim().replace(/\./g, '_') : versions[versions.length - 1]!;
-  const p = path.join(treeDataDir, ver, 'tree.json');
-  if (!fs.existsSync(p)) throw new Error(`No PoB2 tree.json for version '${versionOrPath}' (have: ${versions.join(', ')})`);
+  const p = treeFileIn(path.join(treeDataDir, ver));
+  if (!p) throw new Error(`No PoB2 tree.json/tree.lua for version '${versionOrPath}' (have: ${versions.join(', ')})`);
   return [ver, p];
 }
 
@@ -399,7 +406,9 @@ export function loadPassiveTree(versionOrPath?: string): PassiveTree {
   const key = `${file}|${stat.mtimeMs}|${stat.size}`;
   let t = treeCache.get(key);
   if (!t) {
-    t = passiveTreeFromRaw(JSON.parse(fs.readFileSync(file, 'utf8')) as Raw, ver, file);
+    const text = fs.readFileSync(file, 'utf8');
+    const raw = (file.endsWith('.lua') ? parseLuaTable(text) : JSON.parse(text)) as Raw;
+    t = passiveTreeFromRaw(raw, ver, file);
     treeCache.set(key, t);
   }
   return t;

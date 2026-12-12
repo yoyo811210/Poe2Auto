@@ -7,6 +7,7 @@ export { buildZhNames, parseZhNames, parseZhStats, zhNamesLookValid, type ZhName
 export { validatePlan, planFileName, serializePlan } from './buildPlan.ts';
 export { parseBuildLink, unsupportedBuildLink, looksLikeUrl, BUILD_LINK_HOSTS, type BuildLink } from './buildLinks.ts';
 export { runLibrary, readLibrary, skillTemplate, autoTemplate, entryKeywords, templateHash, type ArchetypeTemplate, type ArchetypeSkill, type LibraryEntry, type LibraryFile, type RunOptions, type RunProgress, type RunSummary, type ScenarioResult } from './libraryRunner.ts';
+export { loadMigration, gemRenameMap, migrateTemplate, type Migration } from './migration.ts';
 export { diffFingerprints, affectedReason, planRerun, referenceDrift, depHash, type Fingerprints, type FingerprintDiff, type ResultDeps, type AffectOptions } from './library.ts';
 
 /** An error whose message is already written for the user (shown as-is). */

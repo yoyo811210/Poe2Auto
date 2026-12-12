@@ -4,6 +4,7 @@
 
 local root = assert(arg[1], "需要 PoB 根目錄")
 local folders = arg[2] or ""
+local detail = arg[3] == "detail" -- 另輸出 天賦節點 id→名稱、寶石 gameId→名稱(遷移映射表用)
 local src = root .. "/src"
 
 -- 極簡 JSON 編碼(只處理本腳本用到的型別)
@@ -60,8 +61,12 @@ for folder in folders:gmatch("[^,]+") do
 		try("tree " .. folder, function()
 			local tree = dofile(p)
 			local nodes, asc, notable, keystone = 0, 0, 0, 0
-			for _, n in pairs(tree.nodes or {}) do
+			local names = detail and {} or nil
+			for id, n in pairs(tree.nodes or {}) do
 				nodes = nodes + 1
+				if names and n.name and not n.isOnlyImage then
+					names[tostring(n.skill or id)] = { name = n.name, notable = n.isNotable or false, keystone = n.isKeystone or false, ascendancy = n.ascendancyName }
+				end
 				if n.ascendancyName then asc = asc + 1 end
 				if n.isNotable then notable = notable + 1 end
 				if n.isKeystone then keystone = keystone + 1 end
@@ -74,7 +79,7 @@ for folder in folders:gmatch("[^,]+") do
 			end
 			table.sort(classNames)
 			result.tree[folder] = { nodes = nodes, ascendancyNodes = asc, notables = notable, keystones = keystone,
-				classes = classes, ascendancies = ascendancies, classNames = classNames }
+				classes = classes, ascendancies = ascendancies, classNames = classNames, nodeNames = names }
 		end)
 	end
 end
@@ -138,7 +143,9 @@ end)
 result.gems = { total = 0, active = 0, support = 0, other = 0, activeNames = arr(), supportNames = arr() }
 try("gems", function()
 	local gems = dofile(src .. "/Data/Gems.lua")
-	for _, g in pairs(gems) do
+	if detail then result.gems.byId = {} end
+	for id, g in pairs(gems) do
+		if detail then result.gems.byId[id] = { name = g.name or "?", support = (g.tags or {}).support or false } end
 		result.gems.total = result.gems.total + 1
 		local tags = g.tags or {}
 		if tags.support then

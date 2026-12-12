@@ -3,7 +3,7 @@
 // recomputing only the results a PoB update changed.
 import fs from 'node:fs';
 import path from 'node:path';
-import { depHash, readLibrary, runLibrary, type ArchetypeTemplate, type Fingerprints, type LibraryFile, PobPool } from '../../core/src/index.ts';
+import { depHash, loadMigration, readLibrary, runLibrary, type ArchetypeTemplate, type Fingerprints, type LibraryFile, PobPool } from '../../core/src/index.ts';
 import type { LibraryCheck, LibraryEntryView, LibraryProgress, LibraryRunResult, LibraryView } from '../../shared/types.ts';
 
 export interface LibraryPaths {
@@ -93,6 +93,7 @@ export class LibraryService {
         srcDir: this.srcDir(),
         file: this.paths.user,
         templates: this.templates(),
+        migration: loadMigration(path.join(path.dirname(this.paths.templates), 'migration-1.0.json')),
         day0File: this.paths.day0,
         skills: true,
         autos: true,

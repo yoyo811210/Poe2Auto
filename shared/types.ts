@@ -44,6 +44,11 @@ export interface BuildInfo {
   passives: number;
   ascendancyPassives: number;
   skills: SkillGroup[];
+  /** PoB TreeData version of the build's spec (e.g. '0_5') and the newest bundled one ('1_0'). */
+  treeVersion?: string;
+  latestTreeVersion?: string;
+  /** Set when the build is on an older tree: allocated passives and how many the newest tree lacks. */
+  treeOutdated?: { from: string; to: string; allocated: number; missing?: number };
 }
 
 /** A sidebar row as PoB renders it. Strings carry PoB colour codes (^7, ^xRRGGBB). */
