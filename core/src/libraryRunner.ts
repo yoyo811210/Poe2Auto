@@ -42,7 +42,7 @@ export interface ArchetypeTemplate {
 }
 
 /** Bump when compose() changes in a way that changes results (forces a recompute). */
-export const COMPOSER_VERSION = 10;
+export const COMPOSER_VERSION = 11; // 11: PoE2 1.0 data (PoB dev 65d40e4)
 
 export interface ScenarioResult { dps: number; fullDps: boolean; ehp: number; life: number; es: number; pobDps?: number; steps?: Array<{ key: 'autoFull' | 'sustain' | 'rotation' | 'meta' | 'inex' | 'glory' | 'il' | 'apparition' | 'onKill'; delta: number }> }
 
