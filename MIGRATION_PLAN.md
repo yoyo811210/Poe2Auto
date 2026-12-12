@@ -82,3 +82,23 @@
 4. P0-3~P0-7 護符欄與職業表。
 5. P0-9 中文資料重生、P0-8 流派庫重算(耗時數小時)。
 6. P1 → P2。每步跑 `npm test` 並附輸出。
+
+## 4. 進度(2026-12-12,Phase 2 第一批)
+
+| 項目 | 狀態 | commit |
+|---|---|---|
+| P0-1 子模組指向 PoB dev 65d40e4 | 完成 | f889ff4 |
+| P0-2 天賦樹讀 1_0 `tree.lua`(Lua 表解析器,0_5 tree.lua 與 tree.json 逐節點一致) | 完成 | db01b97 |
+| P0-2b 1.0 升華「多選一」天賦是行內選項(`isMultipleChoiceVariant` + `options`),PoB 以 `<VariantOverride>` 存;知識庫與升華探測已支援,實際丟給 PoB 驗證三個選項都正確套用 | 完成 | 32af082 |
+| P0-5 自動流派:單手/雙手劍 → 決鬥者、匕首 → 暗影刺客 | 完成 | 16e77be |
+| P0-7 升華清單 27 個(含 Master at Arms、Knight、Assassin、Infiltrator);立繪等 `update:tree-art` | 部分 | 16e77be、32af082 |
+| P0-8a 流派模板套用 1.0 改名 11 處(`node scripts/migrate-archetypes.ts`) | 完成 | 81dde6b |
+| P0-8b 流派庫全量重算 | 未做(要跑數小時) | |
+| P0-10 映射表:寶石改名 59(含 Lightning/Cold/Fire Penetration 併入 Elemental Penetration,依 PoB Gems.lua 的 gameId)、天賦 1.0 樹不存在 111、基底消失 51 | 完成 | 81dde6b |
+| P1-1 Cast on Critical:PoB 1.0 已內建能量觸發計算(單次暴擊能量上限 = Monster Power),自建模型在偵測到 PoB 原生版本時自動關閉 | 完成 | 497a101 |
+| P2-4 舊 build:0_x 天賦樹提示、1.0 已改名/移除寶石標 `renamedTo`/`removedIn` 並給中英提示,不丟例外 | 完成 | db01b97、81dde6b |
+| 其他修正:1.0 起 `data.itemBases` 以 id 為鍵(底材查詢改 `data.getItemBase`);Full DPS 遇到 PoB 算不出的技能(NaN,例:Living Bolt)改由有限值重算並提示;天賦樹指紋固定用最新版樹 | 完成 | 559800a、6f76f34 |
+| P0-3/P0-4 護符 6 格 | **擋住**:PoB dev 仍只有 Charm 1–3 槽,4–6 格放了也不會被計算 | |
+| P0-9 中文名/圖示資料 | 未做(來源需 1.0 版) | |
+
+測試:core 174/174、web 3/3、desktop 9/9 通過,`npm run typecheck` 通過。改了期望值的測試都附註原因(1.0 遊戲內容不同,例如 Infernalist 不再有 Infernal Flame、Acolyte of Chayula 不再失去精魂、範例 build 的 DPS)。`core/fixtures/accuracy/expected.json` 依測試檔註明的流程(`UPDATE_ACCURACY=1`)以 1.0 PoB 重錄。
