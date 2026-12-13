@@ -183,7 +183,18 @@ function writeLibrary(file: string, lib: LibraryFile): void {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const tmp = `${file}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(lib));
-  fs.renameSync(tmp, file);
+  // On Windows another program (a file watcher, an antivirus scan, the app reading it) can hold the
+  // file for a moment: retry instead of losing a run of several hours (it stopped once at 301/941).
+  for (let attempt = 0; ; attempt++) {
+    try {
+      fs.renameSync(tmp, file);
+      return;
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException).code;
+      if (attempt >= 20 || (code !== 'EPERM' && code !== 'EBUSY' && code !== 'EACCES')) throw err;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250 * (attempt + 1));
+    }
+  }
 }
 
 /** Chinese gem names from the repository's shared/zh-names.json, when it is there. */
