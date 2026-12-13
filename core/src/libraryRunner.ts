@@ -42,7 +42,7 @@ export interface ArchetypeTemplate {
 }
 
 /** Bump when compose() changes in a way that changes results (forces a recompute). */
-export const COMPOSER_VERSION = 13; // 11: PoE2 1.0 data (PoB dev 65d40e4); 12: PoB dev 3a815eb (1.0 fixes), fixed supports listed, zh names; 13: tree polish restores node overrides (trees no longer cut off)
+export const COMPOSER_VERSION = 14; // 11: PoE2 1.0 data (PoB dev 65d40e4); 12: PoB dev 3a815eb (1.0 fixes), fixed supports listed, zh names; 13: tree polish restores node overrides (trees no longer cut off); 14: gems 1.0 made unobtainable are never picked
 
 export interface ScenarioResult { dps: number; fullDps: boolean; ehp: number; life: number; es: number; pobDps?: number; steps?: Array<{ key: 'autoFull' | 'sustain' | 'rotation' | 'meta' | 'inex' | 'glory' | 'il' | 'apparition' | 'onKill'; delta: number }> }
 

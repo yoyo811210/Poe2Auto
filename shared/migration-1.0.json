@@ -1,2110 +1,2158 @@
 {
- "generatedBy": "scripts/update-migration-1.0.mjs",
- "source": {
-  "old": "97b8e1d340ec2a498ac15818885033a1c6370236",
-  "oldVersion": "0.23.1",
-  "new": "65d40e46e53487b3c7102f4143c52dd843eb1c9b",
-  "newVersion": "0.25.0",
-  "fromTree": "0_5",
-  "toTree": "1_0"
- },
- "passives": {
-  "removed": {
-   "375": "Mace Damage",
-   "664": "Choice of Power",
-   "1778": "Hazard Duration",
-   "2486": "Stars Aligned",
-   "2936": "Attack Critical Damage",
-   "3624": "Pin Buildup",
-   "4921": "Presence Area",
-   "6554": "Cold Damage",
-   "6900": "Maximum Block",
-   "7788": "Knockback",
-   "8249": "Accuracy and Attack Critical Chance",
-   "8440": "Damage against Enemies on Low Life",
-   "9185": "Critical Chance",
-   "9710": "Bleeding Concoction",
-   "12795": "Path of the Sorceress",
-   "13352": "Glory Generation and Attack Damage",
-   "13407": "Heartbreaking",
-   "13823": "Controlling Magic",
-   "13845": "Rage on Hit",
-   "14211": "Shredding Contraptions",
-   "14226": "Dance with Death",
-   "16816": "Pinpoint Shot",
-   "17045": "Movement Speed ",
-   "17349": "Armour and Energy Shield",
-   "17532": "Stun Threshold",
-   "18167": "Invocation Critical Hits",
-   "18485": "Unstable Bond",
-   "18940": "Shattering Concoction",
-   "19224": "Deflection",
-   "19341": "Damage against Enemies on Low Life",
-   "20105": "Spear Accuracy",
-   "20837": "Knockback",
-   "21779": "Critical Damage",
-   "22972": "Hazard Damage",
-   "23040": "Critical Damage",
-   "24150": "Volatility on Kill",
-   "26283": "Choice of Mana",
-   "28361": "Stun Threshold",
-   "29990": "Volatility on Kill",
-   "30102": "Volatility on Kill",
-   "30748": "Controlled Chaos",
-   "31449": "Quarterstaff Critical Chance",
-   "31692": "Critical Chance",
-   "32054": "Spell Critical Damage",
-   "32952": "Bolstering Implants",
-   "33518": "Slow Effect on You",
-   "34425": "Precise Volatility",
-   "36217": "Volatility Detonation Time",
-   "37397": "Neurological Implants",
-   "38003": "Stun Threshold",
-   "38004": "Explosive Concoction",
-   "38138": "Reduced Attribute Requirements",
-   "38493": "Critical Damage",
-   "38537": "Heartstopping",
-   "38703": "Accuracy and Attack Critical Chance",
-   "39207": "Slow Effect on You",
-   "39369": "Struck Through",
-   "40596": "Stun Threshold",
-   "40760": "Critical Chance",
-   "41875": "Point Blank",
-   "43155": "Crossbow Critical Chance",
-   "43444": "Knockback",
-   "43944": "Instability",
-   "44092": "Ignite Magnitude",
-   "44369": "Volatility on Kill",
-   "45702": "Critical Chance",
-   "45798": "Volatility on Kill",
-   "46088": "Spell Critical Chance",
-   "46197": "Careful Assassin",
-   "46615": "Volatility when Stunned",
-   "46760": "Critical Chance",
-   "46857": "Energy Shield Delay",
-   "47021": "Volatility Detonation Time",
-   "47443": "Companion Reservation",
-   "47477": "Volatility Detonation Time",
-   "47782": "Steady Footing",
-   "49150": "Precise Invocations",
-   "49968": "Melee Stun Buildup",
-   "50023": "Invigorating Grandeur",
-   "50879": "Hazard Damage",
-   "51534": "Critical Chance",
-   "51774": "Volatility Detonation Time",
-   "52399": "Quarterstaff Critical Damage",
-   "53094": "Accuracy",
-   "53177": "Volatility when Stunned",
-   "53921": "Unbreaking",
-   "54676": "Life Regeneration",
-   "54983": "Attack Critical Chance",
-   "55621": "Critical Chance",
-   "55947": "Spell Critical Chance",
-   "56118": "Damage against Enemies on Low Life",
-   "56331": "Choice of Life",
-   "56567": "Accuracy",
-   "56618": "Fulminating Concoction",
-   "57204": "Critical Exploit",
-   "57253": "Path of the Warrior",
-   "57805": "Clear Space",
-   "58379": "Acidic Concoction",
-   "58838": "Stun Threshold",
-   "59180": "Attack Damage",
-   "59542": "Far Shot",
-   "60107": "Critical Chance",
-   "61333": "Critical Chance",
-   "61847": "Flail Critical Chance",
-   "61934": "Stun Threshold",
-   "62153": "Spell Critical Damage",
-   "62578": "Volatility on Kill",
-   "63259": "Motoric Implants",
-   "63525": "Accuracy and Attack Critical Chance",
-   "63579": "Momentum",
-   "63732": "Damage against Enemies on Low Life"
+  "generatedBy": "scripts/update-migration-1.0.mjs",
+  "source": {
+    "old": "97b8e1d340ec2a498ac15818885033a1c6370236",
+    "oldVersion": "0.23.1",
+    "new": "65d40e46e53487b3c7102f4143c52dd843eb1c9b",
+    "newVersion": "0.25.0",
+    "fromTree": "0_5",
+    "toTree": "1_0"
   },
-  "renamed": {
-   "60": {
-    "from": "Blind Chance",
-    "to": "Blind Effect"
-   },
-   "151": {
-    "from": "Accuracy",
-    "to": "Frenzy Charge Duration"
-   },
-   "326": {
-    "from": "Quarterstaff Critical Chance",
-    "to": "Quarterstaff Area of Effect"
-   },
-   "516": {
-    "from": "Projectile Damage",
-    "to": "Projectile Damage against Enemies at Distance"
-   },
-   "535": {
-    "from": "Critical Damage",
-    "to": "Ambush Damage"
-   },
-   "765": {
-    "from": "The Catha's Balance",
-    "to": "The Mórrigan's Balance"
-   },
-   "770": {
-    "from": "Mana",
-    "to": "Minion Revive Speed"
-   },
-   "904": {
-    "from": "Mana Regeneration and Critical Chance",
-    "to": "Mana Regeneration and Arcane Surge Effect"
-   },
-   "989": {
-    "from": "Life Flasks",
-    "to": "Life Flask Recovery"
-   },
-   "1599": {
-    "from": "Physical Damage and Critical Chance",
-    "to": "Physical Damage"
-   },
-   "1801": {
-    "from": "Blind Chance",
-    "to": "Blind Effect"
-   },
-   "1865": {
-    "from": "Fire Damage when consuming an Endurance Charge",
-    "to": "Fire Damage if Consumed Endurance Charge"
-   },
-   "1915": {
-    "from": "Critical Chance",
-    "to": "Damage"
-   },
-   "1973": {
-    "from": "Mana Flasks",
-    "to": "Mana Flask Recovery"
-   },
-   "2091": {
-    "from": "Poison Chance",
-    "to": "Poison Duration"
-   },
-   "2500": {
-    "from": "Poison Chance",
-    "to": "Faster Poison"
-   },
-   "3472": {
-    "from": "Spell Critical Chance",
-    "to": "Spell Damage if Critically Hit recently"
-   },
-   "3516": {
-    "from": "Melee Damage",
-    "to": "Readied Stance Damage"
-   },
-   "3660": {
-    "from": "Blind Chance",
-    "to": "Physical Damage"
-   },
-   "3700": {
-    "from": "Stun and Freeze Buildup",
-    "to": "Fragment Skill Freeze Buildup"
-   },
-   "3781": {
-    "from": "Unravelling",
-    "to": "Threads of Chaos"
-   },
-   "4157": {
-    "from": "Critical Chance",
-    "to": "Critical Damage"
-   },
-   "4346": {
-    "from": "Critical Chance",
-    "to": "Ambush Damage"
-   },
-   "4378": {
-    "from": "Accuracy",
-    "to": "Accuracy and Attack Damage"
-   },
-   "4423": {
-    "from": "Coated Knife",
-    "to": "Blighted Blade"
-   },
-   "4519": {
-    "from": "Damage on Critical",
-    "to": "Ambush Damage"
-   },
-   "4544": {
-    "from": "The Ancient Serpent",
-    "to": "Distilled Power"
-   },
-   "4664": {
-    "from": "Trap Throw Speed",
-    "to": "Surpassing Trap Rearm Chance"
-   },
-   "4810": {
-    "from": "Sanguine Tolerance",
-    "to": "Crypt Keeper"
-   },
-   "5049": {
-    "from": "Attack Speed and Dexterity",
-    "to": "Evasion Rating while Moving"
-   },
-   "5580": {
-    "from": "Watchtowers",
-    "to": "Kitava's Voracity"
-   },
-   "5766": {
-    "from": "Spell Damage",
-    "to": "Spell Damage with Martial Weapons"
-   },
-   "6030": {
-    "from": "Poison Chance",
-    "to": "Faster Poison"
-   },
-   "6078": {
-    "from": "Poison Chance",
-    "to": "Faster Poison"
-   },
-   "6229": {
-    "from": "Push the Advantage",
-    "to": "Rapier"
-   },
-   "6274": {
-    "from": "Accuracy",
-    "to": "Frenzy Charge Duration"
-   },
-   "6842": {
-    "from": "Stun and Freeze Buildup",
-    "to": "Fragment Skill Detonation Time"
-   },
-   "7060": {
-    "from": "Life Flasks",
-    "to": "Life Flask Recovery"
-   },
-   "7104": {
-    "from": "Puppet Master chance",
-    "to": "Puppet Master Effect"
-   },
-   "7183": {
-    "from": "Life Flask Recovery",
-    "to": "Flask Duration"
-   },
-   "7201": {
-    "from": "Projectile Damage",
-    "to": "Projectile Damage against Enemies at Distance"
-   },
-   "7353": {
-    "from": "Critical Chance",
-    "to": "Critical Damage and reduced Armour, Evasion and Energy Shield"
-   },
-   "7465": {
-    "from": "Critical Chance",
-    "to": "Critical Damage against Enemies exited your Presence Recently"
-   },
-   "7668": {
-    "from": "Internal Bleeding",
-    "to": "Crushing Fear"
-   },
-   "7782": {
-    "from": "Rupturing Pins",
-    "to": "Touch of the Grave"
-   },
-   "8115": {
-    "from": "Pin Buildup",
-    "to": "Blind Effect"
-   },
-   "8246": {
-    "from": "Attack Damage",
-    "to": "Surpassing Impale Extraction Chance"
-   },
-   "8357": {
-    "from": "Minion Attack and Cast Speed",
-    "to": "Minion Revive Speed"
-   },
-   "8509": {
-    "from": "Critical Damage",
-    "to": "Critical Damage Bonus on You"
-   },
-   "8531": {
-    "from": "Leaping Ambush",
-    "to": "Planned Departure"
-   },
-   "8631": {
-    "from": "Critical Chance",
-    "to": "Critical Damage"
-   },
-   "8827": {
-    "from": "Fast Metabolism",
-    "to": "Readied Recovery"
-   },
-   "8850": {
-    "from": "Shapeshifted Critical Chance",
-    "to": "Shapeshifted Elemental Damage"
-   },
-   "8938": {
-    "from": "Bleed Chance",
-    "to": "Damage after Consuming a Corpse"
-   },
-   "9046": {
-    "from": "Critical Chance",
-    "to": "Critical Damage and reduced Armour, Evasion and Energy Shield"
-   },
-   "9290": {
-    "from": "Rusted Pins",
-    "to": "Coagulation"
-   },
-   "9421": {
-    "from": "Snowpiercer",
-    "to": "Piercing Ice"
-   },
-   "9442": {
-    "from": "Warcry Speed",
-    "to": "Fragment Skill Damage"
-   },
-   "9583": {
-    "from": "Life Leech and Physical Damage",
-    "to": "Life Leech and Life"
-   },
-   "9762": {
-    "from": "Sword Damage",
-    "to": "Sword Range"
-   },
-   "9782": {
-    "from": "Critical Damage",
-    "to": "Ambush Damage"
-   },
-   "9857": {
-    "from": "Bleeding Chance",
-    "to": "Bleeding Duration"
-   },
-   "9941": {
-    "from": "Melee Damage",
-    "to": "Melee Accuracy"
-   },
-   "9994": {
-    "from": "Invoker",
-    "to": "Master of the Elements"
-   },
-   "10011": {
-    "from": "Damage vs Blinded",
-    "to": "Blinded Enemies Critical Chance"
-   },
-   "10320": {
-    "from": "Minion Life",
-    "to": "Minion Revive Speed"
-   },
-   "10364": {
-    "from": "Skill Speed",
-    "to": "Attack Damage"
-   },
-   "10500": {
-    "from": "Dazing Blocks",
-    "to": "Mighty Tower"
-   },
-   "10534": {
-    "from": "Totem Cast and Attack Speed",
-    "to": "Totem Placement Speed"
-   },
-   "10576": {
-    "from": "Bleeding Damage",
-    "to": "Attack Damage against Bleeding Enemies"
-   },
-   "10694": {
-    "from": "Seething Body",
-    "to": "Loyal Pack"
-   },
-   "10742": {
-    "from": "Minion Attack and Cast Speed",
-    "to": "Minion Revive Speed"
-   },
-   "10783": {
-    "from": "Sword Damage",
-    "to": "Sword Range"
-   },
-   "11066": {
-    "from": "Cooldown Recovery Rate",
-    "to": "Reduced Slows on You"
-   },
-   "11410": {
-    "from": "Damage against Enemies on Low Life",
-    "to": "Two Handed Area of Effect"
-   },
-   "11472": {
-    "from": "Evasion if Consumed Frenzy Charge",
-    "to": "Damage if Consumed Frenzy Charge"
-   },
-   "11509": {
-    "from": "Critical Chance",
-    "to": "Critical Damage against Enemies exited your Presence Recently"
-   },
-   "11871": {
-    "from": "Blind Chance",
-    "to": "Damage vs Blinded"
-   },
-   "12208": {
-    "from": "Life Flasks",
-    "to": "Life Flask Recovery"
-   },
-   "12255": {
-    "from": "Life Flasks",
-    "to": "Life Flask Recovery"
-   },
-   "12751": {
-    "from": "One Handed Critical Chance",
-    "to": "One Handed Damage"
-   },
-   "12778": {
-    "from": "Spell Critical Chance",
-    "to": "Physical Damage"
-   },
-   "13123": {
-    "from": "Puppet Master chance",
-    "to": "Puppet Master Chance"
-   },
-   "13157": {
-    "from": "Life Flasks",
-    "to": "Life Flask Recovery"
-   },
-   "13174": {
-    "from": "Pyromantic Pact",
-    "to": "Vassal of K'Tash"
-   },
-   "13356": {
-    "from": "One Handed Damage",
-    "to": "One Handed Accuracy"
-   },
-   "13724": {
-    "from": "Deadly Force",
-    "to": "Silent Steps"
-   },
-   "13777": {
-    "from": "Power Charge Duration and Energy Shield",
-    "to": "Power Charge Duration"
-   },
-   "13937": {
-    "from": "Mace Damage",
-    "to": "Mace Aftershock Chance"
-   },
-   "14258": {
-    "from": "Puppet Master chance",
-    "to": "Hidden Hand"
-   },
-   "14383": {
-    "from": "Suffusion",
-    "to": "Fuel the Fight"
-   },
-   "14548": {
-    "from": "Minion Life",
-    "to": "Minion Revive Speed"
-   },
-   "14686": {
-    "from": "Puppet Master chance",
-    "to": "Puppet Master Chance"
-   },
-   "14693": {
-    "from": "Mace Damage",
-    "to": "Mace Aftershock Chance"
-   },
-   "14958": {
-    "from": "Critical Chance",
-    "to": "Critical Damage"
-   },
-   "15141": {
-    "from": "Impale Chance",
-    "to": "Plant Skill Damage"
-   },
-   "15301": {
-    "from": "Accuracy",
-    "to": "Reduced Accuracy"
-   },
-   "15494": {
-    "from": "Fire Damage when consuming an Endurance Charge",
-    "to": "Fire Damage if Consumed Endurance Charge"
-   },
-   "15809": {
-    "from": "Minion Critical Chance",
-    "to": "Minion Critical Damage"
-   },
-   "15899": {
-    "from": "Bleeding Damage",
-    "to": "Bleeding Duration"
-   },
-   "16013": {
-    "from": "Daze on Hit",
-    "to": "Stun Buildup"
-   },
-   "16051": {
-    "from": "Totem Attack Speed",
-    "to": "Attack Speed with Totem"
-   },
-   "16140": {
-    "from": "Daze on Hit",
-    "to": "Stun Buildup"
-   },
-   "16691": {
-    "from": "Life Leech Speed",
-    "to": "Damage while Leeching"
-   },
-   "16861": {
-    "from": "Critical Chance",
-    "to": "Non-Damaging Ailment Effect with Critical Hits"
-   },
-   "17589": {
-    "from": "Attack Damage",
-    "to": "Poison Duration"
-   },
-   "17600": {
-    "from": "Thirsting Ally",
-    "to": "Brother in Arms"
-   },
-   "17725": {
-    "from": "Bonded Precision",
-    "to": "Gelid Fangs"
-   },
-   "17729": {
-    "from": "Chance to Poison and Spell Damage",
-    "to": "Poison and Spell Damage"
-   },
-   "17923": {
-    "from": "Volatility",
-    "to": "Skill Speed"
-   },
-   "18101": {
-    "from": "Life Recoup Speed",
-    "to": "Recoup Speed"
-   },
-   "18158": {
-    "from": "Bringer of Flame",
-    "to": "Infernal Covenant"
-   },
-   "18160": {
-    "from": "Minion Critical Chance",
-    "to": "Minion Critical Damage"
-   },
-   "18419": {
-    "from": "Ancestral Mending",
-    "to": "Tawhoa's Cultivation"
-   },
-   "18472": {
-    "from": "Stun and Freeze Buildup",
-    "to": "Fragment Skill Detonation Time"
-   },
-   "18568": {
-    "from": "Mana Leech and Cold Resistance",
-    "to": "Mana Leech"
-   },
-   "18737": {
-    "from": "Critical Chance",
-    "to": "Fragment Freeze Buildup"
-   },
-   "18826": {
-    "from": "Inner Turmoil",
-    "to": "Order of the Keepers"
-   },
-   "18910": {
-    "from": "Spear Critical Chance",
-    "to": "Spear Critical Damage"
-   },
-   "19129": {
-    "from": "Pin Buildup",
-    "to": "Bleeding Duration"
-   },
-   "19249": {
-    "from": "Supportive Ancestors",
-    "to": "Valako's Tempest"
-   },
-   "19318": {
-    "from": "Puppet Master chance",
-    "to": "Puppet Master Effect"
-   },
-   "19767": {
-    "from": "Spear Attack Speed",
-    "to": "Spear Damage"
-   },
-   "19796": {
-    "from": "Attack Damage vs Bleeding Enemies",
-    "to": "Attack Damage against Bleeding Enemies"
-   },
-   "19802": {
-    "from": "Attack Critical Damage",
-    "to": "Critical Armour Break"
-   },
-   "19880": {
-    "from": "Evasion if Consumed Frenzy Charge",
-    "to": "Damage if Consumed Frenzy Charge"
-   },
-   "20236": {
-    "from": "Attack and Cast Speed on Critical",
-    "to": "Movement Speed while Stealthed"
-   },
-   "20677": {
-    "from": "For the Jugular",
-    "to": "Oath of the Brotherhood"
-   },
-   "20791": {
-    "from": "Power Charge Duration and Energy Shield",
-    "to": "Power Charge Duration"
-   },
-   "20989": {
-    "from": "Attack Area",
-    "to": "Chance for Additional Fissures"
-   },
-   "21017": {
-    "from": "Critical Chance",
-    "to": "Critical Damage"
-   },
-   "21070": {
-    "from": "Attack Critical Chance",
-    "to": "Critical Damage against Stunned Enemies"
-   },
-   "21184": {
-    "from": "Attack Area",
-    "to": "Chance for Additional Fissures"
-   },
-   "21245": {
-    "from": "Spell Critical Chance",
-    "to": "Spell Critical Damage"
-   },
-   "21279": {
-    "from": "Mark Effect and Blind Effect",
-    "to": "Mark Effect"
-   },
-   "21327": {
-    "from": "Energy Shield if Consumed Power Charge",
-    "to": "Power Charge Duration"
-   },
-   "21560": {
-    "from": "Lightning Damage",
-    "to": "Cold and Lightning Damage"
-   },
-   "21627": {
-    "from": "Bleeding Damage",
-    "to": "Bleeding Duration"
-   },
-   "21721": {
-    "from": "Bleeding Chance",
-    "to": "Bleeding Damage"
-   },
-   "21945": {
-    "from": "Damage and Criticals vs Dazed Enemies",
-    "to": "Damage vs Dazed Enemies"
-   },
-   "21982": {
-    "from": "Empowered Attack Damage and Bleeding Chance",
-    "to": "Empowered Attack Damage"
-   },
-   "22115": {
-    "from": "Intelligence",
-    "to": "Mana Flask Recovery"
-   },
-   "22208": {
-    "from": "Accuracy and Critical Chance",
-    "to": "Rage Decay Rate"
-   },
-   "22290": {
-    "from": "Spell Critical Chance",
-    "to": "Spell Damage if Critically Hit recently"
-   },
-   "22517": {
-    "from": "Poison Chance",
-    "to": "Poison Damage"
-   },
-   "22533": {
-    "from": "Cooldown Recovery Rate",
-    "to": "Reduced Slows on You"
-   },
-   "22817": {
-    "from": "Inevitable Rupture",
-    "to": "Barbed Head"
-   },
-   "22962": {
-    "from": "Incision Chance",
-    "to": "Bleeding Speed"
-   },
-   "22976": {
-    "from": "Damage against Enemies on Low Life",
-    "to": "Projectile Stun Buildup"
-   },
-   "23259": {
-    "from": "Attack Critical Chance",
-    "to": "Non-Damaging Ailment Effect with Critical Hits"
-   },
-   "23343": {
-    "from": "Life Flasks",
-    "to": "Life Flask Charges"
-   },
-   "23374": {
-    "from": "Poison Chance",
-    "to": "Faster Poison"
-   },
-   "23710": {
-    "from": "Lich",
-    "to": "Necromancer"
-   },
-   "23724": {
-    "from": "Lightning Damage",
-    "to": "Electrocute Buildup"
-   },
-   "23786": {
-    "from": "Critical Bleeding Effect",
-    "to": "Critical Bleeding Damage"
-   },
-   "23880": {
-    "from": "Mana",
-    "to": "Minion Damage"
-   },
-   "24135": {
-    "from": "Critical Chance",
-    "to": "Mana"
-   },
-   "24259": {
-    "from": "Totem Attack Speed",
-    "to": "Attack Speed with Totem"
-   },
-   "24339": {
-    "from": "Life Flasks",
-    "to": "Life Flask Recovery"
-   },
-   "24401": {
-    "from": "Poison Duration",
-    "to": "Poison Damage"
-   },
-   "24420": {
-    "from": "Critical Chance",
-    "to": "Fragment Skill Damage"
-   },
-   "24438": {
-    "from": "Hardened Wood",
-    "to": "Ngamahu's Scorching"
-   },
-   "24570": {
-    "from": "Blinded Enemies Critical",
-    "to": "Blinded Enemies Critical Chance"
-   },
-   "24753": {
-    "from": "Determined Precision",
-    "to": "Combat Prowess"
-   },
-   "25337": {
-    "from": "Poison Chance",
-    "to": "Poison Duration"
-   },
-   "25618": {
-    "from": "Spell Critical Chance",
-    "to": "Spell Critical Damage"
-   },
-   "25653": {
-    "from": "Kelari's Judgment",
-    "to": "Kelari's Judgement"
-   },
-   "25779": {
-    "from": "Darkness",
-    "to": "Skill Speed"
-   },
-   "25851": {
-    "from": "Daze on Hit",
-    "to": "Stun Buildup"
-   },
-   "26319": {
-    "from": "Critical Chance",
-    "to": "Critical Damage"
-   },
-   "26363": {
-    "from": "Life Flask Charge Generation",
-    "to": "Weary Traveller"
-   },
-   "26416": {
-    "from": "Life Flasks",
-    "to": "Life Flask Recovery"
-   },
-   "26490": {
-    "from": "One Handed Critical Chance",
-    "to": "One Handed Accuracy"
-   },
-   "26563": {
-    "from": "Bone Chains",
-    "to": "Bone Spike"
-   },
-   "26572": {
-    "from": "Criticals vs Dazed Enemies",
-    "to": "Daze Magnitude"
-   },
-   "26663": {
-    "from": "Cooldown Recovery Rate",
-    "to": "Reduced Slows on You"
-   },
-   "26945": {
-    "from": "Minion Critical Chance",
-    "to": "Minion Critical Damage"
-   },
-   "26969": {
-    "from": "Critical Chance",
-    "to": "Non-Damaging Ailment Effect with Critical Hits"
-   },
-   "27417": {
-    "from": "Destructive Apparatus",
-    "to": "Prospero's Pact"
-   },
-   "27638": {
-    "from": "Glory Generation",
-    "to": "Glory Generation and Attack Damage"
-   },
-   "27773": {
-    "from": "The Mórrigan's Guidance",
-    "to": "The Catha's Guidance"
-   },
-   "27834": {
-    "from": "Trap Critical Chance",
-    "to": "Trap Cooldown Recovery Rate"
-   },
-   "28021": {
-    "from": "Critical Damage",
-    "to": "Ambushing Damage"
-   },
-   "28214": {
-    "from": "Mana Flasks",
-    "to": "Mana Flask Recovery"
-   },
-   "28329": {
-    "from": "Pressure Points",
-    "to": "Hoarfrost"
-   },
-   "28371": {
-    "from": "Damage vs Full Life",
-    "to": "Opening Strike Damage"
-   },
-   "28573": {
-    "from": "Minion Revive Speed",
-    "to": "Minion Life"
-   },
-   "28578": {
-    "from": "Mana Regeneration and Critical Chance",
-    "to": "Mana Regeneration and Arcane Surge Effect"
-   },
-   "28976": {
-    "from": "Poison Duration",
-    "to": "Poison Damage"
-   },
-   "29941": {
-    "from": "Incision Chance",
-    "to": "Bleeding Duration"
-   },
-   "30395": {
-    "from": "Howling Beast",
-    "to": "Shattering Claws"
-   },
-   "30871": {
-    "from": "Life Flasks",
-    "to": "Life Flask Recovery"
-   },
-   "30973": {
-    "from": "Dagger Critical Chance",
-    "to": "Dagger Damage"
-   },
-   "30990": {
-    "from": "Critical Chance",
-    "to": "Critical Hit Damage"
-   },
-   "31112": {
-    "from": "Ballista Critical Strike",
-    "to": "Totem Duration"
-   },
-   "31286": {
-    "from": "Physical",
-    "to": "Physical Damage"
-   },
-   "31763": {
-    "from": "Crossbow Critical Chance",
-    "to": "Crossbow Critical Damage"
-   },
-   "31855": {
-    "from": "Life Flasks",
-    "to": "Life Flask Recovery"
-   },
-   "32016": {
-    "from": "Spell Damage",
-    "to": "Spell Damage with Martial Weapons"
-   },
-   "32123": {
-    "from": "Shock Chance",
-    "to": "Lightning Damage"
-   },
-   "32404": {
-    "from": "Spell Critical Chance",
-    "to": "Spell Damage if Critically Hit recently"
-   },
-   "32660": {
-    "from": "Critical Chance",
-    "to": "Critical Damage"
-   },
-   "32727": {
-    "from": "Armour Break",
-    "to": "Spell Impale Magnitude"
-   },
-   "32771": {
-    "from": "Darkness",
-    "to": "Chaos Damage"
-   },
-   "32813": {
-    "from": "Life Flasks",
-    "to": "Life Flask Recovery"
-   },
-   "32896": {
-    "from": "Poison Chance",
-    "to": "Faster Poison"
-   },
-   "33137": {
-    "from": "Bleed Damage",
-    "to": "Jagged Ground Duration"
-   },
-   "33216": {
-    "from": "Deep Wounds",
-    "to": "Slicing Stance"
-   },
-   "33229": {
-    "from": "Haemorrhaging Cuts",
-    "to": "Bone Armour"
-   },
-   "33391": {
-    "from": "Critical Bleeding Effect",
-    "to": "Critical Bleeding Damage and Bleeding Damage"
-   },
-   "33415": {
-    "from": "Crossbow Critical Chance",
-    "to": "Crossbow Critical Damage"
-   },
-   "33812": {
-    "from": "Warbringer",
-    "to": "Brute"
-   },
-   "33829": {
-    "from": "Critical Chance",
-    "to": "Fragment Freeze Buildup"
-   },
-   "33946": {
-    "from": "Attack Critical Chance",
-    "to": "Critical Hit Damage"
-   },
-   "33964": {
-    "from": "Trap Critical Chance",
-    "to": "Trap Cooldown Recovery Rate"
-   },
-   "34074": {
-    "from": "Attack Critical Chance",
-    "to": "Non-Damaging Ailment Effect with Critical Hits"
-   },
-   "34419": {
-    "from": "Grinning Immolation",
-    "to": "Pyromantic Pact"
-   },
-   "34449": {
-    "from": "Trap Critical Chance",
-    "to": "Trap Cooldown Recovery Rate"
-   },
-   "34747": {
-    "from": "Accuracy",
-    "to": "Frenzy Charge Duration"
-   },
-   "34817": {
-    "from": "Deepening Shadows",
-    "to": "Herald of the Dreamer"
-   },
-   "34990": {
-    "from": "Poison Chance",
-    "to": "Poison Duration"
-   },
-   "35048": {
-    "from": "Attack Critical Chance",
-    "to": "Critical Damage against Stunned Enemies"
-   },
-   "35173": {
-    "from": "Physical Damage and Critical Chance",
-    "to": "Physical Damage"
-   },
-   "35974": {
-    "from": "Totem Life",
-    "to": "Totem Life and Mana Cost Efficiency"
-   },
-   "36085": {
-    "from": "Serrated Edges",
-    "to": "Infused Edge"
-   },
-   "36270": {
-    "from": "Daze on Hit",
-    "to": "Stun Buildup"
-   },
-   "36325": {
-    "from": "Fire Penetration",
-    "to": "Faster Ignites"
-   },
-   "36449": {
-    "from": "Pin Buildup",
-    "to": "Blind Effect"
-   },
-   "36596": {
-    "from": "Damage against Enemies on Low Life",
-    "to": "Melee Stun Buildup"
-   },
-   "36630": {
-    "from": "Incision",
-    "to": "Non Lethal"
-   },
-   "36723": {
-    "from": "Stun and Freeze Buildup",
-    "to": "Fragment Skill Freeze Buildup"
-   },
-   "36894": {
-    "from": "Bleed Chance",
-    "to": "Jagged Ground Duration"
-   },
-   "37260": {
-    "from": "Warcry Speed",
-    "to": "Fragment Skill Damage"
-   },
-   "37509": {
-    "from": "Shapeshifting Critical Hit Chance",
-    "to": "Shapeshifting Damage"
-   },
-   "37519": {
-    "from": "Movement Speed ",
-    "to": "Movement Speed and Slow Effect on You"
-   },
-   "37548": {
-    "from": "Mana Leech",
-    "to": "Surpassing Impale Extraction Chance"
-   },
-   "37742": {
-    "from": "Manifold Method",
-    "to": "Shuriken "
-   },
-   "38172": {
-    "from": "Totem Placement Speed",
-    "to": "Totem Elemental Resistance"
-   },
-   "38368": {
-    "from": "Life Recoup",
-    "to": "Life Recoup and Recoup Speed"
-   },
-   "38369": {
-    "from": "Spear Critical Chance",
-    "to": "Spear Critical Damage"
-   },
-   "38541": {
-    "from": "Critical Chance",
-    "to": "Critical Damage"
-   },
-   "38663": {
-    "from": "Melee Critical Chance",
-    "to": "Critical Damage while Readied"
-   },
-   "38835": {
-    "from": "Life Recoup Speed",
-    "to": "Recoup Speed"
-   },
-   "39540": {
-    "from": "Critical Chance",
-    "to": "Critical Damage"
-   },
-   "39564": {
-    "from": "Melee Damage",
-    "to": "Readied Stance Damage and Critical Damage while Readied"
-   },
-   "39570": {
-    "from": "Bleeding Chance on Critical",
-    "to": "Critical Bleeding Damage"
-   },
-   "40024": {
-    "from": "Poison Chance",
-    "to": "Poison Duration"
-   },
-   "40244": {
-    "from": "One Handed Attack Speed",
-    "to": "One Handed Damage"
-   },
-   "40276": {
-    "from": "Bleed Chance",
-    "to": "Physical Damage"
-   },
-   "40336": {
-    "from": "Bleeding Chance",
-    "to": "Bleeding Speed"
-   },
-   "41076": {
-    "from": "Embrace the Darkness",
-    "to": "Shared Teachings"
-   },
-   "41085": {
-    "from": "Critical Chance",
-    "to": "Projectile Damage"
-   },
-   "41105": {
-    "from": "Life Recoup",
-    "to": "Life Recoup and Recoup Speed"
-   },
-   "41747": {
-    "from": "Flail Critical Chance",
-    "to": "Flail Damage"
-   },
-   "41991": {
-    "from": "Minion Attack and Cast Speed",
-    "to": "Minion Revive Speed"
-   },
-   "42354": {
-    "from": "Blinding Flash",
-    "to": "Quick Sand"
-   },
-   "42452": {
-    "from": "Shapeshifting Attack Damage",
-    "to": "Shapeshifted Damage"
-   },
-   "42714": {
-    "from": "Thousand Cuts",
-    "to": "Practised Hunter"
-   },
-   "42857": {
-    "from": "Skill Speed",
-    "to": "Attack Damage"
-   },
-   "42974": {
-    "from": "Blind Chance",
-    "to": "Blind Effect"
-   },
-   "42984": {
-    "from": "Attack Area",
-    "to": "Chance for Additional Fissures"
-   },
-   "43183": {
-    "from": "Attack Speed and Accuracy",
-    "to": "Accuracy"
-   },
-   "43263": {
-    "from": "One Handed Attack Speed",
-    "to": "One Handed Damage"
-   },
-   "43396": {
-    "from": "Ancestral Reach",
-    "to": "Tasalio's Torrent"
-   },
-   "43443": {
-    "from": "Flail Critical Chance",
-    "to": "Flail Damage"
-   },
-   "43562": {
-    "from": "Blind Chance",
-    "to": "Attack Speed"
-   },
-   "43650": {
-    "from": "Critical Chance and Damage",
-    "to": "Critical Damage and Critical Damage against Stunned Enemies"
-   },
-   "43778": {
-    "from": "Bleed Chance",
-    "to": "Jagged Ground Duration"
-   },
-   "43938": {
-    "from": "Trap Throw Speed",
-    "to": "Surpassing Trap Rearm Chance"
-   },
-   "44255": {
-    "from": "Minion Revive Speed",
-    "to": "Minion Life"
-   },
-   "44280": {
-    "from": "Mark Effect and Blind Chance",
-    "to": "Mark Effect"
-   },
-   "44357": {
-    "from": "Critical Chance",
-    "to": "Critical Damage"
-   },
-   "44420": {
-    "from": "Critical Chance",
-    "to": "Critical Damage"
-   },
-   "44765": {
-    "from": "Distracting Presence",
-    "to": "Momentum"
-   },
-   "44787": {
-    "from": "Totem Placement Speed",
-    "to": "Totem Damage"
-   },
-   "45013": {
-    "from": "Finishing Blows",
-    "to": "Press the Advantage"
-   },
-   "45193": {
-    "from": "Poison Damage",
-    "to": "Faster Poison"
-   },
-   "45751": {
-    "from": "Frightening Shield",
-    "to": "Colossal Shield"
-   },
-   "45777": {
-    "from": "Hidden Barb",
-    "to": "Straight Shot"
-   },
-   "46171": {
-    "from": "Critical Chance",
-    "to": "Spirit Reservation Efficiency"
-   },
-   "46380": {
-    "from": "Energy Shield if Consumed Power Charge",
-    "to": "Power Charge Duration"
-   },
-   "46533": {
-    "from": "Stun and Freeze Buildup",
-    "to": "Fragment Skill Detonation Time"
-   },
-   "46565": {
-    "from": "Stance Breaker",
-    "to": "Spirit of Daresso"
-   },
-   "46748": {
-    "from": "Totem Life",
-    "to": "Totem Damage"
-   },
-   "47157": {
-    "from": "Projectile Damage",
-    "to": "Projectile Damage against Enemies at Distance"
-   },
-   "47235": {
-    "from": "Blinded Enemies Critical",
-    "to": "Blinded Enemies Critical Chance"
-   },
-   "47371": {
-    "from": "Empowered Attack Damage and Bleeding Chance",
-    "to": "Empowered Attack Damage"
-   },
-   "47442": {
-    "from": "Life Flasks",
-    "to": "Minion Damage"
-   },
-   "47709": {
-    "from": "Bleeding Chance",
-    "to": "Bleeding Speed"
-   },
-   "48551": {
-    "from": "Spell Critical Chance",
-    "to": "Life Leech"
-   },
-   "48805": {
-    "from": "Spell Critical Chance",
-    "to": "Physical Damage"
-   },
-   "48979": {
-    "from": "Totem Life",
-    "to": "Totem Life and Mana Cost Efficiency"
-   },
-   "49088": {
-    "from": "Splintering Force",
-    "to": "Armed Force"
-   },
-   "49107": {
-    "from": "Critical Chance",
-    "to": "Spirit Reservation Efficiency"
-   },
-   "49291": {
-    "from": "Life Flask Charge Generation",
-    "to": "Life Flask Recovery"
-   },
-   "49320": {
-    "from": "Dagger Critical Chance",
-    "to": "Dagger Damage"
-   },
-   "49394": {
-    "from": "Critical Bleeding Effect",
-    "to": "Critical Bleeding Damage"
-   },
-   "49466": {
-    "from": "Life Flasks",
-    "to": "Life Flask Recovery"
-   },
-   "49473": {
-    "from": "Incision Chance",
-    "to": "Maim Chance"
-   },
-   "51105": {
-    "from": "Spirit Bond",
-    "to": "Ikiaho's Teachings"
-   },
-   "51743": {
-    "from": "Shapeshifting Attack Damage",
-    "to": "Shapeshifted Damage"
-   },
-   "51820": {
-    "from": "Ancestral Conduits",
-    "to": "Arohongui's Crescent"
-   },
-   "52215": {
-    "from": "Dagger Critical Chance",
-    "to": "Dagger Damage"
-   },
-   "52348": {
-    "from": "Carved Earth",
-    "to": "Tukohama's Fury"
-   },
-   "52630": {
-    "from": "Critical Damage vs Full Life",
-    "to": "Ambush Critical Damage"
-   },
-   "52684": {
-    "from": "Eroding Chains",
-    "to": "Blistering Sandstorm"
-   },
-   "52703": {
-    "from": "Gore Spike",
-    "to": "Sanguine Tides"
-   },
-   "52829": {
-    "from": "Mace Damage and Stun Buildup",
-    "to": "Mace Aftershock Chance and Stun Buildup"
-   },
-   "52973": {
-    "from": "Impale Chance",
-    "to": "Spell Critical Damage"
-   },
-   "53150": {
-    "from": "Sharp Sight",
-    "to": "Honed Blade"
-   },
-   "53324": {
-    "from": "Puppet Master chance",
-    "to": "Puppet Master Chance"
-   },
-   "53524": {
-    "from": "Armour Break",
-    "to": "Spell Impale Magnitude"
-   },
-   "53795": {
-    "from": "Puppet Master chance",
-    "to": "Puppet Master Chance"
-   },
-   "54176": {
-    "from": "Shock Chance",
-    "to": "Lightning Damage"
-   },
-   "54562": {
-    "from": "Critical Chance",
-    "to": "Spirit Reservation Efficiency"
-   },
-   "54678": {
-    "from": "Shock Chance",
-    "to": "Lightning Damage"
-   },
-   "54733": {
-    "from": "Puppet Master chance",
-    "to": "Puppet Master Effect"
-   },
-   "54934": {
-    "from": "Fire Damage when consuming an Endurance Charge",
-    "to": "Fire Damage if Consumed Endurance Charge"
-   },
-   "55066": {
-    "from": "Attack Damage vs Bleeding Enemies",
-    "to": "Attack Damage against Bleeding Enemies"
-   },
-   "55088": {
-    "from": "Critical Chance",
-    "to": "Critical Damage"
-   },
-   "55231": {
-    "from": "Bleeding Chance",
-    "to": "Bleeding Damage"
-   },
-   "55463": {
-    "from": "Shock Chance",
-    "to": "Lightning Damage"
-   },
-   "55536": {
-    "from": "Gemling Legionnaire",
-    "to": "Gambler"
-   },
-   "55724": {
-    "from": "Incision Chance",
-    "to": "Bleeding Damage"
-   },
-   "56090": {
-    "from": "Chance to Poison and Spell Damage",
-    "to": "Poison and Spell Damage"
-   },
-   "56330": {
-    "from": "Bleeding Chance on Critical",
-    "to": "Bleeding Damage"
-   },
-   "56334": {
-    "from": "Energy and Critical Chance",
-    "to": "Energy"
-   },
-   "56366": {
-    "from": "Silent Shiv",
-    "to": "Perandus Heirloom"
-   },
-   "56876": {
-    "from": "Energy Shield if Consumed Power Charge",
-    "to": "Power Charge Duration"
-   },
-   "57178": {
-    "from": "Spell Critical Chance and Critical Ailment Effect",
-    "to": "Spell Critical Damage"
-   },
-   "57181": {
-    "from": "Critical Chance",
-    "to": "Critical Damage"
-   },
-   "57196": {
-    "from": "Attack Speed",
-    "to": "Physical Damage"
-   },
-   "57227": {
-    "from": "Attack Critical Chance",
-    "to": "Critical Hit Damage against Bleeding Enemies"
-   },
-   "57555": {
-    "from": "Impale Chance",
-    "to": "Spell Critical Damage"
-   },
-   "57617": {
-    "from": "Shifted Strikes",
-    "to": "Shapeshifted Damage"
-   },
-   "57921": {
-    "from": "Wolf's Howl",
-    "to": "Wolf's Claw"
-   },
-   "57945": {
-    "from": "Life Flask Charge Generation",
-    "to": "Life Flask Recovery"
-   },
-   "58183": {
-    "from": "Blood Tearing",
-    "to": "Ossification"
-   },
-   "58388": {
-    "from": "Life Flasks",
-    "to": "Life Flask Recovery"
-   },
-   "58644": {
-    "from": "Bleeding Damage",
-    "to": "Attack Damage against Bleeding Enemies"
-   },
-   "58848": {
-    "from": "Incision Chance",
-    "to": "Attack Damage against Bleeding Enemies"
-   },
-   "59061": {
-    "from": "Critical Damage",
-    "to": "Critical Damage Bonus on You"
-   },
-   "59136": {
-    "from": "Chance to Poison and Spell Damage",
-    "to": "Poison and Spell Damage"
-   },
-   "59256": {
-    "from": "Critical Chance",
-    "to": "Critical Damage"
-   },
-   "59390": {
-    "from": "Evasion if Consumed Frenzy Charge",
-    "to": "Damage if Consumed Frenzy Charge"
-   },
-   "59413": {
-    "from": "Life Recoup Speed",
-    "to": "Life Recoup"
-   },
-   "59442": {
-    "from": "Life Recoup Speed",
-    "to": "Recoup Speed"
-   },
-   "59446": {
-    "from": "Life Flask Charges",
-    "to": "Mana Flask Recovery"
-   },
-   "59503": {
-    "from": "Accuracy and Critical Chance",
-    "to": "Rage Decay Rate"
-   },
-   "60034": {
-    "from": "Falcon Dive",
-    "to": "Thrill of the Hunt"
-   },
-   "60241": {
-    "from": "Bleed Chance",
-    "to": "Physical Damage"
-   },
-   "60560": {
-    "from": "Damage vs Full Life",
-    "to": "Opening Strike Damage"
-   },
-   "60568": {
-    "from": "Totem Placement Speed",
-    "to": "Totem Elemental Resistance"
-   },
-   "60738": {
-    "from": "Life Flasks",
-    "to": "Life Flask Recovery"
-   },
-   "60829": {
-    "from": "Incision Chance",
-    "to": "Bleeding Duration"
-   },
-   "61179": {
-    "from": "Spell Critical Chance",
-    "to": "Spell Critical Damage"
-   },
-   "61263": {
-    "from": "Poison Duration on You",
-    "to": "Attack Cost Efficiency"
-   },
-   "61347": {
-    "from": "Projectile Critical Chance",
-    "to": "Projectile Damage"
-   },
-   "61421": {
-    "from": "Energy and Critical Chance",
-    "to": "Energy"
-   },
-   "61487": {
-    "from": "Damage against Enemies on Low Life",
-    "to": "Two Handed Area of Effect"
-   },
-   "61601": {
-    "from": "True Strike",
-    "to": "Finish the Job"
-   },
-   "61615": {
-    "from": "Life Recoup Speed",
-    "to": "Recoup Speed"
-   },
-   "61800": {
-    "from": "Critical Damage vs Full Life",
-    "to": "Ambush Critical Damage"
-   },
-   "61896": {
-    "from": "Shapeshifted Critical Chance",
-    "to": "Shapeshifted Elemental Damage"
-   },
-   "61905": {
-    "from": "Bleed Chance",
-    "to": "Physical Damage"
-   },
-   "62001": {
-    "from": "Backstabbing",
-    "to": "Sharpened Storm"
-   },
-   "62039": {
-    "from": "Melee Damage",
-    "to": "Readied Stance Damage"
-   },
-   "62194": {
-    "from": "Pin Buildup",
-    "to": "Bleeding Duration"
-   },
-   "62210": {
-    "from": "Puppet Master chance",
-    "to": "Endless Dance"
-   },
-   "62388": {
-    "from": "Bleed on Critical Chance",
-    "to": "Physical Damage"
-   },
-   "62424": {
-    "from": "Critical Chance",
-    "to": "Projectile Damage"
-   },
-   "62609": {
-    "from": "Ancestral Unity",
-    "to": "Ramako's Solstice"
-   },
-   "62723": {
-    "from": "Puppet Master chance",
-    "to": "Puppet Master Chance"
-   },
-   "63484": {
-    "from": "Flammability Magnitude",
-    "to": "Cooldown Recovery Rate"
-   },
-   "63814": {
-    "from": "Bleeding Chance",
-    "to": "Bleeding Speed"
-   },
-   "63828": {
-    "from": "Ballista Critical Strike and Damage",
-    "to": "Ballista Critical Damage"
-   },
-   "64056": {
-    "from": "Daze Chance",
-    "to": "Stun Buildup"
-   },
-   "64295": {
-    "from": "Trap Critical Chance",
-    "to": "Trap Cooldown Recovery Rate"
-   },
-   "64345": {
-    "from": "Attack Damage",
-    "to": "Projectile Stun Buildup"
-   },
-   "64399": {
-    "from": "Attack Critical Damage",
-    "to": "Critical Armour Break"
-   },
-   "64462": {
-    "from": "Mana Leech",
-    "to": "Poison Damage"
-   },
-   "64488": {
-    "from": "Projectile Critical Chance",
-    "to": "Projectile Damage"
-   },
-   "64591": {
-    "from": "Ruzhan's Trap",
-    "to": "Ruzhan's Gambit"
-   },
-   "64804": {
-    "from": "Puppet Master chance",
-    "to": "Puppet Master Duration"
-   },
-   "64996": {
-    "from": "Bleed Chance",
-    "to": "Physical Damage"
-   },
-   "65256": {
-    "from": "Widespread Coverage",
-    "to": "Pefected Priming"
-   },
-   "65322": {
-    "from": "Bleeding Chance",
-    "to": "Bleeding Damage"
-   },
-   "65413": {
-    "from": "Spell Critical Chance",
-    "to": "Spell Critical Damage"
-   },
-   "65518": {
-    "from": "Sanguine Tides",
-    "to": "Dominion of Blood"
-   }
+  "passives": {
+    "removed": {
+      "375": "Mace Damage",
+      "664": "Choice of Power",
+      "1778": "Hazard Duration",
+      "2486": "Stars Aligned",
+      "2936": "Attack Critical Damage",
+      "3624": "Pin Buildup",
+      "4921": "Presence Area",
+      "6554": "Cold Damage",
+      "6900": "Maximum Block",
+      "7788": "Knockback",
+      "8249": "Accuracy and Attack Critical Chance",
+      "8440": "Damage against Enemies on Low Life",
+      "9185": "Critical Chance",
+      "9710": "Bleeding Concoction",
+      "12795": "Path of the Sorceress",
+      "13352": "Glory Generation and Attack Damage",
+      "13407": "Heartbreaking",
+      "13823": "Controlling Magic",
+      "13845": "Rage on Hit",
+      "14211": "Shredding Contraptions",
+      "14226": "Dance with Death",
+      "16816": "Pinpoint Shot",
+      "17045": "Movement Speed ",
+      "17349": "Armour and Energy Shield",
+      "17532": "Stun Threshold",
+      "18167": "Invocation Critical Hits",
+      "18485": "Unstable Bond",
+      "18940": "Shattering Concoction",
+      "19224": "Deflection",
+      "19341": "Damage against Enemies on Low Life",
+      "20105": "Spear Accuracy",
+      "20837": "Knockback",
+      "21779": "Critical Damage",
+      "22972": "Hazard Damage",
+      "23040": "Critical Damage",
+      "24150": "Volatility on Kill",
+      "26283": "Choice of Mana",
+      "28361": "Stun Threshold",
+      "29990": "Volatility on Kill",
+      "30102": "Volatility on Kill",
+      "30748": "Controlled Chaos",
+      "31449": "Quarterstaff Critical Chance",
+      "31692": "Critical Chance",
+      "32054": "Spell Critical Damage",
+      "32952": "Bolstering Implants",
+      "33518": "Slow Effect on You",
+      "34425": "Precise Volatility",
+      "36217": "Volatility Detonation Time",
+      "37397": "Neurological Implants",
+      "38003": "Stun Threshold",
+      "38004": "Explosive Concoction",
+      "38138": "Reduced Attribute Requirements",
+      "38493": "Critical Damage",
+      "38537": "Heartstopping",
+      "38703": "Accuracy and Attack Critical Chance",
+      "39207": "Slow Effect on You",
+      "39369": "Struck Through",
+      "40596": "Stun Threshold",
+      "40760": "Critical Chance",
+      "41875": "Point Blank",
+      "43155": "Crossbow Critical Chance",
+      "43444": "Knockback",
+      "43944": "Instability",
+      "44092": "Ignite Magnitude",
+      "44369": "Volatility on Kill",
+      "45702": "Critical Chance",
+      "45798": "Volatility on Kill",
+      "46088": "Spell Critical Chance",
+      "46197": "Careful Assassin",
+      "46615": "Volatility when Stunned",
+      "46760": "Critical Chance",
+      "46857": "Energy Shield Delay",
+      "47021": "Volatility Detonation Time",
+      "47443": "Companion Reservation",
+      "47477": "Volatility Detonation Time",
+      "47782": "Steady Footing",
+      "49150": "Precise Invocations",
+      "49968": "Melee Stun Buildup",
+      "50023": "Invigorating Grandeur",
+      "50879": "Hazard Damage",
+      "51534": "Critical Chance",
+      "51774": "Volatility Detonation Time",
+      "52399": "Quarterstaff Critical Damage",
+      "53094": "Accuracy",
+      "53177": "Volatility when Stunned",
+      "53921": "Unbreaking",
+      "54676": "Life Regeneration",
+      "54983": "Attack Critical Chance",
+      "55621": "Critical Chance",
+      "55947": "Spell Critical Chance",
+      "56118": "Damage against Enemies on Low Life",
+      "56331": "Choice of Life",
+      "56567": "Accuracy",
+      "56618": "Fulminating Concoction",
+      "57204": "Critical Exploit",
+      "57253": "Path of the Warrior",
+      "57805": "Clear Space",
+      "58379": "Acidic Concoction",
+      "58838": "Stun Threshold",
+      "59180": "Attack Damage",
+      "59542": "Far Shot",
+      "60107": "Critical Chance",
+      "61333": "Critical Chance",
+      "61847": "Flail Critical Chance",
+      "61934": "Stun Threshold",
+      "62153": "Spell Critical Damage",
+      "62578": "Volatility on Kill",
+      "63259": "Motoric Implants",
+      "63525": "Accuracy and Attack Critical Chance",
+      "63579": "Momentum",
+      "63732": "Damage against Enemies on Low Life"
+    },
+    "renamed": {
+      "60": {
+        "from": "Blind Chance",
+        "to": "Blind Effect"
+      },
+      "151": {
+        "from": "Accuracy",
+        "to": "Frenzy Charge Duration"
+      },
+      "326": {
+        "from": "Quarterstaff Critical Chance",
+        "to": "Quarterstaff Area of Effect"
+      },
+      "516": {
+        "from": "Projectile Damage",
+        "to": "Projectile Damage against Enemies at Distance"
+      },
+      "535": {
+        "from": "Critical Damage",
+        "to": "Ambush Damage"
+      },
+      "765": {
+        "from": "The Catha's Balance",
+        "to": "The Mórrigan's Balance"
+      },
+      "770": {
+        "from": "Mana",
+        "to": "Minion Revive Speed"
+      },
+      "904": {
+        "from": "Mana Regeneration and Critical Chance",
+        "to": "Mana Regeneration and Arcane Surge Effect"
+      },
+      "989": {
+        "from": "Life Flasks",
+        "to": "Life Flask Recovery"
+      },
+      "1599": {
+        "from": "Physical Damage and Critical Chance",
+        "to": "Physical Damage"
+      },
+      "1801": {
+        "from": "Blind Chance",
+        "to": "Blind Effect"
+      },
+      "1865": {
+        "from": "Fire Damage when consuming an Endurance Charge",
+        "to": "Fire Damage if Consumed Endurance Charge"
+      },
+      "1915": {
+        "from": "Critical Chance",
+        "to": "Damage"
+      },
+      "1973": {
+        "from": "Mana Flasks",
+        "to": "Mana Flask Recovery"
+      },
+      "2091": {
+        "from": "Poison Chance",
+        "to": "Poison Duration"
+      },
+      "2500": {
+        "from": "Poison Chance",
+        "to": "Faster Poison"
+      },
+      "3472": {
+        "from": "Spell Critical Chance",
+        "to": "Spell Damage if Critically Hit recently"
+      },
+      "3516": {
+        "from": "Melee Damage",
+        "to": "Readied Stance Damage"
+      },
+      "3660": {
+        "from": "Blind Chance",
+        "to": "Physical Damage"
+      },
+      "3700": {
+        "from": "Stun and Freeze Buildup",
+        "to": "Fragment Skill Freeze Buildup"
+      },
+      "3781": {
+        "from": "Unravelling",
+        "to": "Threads of Chaos"
+      },
+      "4157": {
+        "from": "Critical Chance",
+        "to": "Critical Damage"
+      },
+      "4346": {
+        "from": "Critical Chance",
+        "to": "Ambush Damage"
+      },
+      "4378": {
+        "from": "Accuracy",
+        "to": "Accuracy and Attack Damage"
+      },
+      "4423": {
+        "from": "Coated Knife",
+        "to": "Blighted Blade"
+      },
+      "4519": {
+        "from": "Damage on Critical",
+        "to": "Ambush Damage"
+      },
+      "4544": {
+        "from": "The Ancient Serpent",
+        "to": "Distilled Power"
+      },
+      "4664": {
+        "from": "Trap Throw Speed",
+        "to": "Surpassing Trap Rearm Chance"
+      },
+      "4810": {
+        "from": "Sanguine Tolerance",
+        "to": "Crypt Keeper"
+      },
+      "5049": {
+        "from": "Attack Speed and Dexterity",
+        "to": "Evasion Rating while Moving"
+      },
+      "5580": {
+        "from": "Watchtowers",
+        "to": "Kitava's Voracity"
+      },
+      "5766": {
+        "from": "Spell Damage",
+        "to": "Spell Damage with Martial Weapons"
+      },
+      "6030": {
+        "from": "Poison Chance",
+        "to": "Faster Poison"
+      },
+      "6078": {
+        "from": "Poison Chance",
+        "to": "Faster Poison"
+      },
+      "6229": {
+        "from": "Push the Advantage",
+        "to": "Rapier"
+      },
+      "6274": {
+        "from": "Accuracy",
+        "to": "Frenzy Charge Duration"
+      },
+      "6842": {
+        "from": "Stun and Freeze Buildup",
+        "to": "Fragment Skill Detonation Time"
+      },
+      "7060": {
+        "from": "Life Flasks",
+        "to": "Life Flask Recovery"
+      },
+      "7104": {
+        "from": "Puppet Master chance",
+        "to": "Puppet Master Effect"
+      },
+      "7183": {
+        "from": "Life Flask Recovery",
+        "to": "Flask Duration"
+      },
+      "7201": {
+        "from": "Projectile Damage",
+        "to": "Projectile Damage against Enemies at Distance"
+      },
+      "7353": {
+        "from": "Critical Chance",
+        "to": "Critical Damage and reduced Armour, Evasion and Energy Shield"
+      },
+      "7465": {
+        "from": "Critical Chance",
+        "to": "Critical Damage against Enemies exited your Presence Recently"
+      },
+      "7668": {
+        "from": "Internal Bleeding",
+        "to": "Crushing Fear"
+      },
+      "7782": {
+        "from": "Rupturing Pins",
+        "to": "Touch of the Grave"
+      },
+      "8115": {
+        "from": "Pin Buildup",
+        "to": "Blind Effect"
+      },
+      "8246": {
+        "from": "Attack Damage",
+        "to": "Surpassing Impale Extraction Chance"
+      },
+      "8357": {
+        "from": "Minion Attack and Cast Speed",
+        "to": "Minion Revive Speed"
+      },
+      "8509": {
+        "from": "Critical Damage",
+        "to": "Critical Damage Bonus on You"
+      },
+      "8531": {
+        "from": "Leaping Ambush",
+        "to": "Planned Departure"
+      },
+      "8631": {
+        "from": "Critical Chance",
+        "to": "Critical Damage"
+      },
+      "8827": {
+        "from": "Fast Metabolism",
+        "to": "Readied Recovery"
+      },
+      "8850": {
+        "from": "Shapeshifted Critical Chance",
+        "to": "Shapeshifted Elemental Damage"
+      },
+      "8938": {
+        "from": "Bleed Chance",
+        "to": "Damage after Consuming a Corpse"
+      },
+      "9046": {
+        "from": "Critical Chance",
+        "to": "Critical Damage and reduced Armour, Evasion and Energy Shield"
+      },
+      "9290": {
+        "from": "Rusted Pins",
+        "to": "Coagulation"
+      },
+      "9421": {
+        "from": "Snowpiercer",
+        "to": "Piercing Ice"
+      },
+      "9442": {
+        "from": "Warcry Speed",
+        "to": "Fragment Skill Damage"
+      },
+      "9583": {
+        "from": "Life Leech and Physical Damage",
+        "to": "Life Leech and Life"
+      },
+      "9762": {
+        "from": "Sword Damage",
+        "to": "Sword Range"
+      },
+      "9782": {
+        "from": "Critical Damage",
+        "to": "Ambush Damage"
+      },
+      "9857": {
+        "from": "Bleeding Chance",
+        "to": "Bleeding Duration"
+      },
+      "9941": {
+        "from": "Melee Damage",
+        "to": "Melee Accuracy"
+      },
+      "9994": {
+        "from": "Invoker",
+        "to": "Master of the Elements"
+      },
+      "10011": {
+        "from": "Damage vs Blinded",
+        "to": "Blinded Enemies Critical Chance"
+      },
+      "10320": {
+        "from": "Minion Life",
+        "to": "Minion Revive Speed"
+      },
+      "10364": {
+        "from": "Skill Speed",
+        "to": "Attack Damage"
+      },
+      "10500": {
+        "from": "Dazing Blocks",
+        "to": "Mighty Tower"
+      },
+      "10534": {
+        "from": "Totem Cast and Attack Speed",
+        "to": "Totem Placement Speed"
+      },
+      "10576": {
+        "from": "Bleeding Damage",
+        "to": "Attack Damage against Bleeding Enemies"
+      },
+      "10694": {
+        "from": "Seething Body",
+        "to": "Loyal Pack"
+      },
+      "10742": {
+        "from": "Minion Attack and Cast Speed",
+        "to": "Minion Revive Speed"
+      },
+      "10783": {
+        "from": "Sword Damage",
+        "to": "Sword Range"
+      },
+      "11066": {
+        "from": "Cooldown Recovery Rate",
+        "to": "Reduced Slows on You"
+      },
+      "11410": {
+        "from": "Damage against Enemies on Low Life",
+        "to": "Two Handed Area of Effect"
+      },
+      "11472": {
+        "from": "Evasion if Consumed Frenzy Charge",
+        "to": "Damage if Consumed Frenzy Charge"
+      },
+      "11509": {
+        "from": "Critical Chance",
+        "to": "Critical Damage against Enemies exited your Presence Recently"
+      },
+      "11871": {
+        "from": "Blind Chance",
+        "to": "Damage vs Blinded"
+      },
+      "12208": {
+        "from": "Life Flasks",
+        "to": "Life Flask Recovery"
+      },
+      "12255": {
+        "from": "Life Flasks",
+        "to": "Life Flask Recovery"
+      },
+      "12751": {
+        "from": "One Handed Critical Chance",
+        "to": "One Handed Damage"
+      },
+      "12778": {
+        "from": "Spell Critical Chance",
+        "to": "Physical Damage"
+      },
+      "13123": {
+        "from": "Puppet Master chance",
+        "to": "Puppet Master Chance"
+      },
+      "13157": {
+        "from": "Life Flasks",
+        "to": "Life Flask Recovery"
+      },
+      "13174": {
+        "from": "Pyromantic Pact",
+        "to": "Vassal of K'Tash"
+      },
+      "13356": {
+        "from": "One Handed Damage",
+        "to": "One Handed Accuracy"
+      },
+      "13724": {
+        "from": "Deadly Force",
+        "to": "Silent Steps"
+      },
+      "13777": {
+        "from": "Power Charge Duration and Energy Shield",
+        "to": "Power Charge Duration"
+      },
+      "13937": {
+        "from": "Mace Damage",
+        "to": "Mace Aftershock Chance"
+      },
+      "14258": {
+        "from": "Puppet Master chance",
+        "to": "Hidden Hand"
+      },
+      "14383": {
+        "from": "Suffusion",
+        "to": "Fuel the Fight"
+      },
+      "14548": {
+        "from": "Minion Life",
+        "to": "Minion Revive Speed"
+      },
+      "14686": {
+        "from": "Puppet Master chance",
+        "to": "Puppet Master Chance"
+      },
+      "14693": {
+        "from": "Mace Damage",
+        "to": "Mace Aftershock Chance"
+      },
+      "14958": {
+        "from": "Critical Chance",
+        "to": "Critical Damage"
+      },
+      "15141": {
+        "from": "Impale Chance",
+        "to": "Plant Skill Damage"
+      },
+      "15301": {
+        "from": "Accuracy",
+        "to": "Reduced Accuracy"
+      },
+      "15494": {
+        "from": "Fire Damage when consuming an Endurance Charge",
+        "to": "Fire Damage if Consumed Endurance Charge"
+      },
+      "15809": {
+        "from": "Minion Critical Chance",
+        "to": "Minion Critical Damage"
+      },
+      "15899": {
+        "from": "Bleeding Damage",
+        "to": "Bleeding Duration"
+      },
+      "16013": {
+        "from": "Daze on Hit",
+        "to": "Stun Buildup"
+      },
+      "16051": {
+        "from": "Totem Attack Speed",
+        "to": "Attack Speed with Totem"
+      },
+      "16140": {
+        "from": "Daze on Hit",
+        "to": "Stun Buildup"
+      },
+      "16691": {
+        "from": "Life Leech Speed",
+        "to": "Damage while Leeching"
+      },
+      "16861": {
+        "from": "Critical Chance",
+        "to": "Non-Damaging Ailment Effect with Critical Hits"
+      },
+      "17589": {
+        "from": "Attack Damage",
+        "to": "Poison Duration"
+      },
+      "17600": {
+        "from": "Thirsting Ally",
+        "to": "Brother in Arms"
+      },
+      "17725": {
+        "from": "Bonded Precision",
+        "to": "Gelid Fangs"
+      },
+      "17729": {
+        "from": "Chance to Poison and Spell Damage",
+        "to": "Poison and Spell Damage"
+      },
+      "17923": {
+        "from": "Volatility",
+        "to": "Skill Speed"
+      },
+      "18101": {
+        "from": "Life Recoup Speed",
+        "to": "Recoup Speed"
+      },
+      "18158": {
+        "from": "Bringer of Flame",
+        "to": "Infernal Covenant"
+      },
+      "18160": {
+        "from": "Minion Critical Chance",
+        "to": "Minion Critical Damage"
+      },
+      "18419": {
+        "from": "Ancestral Mending",
+        "to": "Tawhoa's Cultivation"
+      },
+      "18472": {
+        "from": "Stun and Freeze Buildup",
+        "to": "Fragment Skill Detonation Time"
+      },
+      "18568": {
+        "from": "Mana Leech and Cold Resistance",
+        "to": "Mana Leech"
+      },
+      "18737": {
+        "from": "Critical Chance",
+        "to": "Fragment Freeze Buildup"
+      },
+      "18826": {
+        "from": "Inner Turmoil",
+        "to": "Order of the Keepers"
+      },
+      "18910": {
+        "from": "Spear Critical Chance",
+        "to": "Spear Critical Damage"
+      },
+      "19129": {
+        "from": "Pin Buildup",
+        "to": "Bleeding Duration"
+      },
+      "19249": {
+        "from": "Supportive Ancestors",
+        "to": "Valako's Tempest"
+      },
+      "19318": {
+        "from": "Puppet Master chance",
+        "to": "Puppet Master Effect"
+      },
+      "19767": {
+        "from": "Spear Attack Speed",
+        "to": "Spear Damage"
+      },
+      "19796": {
+        "from": "Attack Damage vs Bleeding Enemies",
+        "to": "Attack Damage against Bleeding Enemies"
+      },
+      "19802": {
+        "from": "Attack Critical Damage",
+        "to": "Critical Armour Break"
+      },
+      "19880": {
+        "from": "Evasion if Consumed Frenzy Charge",
+        "to": "Damage if Consumed Frenzy Charge"
+      },
+      "20236": {
+        "from": "Attack and Cast Speed on Critical",
+        "to": "Movement Speed while Stealthed"
+      },
+      "20677": {
+        "from": "For the Jugular",
+        "to": "Oath of the Brotherhood"
+      },
+      "20791": {
+        "from": "Power Charge Duration and Energy Shield",
+        "to": "Power Charge Duration"
+      },
+      "20989": {
+        "from": "Attack Area",
+        "to": "Chance for Additional Fissures"
+      },
+      "21017": {
+        "from": "Critical Chance",
+        "to": "Critical Damage"
+      },
+      "21070": {
+        "from": "Attack Critical Chance",
+        "to": "Critical Damage against Stunned Enemies"
+      },
+      "21184": {
+        "from": "Attack Area",
+        "to": "Chance for Additional Fissures"
+      },
+      "21245": {
+        "from": "Spell Critical Chance",
+        "to": "Spell Critical Damage"
+      },
+      "21279": {
+        "from": "Mark Effect and Blind Effect",
+        "to": "Mark Effect"
+      },
+      "21327": {
+        "from": "Energy Shield if Consumed Power Charge",
+        "to": "Power Charge Duration"
+      },
+      "21560": {
+        "from": "Lightning Damage",
+        "to": "Cold and Lightning Damage"
+      },
+      "21627": {
+        "from": "Bleeding Damage",
+        "to": "Bleeding Duration"
+      },
+      "21721": {
+        "from": "Bleeding Chance",
+        "to": "Bleeding Damage"
+      },
+      "21945": {
+        "from": "Damage and Criticals vs Dazed Enemies",
+        "to": "Damage vs Dazed Enemies"
+      },
+      "21982": {
+        "from": "Empowered Attack Damage and Bleeding Chance",
+        "to": "Empowered Attack Damage"
+      },
+      "22115": {
+        "from": "Intelligence",
+        "to": "Mana Flask Recovery"
+      },
+      "22208": {
+        "from": "Accuracy and Critical Chance",
+        "to": "Rage Decay Rate"
+      },
+      "22290": {
+        "from": "Spell Critical Chance",
+        "to": "Spell Damage if Critically Hit recently"
+      },
+      "22517": {
+        "from": "Poison Chance",
+        "to": "Poison Damage"
+      },
+      "22533": {
+        "from": "Cooldown Recovery Rate",
+        "to": "Reduced Slows on You"
+      },
+      "22817": {
+        "from": "Inevitable Rupture",
+        "to": "Barbed Head"
+      },
+      "22962": {
+        "from": "Incision Chance",
+        "to": "Bleeding Speed"
+      },
+      "22976": {
+        "from": "Damage against Enemies on Low Life",
+        "to": "Projectile Stun Buildup"
+      },
+      "23259": {
+        "from": "Attack Critical Chance",
+        "to": "Non-Damaging Ailment Effect with Critical Hits"
+      },
+      "23343": {
+        "from": "Life Flasks",
+        "to": "Life Flask Charges"
+      },
+      "23374": {
+        "from": "Poison Chance",
+        "to": "Faster Poison"
+      },
+      "23710": {
+        "from": "Lich",
+        "to": "Necromancer"
+      },
+      "23724": {
+        "from": "Lightning Damage",
+        "to": "Electrocute Buildup"
+      },
+      "23786": {
+        "from": "Critical Bleeding Effect",
+        "to": "Critical Bleeding Damage"
+      },
+      "23880": {
+        "from": "Mana",
+        "to": "Minion Damage"
+      },
+      "24135": {
+        "from": "Critical Chance",
+        "to": "Mana"
+      },
+      "24259": {
+        "from": "Totem Attack Speed",
+        "to": "Attack Speed with Totem"
+      },
+      "24339": {
+        "from": "Life Flasks",
+        "to": "Life Flask Recovery"
+      },
+      "24401": {
+        "from": "Poison Duration",
+        "to": "Poison Damage"
+      },
+      "24420": {
+        "from": "Critical Chance",
+        "to": "Fragment Skill Damage"
+      },
+      "24438": {
+        "from": "Hardened Wood",
+        "to": "Ngamahu's Scorching"
+      },
+      "24570": {
+        "from": "Blinded Enemies Critical",
+        "to": "Blinded Enemies Critical Chance"
+      },
+      "24753": {
+        "from": "Determined Precision",
+        "to": "Combat Prowess"
+      },
+      "25337": {
+        "from": "Poison Chance",
+        "to": "Poison Duration"
+      },
+      "25618": {
+        "from": "Spell Critical Chance",
+        "to": "Spell Critical Damage"
+      },
+      "25653": {
+        "from": "Kelari's Judgment",
+        "to": "Kelari's Judgement"
+      },
+      "25779": {
+        "from": "Darkness",
+        "to": "Skill Speed"
+      },
+      "25851": {
+        "from": "Daze on Hit",
+        "to": "Stun Buildup"
+      },
+      "26319": {
+        "from": "Critical Chance",
+        "to": "Critical Damage"
+      },
+      "26363": {
+        "from": "Life Flask Charge Generation",
+        "to": "Weary Traveller"
+      },
+      "26416": {
+        "from": "Life Flasks",
+        "to": "Life Flask Recovery"
+      },
+      "26490": {
+        "from": "One Handed Critical Chance",
+        "to": "One Handed Accuracy"
+      },
+      "26563": {
+        "from": "Bone Chains",
+        "to": "Bone Spike"
+      },
+      "26572": {
+        "from": "Criticals vs Dazed Enemies",
+        "to": "Daze Magnitude"
+      },
+      "26663": {
+        "from": "Cooldown Recovery Rate",
+        "to": "Reduced Slows on You"
+      },
+      "26945": {
+        "from": "Minion Critical Chance",
+        "to": "Minion Critical Damage"
+      },
+      "26969": {
+        "from": "Critical Chance",
+        "to": "Non-Damaging Ailment Effect with Critical Hits"
+      },
+      "27417": {
+        "from": "Destructive Apparatus",
+        "to": "Prospero's Pact"
+      },
+      "27638": {
+        "from": "Glory Generation",
+        "to": "Glory Generation and Attack Damage"
+      },
+      "27773": {
+        "from": "The Mórrigan's Guidance",
+        "to": "The Catha's Guidance"
+      },
+      "27834": {
+        "from": "Trap Critical Chance",
+        "to": "Trap Cooldown Recovery Rate"
+      },
+      "28021": {
+        "from": "Critical Damage",
+        "to": "Ambushing Damage"
+      },
+      "28214": {
+        "from": "Mana Flasks",
+        "to": "Mana Flask Recovery"
+      },
+      "28329": {
+        "from": "Pressure Points",
+        "to": "Hoarfrost"
+      },
+      "28371": {
+        "from": "Damage vs Full Life",
+        "to": "Opening Strike Damage"
+      },
+      "28573": {
+        "from": "Minion Revive Speed",
+        "to": "Minion Life"
+      },
+      "28578": {
+        "from": "Mana Regeneration and Critical Chance",
+        "to": "Mana Regeneration and Arcane Surge Effect"
+      },
+      "28976": {
+        "from": "Poison Duration",
+        "to": "Poison Damage"
+      },
+      "29941": {
+        "from": "Incision Chance",
+        "to": "Bleeding Duration"
+      },
+      "30395": {
+        "from": "Howling Beast",
+        "to": "Shattering Claws"
+      },
+      "30871": {
+        "from": "Life Flasks",
+        "to": "Life Flask Recovery"
+      },
+      "30973": {
+        "from": "Dagger Critical Chance",
+        "to": "Dagger Damage"
+      },
+      "30990": {
+        "from": "Critical Chance",
+        "to": "Critical Hit Damage"
+      },
+      "31112": {
+        "from": "Ballista Critical Strike",
+        "to": "Totem Duration"
+      },
+      "31286": {
+        "from": "Physical",
+        "to": "Physical Damage"
+      },
+      "31763": {
+        "from": "Crossbow Critical Chance",
+        "to": "Crossbow Critical Damage"
+      },
+      "31855": {
+        "from": "Life Flasks",
+        "to": "Life Flask Recovery"
+      },
+      "32016": {
+        "from": "Spell Damage",
+        "to": "Spell Damage with Martial Weapons"
+      },
+      "32123": {
+        "from": "Shock Chance",
+        "to": "Lightning Damage"
+      },
+      "32404": {
+        "from": "Spell Critical Chance",
+        "to": "Spell Damage if Critically Hit recently"
+      },
+      "32660": {
+        "from": "Critical Chance",
+        "to": "Critical Damage"
+      },
+      "32727": {
+        "from": "Armour Break",
+        "to": "Spell Impale Magnitude"
+      },
+      "32771": {
+        "from": "Darkness",
+        "to": "Chaos Damage"
+      },
+      "32813": {
+        "from": "Life Flasks",
+        "to": "Life Flask Recovery"
+      },
+      "32896": {
+        "from": "Poison Chance",
+        "to": "Faster Poison"
+      },
+      "33137": {
+        "from": "Bleed Damage",
+        "to": "Jagged Ground Duration"
+      },
+      "33216": {
+        "from": "Deep Wounds",
+        "to": "Slicing Stance"
+      },
+      "33229": {
+        "from": "Haemorrhaging Cuts",
+        "to": "Bone Armour"
+      },
+      "33391": {
+        "from": "Critical Bleeding Effect",
+        "to": "Critical Bleeding Damage and Bleeding Damage"
+      },
+      "33415": {
+        "from": "Crossbow Critical Chance",
+        "to": "Crossbow Critical Damage"
+      },
+      "33812": {
+        "from": "Warbringer",
+        "to": "Brute"
+      },
+      "33829": {
+        "from": "Critical Chance",
+        "to": "Fragment Freeze Buildup"
+      },
+      "33946": {
+        "from": "Attack Critical Chance",
+        "to": "Critical Hit Damage"
+      },
+      "33964": {
+        "from": "Trap Critical Chance",
+        "to": "Trap Cooldown Recovery Rate"
+      },
+      "34074": {
+        "from": "Attack Critical Chance",
+        "to": "Non-Damaging Ailment Effect with Critical Hits"
+      },
+      "34419": {
+        "from": "Grinning Immolation",
+        "to": "Pyromantic Pact"
+      },
+      "34449": {
+        "from": "Trap Critical Chance",
+        "to": "Trap Cooldown Recovery Rate"
+      },
+      "34747": {
+        "from": "Accuracy",
+        "to": "Frenzy Charge Duration"
+      },
+      "34817": {
+        "from": "Deepening Shadows",
+        "to": "Herald of the Dreamer"
+      },
+      "34990": {
+        "from": "Poison Chance",
+        "to": "Poison Duration"
+      },
+      "35048": {
+        "from": "Attack Critical Chance",
+        "to": "Critical Damage against Stunned Enemies"
+      },
+      "35173": {
+        "from": "Physical Damage and Critical Chance",
+        "to": "Physical Damage"
+      },
+      "35974": {
+        "from": "Totem Life",
+        "to": "Totem Life and Mana Cost Efficiency"
+      },
+      "36085": {
+        "from": "Serrated Edges",
+        "to": "Infused Edge"
+      },
+      "36270": {
+        "from": "Daze on Hit",
+        "to": "Stun Buildup"
+      },
+      "36325": {
+        "from": "Fire Penetration",
+        "to": "Faster Ignites"
+      },
+      "36449": {
+        "from": "Pin Buildup",
+        "to": "Blind Effect"
+      },
+      "36596": {
+        "from": "Damage against Enemies on Low Life",
+        "to": "Melee Stun Buildup"
+      },
+      "36630": {
+        "from": "Incision",
+        "to": "Non Lethal"
+      },
+      "36723": {
+        "from": "Stun and Freeze Buildup",
+        "to": "Fragment Skill Freeze Buildup"
+      },
+      "36894": {
+        "from": "Bleed Chance",
+        "to": "Jagged Ground Duration"
+      },
+      "37260": {
+        "from": "Warcry Speed",
+        "to": "Fragment Skill Damage"
+      },
+      "37509": {
+        "from": "Shapeshifting Critical Hit Chance",
+        "to": "Shapeshifting Damage"
+      },
+      "37519": {
+        "from": "Movement Speed ",
+        "to": "Movement Speed and Slow Effect on You"
+      },
+      "37548": {
+        "from": "Mana Leech",
+        "to": "Surpassing Impale Extraction Chance"
+      },
+      "37742": {
+        "from": "Manifold Method",
+        "to": "Shuriken "
+      },
+      "38172": {
+        "from": "Totem Placement Speed",
+        "to": "Totem Elemental Resistance"
+      },
+      "38368": {
+        "from": "Life Recoup",
+        "to": "Life Recoup and Recoup Speed"
+      },
+      "38369": {
+        "from": "Spear Critical Chance",
+        "to": "Spear Critical Damage"
+      },
+      "38541": {
+        "from": "Critical Chance",
+        "to": "Critical Damage"
+      },
+      "38663": {
+        "from": "Melee Critical Chance",
+        "to": "Critical Damage while Readied"
+      },
+      "38835": {
+        "from": "Life Recoup Speed",
+        "to": "Recoup Speed"
+      },
+      "39540": {
+        "from": "Critical Chance",
+        "to": "Critical Damage"
+      },
+      "39564": {
+        "from": "Melee Damage",
+        "to": "Readied Stance Damage and Critical Damage while Readied"
+      },
+      "39570": {
+        "from": "Bleeding Chance on Critical",
+        "to": "Critical Bleeding Damage"
+      },
+      "40024": {
+        "from": "Poison Chance",
+        "to": "Poison Duration"
+      },
+      "40244": {
+        "from": "One Handed Attack Speed",
+        "to": "One Handed Damage"
+      },
+      "40276": {
+        "from": "Bleed Chance",
+        "to": "Physical Damage"
+      },
+      "40336": {
+        "from": "Bleeding Chance",
+        "to": "Bleeding Speed"
+      },
+      "41076": {
+        "from": "Embrace the Darkness",
+        "to": "Shared Teachings"
+      },
+      "41085": {
+        "from": "Critical Chance",
+        "to": "Projectile Damage"
+      },
+      "41105": {
+        "from": "Life Recoup",
+        "to": "Life Recoup and Recoup Speed"
+      },
+      "41747": {
+        "from": "Flail Critical Chance",
+        "to": "Flail Damage"
+      },
+      "41991": {
+        "from": "Minion Attack and Cast Speed",
+        "to": "Minion Revive Speed"
+      },
+      "42354": {
+        "from": "Blinding Flash",
+        "to": "Quick Sand"
+      },
+      "42452": {
+        "from": "Shapeshifting Attack Damage",
+        "to": "Shapeshifted Damage"
+      },
+      "42714": {
+        "from": "Thousand Cuts",
+        "to": "Practised Hunter"
+      },
+      "42857": {
+        "from": "Skill Speed",
+        "to": "Attack Damage"
+      },
+      "42974": {
+        "from": "Blind Chance",
+        "to": "Blind Effect"
+      },
+      "42984": {
+        "from": "Attack Area",
+        "to": "Chance for Additional Fissures"
+      },
+      "43183": {
+        "from": "Attack Speed and Accuracy",
+        "to": "Accuracy"
+      },
+      "43263": {
+        "from": "One Handed Attack Speed",
+        "to": "One Handed Damage"
+      },
+      "43396": {
+        "from": "Ancestral Reach",
+        "to": "Tasalio's Torrent"
+      },
+      "43443": {
+        "from": "Flail Critical Chance",
+        "to": "Flail Damage"
+      },
+      "43562": {
+        "from": "Blind Chance",
+        "to": "Attack Speed"
+      },
+      "43650": {
+        "from": "Critical Chance and Damage",
+        "to": "Critical Damage and Critical Damage against Stunned Enemies"
+      },
+      "43778": {
+        "from": "Bleed Chance",
+        "to": "Jagged Ground Duration"
+      },
+      "43938": {
+        "from": "Trap Throw Speed",
+        "to": "Surpassing Trap Rearm Chance"
+      },
+      "44255": {
+        "from": "Minion Revive Speed",
+        "to": "Minion Life"
+      },
+      "44280": {
+        "from": "Mark Effect and Blind Chance",
+        "to": "Mark Effect"
+      },
+      "44357": {
+        "from": "Critical Chance",
+        "to": "Critical Damage"
+      },
+      "44420": {
+        "from": "Critical Chance",
+        "to": "Critical Damage"
+      },
+      "44765": {
+        "from": "Distracting Presence",
+        "to": "Momentum"
+      },
+      "44787": {
+        "from": "Totem Placement Speed",
+        "to": "Totem Damage"
+      },
+      "45013": {
+        "from": "Finishing Blows",
+        "to": "Press the Advantage"
+      },
+      "45193": {
+        "from": "Poison Damage",
+        "to": "Faster Poison"
+      },
+      "45751": {
+        "from": "Frightening Shield",
+        "to": "Colossal Shield"
+      },
+      "45777": {
+        "from": "Hidden Barb",
+        "to": "Straight Shot"
+      },
+      "46171": {
+        "from": "Critical Chance",
+        "to": "Spirit Reservation Efficiency"
+      },
+      "46380": {
+        "from": "Energy Shield if Consumed Power Charge",
+        "to": "Power Charge Duration"
+      },
+      "46533": {
+        "from": "Stun and Freeze Buildup",
+        "to": "Fragment Skill Detonation Time"
+      },
+      "46565": {
+        "from": "Stance Breaker",
+        "to": "Spirit of Daresso"
+      },
+      "46748": {
+        "from": "Totem Life",
+        "to": "Totem Damage"
+      },
+      "47157": {
+        "from": "Projectile Damage",
+        "to": "Projectile Damage against Enemies at Distance"
+      },
+      "47235": {
+        "from": "Blinded Enemies Critical",
+        "to": "Blinded Enemies Critical Chance"
+      },
+      "47371": {
+        "from": "Empowered Attack Damage and Bleeding Chance",
+        "to": "Empowered Attack Damage"
+      },
+      "47442": {
+        "from": "Life Flasks",
+        "to": "Minion Damage"
+      },
+      "47709": {
+        "from": "Bleeding Chance",
+        "to": "Bleeding Speed"
+      },
+      "48551": {
+        "from": "Spell Critical Chance",
+        "to": "Life Leech"
+      },
+      "48805": {
+        "from": "Spell Critical Chance",
+        "to": "Physical Damage"
+      },
+      "48979": {
+        "from": "Totem Life",
+        "to": "Totem Life and Mana Cost Efficiency"
+      },
+      "49088": {
+        "from": "Splintering Force",
+        "to": "Armed Force"
+      },
+      "49107": {
+        "from": "Critical Chance",
+        "to": "Spirit Reservation Efficiency"
+      },
+      "49291": {
+        "from": "Life Flask Charge Generation",
+        "to": "Life Flask Recovery"
+      },
+      "49320": {
+        "from": "Dagger Critical Chance",
+        "to": "Dagger Damage"
+      },
+      "49394": {
+        "from": "Critical Bleeding Effect",
+        "to": "Critical Bleeding Damage"
+      },
+      "49466": {
+        "from": "Life Flasks",
+        "to": "Life Flask Recovery"
+      },
+      "49473": {
+        "from": "Incision Chance",
+        "to": "Maim Chance"
+      },
+      "51105": {
+        "from": "Spirit Bond",
+        "to": "Ikiaho's Teachings"
+      },
+      "51743": {
+        "from": "Shapeshifting Attack Damage",
+        "to": "Shapeshifted Damage"
+      },
+      "51820": {
+        "from": "Ancestral Conduits",
+        "to": "Arohongui's Crescent"
+      },
+      "52215": {
+        "from": "Dagger Critical Chance",
+        "to": "Dagger Damage"
+      },
+      "52348": {
+        "from": "Carved Earth",
+        "to": "Tukohama's Fury"
+      },
+      "52630": {
+        "from": "Critical Damage vs Full Life",
+        "to": "Ambush Critical Damage"
+      },
+      "52684": {
+        "from": "Eroding Chains",
+        "to": "Blistering Sandstorm"
+      },
+      "52703": {
+        "from": "Gore Spike",
+        "to": "Sanguine Tides"
+      },
+      "52829": {
+        "from": "Mace Damage and Stun Buildup",
+        "to": "Mace Aftershock Chance and Stun Buildup"
+      },
+      "52973": {
+        "from": "Impale Chance",
+        "to": "Spell Critical Damage"
+      },
+      "53150": {
+        "from": "Sharp Sight",
+        "to": "Honed Blade"
+      },
+      "53324": {
+        "from": "Puppet Master chance",
+        "to": "Puppet Master Chance"
+      },
+      "53524": {
+        "from": "Armour Break",
+        "to": "Spell Impale Magnitude"
+      },
+      "53795": {
+        "from": "Puppet Master chance",
+        "to": "Puppet Master Chance"
+      },
+      "54176": {
+        "from": "Shock Chance",
+        "to": "Lightning Damage"
+      },
+      "54562": {
+        "from": "Critical Chance",
+        "to": "Spirit Reservation Efficiency"
+      },
+      "54678": {
+        "from": "Shock Chance",
+        "to": "Lightning Damage"
+      },
+      "54733": {
+        "from": "Puppet Master chance",
+        "to": "Puppet Master Effect"
+      },
+      "54934": {
+        "from": "Fire Damage when consuming an Endurance Charge",
+        "to": "Fire Damage if Consumed Endurance Charge"
+      },
+      "55066": {
+        "from": "Attack Damage vs Bleeding Enemies",
+        "to": "Attack Damage against Bleeding Enemies"
+      },
+      "55088": {
+        "from": "Critical Chance",
+        "to": "Critical Damage"
+      },
+      "55231": {
+        "from": "Bleeding Chance",
+        "to": "Bleeding Damage"
+      },
+      "55463": {
+        "from": "Shock Chance",
+        "to": "Lightning Damage"
+      },
+      "55536": {
+        "from": "Gemling Legionnaire",
+        "to": "Gambler"
+      },
+      "55724": {
+        "from": "Incision Chance",
+        "to": "Bleeding Damage"
+      },
+      "56090": {
+        "from": "Chance to Poison and Spell Damage",
+        "to": "Poison and Spell Damage"
+      },
+      "56330": {
+        "from": "Bleeding Chance on Critical",
+        "to": "Bleeding Damage"
+      },
+      "56334": {
+        "from": "Energy and Critical Chance",
+        "to": "Energy"
+      },
+      "56366": {
+        "from": "Silent Shiv",
+        "to": "Perandus Heirloom"
+      },
+      "56876": {
+        "from": "Energy Shield if Consumed Power Charge",
+        "to": "Power Charge Duration"
+      },
+      "57178": {
+        "from": "Spell Critical Chance and Critical Ailment Effect",
+        "to": "Spell Critical Damage"
+      },
+      "57181": {
+        "from": "Critical Chance",
+        "to": "Critical Damage"
+      },
+      "57196": {
+        "from": "Attack Speed",
+        "to": "Physical Damage"
+      },
+      "57227": {
+        "from": "Attack Critical Chance",
+        "to": "Critical Hit Damage against Bleeding Enemies"
+      },
+      "57555": {
+        "from": "Impale Chance",
+        "to": "Spell Critical Damage"
+      },
+      "57617": {
+        "from": "Shifted Strikes",
+        "to": "Shapeshifted Damage"
+      },
+      "57921": {
+        "from": "Wolf's Howl",
+        "to": "Wolf's Claw"
+      },
+      "57945": {
+        "from": "Life Flask Charge Generation",
+        "to": "Life Flask Recovery"
+      },
+      "58183": {
+        "from": "Blood Tearing",
+        "to": "Ossification"
+      },
+      "58388": {
+        "from": "Life Flasks",
+        "to": "Life Flask Recovery"
+      },
+      "58644": {
+        "from": "Bleeding Damage",
+        "to": "Attack Damage against Bleeding Enemies"
+      },
+      "58848": {
+        "from": "Incision Chance",
+        "to": "Attack Damage against Bleeding Enemies"
+      },
+      "59061": {
+        "from": "Critical Damage",
+        "to": "Critical Damage Bonus on You"
+      },
+      "59136": {
+        "from": "Chance to Poison and Spell Damage",
+        "to": "Poison and Spell Damage"
+      },
+      "59256": {
+        "from": "Critical Chance",
+        "to": "Critical Damage"
+      },
+      "59390": {
+        "from": "Evasion if Consumed Frenzy Charge",
+        "to": "Damage if Consumed Frenzy Charge"
+      },
+      "59413": {
+        "from": "Life Recoup Speed",
+        "to": "Life Recoup"
+      },
+      "59442": {
+        "from": "Life Recoup Speed",
+        "to": "Recoup Speed"
+      },
+      "59446": {
+        "from": "Life Flask Charges",
+        "to": "Mana Flask Recovery"
+      },
+      "59503": {
+        "from": "Accuracy and Critical Chance",
+        "to": "Rage Decay Rate"
+      },
+      "60034": {
+        "from": "Falcon Dive",
+        "to": "Thrill of the Hunt"
+      },
+      "60241": {
+        "from": "Bleed Chance",
+        "to": "Physical Damage"
+      },
+      "60560": {
+        "from": "Damage vs Full Life",
+        "to": "Opening Strike Damage"
+      },
+      "60568": {
+        "from": "Totem Placement Speed",
+        "to": "Totem Elemental Resistance"
+      },
+      "60738": {
+        "from": "Life Flasks",
+        "to": "Life Flask Recovery"
+      },
+      "60829": {
+        "from": "Incision Chance",
+        "to": "Bleeding Duration"
+      },
+      "61179": {
+        "from": "Spell Critical Chance",
+        "to": "Spell Critical Damage"
+      },
+      "61263": {
+        "from": "Poison Duration on You",
+        "to": "Attack Cost Efficiency"
+      },
+      "61347": {
+        "from": "Projectile Critical Chance",
+        "to": "Projectile Damage"
+      },
+      "61421": {
+        "from": "Energy and Critical Chance",
+        "to": "Energy"
+      },
+      "61487": {
+        "from": "Damage against Enemies on Low Life",
+        "to": "Two Handed Area of Effect"
+      },
+      "61601": {
+        "from": "True Strike",
+        "to": "Finish the Job"
+      },
+      "61615": {
+        "from": "Life Recoup Speed",
+        "to": "Recoup Speed"
+      },
+      "61800": {
+        "from": "Critical Damage vs Full Life",
+        "to": "Ambush Critical Damage"
+      },
+      "61896": {
+        "from": "Shapeshifted Critical Chance",
+        "to": "Shapeshifted Elemental Damage"
+      },
+      "61905": {
+        "from": "Bleed Chance",
+        "to": "Physical Damage"
+      },
+      "62001": {
+        "from": "Backstabbing",
+        "to": "Sharpened Storm"
+      },
+      "62039": {
+        "from": "Melee Damage",
+        "to": "Readied Stance Damage"
+      },
+      "62194": {
+        "from": "Pin Buildup",
+        "to": "Bleeding Duration"
+      },
+      "62210": {
+        "from": "Puppet Master chance",
+        "to": "Endless Dance"
+      },
+      "62388": {
+        "from": "Bleed on Critical Chance",
+        "to": "Physical Damage"
+      },
+      "62424": {
+        "from": "Critical Chance",
+        "to": "Projectile Damage"
+      },
+      "62609": {
+        "from": "Ancestral Unity",
+        "to": "Ramako's Solstice"
+      },
+      "62723": {
+        "from": "Puppet Master chance",
+        "to": "Puppet Master Chance"
+      },
+      "63484": {
+        "from": "Flammability Magnitude",
+        "to": "Cooldown Recovery Rate"
+      },
+      "63814": {
+        "from": "Bleeding Chance",
+        "to": "Bleeding Speed"
+      },
+      "63828": {
+        "from": "Ballista Critical Strike and Damage",
+        "to": "Ballista Critical Damage"
+      },
+      "64056": {
+        "from": "Daze Chance",
+        "to": "Stun Buildup"
+      },
+      "64295": {
+        "from": "Trap Critical Chance",
+        "to": "Trap Cooldown Recovery Rate"
+      },
+      "64345": {
+        "from": "Attack Damage",
+        "to": "Projectile Stun Buildup"
+      },
+      "64399": {
+        "from": "Attack Critical Damage",
+        "to": "Critical Armour Break"
+      },
+      "64462": {
+        "from": "Mana Leech",
+        "to": "Poison Damage"
+      },
+      "64488": {
+        "from": "Projectile Critical Chance",
+        "to": "Projectile Damage"
+      },
+      "64591": {
+        "from": "Ruzhan's Trap",
+        "to": "Ruzhan's Gambit"
+      },
+      "64804": {
+        "from": "Puppet Master chance",
+        "to": "Puppet Master Duration"
+      },
+      "64996": {
+        "from": "Bleed Chance",
+        "to": "Physical Damage"
+      },
+      "65256": {
+        "from": "Widespread Coverage",
+        "to": "Pefected Priming"
+      },
+      "65322": {
+        "from": "Bleeding Chance",
+        "to": "Bleeding Damage"
+      },
+      "65413": {
+        "from": "Spell Critical Chance",
+        "to": "Spell Critical Damage"
+      },
+      "65518": {
+        "from": "Sanguine Tides",
+        "to": "Dominion of Blood"
+      }
+    }
+  },
+  "gems": {
+    "renamed": {
+      "Metadata/Items/Gems/SkillGemAmbrosiaSupport": {
+        "from": "Ambrosia",
+        "to": "Ambrosia I"
+      },
+      "Metadata/Items/Gems/SkillGemAmbushSupport": {
+        "from": "Ambush",
+        "to": "Find Weakness"
+      },
+      "Metadata/Items/Gems/SkillGemAmmoConservationSupportThree": {
+        "from": "Ammo Conservation III",
+        "to": "Measured Ammo Conservation"
+      },
+      "Metadata/Items/Gems/SkillGemArmourBreakSupport": {
+        "from": "Armour Break I",
+        "to": "Armour Break"
+      },
+      "Metadata/Items/Gems/SkillGemBiddingSupportThree": {
+        "from": "Bidding III",
+        "to": "Master's Will"
+      },
+      "Metadata/Items/Gems/SkillGemBlindSupport": {
+        "from": "Blind I",
+        "to": "Surprise Attack"
+      },
+      "Metadata/Items/Gems/SkillGemBlindSupportTwo": {
+        "from": "Blind II",
+        "to": "Blinding Potency"
+      },
+      "Metadata/Items/Gems/SkillGemBountySupport": {
+        "from": "Bounty I",
+        "to": "Bounty"
+      },
+      "Metadata/Items/Gems/SkillGemBrutalitySupportThree": {
+        "from": "Brutality III",
+        "to": "Pure Brutality"
+      },
+      "Metadata/Items/Gems/SkillGemChargeInhibitionSupport": {
+        "from": "Inhibitor",
+        "to": "Charge Inhibitor"
+      },
+      "Metadata/Items/Gems/SkillGemColdPenetrationSupport": {
+        "from": "Cold Penetration",
+        "to": "Elemental Penetration",
+        "merged": true
+      },
+      "Metadata/Items/Gems/SkillGemCrescendoSupportThree": {
+        "from": "Crescendo III",
+        "to": "Ancestral Crescendo"
+      },
+      "Metadata/Items/Gems/SkillGemDurabilitySupport": {
+        "from": "Durability",
+        "to": "Durability I"
+      },
+      "Metadata/Items/Gems/SkillGemElementalArmamentSupportThree": {
+        "from": "Elemental Armament III",
+        "to": "Elemental Confluence"
+      },
+      "Metadata/Items/Gems/SkillGemEmpoweredSparksSupport": {
+        "from": "Empowered Sparks I",
+        "to": "Charged Sparks"
+      },
+      "Metadata/Items/Gems/SkillGemExplosiveGrowthSupportTwo": {
+        "from": "Accelerated Growth II",
+        "to": "Malignant Growth"
+      },
+      "Metadata/Items/Gems/SkillGemFanTheFlamesSupport": {
+        "from": "Fan The Flames",
+        "to": "Fan The Flames I"
+      },
+      "Metadata/Items/Gems/SkillGemFirePenetrationSupport": {
+        "from": "Fire Penetration I",
+        "to": "Elemental Penetration",
+        "merged": true
+      },
+      "Metadata/Items/Gems/SkillGemFlamepierceSupport": {
+        "from": "Flamepierce",
+        "to": "Innocence's Ambition"
+      },
+      "Metadata/Items/Gems/SkillGemFreezeForkSupport": {
+        "from": "Freezefork",
+        "to": "Sin's Lament"
+      },
+      "Metadata/Items/Gems/SkillGemFreshClipSupport": {
+        "from": "Fresh Clip I",
+        "to": "Fresh Clip"
+      },
+      "Metadata/Items/Gems/SkillGemFreshClipSupportTwo": {
+        "from": "Fresh Clip II",
+        "to": "Rapid Clip"
+      },
+      "Metadata/Items/Gems/SkillGemGalvanicShards": {
+        "from": "Galvanic Shards",
+        "to": "Shockburst Shards",
+        "merged": true
+      },
+      "Metadata/Items/Gems/SkillGemIgniteDurationSupportThree": {
+        "from": "Eternal Flame III",
+        "to": "Inferno"
+      },
+      "Metadata/Items/Gems/SkillGemInevitableCriticalsSupport": {
+        "from": "Inexorable Critical I",
+        "to": "Inexorable Critical"
+      },
+      "Metadata/Items/Gems/SkillGemInevitableCriticalsSupportTwo": {
+        "from": "Inexorable Critical II",
+        "to": "Avowed Inexorable Critical"
+      },
+      "Metadata/Items/Gems/SkillGemJaggedGroundSupport": {
+        "from": "Jagged Ground I",
+        "to": "Jagged Ground"
+      },
+      "Metadata/Items/Gems/SkillGemJaggedGroundSupportTwo": {
+        "from": "Jagged Ground II",
+        "to": "Tectonic Ground"
+      },
+      "Metadata/Items/Gems/SkillGemLightningPenetrationSupport": {
+        "from": "Lightning Penetration",
+        "to": "Elemental Penetration",
+        "merged": true
+      },
+      "Metadata/Items/Gems/SkillGemLivingLightningSupport": {
+        "from": "Living Lightning",
+        "to": "Living Lightning I"
+      },
+      "Metadata/Items/Gems/SkillGemMarkForDeathSupport": {
+        "from": "Mark for Death",
+        "to": "Mark for Death I"
+      },
+      "Metadata/Items/Gems/SkillGemMarkOfSiphoningSupport": {
+        "from": "Mark of Siphoning",
+        "to": "Mark of Siphoning I"
+      },
+      "Metadata/Items/Gems/SkillGemMirageArcher": {
+        "from": "Mirage Archer",
+        "to": "Projected Mirage"
+      },
+      "Metadata/Items/Gems/SkillGemNovaProjectilesSupport": {
+        "from": "Nova Projectiles I",
+        "to": "Nova Projectiles"
+      },
+      "Metadata/Items/Gems/SkillGemNovaProjectilesTwoSupport": {
+        "from": "Nova Projectiles II",
+        "to": "Burst Nova"
+      },
+      "Metadata/Items/Gems/SkillGemOverchargeSupport": {
+        "from": "Overcharge",
+        "to": "Overamplification"
+      },
+      "Metadata/Items/Gems/SkillGemPinSupport": {
+        "from": "Pin I",
+        "to": "Pin"
+      },
+      "Metadata/Items/Gems/SkillGemPracticalMagicSupport": {
+        "from": "Practical Magic I",
+        "to": "Practical Magic"
+      },
+      "Metadata/Items/Gems/SkillGemProfanitySupport": {
+        "from": "Profanity I",
+        "to": "Profanity"
+      },
+      "Metadata/Items/Gems/SkillGemProfanitySupportTwo": {
+        "from": "Profanity II",
+        "to": "Pervasive Profanity"
+      },
+      "Metadata/Items/Gems/SkillGemProjectileAccelerationSupport": {
+        "from": "Projectile Acceleration I",
+        "to": "Projectile Acceleration"
+      },
+      "Metadata/Items/Gems/SkillGemProjectileAccelerationSupportThree": {
+        "from": "Projectile Acceleration III",
+        "to": "Ballistics"
+      },
+      "Metadata/Items/Gems/SkillGemProjectileAccelerationSupportTwo": {
+        "from": "Projectile Acceleration II",
+        "to": "Phasing"
+      },
+      "Metadata/Items/Gems/SkillGemProjectileDecelerationSupport": {
+        "from": "Projectile Deceleration I",
+        "to": "Heavy Projectiles I"
+      },
+      "Metadata/Items/Gems/SkillGemProjectileDecelerationSupportTwo": {
+        "from": "Projectile Deceleration II",
+        "to": "Heavy Projectiles II"
+      },
+      "Metadata/Items/Gems/SkillGemRapidAttacksSupportThree": {
+        "from": "Rapid Attacks III",
+        "to": "Frantic Rapid Attacks"
+      },
+      "Metadata/Items/Gems/SkillGemRapidCastingSupportThree": {
+        "from": "Rapid Casting III",
+        "to": "Shifting Rapid Casting"
+      },
+      "Metadata/Items/Gems/SkillGemRefractionSupportThree": {
+        "from": "Refraction III",
+        "to": "Subjugation"
+      },
+      "Metadata/Items/Gems/SkillGemRemnantPotencySupport": {
+        "from": "Remnant Potency I",
+        "to": "Remnant Potency"
+      },
+      "Metadata/Items/Gems/SkillGemRemnantPotencySupportTwo": {
+        "from": "Remnant Potency II",
+        "to": "Remnant Resonance"
+      },
+      "Metadata/Items/Gems/SkillGemRuptureSupport": {
+        "from": "Rupture",
+        "to": "Compound Fracture"
+      },
+      "Metadata/Items/Gems/SkillGemShockConductionSupport": {
+        "from": "Shock Conduction",
+        "to": "Shock Conduction I"
+      },
+      "Metadata/Items/Gems/SkillGemShockburstRounds": {
+        "from": "Shockburst Rounds",
+        "to": "Galvanic Rounds",
+        "merged": true
+      },
+      "Metadata/Items/Gems/SkillGemSpiralingConspiracy": {
+        "from": "Spiraling Conspiracy",
+        "to": "Spiralling Conspiracy"
+      },
+      "Metadata/Items/Gems/SkillGemStunSupportThree": {
+        "from": "Stun III",
+        "to": "Relentless Stun"
+      },
+      "Metadata/Items/Gems/SkillGemSwiftAfflictionSupportThree": {
+        "from": "Swift Affliction III",
+        "to": "Acute Affliction"
+      },
+      "Metadata/Items/Gems/SkillGemThrillOfTheKillSupport": {
+        "from": "Thrill of the Kill",
+        "to": "Thrill of the Kill I"
+      },
+      "Metadata/Items/Gems/SkillGemUpheavalSupport": {
+        "from": "Upheaval I",
+        "to": "Upheaval"
+      },
+      "Metadata/Items/Gems/SkillGemUpheavalSupportTwo": {
+        "from": "Upheaval II",
+        "to": "Seismic Upheaval"
+      }
+    },
+    "removed": {}
+  },
+  "bases": {
+    "removed": [
+      "Ancient Greatblade",
+      "Arcane Dirk",
+      "Arced Longsword",
+      "Armoured Cap",
+      "Armoured Vest",
+      "Blessed Claymore",
+      "Broad Greatsword",
+      "Coiled Trap",
+      "Dart Trap",
+      "Devout Garb",
+      "Elegant Focus",
+      "Flanged Greatblade",
+      "Grand Mitts",
+      "Incense Trap",
+      "Intricate Trap",
+      "Iron Greatsword",
+      "Keen Greatsword",
+      "Kris Knife",
+      "Magus Focus",
+      "Mail Coat",
+      "Obsidian Greatsword",
+      "Pious Sceptre",
+      "Plated Raiment",
+      "Rippled Greatsword",
+      "Runeforged Armoured Cap",
+      "Runeforged Armoured Vest",
+      "Runeforged Devout Garb",
+      "Runeforged Grand Mitts",
+      "Runeforged Mail Coat",
+      "Runeforged Plated Raiment",
+      "Runeforged Slayer Armour",
+      "Runeforged Steeltoe Boots",
+      "Runeforged Torment Jacket",
+      "Runemastered Armoured Cap",
+      "Runemastered Armoured Vest",
+      "Runemastered Enlightened Robe",
+      "Runemastered Plated Raiment",
+      "Runemastered Steeltoe Boots",
+      "Shrapnel Trap",
+      "Shrine Sceptre (Purity of Cold)",
+      "Shrine Sceptre (Purity of Fire)",
+      "Shrine Sceptre (Purity of Lighting)",
+      "Slayer Armour",
+      "Spriggan Staff",
+      "Steeltoe Boots",
+      "Stone Greatsword",
+      "Sword Spear",
+      "Torment Jacket",
+      "Ultra Greatsword",
+      "Vampiric Blade",
+      "Wyrm Quarterstaff"
+    ]
+  },
+  "uniques": {
+    "removed": []
+  },
+  "patchNoteRenames": [
+    {
+      "from": "Aerisvane's Wings",
+      "to": "Pledge of Absolution"
+    },
+    {
+      "from": "Galvanic Shards",
+      "to": "Shockburst Shards"
+    },
+    {
+      "from": "Shockburst Rounds",
+      "to": "Galvanic Rounds"
+    },
+    {
+      "from": "Mirage Archer",
+      "to": "Projected Mirage"
+    },
+    {
+      "from": "Accelerated Growth II",
+      "to": "Malignant Growth"
+    },
+    {
+      "from": "Ambush Support",
+      "to": "Find Weakness"
+    },
+    {
+      "from": "Ammo Conservation III",
+      "to": "Measured Ammo Conservation"
+    },
+    {
+      "from": "Bidding III",
+      "to": "Master's Will"
+    },
+    {
+      "from": "Blind I",
+      "to": "Surprise Attack"
+    },
+    {
+      "from": "Blind II",
+      "to": "Blinding Potency"
+    },
+    {
+      "from": "Brutality III",
+      "to": "Pure Brutality"
+    },
+    {
+      "from": "Crescendo III",
+      "to": "Ancestral Crescendo"
+    },
+    {
+      "from": "Empowered Sparks I",
+      "to": "Charged Sparks"
+    },
+    {
+      "from": "Empowered Sparks II",
+      "to": "Polar Sparks"
+    },
+    {
+      "from": "Eternal Flame III",
+      "to": "Inferno"
+    },
+    {
+      "from": "Fresh Clip I",
+      "to": "Fresh Clip"
+    },
+    {
+      "from": "Fresh Clip II",
+      "to": "Rapid Clip"
+    },
+    {
+      "from": "Jagged Ground II",
+      "to": "Tectonic Ground"
+    },
+    {
+      "from": "Overcharge",
+      "to": "Overamplification"
+    },
+    {
+      "from": "Pin I",
+      "to": "Pin"
+    },
+    {
+      "from": "Profanity II",
+      "to": "Pervasive Profanity"
+    },
+    {
+      "from": "Projectile Acceleration II",
+      "to": "Phasing"
+    },
+    {
+      "from": "Rapid Attacks III",
+      "to": "Frantic Rapid Attacks"
+    },
+    {
+      "from": "Refraction III",
+      "to": "Subjugation"
+    },
+    {
+      "from": "Remnant Potency II",
+      "to": "Remnant Resonance Support"
+    },
+    {
+      "from": "Stun III",
+      "to": "Relentless Stun"
+    },
+    {
+      "from": "Swift Affliction III",
+      "to": "Acute Affliction"
+    },
+    {
+      "from": "Thrill of the Kill",
+      "to": "Thrill of the Kill I"
+    },
+    {
+      "from": "Upheaval II",
+      "to": "Seismic Upheaval"
+    },
+    {
+      "from": "Rupture",
+      "to": "Compound Fracture"
+    }
+  ],
+  "unobtainableGems": {
+    "source": "https://poe2db.tw/us/Version_1.0.0",
+    "gems": [
+      "Admixture",
+      "Alignment I",
+      "Alignment II",
+      "Alignment III",
+      "Armour Break",
+      "Armour Break II",
+      "Armour Break III",
+      "Barbs III",
+      "Bleed I",
+      "Bleed II",
+      "Bleed III",
+      "Bleed IV",
+      "Blindside",
+      "Bounty II",
+      "Brutus' Brain",
+      "Catha's Brilliance",
+      "Catharsis",
+      "Commiserate",
+      "Crackling Barrier",
+      "Excise",
+      "Execrate",
+      "Fire Penetration II",
+      "Incision",
+      "Inexorable Critical",
+      "Overreach",
+      "Persistent Ground III",
+      "Pin II",
+      "Pin III",
+      "Pinpoint Critical",
+      "Poison I",
+      "Poison II",
+      "Poison III",
+      "Practical Magic II",
+      "Refutation",
+      "Reinforced Totems I",
+      "Reinforced Totems II",
+      "Remnant Potency III",
+      "Rending Apex",
+      "Syzygy",
+      "Upwelling I",
+      "Upwelling II",
+      "Urgent Totems III",
+      "Volatility"
+    ]
   }
- },
- "gems": {
-  "renamed": {
-   "Metadata/Items/Gems/SkillGemAmbrosiaSupport": {
-    "from": "Ambrosia",
-    "to": "Ambrosia I"
-   },
-   "Metadata/Items/Gems/SkillGemAmbushSupport": {
-    "from": "Ambush",
-    "to": "Find Weakness"
-   },
-   "Metadata/Items/Gems/SkillGemAmmoConservationSupportThree": {
-    "from": "Ammo Conservation III",
-    "to": "Measured Ammo Conservation"
-   },
-   "Metadata/Items/Gems/SkillGemArmourBreakSupport": {
-    "from": "Armour Break I",
-    "to": "Armour Break"
-   },
-   "Metadata/Items/Gems/SkillGemBiddingSupportThree": {
-    "from": "Bidding III",
-    "to": "Master's Will"
-   },
-   "Metadata/Items/Gems/SkillGemBlindSupport": {
-    "from": "Blind I",
-    "to": "Surprise Attack"
-   },
-   "Metadata/Items/Gems/SkillGemBlindSupportTwo": {
-    "from": "Blind II",
-    "to": "Blinding Potency"
-   },
-   "Metadata/Items/Gems/SkillGemBountySupport": {
-    "from": "Bounty I",
-    "to": "Bounty"
-   },
-   "Metadata/Items/Gems/SkillGemBrutalitySupportThree": {
-    "from": "Brutality III",
-    "to": "Pure Brutality"
-   },
-   "Metadata/Items/Gems/SkillGemChargeInhibitionSupport": {
-    "from": "Inhibitor",
-    "to": "Charge Inhibitor"
-   },
-   "Metadata/Items/Gems/SkillGemColdPenetrationSupport": {
-    "from": "Cold Penetration",
-    "to": "Elemental Penetration",
-    "merged": true
-   },
-   "Metadata/Items/Gems/SkillGemCrescendoSupportThree": {
-    "from": "Crescendo III",
-    "to": "Ancestral Crescendo"
-   },
-   "Metadata/Items/Gems/SkillGemDurabilitySupport": {
-    "from": "Durability",
-    "to": "Durability I"
-   },
-   "Metadata/Items/Gems/SkillGemElementalArmamentSupportThree": {
-    "from": "Elemental Armament III",
-    "to": "Elemental Confluence"
-   },
-   "Metadata/Items/Gems/SkillGemEmpoweredSparksSupport": {
-    "from": "Empowered Sparks I",
-    "to": "Charged Sparks"
-   },
-   "Metadata/Items/Gems/SkillGemExplosiveGrowthSupportTwo": {
-    "from": "Accelerated Growth II",
-    "to": "Malignant Growth"
-   },
-   "Metadata/Items/Gems/SkillGemFanTheFlamesSupport": {
-    "from": "Fan The Flames",
-    "to": "Fan The Flames I"
-   },
-   "Metadata/Items/Gems/SkillGemFirePenetrationSupport": {
-    "from": "Fire Penetration I",
-    "to": "Elemental Penetration",
-    "merged": true
-   },
-   "Metadata/Items/Gems/SkillGemFlamepierceSupport": {
-    "from": "Flamepierce",
-    "to": "Innocence's Ambition"
-   },
-   "Metadata/Items/Gems/SkillGemFreezeForkSupport": {
-    "from": "Freezefork",
-    "to": "Sin's Lament"
-   },
-   "Metadata/Items/Gems/SkillGemFreshClipSupport": {
-    "from": "Fresh Clip I",
-    "to": "Fresh Clip"
-   },
-   "Metadata/Items/Gems/SkillGemFreshClipSupportTwo": {
-    "from": "Fresh Clip II",
-    "to": "Rapid Clip"
-   },
-   "Metadata/Items/Gems/SkillGemGalvanicShards": {
-    "from": "Galvanic Shards",
-    "to": "Shockburst Shards",
-    "merged": true
-   },
-   "Metadata/Items/Gems/SkillGemIgniteDurationSupportThree": {
-    "from": "Eternal Flame III",
-    "to": "Inferno"
-   },
-   "Metadata/Items/Gems/SkillGemInevitableCriticalsSupport": {
-    "from": "Inexorable Critical I",
-    "to": "Inexorable Critical"
-   },
-   "Metadata/Items/Gems/SkillGemInevitableCriticalsSupportTwo": {
-    "from": "Inexorable Critical II",
-    "to": "Avowed Inexorable Critical"
-   },
-   "Metadata/Items/Gems/SkillGemJaggedGroundSupport": {
-    "from": "Jagged Ground I",
-    "to": "Jagged Ground"
-   },
-   "Metadata/Items/Gems/SkillGemJaggedGroundSupportTwo": {
-    "from": "Jagged Ground II",
-    "to": "Tectonic Ground"
-   },
-   "Metadata/Items/Gems/SkillGemLightningPenetrationSupport": {
-    "from": "Lightning Penetration",
-    "to": "Elemental Penetration",
-    "merged": true
-   },
-   "Metadata/Items/Gems/SkillGemLivingLightningSupport": {
-    "from": "Living Lightning",
-    "to": "Living Lightning I"
-   },
-   "Metadata/Items/Gems/SkillGemMarkForDeathSupport": {
-    "from": "Mark for Death",
-    "to": "Mark for Death I"
-   },
-   "Metadata/Items/Gems/SkillGemMarkOfSiphoningSupport": {
-    "from": "Mark of Siphoning",
-    "to": "Mark of Siphoning I"
-   },
-   "Metadata/Items/Gems/SkillGemMirageArcher": {
-    "from": "Mirage Archer",
-    "to": "Projected Mirage"
-   },
-   "Metadata/Items/Gems/SkillGemNovaProjectilesSupport": {
-    "from": "Nova Projectiles I",
-    "to": "Nova Projectiles"
-   },
-   "Metadata/Items/Gems/SkillGemNovaProjectilesTwoSupport": {
-    "from": "Nova Projectiles II",
-    "to": "Burst Nova"
-   },
-   "Metadata/Items/Gems/SkillGemOverchargeSupport": {
-    "from": "Overcharge",
-    "to": "Overamplification"
-   },
-   "Metadata/Items/Gems/SkillGemPinSupport": {
-    "from": "Pin I",
-    "to": "Pin"
-   },
-   "Metadata/Items/Gems/SkillGemPracticalMagicSupport": {
-    "from": "Practical Magic I",
-    "to": "Practical Magic"
-   },
-   "Metadata/Items/Gems/SkillGemProfanitySupport": {
-    "from": "Profanity I",
-    "to": "Profanity"
-   },
-   "Metadata/Items/Gems/SkillGemProfanitySupportTwo": {
-    "from": "Profanity II",
-    "to": "Pervasive Profanity"
-   },
-   "Metadata/Items/Gems/SkillGemProjectileAccelerationSupport": {
-    "from": "Projectile Acceleration I",
-    "to": "Projectile Acceleration"
-   },
-   "Metadata/Items/Gems/SkillGemProjectileAccelerationSupportThree": {
-    "from": "Projectile Acceleration III",
-    "to": "Ballistics"
-   },
-   "Metadata/Items/Gems/SkillGemProjectileAccelerationSupportTwo": {
-    "from": "Projectile Acceleration II",
-    "to": "Phasing"
-   },
-   "Metadata/Items/Gems/SkillGemProjectileDecelerationSupport": {
-    "from": "Projectile Deceleration I",
-    "to": "Heavy Projectiles I"
-   },
-   "Metadata/Items/Gems/SkillGemProjectileDecelerationSupportTwo": {
-    "from": "Projectile Deceleration II",
-    "to": "Heavy Projectiles II"
-   },
-   "Metadata/Items/Gems/SkillGemRapidAttacksSupportThree": {
-    "from": "Rapid Attacks III",
-    "to": "Frantic Rapid Attacks"
-   },
-   "Metadata/Items/Gems/SkillGemRapidCastingSupportThree": {
-    "from": "Rapid Casting III",
-    "to": "Shifting Rapid Casting"
-   },
-   "Metadata/Items/Gems/SkillGemRefractionSupportThree": {
-    "from": "Refraction III",
-    "to": "Subjugation"
-   },
-   "Metadata/Items/Gems/SkillGemRemnantPotencySupport": {
-    "from": "Remnant Potency I",
-    "to": "Remnant Potency"
-   },
-   "Metadata/Items/Gems/SkillGemRemnantPotencySupportTwo": {
-    "from": "Remnant Potency II",
-    "to": "Remnant Resonance"
-   },
-   "Metadata/Items/Gems/SkillGemRuptureSupport": {
-    "from": "Rupture",
-    "to": "Compound Fracture"
-   },
-   "Metadata/Items/Gems/SkillGemShockConductionSupport": {
-    "from": "Shock Conduction",
-    "to": "Shock Conduction I"
-   },
-   "Metadata/Items/Gems/SkillGemShockburstRounds": {
-    "from": "Shockburst Rounds",
-    "to": "Galvanic Rounds",
-    "merged": true
-   },
-   "Metadata/Items/Gems/SkillGemSpiralingConspiracy": {
-    "from": "Spiraling Conspiracy",
-    "to": "Spiralling Conspiracy"
-   },
-   "Metadata/Items/Gems/SkillGemStunSupportThree": {
-    "from": "Stun III",
-    "to": "Relentless Stun"
-   },
-   "Metadata/Items/Gems/SkillGemSwiftAfflictionSupportThree": {
-    "from": "Swift Affliction III",
-    "to": "Acute Affliction"
-   },
-   "Metadata/Items/Gems/SkillGemThrillOfTheKillSupport": {
-    "from": "Thrill of the Kill",
-    "to": "Thrill of the Kill I"
-   },
-   "Metadata/Items/Gems/SkillGemUpheavalSupport": {
-    "from": "Upheaval I",
-    "to": "Upheaval"
-   },
-   "Metadata/Items/Gems/SkillGemUpheavalSupportTwo": {
-    "from": "Upheaval II",
-    "to": "Seismic Upheaval"
-   }
-  },
-  "removed": {}
- },
- "bases": {
-  "removed": [
-   "Ancient Greatblade",
-   "Arcane Dirk",
-   "Arced Longsword",
-   "Armoured Cap",
-   "Armoured Vest",
-   "Blessed Claymore",
-   "Broad Greatsword",
-   "Coiled Trap",
-   "Dart Trap",
-   "Devout Garb",
-   "Elegant Focus",
-   "Flanged Greatblade",
-   "Grand Mitts",
-   "Incense Trap",
-   "Intricate Trap",
-   "Iron Greatsword",
-   "Keen Greatsword",
-   "Kris Knife",
-   "Magus Focus",
-   "Mail Coat",
-   "Obsidian Greatsword",
-   "Pious Sceptre",
-   "Plated Raiment",
-   "Rippled Greatsword",
-   "Runeforged Armoured Cap",
-   "Runeforged Armoured Vest",
-   "Runeforged Devout Garb",
-   "Runeforged Grand Mitts",
-   "Runeforged Mail Coat",
-   "Runeforged Plated Raiment",
-   "Runeforged Slayer Armour",
-   "Runeforged Steeltoe Boots",
-   "Runeforged Torment Jacket",
-   "Runemastered Armoured Cap",
-   "Runemastered Armoured Vest",
-   "Runemastered Enlightened Robe",
-   "Runemastered Plated Raiment",
-   "Runemastered Steeltoe Boots",
-   "Shrapnel Trap",
-   "Shrine Sceptre (Purity of Cold)",
-   "Shrine Sceptre (Purity of Fire)",
-   "Shrine Sceptre (Purity of Lighting)",
-   "Slayer Armour",
-   "Spriggan Staff",
-   "Steeltoe Boots",
-   "Stone Greatsword",
-   "Sword Spear",
-   "Torment Jacket",
-   "Ultra Greatsword",
-   "Vampiric Blade",
-   "Wyrm Quarterstaff"
-  ]
- },
- "uniques": {
-  "removed": []
- },
- "patchNoteRenames": [
-  {
-   "from": "Aerisvane's Wings",
-   "to": "Pledge of Absolution"
-  },
-  {
-   "from": "Galvanic Shards",
-   "to": "Shockburst Shards"
-  },
-  {
-   "from": "Shockburst Rounds",
-   "to": "Galvanic Rounds"
-  },
-  {
-   "from": "Mirage Archer",
-   "to": "Projected Mirage"
-  },
-  {
-   "from": "Accelerated Growth II",
-   "to": "Malignant Growth"
-  },
-  {
-   "from": "Ambush Support",
-   "to": "Find Weakness"
-  },
-  {
-   "from": "Ammo Conservation III",
-   "to": "Measured Ammo Conservation"
-  },
-  {
-   "from": "Bidding III",
-   "to": "Master's Will"
-  },
-  {
-   "from": "Blind I",
-   "to": "Surprise Attack"
-  },
-  {
-   "from": "Blind II",
-   "to": "Blinding Potency"
-  },
-  {
-   "from": "Brutality III",
-   "to": "Pure Brutality"
-  },
-  {
-   "from": "Crescendo III",
-   "to": "Ancestral Crescendo"
-  },
-  {
-   "from": "Empowered Sparks I",
-   "to": "Charged Sparks"
-  },
-  {
-   "from": "Empowered Sparks II",
-   "to": "Polar Sparks"
-  },
-  {
-   "from": "Eternal Flame III",
-   "to": "Inferno"
-  },
-  {
-   "from": "Fresh Clip I",
-   "to": "Fresh Clip"
-  },
-  {
-   "from": "Fresh Clip II",
-   "to": "Rapid Clip"
-  },
-  {
-   "from": "Jagged Ground II",
-   "to": "Tectonic Ground"
-  },
-  {
-   "from": "Overcharge",
-   "to": "Overamplification"
-  },
-  {
-   "from": "Pin I",
-   "to": "Pin"
-  },
-  {
-   "from": "Profanity II",
-   "to": "Pervasive Profanity"
-  },
-  {
-   "from": "Projectile Acceleration II",
-   "to": "Phasing"
-  },
-  {
-   "from": "Rapid Attacks III",
-   "to": "Frantic Rapid Attacks"
-  },
-  {
-   "from": "Refraction III",
-   "to": "Subjugation"
-  },
-  {
-   "from": "Remnant Potency II",
-   "to": "Remnant Resonance Support"
-  },
-  {
-   "from": "Stun III",
-   "to": "Relentless Stun"
-  },
-  {
-   "from": "Swift Affliction III",
-   "to": "Acute Affliction"
-  },
-  {
-   "from": "Thrill of the Kill",
-   "to": "Thrill of the Kill I"
-  },
-  {
-   "from": "Upheaval II",
-   "to": "Seismic Upheaval"
-  },
-  {
-   "from": "Rupture",
-   "to": "Compound Fracture"
-  }
- ]
 }

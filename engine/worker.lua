@@ -86,6 +86,10 @@ local function loadMigrationTable()
 	return nil
 end
 MIGRATION = loadMigrationTable()
+-- Gems the 1.0 patch notes say can no longer be obtained (PoB still has them): never suggested or
+-- put into library builds. From shared/migration-1.0.json (scripts/update-unobtainable-1.0.mjs).
+UNOBTAINABLE = {}
+for _, n in ipairs(MIGRATION and MIGRATION.unobtainableGems and MIGRATION.unobtainableGems.gems or {}) do UNOBTAINABLE[n] = true end
 -- Gem name -> { removed = true } or { to = "new name" } for gems PoE2 1.0 removed or renamed.
 function migrationGemNote(name)
 	if not MIGRATION or not name then return nil end
@@ -2477,7 +2481,7 @@ local function supportSuggestions(groupIndex, limit)
 	if #groupSkills == 0 then groupSkills[1] = activeSkill end
 	for _, gd in pairs(data.gems) do
 		local ge = gd.grantedEffect
-		if ge and ge.support and not tried[gd.name] and not gd.name:match("^%[") and not (SUPPORT_EXCLUDE and SUPPORT_EXCLUDE(gd)) then
+		if ge and ge.support and not tried[gd.name] and not gd.name:match("^%[") and not UNOBTAINABLE[gd.name] and not (SUPPORT_EXCLUDE and SUPPORT_EXCLUDE(gd)) then
 			tried[gd.name] = true
 			local famSlot
 			for _, f in ipairs(supportFamilies(gd)) do if familySlot[f] then famSlot = familySlot[f] end end
@@ -4285,8 +4289,10 @@ function commands.compose(req)
 		local fixedCount = 0
 		if #group.gemList > 0 then
 			for _, name in ipairs(g.fixedSupports or {}) do
-				local gd = gemByName(name)
-				if gd and gd.grantedEffect and gd.grantedEffect.support then
+				local gd = not UNOBTAINABLE[name] and gemByName(name)
+				if UNOBTAINABLE[name] then
+					warnings[#warnings + 1] = L("輔助寶石「" .. name .. "」在 1.0 已無法取得，改由自動挑選", "Support " .. name .. " can no longer be obtained in 1.0; picked automatically instead")
+				elseif gd and gd.grantedEffect and gd.grantedEffect.support then
 					group.gemList[#group.gemList + 1] = makeGem(gd, gd.naturalMaxLevel or 20, 0)
 					deps[name] = true
 					fixedCount = fixedCount + 1
@@ -4341,7 +4347,7 @@ function commands.compose(req)
 		-- The template's own supports count too (a build with only fixed supports showed none).
 		local all = {}
 		for _, name in ipairs(g.spec.fixedSupports or {}) do
-			local gd = gemByName(name)
+			local gd = not UNOBTAINABLE[name] and gemByName(name)
 			if gd and gd.grantedEffect and gd.grantedEffect.support then all[#all + 1] = name end
 		end
 		if slots > 0 then
