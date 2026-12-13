@@ -564,7 +564,9 @@ export async function runLibrary(opts: RunOptions): Promise<RunSummary> {
           lib.entries[t.id] = {
             id: t.id, kind: t.id.startsWith('skill:') ? 'skill' : t.id.startsWith('auto:') ? 'auto' : 'archetype', name: t.name, template: t, templateHash: templateHash(t),
             code: '', scenarios: {}, stats: {}, supports: [], gearFixes: [], warnings: [], deps,
-            composer: COMPOSER_VERSION, dataHash: depHash(fp, deps),
+            // A crash or time-out of the worker says nothing about the build: retry it next run. Only a
+            // failure of the build itself is kept until the data changes.
+            ...(/PoB worker (exited|timed out)|worker exited|timed out/i.test(msg) ? {} : { composer: COMPOSER_VERSION, dataHash: depHash(fp, deps) }),
             pobVersion: fp.pobVersion, computedAt: new Date().toISOString(), seconds: (Date.now() - started) / 1000, error: msg,
           };
           if (w.exited) w = await respawn();
