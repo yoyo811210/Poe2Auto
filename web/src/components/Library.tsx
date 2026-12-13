@@ -50,7 +50,13 @@ const KEYWORDS: Array<{ group: [string, string]; items: Array<[string, string, s
     ],
   },
   { group: ['防禦', 'Defence'], items: [['life', '生命', 'Life'], ['es', '能量護盾', 'Energy shield'], ['armour', '護甲', 'Armour'], ['evasion', '閃避', 'Evasion']] },
-  { group: ['武器', 'Weapon'], items: [['bow', '弓', 'Bow'], ['crossbow', '十字弓', 'Crossbow'], ['spear', '長矛', 'Spear'], ['quarterstaff', '武杖', 'Quarterstaff'], ['mace', '錘', 'Mace']] },
+  {
+    group: ['武器', 'Weapon'], items: [
+      ['sword', '劍', 'Sword'], ['dagger', '匕首', 'Dagger'], ['claw', '爪', 'Claw'], ['bow', '弓', 'Bow'], ['crossbow', '十字弓', 'Crossbow'],
+      ['spear', '長矛', 'Spear'], ['quarterstaff', '武杖', 'Quarterstaff'], ['mace', '錘', 'Mace'], ['talisman', '魔符', 'Talisman'],
+      ['wand', '法杖', 'Wand'], ['staff', '長杖', 'Staff'], ['sceptre', '權杖', 'Sceptre'],
+    ],
+  },
 ];
 const KEYWORD_LABEL = new Map(KEYWORDS.flatMap(g => g.items.map(([k, zh, en]) => [k, [zh, en] as [string, string]])));
 
@@ -70,6 +76,10 @@ function keywordsOf(e: LibraryEntryView): Set<string> {
   if (tpl.weapon?.type === 'Bow') out.add('bow');
   if (tpl.weapon?.type === 'Crossbow') out.add('crossbow');
   if (tpl.weapon?.type === 'Spear') out.add('spear');
+  const w = tpl.weapon?.type;
+  if (w?.includes('Sword')) out.add('sword');
+  if (w === 'Dagger') out.add('dagger');
+  if (w === 'Claw') out.add('claw');
   return out;
 }
 

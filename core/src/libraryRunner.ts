@@ -410,7 +410,15 @@ export function entryKeywords(e: Pick<LibraryEntry, 'template' | 'stats'>, gemTa
   if (w === 'Crossbow') out.add('crossbow');
   if (w === 'Spear') out.add('spear');
   if (w === 'Staff' && t.damage === 'attack') out.add('quarterstaff');
+  if (w === 'Staff' && t.damage !== 'attack') out.add('staff');
   if (w?.includes('Mace')) out.add('mace');
+  // PoE2 1.0 weapons (Duelist swords, Shadow daggers) and the rest of the caster / claw weapons.
+  if (w?.includes('Sword')) out.add('sword');
+  if (w === 'Dagger') out.add('dagger');
+  if (w === 'Claw') out.add('claw');
+  if (w === 'Wand') out.add('wand');
+  if (w === 'Sceptre') out.add('sceptre');
+  if (w === 'Talisman') out.add('talisman');
   return [...out];
 }
 
