@@ -4575,14 +4575,21 @@ function jwSave()
 		if (n.allocMode or 0) ~= 0 then modes[id] = n.allocMode end
 	end
 	for k, v in pairs(spec.masterySelections or {}) do m[k] = v end
-	return { ids = ids, modes = modes, masteries = m, class = spec.curClassId, asc = spec.curAscendClassId, sec = spec.curSecondaryAscendClassId or 0 }
+	-- Node overrides too (the attribute picked on each attribute node, 1.0 choice notables): restoring
+	-- with the overrides of the moment changed nodes on the path, and PoB then cut the tree off there
+	-- (a library build ended with 11 of 113 points after the tree polish undid a round).
+	local ov = {}
+	for k, v in pairs(spec.hashOverrides or {}) do ov[k] = v end
+	return { ids = ids, modes = modes, masteries = m, overrides = ov, class = spec.curClassId, asc = spec.curAscendClassId, sec = spec.curSecondaryAscendClassId or 0 }
 end
 
 function jwRestore(s)
 	local spec = build.spec
 	local m = {}
 	for k, v in pairs(s.masteries) do m[k] = v end
-	spec:ImportFromNodeList(nil, s.class, s.asc, s.sec, s.ids, s.modes, spec.hashOverrides or {}, m)
+	local ov = {}
+	for k, v in pairs(s.overrides or spec.hashOverrides or {}) do ov[k] = v end
+	spec:ImportFromNodeList(nil, s.class, s.asc, s.sec, s.ids, s.modes, ov, m)
 	build.buildFlag = true
 	recalc()
 end
