@@ -524,7 +524,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       await loaded;
     }
     // #333: the spec's reference window (1280x800) for the "home needs no scrolling" check.
-    win.setContentSize(1280, 800);
+    win.setSize(1280, 800); // outer window 1280x800 (content slightly smaller: stricter than the spec)
     // Home screen (nothing loaded yet) for the visual check of the dark theme.
     await new Promise(r => setTimeout(r, 800));
     fs.writeFileSync(outPng.replace(/\.png$/i, '-home.png'), (await win.webContents.capturePage()).toPNG());
@@ -553,7 +553,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       fs.writeFileSync(outPng.replace(/\.png$/i, '-nav-no-goal.png'), (await win.webContents.capturePage()).toPNG());
       await win.webContents.executeJavaScript('window.__navShotDone = true').catch(() => {});
     })();
-    win.setContentSize(1280, 800);
+    win.setSize(1280, 800); // outer window 1280x800 (content slightly smaller: stricter than the spec)
     await new Promise(r => setTimeout(r, 500));
     console.log('[smoke] content size before page script:', win.getContentSize().join('x'));
     const summary = await win.webContents.executeJavaScript(PAGE_SCRIPT);
