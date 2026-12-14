@@ -3,6 +3,7 @@
 // then saves a screenshot and a JSON summary of what the page shows.
 import { BrowserWindow, net } from 'electron';
 import type { ItemsService } from './items.ts';
+import { smokeLayout, smokeSettings, smokeTour } from './smokeUi.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import { deflateSync, inflateSync } from 'node:zlib';
@@ -528,6 +529,8 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       win.webContents.reload();
       await loaded;
     }
+    // #334: the first-run tour shows on a fresh profile; walk through it and skip.
+    const p2: Record<string, unknown> = await smokeTour(win, outPng);
     // #333: the spec's reference window (1280x800) for the "home needs no scrolling" check.
     win.setSize(1280, 800); // outer window 1280x800 (content slightly smaller: stricter than the spec)
     // Home screen (nothing loaded yet) for the visual check of the dark theme.
@@ -613,6 +616,13 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
     })()`);
     await new Promise(r => setTimeout(r, 600));
     fs.writeFileSync(outPng.replace(/\.png$/i, '-overview.png'), (await win.webContents.capturePage()).toPNG());
+
+    // #334: tool settings, theme, recent pages, then the size/zoom matrix (still on the sample build, dark theme).
+    summary.tourAgainAfterReload = await win.webContents.executeJavaScript(`!!document.querySelector('.tour')`);
+    Object.assign(p2, await smokeSettings(win, outPng));
+    summary.p2 = p2;
+    summary.layout = await smokeLayout(win, outPng);
+    await win.webContents.executeJavaScript(`[...document.querySelectorAll('.side-nav > button')].find(b => b.querySelector('.side-nav-label')?.textContent === '總覽').click()`);
 
     // The whole tree (class art, ascendancy picture, zoomed-out nodes).
     await win.webContents.executeJavaScript(`[...document.querySelectorAll('.tree-toolbar button')].find(b => b.textContent === '整棵樹')?.click()`);
@@ -888,7 +898,12 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
     fs.writeFileSync(outPng.replace(/\.png$/i, '.json'), JSON.stringify(summary, null, 2));
     console.log('[smoke]', JSON.stringify(summary));
     // Every check by name, so a failure says which one.
+    const p2r = (summary.p2 ?? {}) as Record<string, any>;
     const checks: Array<[string, () => unknown]> = [
+      ['#334 tour: 3 steps, skip ends it, never again', () => p2r.tourSteps?.length === 3 && p2r.tourSteps.every((s: any) => s.open) && p2r.tourClosedAfterSkip && p2r.tourSeenStored === '1' && !summary.tourAgainAfterReload],
+      ['#334 settings drawer: 360px, below topbar, no h-scroll, Esc/outside/X close', () => p2r.gearVisible && p2r.drawerWidth === 360 && p2r.drawerBelowTopbar && p2r.drawerNoHScroll && p2r.closedByEsc && p2r.closedByOutside && p2r.closedByX],
+      ['#334 contrast theme within 1s, toast, restored to dark', () => p2r.contrastMs < 1000 && /高對比/.test(p2r.contrastToast) && p2r.contrastBodyBg === 'rgb(0, 0, 0)' && p2r.darkRestored?.theme === 'dark' && p2r.darkRestored?.bg === 'rgb(10, 10, 10)'],
+      ['#334 recent: last 3 newest first, none at start, toggle off/on', () => p2r.recentAreaBefore === false && p2r.recent4?.join() === '體檢與加強,天賦樹,裝備' && p2r.areaAfterOff === false && p2r.areaAfterOn === 3],
       ["!summary.error", () => !summary.error],
       ["#331/#333 market 429: wait text + button off", () => /官方要求等待約|asks us to wait/.test(summary.rateLimitText ?? '') && summary.rateLimitDisabled === true],
       ["#333 five rapid clicks send exactly 1 search", () => summary.sentByFiveClicks === 1],

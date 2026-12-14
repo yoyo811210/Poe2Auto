@@ -12,7 +12,7 @@ export const RECENT_MAX = 3;
 // 沒有 localStorage(單元測試、隱私模式)時退回記憶體,功能照常、只是不跨重啟。
 const mem = new Map<string, string>();
 function read(key: string): string | null {
-  try { const v = localStorage.getItem(key); return v ?? mem.get(key) ?? null; } catch { return mem.get(key) ?? null; }
+  try { return localStorage.getItem(key); } catch { return mem.get(key) ?? null; }
 }
 function write(key: string, value: string): void {
   mem.set(key, value);
