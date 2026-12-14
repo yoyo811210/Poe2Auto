@@ -1,6 +1,6 @@
 import { buildWarning, isWarningInfo } from './statLabels.ts';
 import { Icon, type IconName } from './components/Icons.tsx';
-import { useEffect, useRef, useState, Fragment } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { AnalyzeResult, GuideRequest, ItemInfo } from '../../shared/types.ts';
 import { analyze, importPlan, openGuide, openPlanFile, sampleCode, syncGuide } from './api.ts';
 import { Overview } from './components/Overview.tsx';
@@ -25,7 +25,7 @@ import { AboutDialog } from './components/About.tsx';
 import { AppUpdateBanner } from './components/AppUpdate.tsx';
 import { ItemCheckPanel, useItemWatchSync } from './components/ItemCheck.tsx';
 import { WorkshopPanel } from './components/Workshop.tsx';
-import { CraftPanel } from './components/Craft.tsx';
+import { CraftPage } from './components/CraftPage.tsx';
 import { CheckupPanel } from './components/Checkup.tsx';
 import { ToolboxDialog } from './components/toolbox/Toolbox.tsx';
 import type { ToolboxBuild } from './components/toolbox/types.ts';
@@ -290,23 +290,42 @@ export function App() {
   const info = result?.info;
   const mainSkill = info?.skills.find(g => g.index === info.mainSocketGroup)?.gems.find(g => !g.support)?.name;
   // Grouped in the side nav: the build itself, ways to make it stronger, and tools.
-  const pages: Array<{ id: Tab; icon: IconName; label: string; count?: number; group: 'build' | 'improve' | 'tools' }> = [
-    { id: 'overview', icon: 'overview', label: t('總覽', 'Overview'), group: 'build' },
-    ...(ownCode ? [{ id: 'goal' as Tab, icon: 'goal' as const, label: t('目標與路線', 'Goal & route'), group: 'build' as const }] : []),
-    { id: 'skills', icon: 'skills', label: t('技能', 'Skills'), group: 'build' },
-    { id: 'items', icon: 'items', label: t('裝備', 'Gear'), group: 'build' },
-    { id: 'tree', icon: 'tree', label: t('天賦樹', 'Passive tree'), group: 'build' },
-    { id: 'settings', icon: 'settings', label: t('戰鬥設定', 'Combat settings'), count: Object.keys(combatConfig).length || undefined, group: 'build' },
-    { id: 'checkup', icon: 'checkup', label: t('體檢與加強', 'Check-up'), group: 'improve' },
-    { id: 'market', icon: 'market', label: t('市集', 'Market'), group: 'improve' },
-    { id: 'craft', icon: 'craft', label: t('做裝指南', 'Crafting guide'), group: 'improve' },
-    { id: 'check', icon: 'check', label: t('物品檢查', 'Item check'), group: 'improve' },
-    { id: 'workshop', icon: 'workshop', label: t('裝備工坊', 'Workshop'), group: 'improve' },
-    { id: 'leveling', icon: 'leveling', label: t('練功路線', 'Levelling'), group: 'tools' },
-    { id: 'compare', icon: 'compare', label: t('比較', 'Compare'), group: 'tools' },
-    ...(plan ? [{ id: 'targets' as Tab, icon: 'targets' as const, label: t('目標裝備', 'Target gear'), count: plan.data.targets.length, group: 'tools' as const }] : []),
-    ...(plan && ownCode ? [{ id: 'missing' as Tab, icon: 'missing' as const, label: t('還缺什麼', 'What’s missing'), group: 'tools' as const }] : []),
+  // 導覽(P0-2):常駐 9 項(我的配裝 5 + 變強 3 + 換流派 1),其餘收進「更多▾」。
+  type NavPage = { id: Tab; icon: IconName; label: string; legacy?: string; count?: number };
+  const mainPages: NavPage[] = [
+    { id: 'overview', icon: 'overview', label: t('總覽', 'Overview') },
+    { id: 'skills', icon: 'skills', label: t('技能', 'Skills') },
+    { id: 'items', icon: 'items', label: t('裝備', 'Gear') },
+    { id: 'tree', icon: 'tree', label: t('天賦樹', 'Passive tree') },
+    { id: 'settings', icon: 'settings', label: t('戰鬥設定', 'Combat settings'), count: Object.keys(combatConfig).length || undefined },
   ];
+  const improvePages: NavPage[] = [
+    { id: 'checkup', icon: 'checkup', label: t('體檢與加強', 'Check-up') },
+    { id: 'market', icon: 'market', label: t('換裝備', 'Swap gear'), legacy: t('原：市集', 'was: Market') },
+    { id: 'craft', icon: 'craft', label: t('做裝', 'Crafting') },
+  ];
+  const morePages: NavPage[] = [
+    { id: 'check', icon: 'check', label: t('物品檢查', 'Item check') },
+    { id: 'leveling', icon: 'leveling', label: t('練功路線', 'Levelling') },
+    { id: 'compare', icon: 'compare', label: t('比較', 'Compare') },
+    { id: 'workshop', icon: 'workshop', label: t('裝備工坊', 'Workshop') },
+  ];
+  // 「換流派」單一常駐項目,內含 3 個子分頁;沒有目標時灰色+🔒。
+  const SWITCH_TABS: Tab[] = ['goal', 'targets', 'missing'];
+  const inSwitch = SWITCH_TABS.includes(tab);
+  const hasTarget = !!goal || !!plan;
+  const switchLocked = !hasTarget && !inSwitch;
+  const switchSubs: Array<{ id: Tab; label: string; enabled: boolean; why: string }> = [
+    { id: 'goal', label: t('目標與路線', 'Goal & route'), enabled: !!ownCode, why: t('先載入你自己的配裝', 'Load your own build first') },
+    { id: 'targets', label: t('目標裝備', 'Target gear'), enabled: !!plan, why: t('先匯入 .build 規劃檔', 'Import a .build plan first') },
+    { id: 'missing', label: t('還缺什麼', 'What’s missing'), enabled: !!plan && !!ownCode, why: t('先匯入 .build 規劃檔並載入你自己的配裝', 'Import a .build plan and load your own build first') },
+  ];
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [switchHint, setSwitchHint] = useState(false);
+  const moreShown = moreOpen || morePages.some(p => p.id === tab);
+  const switchHintText = t('換流派——先在流派庫選一個「設為目標」才能使用', 'Switch build — pick one in the Library and press “Set as goal” first');
+  const pageTitle = (id: Tab): string => [...mainPages, ...improvePages, ...morePages].find(p => p.id === id)?.label
+    ?? (SWITCH_TABS.includes(id) ? t('換流派', 'Switch build') : '');
 
   // The analysed build as the toolbox sees it (regexes and filters tailor themselves to it).
   const toolboxBuild = (): ToolboxBuild | undefined => {
@@ -417,6 +436,44 @@ export function App() {
     </ul>) });
   const noticeArea = <NoticeArea notices={notices} />;
 
+  // 左側導覽。尚未載入配裝時也顯示精簡導覽:只有「做裝」可點(做裝求解不需要配裝)。
+  const loaded = !!(result && info);
+  const navBtn = (p: NavPage) => {
+    const usable = loaded || p.id === 'craft';
+    return (
+      <button key={p.id} className={`${p.id}-tab ${tab === p.id ? 'active' : ''}`} disabled={!usable} onClick={() => setTab(p.id)}
+        aria-current={tab === p.id ? 'page' : undefined}>
+        <span className="side-nav-icon" aria-hidden><Icon name={p.icon} /></span>
+        <span className="side-nav-label">{p.label}{p.legacy && <small className="side-nav-legacy">{p.legacy}</small>}</span>
+        {p.count !== undefined && <span className="side-nav-count">{p.count}</span>}
+      </button>
+    );
+  };
+  const sideNav = (
+    <nav className={`side-nav ${loaded ? '' : 'compact'}`} aria-label={t('頁面', 'Pages')}>
+      <div className="side-nav-group" aria-hidden>{t('我的配裝', 'My build')}</div>
+      {mainPages.map(navBtn)}
+      <div className="side-nav-group" aria-hidden>{t('變強', 'Get stronger')}</div>
+      {improvePages.map(navBtn)}
+      <button className={`switch-tab ${inSwitch ? 'active' : ''} ${switchLocked ? 'locked' : ''}`} disabled={!loaded}
+        title={switchLocked ? switchHintText : undefined} aria-disabled={switchLocked || undefined}
+        onClick={() => {
+          if (switchLocked) { setSwitchHint(h => !h); return; }
+          setSwitchHint(false);
+          setTab(inSwitch ? tab : (switchSubs.find(s => s.enabled)?.id ?? 'goal'));
+        }}>
+        <span className="side-nav-icon" aria-hidden><Icon name="goal" /></span>
+        <span className="side-nav-label">{t('換流派', 'Switch build')}</span>
+        {switchLocked && <span className="side-nav-lock" aria-hidden>🔒</span>}
+      </button>
+      {switchLocked && switchHint && <div className="side-nav-hint small" role="note">{switchHintText}</div>}
+      <button className="side-nav-more" disabled={!loaded} aria-expanded={moreShown} onClick={() => setMoreOpen(o => !o)}>
+        <span className="side-nav-label">{t('更多', 'More')} {moreShown ? '▴' : '▾'}</span>
+      </button>
+      {moreShown && morePages.map(navBtn)}
+    </nav>
+  );
+
   return (
     <div className="app">
       <TooltipLayer />
@@ -467,15 +524,29 @@ export function App() {
         } : undefined} />}
       {!result && noticeArea}
 
-      {!result && (
-        <div className="hero">
+      {!result && tab === 'craft' && (
+        <main className="workspace">
+          {sideNav}
+          <div className="workspace-body">
+            <section className="panel tabs">
+              <h2 className="page-title">{pageTitle('craft')}</h2>
+              <CraftPage build={toolboxBuild()} />
+            </section>
+          </div>
+        </main>
+      )}
+
+      {!result && tab !== 'craft' && (
+        <main className="workspace">
+        {sideNav}
+        <div className="workspace-body"><div className="hero">
           <h1>{t('貼上分享碼，看懂你的配裝', 'Paste a build code, understand your build')}</h1>
           <p>{t('在 Path of Building 按「Import/Export Build → Generate」，把產生的分享碼貼到上方。', 'In Path of Building, click “Import/Export Build → Generate” and paste the code above.')}</p>
           <p>{tx(<>也可以把遊戲的 Build Planner 規劃檔（<code>.build</code>）拖進這個視窗。</>, <>You can also drop a game Build Planner file (<code>.build</code>) onto this window.</>)}</p>
           <ol className="hero-steps">
             <li>{t('讀入你的配裝：開啟下方的 PoB 存檔，或貼上分享碼。', 'Load your build: open one of your PoB saves below, or paste a build code.')}</li>
             <li>{t('看「總覽」和「體檢與加強」：哪裡最弱、下一步該做什麼。', 'Check “Overview” and “Check-up”: what is weakest and what to do next.')}</li>
-            <li>{t('想換配裝：右上「流派庫」挑一個「設為目標」，「目標與路線」會列出一步步怎麼換過去。', 'Want another build? Pick one in the library (top right), “Set as goal”, and “Goal & route” lists the steps to get there.')}</li>
+            <li>{t('想換配裝：上方「來源▾」→「流派庫」挑一個「設為目標」，「換流派」會列出一步步怎麼換過去。', 'Want another build? Pick one in the library (Source ▾ at the top), “Set as goal”, and “Switch build” lists the steps to get there.')}</li>
           </ol>
           <p className="muted">{t('計算用 Path of Building (PoE2) 引擎；PoB 算錯或沒算的機制（觸發寶石、擊殺才觸發的傷害等）會另外修正，並標出和 PoB 面板的差額。', 'Calculations run on the Path of Building (PoE2) engine; mechanics PoB gets wrong or misses (meta gems, on-kill damage…) are corrected, with the difference from the PoB panel shown.')}</p>
           {window.poe2auto && (
@@ -500,25 +571,13 @@ export function App() {
           >
             {t('試用範例配裝', 'Try a sample build')}
           </button>
-        </div>
+        </div></div>
+        </main>
       )}
 
       {result && info && (
         <main className={`workspace ${busy ? 'loading' : ''}`}>
-          <nav className="side-nav" aria-label={t('頁面', 'Pages')}>
-            {pages.map((p, i) => (
-              <Fragment key={p.id}>
-              {(i === 0 || pages[i - 1].group !== p.group) && (
-                <div className="side-nav-group" aria-hidden>{p.group === 'build' ? t('我的配裝', 'My build') : p.group === 'improve' ? t('變強', 'Get stronger') : t('工具', 'Tools')}</div>
-              )}
-              <button key={p.id} className={`${p.id}-tab ${tab === p.id ? 'active' : ''}`} onClick={() => setTab(p.id)}>
-                <span className="side-nav-icon" aria-hidden><Icon name={p.icon} /></span>
-                <span className="side-nav-label">{p.label}</span>
-                {p.count !== undefined && <span className="side-nav-count">{p.count}</span>}
-              </button>
-              </Fragment>
-            ))}
-          </nav>
+          {sideNav}
 
           <div className="workspace-body">
             <section className="character">
@@ -561,7 +620,15 @@ export function App() {
               </>
             ) : (
               <section className="panel tabs" key={tab === 'settings' ? tab : `${tab}-${configVersion}`}>
-                <h2 className="page-title">{pages.find(p => p.id === tab)?.label}</h2>
+                <h2 className="page-title">{pageTitle(tab)}</h2>
+                {inSwitch && (
+                  <div className="tb-subtabs switch-subtabs" role="tablist">
+                    {switchSubs.map(s => (
+                      <button key={s.id} role="tab" className={`${s.id}-sub ${tab === s.id ? 'active' : ''}`} disabled={!s.enabled}
+                        title={s.enabled ? undefined : s.why} onClick={() => setTab(s.id)}>{s.label}{!s.enabled && ' 🔒'}</button>
+                    ))}
+                  </div>
+                )}
                 {tab === 'goal' && ownCode
                   ? (analyzedCode === ownCode
                     ? <GoalPanel result={result} ownCode={ownCode} goal={goal} onGoal={setGoal} onOpenLibrary={() => setLibraryOpen(true)}
@@ -582,7 +649,7 @@ export function App() {
                     : tab === 'workshop'
                       ? <WorkshopPanel code={analyzedCode} mainSkill={info.mainSocketGroup} />
                     : tab === 'craft'
-                      ? <CraftPanel code={analyzedCode} mainSkill={info.mainSocketGroup} goal={analyzedCode === ownCode ? goal : undefined} />
+                      ? <CraftPage code={analyzedCode} mainSkill={info.mainSocketGroup} goal={analyzedCode === ownCode ? goal : undefined} build={toolboxBuild()} />
                     : tab === 'leveling'
                       ? <LevelingPanel code={analyzedCode} mainSkill={info.mainSocketGroup} />
                     : tab === 'checkup'

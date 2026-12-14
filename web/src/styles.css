@@ -193,6 +193,15 @@ main.loading { opacity: .55; pointer-events: none; }
 .pop-menu-name { font-size: var(--fs-2); color: var(--gold-2); }
 .pop-menu-desc { font-size: var(--fs-1); color: var(--muted); }
 .analyze-hint { white-space: nowrap; }
+/* #332 左側導覽:舊名小字、換流派鎖頭、更多▾;目前頁面左側 3px 金色條沿用 .side-nav button.active */
+.side-nav-legacy { display: block; font-size: var(--fs-1); color: var(--faint); font-weight: 400; }
+.side-nav button.locked { opacity: .6; color: var(--faint); }
+.side-nav button:disabled:not(.active) { opacity: .45; cursor: not-allowed; }
+.side-nav button.craft-tab:disabled { opacity: 1; cursor: pointer; }
+.side-nav-lock { font-size: var(--fs-1); }
+.side-nav-hint { margin: 4px 8px; padding: 8px 12px; border-left: 3px solid var(--gold); background: var(--bg-2); color: var(--muted); border-radius: 0 6px 6px 0; }
+.side-nav-more { color: var(--muted); }
+.switch-subtabs { margin-bottom: 12px; }
 button.primary:disabled { opacity: .5; cursor: not-allowed; }
 .sets-bar { padding: 4px 12px; min-height: 36px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
 .ghost.small { margin-top: 0; padding: 8px 16px; }
