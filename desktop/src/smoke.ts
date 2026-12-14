@@ -353,6 +353,9 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       win.webContents.reload();
       await loaded;
     }
+    // Home screen (nothing loaded yet) for the visual check of the dark theme.
+    await new Promise(r => setTimeout(r, 800));
+    fs.writeFileSync(outPng.replace(/\.png$/i, '-home.png'), (await win.webContents.capturePage()).toPNG());
     const summary = await win.webContents.executeJavaScript(PAGE_SCRIPT);
     const image = await win.webContents.capturePage();
     fs.writeFileSync(outPng, image.toPNG());
