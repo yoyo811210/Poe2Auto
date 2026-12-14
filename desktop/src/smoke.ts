@@ -586,7 +586,8 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       pick.click();
       for (let i = 0; i < 300 && !document.querySelector('.pob-source'); i++) await sleep(100);
       const clip = await window.poe2auto.clipboardBuildCode();
-      return { pobHelp: help, poe2dbBtn: !!document.querySelector('.poe2db-btn'), clipOk: clip.ok, pobSourceBar: document.querySelector('.pob-source')?.innerText.replace(/\\s+/g, ' ') };
+      const goldCount = () => [...document.querySelectorAll('button.primary')].filter(b => b.offsetParent && /gradient/.test(getComputedStyle(b).backgroundImage)).length;
+      return { pobHelp: help, pobGold: goldCount(), poe2dbBtn: !!document.querySelector('.poe2db-btn'), clipOk: clip.ok, pobSourceBar: document.querySelector('.pob-source')?.innerText.replace(/\\s+/g, ' ') };
     })()`));
     const saved = fs.readFileSync(pobFile, 'utf8');
     fs.writeFileSync(pobFile, saved.replace(/(<Build\b[^>]*\blevel=")\d+"/, (_m, a) => a + '77"'));
@@ -658,7 +659,8 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       for (let i = 0; i < 300 && (document.querySelector('.character')?.innerText ?? '') === before; i++) await sleep(100);
       const loaded = (document.querySelector('.character')?.innerText ?? '') !== before;
       const banner = document.querySelector('.preview-banner')?.innerText.replace(/\\s+/g, ' ');
-      return { libraryPicked: picked, libraryLoaded: loaded, libraryClosed: !document.querySelector('.library-modal'), libraryBanner: banner };
+      const goldCount = () => [...document.querySelectorAll('button.primary')].filter(b => b.offsetParent && /gradient/.test(getComputedStyle(b).backgroundImage)).length;
+      return { libraryPicked: picked, libraryLoaded: loaded, libraryClosed: !document.querySelector('.library-modal'), libraryBanner: banner, previewGold: goldCount(), previewBannerPrimaryBtns: document.querySelectorAll('.preview-banner button.primary').length };
     })()`));
     fs.writeFileSync(outPng.replace(/\.png$/i, '-library-loaded.png'), (await win.webContents.capturePage()).toPNG());
     Object.assign(summary, await win.webContents.executeJavaScript(`(async () => {
@@ -829,6 +831,10 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       ["summary.libraryFooter", () => summary.libraryFooter && summary.libraryClosed],
       ["summary.libraryLoaded", () => summary.libraryLoaded],
       ["summary.libraryBack", () => !summary.libraryBanner || (summary.libraryBack && summary.libraryBack !== "still preview" && summary.libraryBack !== "no button")],
+      ["summary.libraryBack not 'no button'", () => !summary.libraryLoaded || summary.libraryBack !== "no button"],
+      ["summary.previewGold <= 1", () => summary.previewGold === undefined || summary.previewGold <= 1],
+      ["summary.previewBannerPrimaryBtns == 0", () => !summary.libraryBanner || summary.previewBannerPrimaryBtns === 0],
+      ["summary.pobGold <= 1", () => summary.pobGold === undefined || summary.pobGold <= 1],
       ["summary.libraryDetailGear", () => !summary.libraryRows || summary.libraryDetailGear > 0],
       ["summary.libraryHow", () => !summary.libraryRows || summary.libraryHow === true],
       ["summary.libraryTreeMini", () => !summary.libraryRows || (summary.libraryTreeMini === true && summary.libraryOrderNos > 0)],
