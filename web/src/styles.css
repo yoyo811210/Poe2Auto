@@ -1203,3 +1203,18 @@ h4 { font-size: var(--fs-2); }
 .item-versus figcaption { display: flex; flex-direction: column; font-size: var(--fs-1); }
 .snap-gear li > span .fixed-art { margin-right: 4px; }
 .pob-list button .portrait { align-self: center; }
+
+/* ===== 按鈕三種(P1-1):主要=金實心(每頁 ≤ 1:頂列「分析」、對話框確認鈕)、次要=框線、文字連結(.link)=只用於「更多說明」 ===== */
+.primary, .ghost, .cr-btn, .ec-btn, .tb-btn { font-size: var(--fs-2); border-radius: var(--radius-btn); }
+/* 頁面內容與清單裡的 .primary 一律走次要樣式,避免同頁多顆金實心 */
+.primary:not(.topbar .primary):not(.modal footer .primary):not(.confirm .primary) {
+  background: transparent; color: var(--gold-2); border: 1px solid var(--gold); filter: none;
+}
+.primary:not(.topbar .primary):not(.modal footer .primary):not(.confirm .primary):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--gold) 18%, transparent); filter: none;
+}
+.topbar .primary, .modal footer .primary, .confirm .primary {
+  background: var(--gold); color: var(--bg); border: 1px solid var(--gold); font-weight: 600;
+}
+.primary:disabled, .ghost:disabled, .cr-btn:disabled, .ec-btn:disabled { opacity: .5; }
+button:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
