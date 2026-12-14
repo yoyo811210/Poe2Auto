@@ -8,20 +8,19 @@ import { t, useLang } from '../../i18n.ts';
 import { KnowledgeTab } from './KnowledgeTab.tsx';
 import { RegexTab } from './RegexTab.tsx';
 import { FilterTab } from './FilterTab.tsx';
-import { CraftTab } from './CraftTab.tsx';
 import { EconTab } from './EconTab.tsx';
 import type { ToolboxBuild } from './types.ts';
 import { CurrencyPicker, CurrencyProvider } from './currency.tsx';
 import './toolbox.css';
 
-export type ToolboxTab = 'kb' | 'regex' | 'craft' | 'econ' | 'filter';
+// 做裝求解已併入導覽「做裝」(CraftPage),工具箱只剩 4 項。
+export type ToolboxTab = 'kb' | 'regex' | 'econ' | 'filter';
 
 const TABS: Array<{ id: ToolboxTab; icon: IconName; zh: string; en: string; hint: [string, string] }> = [
-  { id: 'kb', icon: 'kb', zh: '知識庫', en: 'Knowledge', hint: ['機制、寶石、傳奇、基底、昇華、天梯', 'Mechanics, gems, uniques, bases, ascendancies, ladder'] },
-  { id: 'regex', icon: 'regex', zh: '正則・碑牌・聖物', en: 'Regex · Tablets · Relics', hint: ['倉庫搜尋正則、換界石避雷、碑牌規劃、聖物祭壇排版', 'Stash regexes, waystone safety, tablet plans, relic altar packing'] },
-  { id: 'craft', icon: 'solver', zh: '做裝求解', en: 'Craft solver', hint: ['最佳做裝步驟、成本分位數、手上這件下一步、利潤掃描', 'Optimal crafting policy, cost percentiles, next step for your item, profit scan'] },
-  { id: 'econ', icon: 'prices', zh: '物價與搬磚', en: 'Prices & flipping', hint: ['通貨物價、市場掃描、首領期望值、刷圖策略、套利、物品估價與倉庫分類', 'Currency prices, market scan, boss EV, farming, arbitrage, price check and stash triage'] },
-  { id: 'filter', icon: 'filter', zh: '過濾器工坊', en: 'Filter workshop', hint: ['產生、換風格、檢查、修復並安裝物品過濾器', 'Generate, restyle, validate, heal and install loot filters'] },
+  { id: 'kb', icon: 'kb', zh: '知識庫', en: 'Knowledge', hint: ['機制、寶石、傳奇、基底查詢', 'Look up mechanics, gems, uniques'] },
+  { id: 'regex', icon: 'regex', zh: '正則・碑牌・聖物', en: 'Regex · Tablets · Relics', hint: ['倉庫搜尋正則、碑牌、聖物排版', 'Stash regexes, tablets, relics'] },
+  { id: 'econ', icon: 'prices', zh: '物價與搬磚', en: 'Prices & flipping', hint: ['通貨物價、套利、物品估價', 'Currency prices, arbitrage, price check'] },
+  { id: 'filter', icon: 'filter', zh: '過濾器工坊', en: 'Filter workshop', hint: ['產生、檢查並安裝物品過濾器', 'Generate, check and install loot filters'] },
 ];
 
 export function ToolboxDialog({ onClose, build, initial = 'kb' }: { onClose: () => void; build?: ToolboxBuild; initial?: ToolboxTab }) {
@@ -55,7 +54,6 @@ export function ToolboxDialog({ onClose, build, initial = 'kb' }: { onClose: () 
         <div className="tb-body">
           {seen.has('kb') && <div hidden={tab !== 'kb'}><KnowledgeTab /></div>}
           {seen.has('regex') && <div hidden={tab !== 'regex'}><RegexTab build={build} /></div>}
-          {seen.has('craft') && <div hidden={tab !== 'craft'}><CraftTab build={build} /></div>}
           {seen.has('econ') && <div hidden={tab !== 'econ'}><EconTab build={build} /></div>}
           {seen.has('filter') && <div hidden={tab !== 'filter'}><FilterTab build={build} /></div>}
         </div>
