@@ -44,13 +44,16 @@ const PAGE_SCRIPT = `
     learnMoreClosed: document.querySelector('.home-more')?.open === false,
     chars: document.querySelector('.hero-home')?.innerText.length,
   };
+  console.log('__STEP__:home');
   console.log('__SHOT__:home');
   await sleep(600);
+  console.log('__STEP__:pob-modal');
   document.querySelectorAll('.home-card button')[1]?.click();
   await waitFor(() => document.querySelector('.modal .pob-list button, .modal .muted'), 10000).catch(() => {});
   const pobSaves = [...document.querySelectorAll('.modal .pob-list button')].map(b => b.innerText.replace(/\\n/g, ' | ')).join(' ; ');
   document.querySelector('.modal button[aria-label="關閉"]')?.click();
   await sleep(300);
+  console.log('__STEP__:sample');
   btn.click();
   await waitFor(() => document.querySelector('.cards') || document.querySelector('.error'));
   const error = document.querySelector('.error')?.innerText;
@@ -206,6 +209,7 @@ const PAGE_SCRIPT = `
   result.tradeLeagues = document.querySelectorAll('.market .trade-adv-bar select')[1]?.options.length;
   console.log('__SHOT__:market-open');
   await sleep(600);
+  console.log('__STEP__:market');
   result.tradePrice = !!document.querySelector('.trade-price input');
   if (${process.env.POE2AUTO_SMOKE_TW ? 'true' : 'false'}) {
     const sel = document.querySelector('.market .trade-adv-bar select');
@@ -228,7 +232,8 @@ const PAGE_SCRIPT = `
     await sleep(1200);
     console.log('__COUNT__:before');
     await sleep(500);
-    const b = document.querySelector('.market-search-btn');
+    console.log('__STEP__:five-clicks');
+    const b = document.querySelector('.market-search-btn') ?? { click() {}, innerText: 'NO-BUTTON' };
     for (let i = 0; i < 5; i++) b.click();
     result.fiveClicksBtnText = b.innerText;
     await sleep(800);
@@ -240,6 +245,7 @@ const PAGE_SCRIPT = `
   // #331: 429 live trigger (main process answers the trade request with a fake 429 while the title flag is set).
   {
     const oldTitle = document.title;
+    console.log('__STEP__:429');
     document.title = 'SMOKE429';
     // The 2 s cooldown after the first search keeps the button off: wait it out.
     await waitFor(() => !document.querySelector('.market-search-btn')?.disabled, 8000).catch(() => {});
@@ -517,6 +523,8 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       win.webContents.reload();
       await loaded;
     }
+    // #333: the spec's reference window (1280x800) for the "home needs no scrolling" check.
+    win.setContentSize(1280, 800);
     // Home screen (nothing loaded yet) for the visual check of the dark theme.
     await new Promise(r => setTimeout(r, 800));
     fs.writeFileSync(outPng.replace(/\.png$/i, '-home.png'), (await win.webContents.capturePage()).toPNG());
@@ -545,6 +553,9 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       fs.writeFileSync(outPng.replace(/\.png$/i, '-nav-no-goal.png'), (await win.webContents.capturePage()).toPNG());
       await win.webContents.executeJavaScript('window.__navShotDone = true').catch(() => {});
     })();
+    win.setContentSize(1280, 800);
+    await new Promise(r => setTimeout(r, 500));
+    console.log('[smoke] content size before page script:', win.getContentSize().join('x'));
     const summary = await win.webContents.executeJavaScript(PAGE_SCRIPT);
     summary.sentByFiveClicks = (countLog.after ?? NaN) - (countLog.before ?? NaN);
     await navShot;
@@ -962,7 +973,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
     const ok = failed.length === 0;
     return ok ? 0 : 1;
   } catch (err) {
-    console.error('[smoke] failed:', err);
+    console.error('[smoke] failed:', (err as Error)?.message, (err as Error)?.stack);
     return 1;
   }
 }
