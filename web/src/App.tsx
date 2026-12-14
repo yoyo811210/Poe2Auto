@@ -104,6 +104,7 @@ export function App() {
   const [aboutOpen, setAboutOpen] = useState(false);
   // Newest analysis request: an older one finishing later must not overwrite it.
   const runSeq = useRef(0);
+  const codeInput = useRef<HTMLTextAreaElement>(null);
   const [pobStale, setPobStale] = useState(false);
   // Engine messages (warnings, errors) come in the UI language: re-analyse when it changes.
   const uiLang = getLang();
@@ -437,6 +438,14 @@ export function App() {
   const noticeArea = <NoticeArea notices={notices} />;
 
   // 左側導覽。尚未載入配裝時也顯示精簡導覽:只有「做裝」可點(做裝求解不需要配裝)。
+  // 首頁「貼分享碼」:能讀剪貼簿就直接貼進輸入框(不自動分析),讀不到就把游標移到輸入框。
+  const pasteCode = async () => {
+    try {
+      const text = (await navigator.clipboard.readText()).trim();
+      if (text) setCode(text);
+    } catch { /* clipboard not readable: the user pastes by hand */ }
+    codeInput.current?.focus();
+  };
   const loaded = !!(result && info);
   // 「換流派」未載入配裝或沒有目標時灰色+🔒;點了顯示說明(aria-disabled,不用 disabled,才點得到)。
   const switchShowLock = (!loaded || switchLocked) && !inSwitch;
@@ -492,6 +501,7 @@ export function App() {
         </div>
         <form className="import" onSubmit={e => { e.preventDefault(); if (code.trim()) void run(); }}>
           <textarea
+            ref={codeInput}
             value={code}
             onChange={e => setCode(e.target.value)}
             placeholder={t('貼上 PoB 分享碼或分享連結（pobb.in、Maxroll…）', 'Paste a PoB build code or share link (pobb.in, Maxroll…)')}
@@ -546,38 +556,44 @@ export function App() {
       {!result && tab !== 'craft' && (
         <main className="workspace">
         {sideNav}
-        <div className="workspace-body"><div className="hero">
-          <h1>{t('貼上分享碼，看懂你的配裝', 'Paste a build code, understand your build')}</h1>
-          <p>{t('在 Path of Building 按「Import/Export Build → Generate」，把產生的分享碼貼到上方。', 'In Path of Building, click “Import/Export Build → Generate” and paste the code above.')}</p>
-          <p>{tx(<>也可以把遊戲的 Build Planner 規劃檔（<code>.build</code>）拖進這個視窗。</>, <>You can also drop a game Build Planner file (<code>.build</code>) onto this window.</>)}</p>
-          <ol className="hero-steps">
-            <li>{t('讀入你的配裝：開啟下方的 PoB 存檔，或貼上分享碼。', 'Load your build: open one of your PoB saves below, or paste a build code.')}</li>
-            <li>{t('看「總覽」和「體檢與加強」：哪裡最弱、下一步該做什麼。', 'Check “Overview” and “Check-up”: what is weakest and what to do next.')}</li>
-            <li>{t('想換配裝：上方「來源▾」→「流派庫」挑一個「設為目標」，「換流派」會列出一步步怎麼換過去。', 'Want another build? Pick one in the library (Source ▾ at the top), “Set as goal”, and “Switch build” lists the steps to get there.')}</li>
-          </ol>
-          <p className="muted">{t('計算用 Path of Building (PoE2) 引擎；PoB 算錯或沒算的機制（觸發寶石、擊殺才觸發的傷害等）會另外修正，並標出和 PoB 面板的差額。', 'Calculations run on the Path of Building (PoE2) engine; mechanics PoB gets wrong or misses (meta gems, on-kill damage…) are corrected, with the difference from the PoB panel shown.')}</p>
-          {window.poe2auto && (
-            <div className="hero-pob">
-              <h3>{t('或直接開啟 PoB 的存檔', 'Or open one of your PoB saves')}</h3>
-              <PobCharacterHelp />
-              <PobBuildList compact busy={busy} onPick={openPobCode} />
-            </div>
-          )}
-          <button
-            className="ghost"
-            disabled={busy}
-            onClick={async () => {
-              try {
-                const c = await sampleCode();
-                setCode(c);
-                await run(undefined, c);
-              } catch (e) {
-                setError((e as Error).message);
-              }
-            }}
-          >
-            {t('試用範例配裝', 'Try a sample build')}
-          </button>
+        <div className="workspace-body"><div className="hero hero-home">
+          <h1>{t('先載入你的配裝', 'Load your build first')}</h1>
+          <div className="home-cards">
+            <section className="home-card">
+              <h2>{t('① 貼分享碼', '1 · Paste a code')}</h2>
+              <p>{t('貼上 PoB 分享碼或連結。', 'Paste a PoB code or link.')}</p>
+              <button className="primary" disabled={busy} onClick={() => void pasteCode()}>{t('貼上分享碼', 'Paste code')}</button>
+            </section>
+            <section className="home-card">
+              <h2>{t('② 開啟 PoB 存檔', '2 · Open a PoB save')}</h2>
+              <p>{window.poe2auto ? t('讀取你在 PoB 存的配裝。', 'Read a build you saved in PoB.') : t('桌面版才能讀取 PoB 存檔。', 'Desktop app only.')}</p>
+              <button className="ghost" disabled={busy || !window.poe2auto} onClick={() => setPobOpen(true)}>{t('選擇存檔', 'Choose a save')}</button>
+            </section>
+            <section className="home-card">
+              <h2>{t('③ 試用範例', '3 · Try a sample')}</h2>
+              <p>{t('先看看工具怎麼用。', 'See how the tool works.')}</p>
+              <button className="ghost" disabled={busy} onClick={async () => {
+                try {
+                  const c = await sampleCode();
+                  setCode(c);
+                  await run(undefined, c);
+                } catch (e) {
+                  setError((e as Error).message);
+                }
+              }}>{t('試用範例配裝', 'Try a sample build')}</button>
+            </section>
+          </div>
+          <p className="faint small">{tx(<>也可以把 <code>.build</code> 規劃檔拖進視窗。</>, <>You can also drop a <code>.build</code> file onto the window.</>)}</p>
+          <details className="home-more">
+            <summary>{t('了解更多', 'Learn more')}</summary>
+            <ol className="hero-steps">
+              <li>{t('在 PoB 按「Import/Export Build → Generate」，把分享碼貼到上方。', 'In PoB click “Import/Export Build → Generate” and paste the code above.')}</li>
+              <li>{t('看「總覽」和「體檢與加強」：哪裡最弱、下一步該做什麼。', 'Check “Overview” and “Check-up”: what is weakest and what to do next.')}</li>
+              <li>{t('想換配裝：「來源▾」→「流派庫」挑一個「設為目標」，「換流派」會列出怎麼換過去。', 'Want another build? Source ▾ → Library → “Set as goal”; “Switch build” lists the steps.')}</li>
+            </ol>
+            <p className="muted small">{t('計算用 Path of Building (PoE2) 引擎；PoB 算錯或沒算的機制（觸發寶石、擊殺才觸發的傷害等）會另外修正，並標出和 PoB 面板的差額。', 'Calculations run on the Path of Building (PoE2) engine; mechanics PoB gets wrong or misses (meta gems, on-kill damage…) are corrected, with the difference from the PoB panel shown.')}</p>
+            {window.poe2auto && <PobCharacterHelp />}
+          </details>
         </div></div>
         </main>
       )}

@@ -176,7 +176,10 @@ function registerIpc(p: PobPool): void {
       if (!process.env.POE2AUTO_SMOKE) await shell.openExternal(url);
       return result;
     }
-    if (process.env.POE2AUTO_SMOKE && !process.env.POE2AUTO_SMOKE_TRADE && !(globalThis as any).__smoke429?.()) return { ...result, total: 0, listings: [], pending: [] };
+    if (process.env.POE2AUTO_SMOKE && !process.env.POE2AUTO_SMOKE_TRADE && !(globalThis as any).__smoke429?.()) {
+      (globalThis as any).__smokeSearchCount = ((globalThis as any).__smokeSearchCount ?? 0) + 1; // smoke test counts presses; no request leaves the app
+      return { ...result, total: 0, listings: [], pending: [] };
+    }
     let countMin: number | undefined;
     let found;
     if (r.kind === 'weighted') {

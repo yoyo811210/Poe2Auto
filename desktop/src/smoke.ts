@@ -34,8 +34,23 @@ const PAGE_SCRIPT = `
   };
   const btn = await waitFor(() => [...document.querySelectorAll('button')].find(b => b.textContent.includes('試用範例')));
   // Start screen lists Path of Building saves (one is put in the temp documents folder).
-  await waitFor(() => document.querySelector('.hero-pob .pob-list button, .hero-pob .muted'), 10000).catch(() => {});
-  const pobSaves = [...document.querySelectorAll('.hero-pob .pob-list button')].map(b => b.innerText.replace(/\\n/g, ' | ')).join(' ; ');
+  await waitFor(() => document.querySelectorAll('.home-card').length === 3, 10000).catch(() => {});
+  const home = {
+    cards: document.querySelectorAll('.home-card').length,
+    // All three entry buttons fully inside the window (no scrolling needed).
+    inView: [...document.querySelectorAll('.home-card button')].every(b => { const r = b.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; }),
+    scrolls: document.documentElement.scrollHeight > window.innerHeight + 1,
+    window: window.innerWidth + 'x' + window.innerHeight,
+    learnMoreClosed: document.querySelector('.home-more')?.open === false,
+    chars: document.querySelector('.hero-home')?.innerText.length,
+  };
+  console.log('__SHOT__:home');
+  await sleep(600);
+  document.querySelectorAll('.home-card button')[1]?.click();
+  await waitFor(() => document.querySelector('.modal .pob-list button, .modal .muted'), 10000).catch(() => {});
+  const pobSaves = [...document.querySelectorAll('.modal .pob-list button')].map(b => b.innerText.replace(/\\n/g, ' | ')).join(' ; ');
+  document.querySelector('.modal button[aria-label="關閉"]')?.click();
+  await sleep(300);
   btn.click();
   await waitFor(() => document.querySelector('.cards') || document.querySelector('.error'));
   const error = document.querySelector('.error')?.innerText;
@@ -46,12 +61,15 @@ const PAGE_SCRIPT = `
   const result = {
     error,
     pobSaves,
+    home,
     hasApi: typeof window.poe2auto === 'object',
     version: window.poe2auto?.appVersion,
     cards: document.querySelector('.cards')?.innerText.replace(/\\n/g, ' | '),
     detail: document.querySelector('.detail h3')?.innerText,
     detailLines: document.querySelectorAll('.detail .calc-lines li').length,
     sidebarRows: document.querySelectorAll('.statlist .stat-row').length,
+    overviewCards: document.querySelectorAll('.overview .cards > .card').length,
+    fixFirst: document.querySelector('.todo-one')?.innerText.replace(/\\n/g, ' | '),
     engineBadge: document.querySelector('.engine-badge')?.innerText,
   };
   // Engine panel opens and shows the version (smoke mode never downloads updates).
@@ -179,15 +197,23 @@ const PAGE_SCRIPT = `
   result.tradeMods = document.querySelectorAll('.market-card .trade-mods li').length;
   result.tradeResult = document.querySelectorAll('.market-card')[1]?.innerText;
   result.tradeCurrent = document.querySelectorAll('.market-card')[0]?.innerText;
-  result.tradeLeagues = document.querySelectorAll('.market .trade-bar select')[1]?.options.length;
+  result.advFolded = !document.querySelector('.trade-adv-bar');
+  result.visibleFilters = document.querySelectorAll('.trade-main-bar select, .trade-main-bar input').length;
+  console.log('__SHOT__:market-folded');
+  await sleep(600);
+  document.querySelector('.trade-adv-toggle')?.click();
+  await sleep(200);
+  result.tradeLeagues = document.querySelectorAll('.market .trade-adv-bar select')[1]?.options.length;
+  console.log('__SHOT__:market-open');
+  await sleep(600);
   result.tradePrice = !!document.querySelector('.trade-price input');
   if (${process.env.POE2AUTO_SMOKE_TW ? 'true' : 'false'}) {
-    const sel = document.querySelector('.market .trade-bar select');
+    const sel = document.querySelector('.market .trade-adv-bar select');
     Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(sel, 'tw');
     sel.dispatchEvent(new Event('change', { bubbles: true }));
     await waitFor(() => document.querySelector('.market-card .trade-mods li'), 60000);
   }
-  document.querySelector('.market-actions .primary')?.click();
+  document.querySelector('.market-search-btn')?.click();
   await waitFor(() => /共 \\d+ 件/.test(document.querySelector('.market-actions')?.innerText ?? '') || document.querySelector('.market .trade-result.error'), 30000);
   result.tradeSearch = document.querySelector('.market-actions')?.innerText;
   result.tradeError2 = document.querySelector('.market .trade-result.error')?.innerText;
@@ -196,14 +222,33 @@ const PAGE_SCRIPT = `
   result.currentMods = document.querySelector('.market-card .mod-lines')?.innerText;
   result.listingImgs = [...document.querySelectorAll('.listing img')].filter(i => i.complete && i.naturalWidth > 0).length;
   result.firstListing = document.querySelector('.listing')?.innerText;
+  // #333: five rapid presses of "search" send one request (the main process counts fake searches; nothing goes to GGG).
+  {
+    await waitFor(() => !document.querySelector('.market-search-btn')?.disabled, 8000).catch(() => {});
+    await sleep(1200);
+    console.log('__COUNT__:before');
+    await sleep(500);
+    const b = document.querySelector('.market-search-btn');
+    for (let i = 0; i < 5; i++) b.click();
+    result.fiveClicksBtnText = b.innerText;
+    await sleep(800);
+    console.log('__COUNT__:after');
+    await sleep(500);
+    result.cooldownText = document.querySelector('.market-search-btn')?.innerText;
+    await waitFor(() => !document.querySelector('.market-search-btn')?.disabled, 8000).catch(() => {});
+  }
   // #331: 429 live trigger (main process answers the trade request with a fake 429 while the title flag is set).
   {
     const oldTitle = document.title;
     document.title = 'SMOKE429';
-    document.querySelector('.market-actions .primary')?.click();
-    await waitFor(() => document.querySelector('.market .trade-result.error'), 15000).catch(() => {});
-    result.rateLimitText = document.querySelector('.market .trade-result.error')?.innerText;
-    result.rateLimitIcon = getComputedStyle(document.querySelector('.market .trade-result.error'), '::before').content;
+    // The 2 s cooldown after the first search keeps the button off: wait it out.
+    await waitFor(() => !document.querySelector('.market-search-btn')?.disabled, 8000).catch(() => {});
+    result.searchBtnAfterCooldown = document.querySelector('.market-search-btn')?.innerText;
+    document.querySelector('.market-search-btn')?.click();
+    await waitFor(() => document.querySelector('.market .trade-limit') || document.querySelector('.market .trade-result.error'), 15000).catch(() => {});
+    result.rateLimitText = (document.querySelector('.market .trade-limit') ?? document.querySelector('.market .trade-result.error'))?.innerText;
+    result.rateLimitDisabled = document.querySelector('.market-search-btn')?.disabled;
+    result.rateLimitRole = document.querySelector('.market .trade-limit')?.getAttribute('role');
     console.log('__SHOT__:ratelimit');
     await sleep(1200);
     document.title = oldTitle;
@@ -442,11 +487,15 @@ const UI_AFTER_SCRIPT = `
 })()
 `;
 
+const countLog: Record<string, number> = {};
+
 export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FILE: string, items?: ItemsService, closeEngine?: () => Promise<void>): Promise<number> {
   // Renderer errors show up in the smoke log.
   win.webContents.on('console-message', (e: any, level?: number, message?: string) => {
     const lvl = e?.level ?? level, msg = e?.message ?? message;
     if (lvl === 3 || lvl === 'error') console.log('[renderer error]', msg);
+    const c = /^__COUNT__:(.+)$/.exec(String(msg ?? ''));
+    if (c) countLog[c[1]] = (globalThis as any).__smokeSearchCount ?? 0;
     const m = /^__SHOT__:(.+)$/.exec(String(msg ?? ''));
     if (m) void win.webContents.capturePage().then(img => fs.writeFileSync(outPng.replace(/\.png$/i, `-${m[1]}.png`), img.toPNG()));
   });
@@ -497,6 +546,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       await win.webContents.executeJavaScript('window.__navShotDone = true').catch(() => {});
     })();
     const summary = await win.webContents.executeJavaScript(PAGE_SCRIPT);
+    summary.sentByFiveClicks = (countLog.after ?? NaN) - (countLog.before ?? NaN);
     await navShot;
     summary.ui331 = ui331;
     const image = await win.webContents.capturePage();
@@ -824,7 +874,13 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
     // Every check by name, so a failure says which one.
     const checks: Array<[string, () => unknown]> = [
       ["!summary.error", () => !summary.error],
-      ["#331 market 429 message", () => /市集暫時限制查詢|limiting our requests/.test(summary.rateLimitText ?? '') && /✖/.test(summary.rateLimitIcon ?? '')],
+      ["#331/#333 market 429: wait text + button off", () => /官方要求等待約|asks us to wait/.test(summary.rateLimitText ?? '') && summary.rateLimitDisabled === true],
+      ["#333 five rapid clicks send exactly 1 search", () => summary.sentByFiveClicks === 1],
+      ["#333 button shows cooldown after search", () => /再搜尋（\d）|搜尋中/.test(summary.fiveClicksBtnText ?? '') || /再搜尋（\d）/.test(summary.cooldownText ?? '')],
+      ["#333 market: advanced folded, 3 filters + search", () => summary.advFolded === true && summary.visibleFilters === 4],
+      ["#333 home: 3 cards, all buttons in view without scrolling", () => summary.home?.cards === 3 && summary.home?.inView === true && summary.home?.scrolls === false && summary.home?.learnMoreClosed === true],
+      ["#333 overview: 4 headline cards then detail cards, fix-first line", () => summary.overviewCards >= 4 && !!summary.fixFirst],
+      ["#333 stat list <= 12 rows by default", () => summary.sidebarRows <= 12],
       ["#331 engine-not-ready message", () => !(summary as any).ev331?.engine || (/計算引擎還沒準備好|calculation engine is not ready/.test((summary as any).ev331.engine.text) && (summary as any).ev331.engine.kept)],
       ["summary.hasApi", () => summary.hasApi],
       ["summary.detailLines > 0", () => summary.detailLines > 0],
