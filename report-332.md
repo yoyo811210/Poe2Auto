@@ -35,3 +35,14 @@
 - smoke.ts 的選擇器改動未實際執行。另外 smoke 原本不設目標就點「目標與路線」,現在沒目標會被鎖住(依規格),該段會落在 `.side-nav-hint`,後續 goal 頁斷言需要先經流派庫「設為目標」才會跑到,需後續調整。
 - 沒有目標時,「目標與路線」頁(含頁內候選流派)只能先從 來源▾→流派庫「設為目標」進入,這是規格的鎖定行為。
 - 視窗尺寸(main.ts)未改;⚙ 設定面板依任務說明不做。
+
+---
+## 退件修正(#1086)補充
+- smoke.ts:舊選擇器改新導覽(「更多▾」展開後才點 比較/物品檢查/裝備工坊/練功路線;「還缺什麼」走換流派子分頁 .missing-sub;選單項目改等待出現)。
+- 目標與路線段落:先走正式路徑「來源▾→流派庫→某配裝→設為目標」建立目標,再進 .goal;新增斷言:載入配裝後、無目標時 switchLocked===true 且點擊只顯示說明不換頁(switchHint/switchStayed);設目標後 switchUnlockedAfterGoal 與 switchTabActive 皆 true。
+- App.tsx:「換流派」未載入配裝也改用 aria-disabled(不再 disabled),點擊顯示說明(未載入/無目標/無可用子分頁各有文字)。
+- 實機 smoke(Windows,`npm run smoke -- shots/332/smoke.png`)退出碼 0;pobGold=1、previewGold=1(金色實心鈕 ≤1);switchLocked/switchHint/switchStayed/switchUnlockedAfterGoal/switchTabActive 皆 true。
+- typecheck(`npm run typecheck`)退出碼 0;`npm test -w web` 27/27 通過。
+- 截圖:shots/332/smoke-home.png(首頁)、smoke-overview.png(載入後總覽)、smoke-nav-no-goal.png(無目標導覽,由 smoke 暫停時截取)。
+- 已知/未改:未載入時進「做裝」後載入配裝,CraftPage 因換版面會重新掛載(做裝求解輸入會重置),屬可接受的小限制。
+- 網頁版(非 window.poe2auto)來源▾只列「匯入 .build」由程式邏輯保證(App.tsx sourceItems);本次未另截網頁版圖。

@@ -64,6 +64,15 @@ const PAGE_SCRIPT = `
   // Icons: gems on the skills tab, items on the gear tab; hovering shows the name.
   const loaded = sel => [...document.querySelectorAll(sel)].filter(i => i.complete && i.naturalWidth > 0).length;
   result.navPages = [...document.querySelectorAll('.side-nav-label')].map(b => b.textContent).join(',');
+  // #332: 還沒有任何目標(沒設目標、沒匯入規劃)時,「換流派」灰色+🔒;點了只顯示說明、不換頁。
+  result.switchLocked = !!document.querySelector('.switch-tab.locked') && !!document.querySelector('.switch-tab .side-nav-lock');
+  window.__navShotReady = true;
+  await waitFor(() => window.__navShotDone, 20000).catch(() => null);
+  document.querySelector('.switch-tab').click();
+  await waitFor(() => document.querySelector('.side-nav-hint'), 5000).catch(() => null);
+  result.switchHint = !!document.querySelector('.side-nav-hint');
+  result.switchStayed = !document.querySelector('.switch-subtabs');
+  document.querySelector('.switch-tab').click();
   [...document.querySelectorAll('.side-nav button')].find(b => b.querySelector('.side-nav-label')?.textContent === '技能').click();
   await waitFor(() => document.querySelector('.skill-head b') && document.querySelector('.gem-icon'));
   result.skillTitle = document.querySelector('.skill-head b')?.innerText;
@@ -258,12 +267,7 @@ const PAGE_SCRIPT = `
   result.mapCheckVerdict = document.querySelector('.map-check .item-verdict')?.innerText;
   // Goal page: current build, a library build with the same skill as goal, the route.
   // #332: 沒有目標時「換流派」是灰色 🔒(仍在導覽裡);頁面要先有目標才進得去。
-  result.switchLocked = !!document.querySelector('.switch-tab.locked');
-  // 沒目標時點「換流派」只顯示說明、不換頁。
-  document.querySelector('.switch-tab')?.click();
-  await waitFor(() => document.querySelector('.side-nav-hint'), 5000).catch(() => null);
-  result.switchHint = !!document.querySelector('.side-nav-hint');
-  result.switchStayed = !document.querySelector('.goal');
+  // (沒目標時的鎖定斷言在載入配裝後、匯入規劃前,見 switchLocked。)
   // 走正式路徑建立目標:來源▾ → 流派庫 → 某個配裝 → 設為目標。
   document.querySelector('.source-menu .pop-menu-btn').click();
   (await waitFor(() => document.querySelector('.library-item'), 5000)).click();
@@ -483,7 +487,17 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
     win.webContents.reload();
     await reloaded;
     await new Promise(r => setTimeout(r, 800));
+    // 頁面腳本在「載入配裝、沒有目標」時暫停,讓這裡截一張導覽圖(灰色 換流派 🔒)。
+    const navShot = (async () => {
+      for (let i = 0; i < 1200; i++) {
+        if (await win.webContents.executeJavaScript('!!window.__navShotReady').catch(() => false)) break;
+        await new Promise(r => setTimeout(r, 100));
+      }
+      fs.writeFileSync(outPng.replace(/\.png$/i, '-nav-no-goal.png'), (await win.webContents.capturePage()).toPNG());
+      await win.webContents.executeJavaScript('window.__navShotDone = true').catch(() => {});
+    })();
     const summary = await win.webContents.executeJavaScript(PAGE_SCRIPT);
+    await navShot;
     summary.ui331 = ui331;
     const image = await win.webContents.capturePage();
     fs.writeFileSync(outPng, image.toPNG());
