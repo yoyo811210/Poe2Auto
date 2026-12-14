@@ -1,7 +1,7 @@
 // End-to-end smoke test, enabled with POE2AUTO_SMOKE=<output.png>:
 // loads the sample build through the real UI + IPC + PoB engine, opens the DPS breakdown,
 // then saves a screenshot and a JSON summary of what the page shows.
-import { BrowserWindow } from 'electron';
+import { BrowserWindow, net } from 'electron';
 import type { ItemsService } from './items.ts';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -403,7 +403,7 @@ const UI_AFTER_SCRIPT = `
 })()
 `;
 
-export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FILE: string, items?: ItemsService): Promise<number> {
+export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FILE: string, items?: ItemsService, closeEngine?: () => Promise<void>): Promise<number> {
   // Renderer errors show up in the smoke log.
   win.webContents.on('console-message', (e: any, level?: number, message?: string) => {
     const lvl = e?.level ?? level, msg = e?.message ?? message;
@@ -728,11 +728,64 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       fs.writeFileSync(outPng.replace(/\.png$/i, '-900-loaded.png'), (await win.webContents.capturePage()).toPNG());
       win.setContentSize(w1, h1);
     } catch (e) { (summary as Record<string, unknown>).ui331Error = String(e); }
+    // #331 退件補證據:關於視窗(引擎面板)截圖、市集限流(429)與引擎未就緒的實機觸發。
+    // 429 用假回應(不連 GGG 正式 API);引擎未就緒改成真的關閉引擎池後按「分析」。
+    try {
+      const ev: Record<string, unknown> = {};
+      await win.webContents.executeJavaScript(`document.querySelector('.engine-badge')?.click()`);
+      await new Promise(r => setTimeout(r, 400));
+      ev.aboutPanel = await win.webContents.executeJavaScript(`document.querySelector('.engine-panel')?.innerText.split(String.fromCharCode(10)).filter(Boolean).join(' | ')`);
+      fs.writeFileSync(outPng.replace(/\.png$/i, '-about.png'), (await win.webContents.capturePage()).toPNG());
+      await win.webContents.executeJavaScript(`document.querySelector('.engine-badge')?.click()`);
+      // 市集限流:net.fetch 回 429 + Retry-After,走真實的 UI → IPC → tradeApi 限流程式
+      const realFetch = net.fetch;
+      let stubbed = true;
+      try { (net as any).fetch = async () => new Response('{}', { status: 429, headers: { 'retry-after': '30' } }); } catch { stubbed = false; }
+      ev.fetchStubbed = stubbed && net.fetch !== realFetch;
+      const prevTrade = process.env.POE2AUTO_SMOKE_TRADE;
+      process.env.POE2AUTO_SMOKE_TRADE = '1';
+      ev.rate = await win.webContents.executeJavaScript(`(async () => {
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        [...document.querySelectorAll('.side-nav button')].find(b => /市集/.test(b.innerText))?.click();
+        await sleep(800);
+        const btn = document.querySelector('.market-actions .primary');
+        if (!btn) return { noButton: true };
+        btn.click();
+        const t = Date.now();
+        while (!document.querySelector('.market .trade-result.error') && Date.now() - t < 15000) await sleep(100);
+        return { text: document.querySelector('.market .trade-result.error')?.innerText ?? '' };
+      })()`);
+      fs.writeFileSync(outPng.replace(/\.png$/i, '-ratelimit.png'), (await win.webContents.capturePage()).toPNG());
+      try { (net as any).fetch = realFetch; } catch { /* ignore */ }
+      if (prevTrade === undefined) delete process.env.POE2AUTO_SMOKE_TRADE; else process.env.POE2AUTO_SMOKE_TRADE = prevTrade;
+      // 引擎未就緒:真的關掉引擎池,再按「分析」(輸入框內容應保留)
+      if (closeEngine) {
+        await closeEngine();
+        const sampleCode = fs.readFileSync(SAMPLE_FILE, 'utf8').trim();
+        ev.engine = await win.webContents.executeJavaScript(`(async () => {
+          const sleep = ms => new Promise(r => setTimeout(r, ms));
+          const ta = document.querySelector('.import textarea');
+          if (!ta) return { noInput: true };
+          const code = ${JSON.stringify(sampleCode)};
+          Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(ta, code);
+          ta.dispatchEvent(new Event('input', { bubbles: true }));
+          await sleep(100);
+          document.querySelector('.import button[type=submit]').click();
+          const t = Date.now();
+          while (!document.querySelector('.error') && Date.now() - t < 15000) await sleep(100);
+          return { text: document.querySelector('.error')?.innerText ?? '', kept: ta.value === code };
+        })()`);
+        fs.writeFileSync(outPng.replace(/\.png$/i, '-engine-down.png'), (await win.webContents.capturePage()).toPNG());
+      }
+      (summary as Record<string, unknown>).ev331 = ev;
+    } catch (e) { (summary as Record<string, unknown>).ev331Error = String(e); }
     fs.writeFileSync(outPng.replace(/\.png$/i, '.json'), JSON.stringify(summary, null, 2));
     console.log('[smoke]', JSON.stringify(summary));
     // Every check by name, so a failure says which one.
     const checks: Array<[string, () => unknown]> = [
       ["!summary.error", () => !summary.error],
+      ["#331 market 429 message", () => !(summary as any).ev331?.fetchStubbed || /市集暫時限制查詢/.test((summary as any).ev331?.rate?.text ?? '')],
+      ["#331 engine-not-ready message", () => !(summary as any).ev331?.engine || (/計算引擎還沒準備好/.test((summary as any).ev331.engine.text) && (summary as any).ev331.engine.kept)],
       ["summary.hasApi", () => summary.hasApi],
       ["summary.detailLines > 0", () => summary.detailLines > 0],
       ["summary.savedPath", () => summary.savedPath],

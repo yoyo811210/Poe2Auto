@@ -709,7 +709,7 @@ if (!app.requestSingleInstanceLock()) {
 
     const smokeOut = process.env.POE2AUTO_SMOKE;
     if (smokeOut) {
-      runSmokeTest(win, smokeOut, paths.sample, items).then(code => app.exit(code));
+      runSmokeTest(win, smokeOut, paths.sample, items, async () => { await pool?.close(); }).then(code => app.exit(code));
     }
   });
 

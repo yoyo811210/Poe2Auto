@@ -1,0 +1,80 @@
+{
+  "description": "Exported by Poe2Auto from Path of Building (level 90).",
+  "inventory_slots": [
+    {
+      "additional_text": "<b>{Storm Song, Fanatic Bow}\nAdds 12 to 98 Lightning Damage\n+2 to Level of all Projectile Skills\n32% increased Attack Speed\n+28% to Critical Damage Bonus",
+      "inventory_id": "Weapon1"
+    },
+    {
+      "additional_text": "<b>{Thorn Sheaf, Visceral Quiver}\n+80 to Accuracy Rating\n25% increased Projectile Speed\n+12% to Cold Resistance",
+      "inventory_id": "Offhand1"
+    },
+    {
+      "additional_text": "<b>{Gale Cap, Freebooter Cap}\n+70 to maximum Life\n+35% to Lightning Resistance\n+42 to Dexterity",
+      "inventory_id": "Helm1"
+    },
+    {
+      "additional_text": "<b>{Dread Shell, Corsair Coat}\n+95 to maximum Life\n+38% to Fire Resistance\n+31% to Cold Resistance\n120% increased Evasion Rating",
+      "inventory_id": "BodyArmour1"
+    },
+    {
+      "additional_text": "<b>{Hollow Grip, Polished Bracers}\n+60 to maximum Life\nAdds 4 to 9 Physical Damage to Attacks\n+30% to Cold Resistance",
+      "inventory_id": "Gloves1"
+    },
+    {
+      "additional_text": "<b>{Swift Stride, Runeforged Drakeskin Boots}\n30% increased Movement Speed\n+65 to maximum Life\n+33% to Fire Resistance\n+35 to Dexterity",
+      "inventory_id": "Boots1"
+    },
+    {
+      "additional_text": "<b>{Storm Band, Biostatic Ring}\n+40 to Dexterity\nAdds 3 to 41 Lightning Damage to Attacks\n+18% to Chaos Resistance",
+      "inventory_id": "Ring1"
+    },
+    {
+      "additional_text": "<b>{Coil Clasp, Fine Belt}\n+80 to maximum Life\n+40% to Lightning Resistance\n+15% to Chaos Resistance",
+      "inventory_id": "Belt1"
+    }
+  ],
+  "name": "Ranger Lightning Arrow",
+  "passives": [
+    {
+      "additional_text": "<b>{+5 to Strength}",
+      "id": "dexterity25"
+    },
+    "evasion11",
+    {
+      "additional_text": "<b>{+5 to Strength}",
+      "id": "dexterity24_"
+    },
+    "accuracy18",
+    "ranger_huntress_notable2",
+    "accuracy8",
+    "ranger_huntress_notable1",
+    "accuracy9",
+    "flasks24",
+    {
+      "additional_text": "<b>{+5 to Strength}",
+      "id": "dexterity23_"
+    },
+    "flasks22"
+  ],
+  "skills": [
+    {
+      "additional_text": "Lv 20",
+      "id": "Metadata/Items/Gems/SkillGemLightningArrow",
+      "support_skills": [
+        {
+          "additional_text": "Lv 1",
+          "id": "Metadata/Items/Gems/SupportGemPrimalArmament"
+        },
+        {
+          "additional_text": "Lv 1",
+          "id": "Metadata/Items/Gems/SupportGemMartialTempo"
+        }
+      ]
+    },
+    {
+      "additional_text": "Lv 18",
+      "id": "Metadata/Items/Gems/SkillGemBarrage"
+    }
+  ]
+}
