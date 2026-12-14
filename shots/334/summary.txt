@@ -1,0 +1,15 @@
+900x600 @1 vp=916x639 drawerH=False docH=False bad=[]
+900x600 @1.25 vp=733x511 drawerH=False docH=False bad=[]
+900x600 @1.5 vp=611x426 drawerH=False docH=False bad=[]
+1280x800 @1 vp=1296x839 drawerH=False docH=False bad=[]
+1280x800 @1.25 vp=1037x671 drawerH=False docH=False bad=[]
+1280x800 @1.5 vp=864x559 drawerH=False docH=False bad=[]
+1920x1080 @1 vp=1936x1119 drawerH=False docH=False bad=[]
+1920x1080 @1.25 vp=1549x895 drawerH=False docH=False bad=[]
+1920x1080 @1.5 vp=1291x746 drawerH=False docH=False bad=[]
+CONTRAST 總覽 {"measured": 272, "skippedGradient": 0, "min": 5.05, "minEl": "card-value:1,607", "below45": []}
+CONTRAST 技能 {"measured": 59, "skippedGradient": 0, "min": 8.49, "minEl": "icon-fallback:LP", "below45": []}
+CONTRAST 裝備 {"measured": 72, "skippedGradient": 4, "min": 11.9, "minEl": "active:中", "below45": []}
+CONTRAST 體檢與加強 {"measured": 128, "skippedGradient": 0, "min": 5.98, "minEl": "sev sev-high:高", "below45": []}
+CONTRAST 戰鬥設定 {"measured": 89, "skippedGradient": 0, "min": 6.76, "minEl": "ghost small:全部改回依配裝（0）", "below45": []}
+MODAL {"measured": 142, "skippedGradient": 0, "min": 6.76, "minEl": "ghost small:全部改回依配裝（0）", "below45": []}

@@ -233,7 +233,7 @@ export async function smokeLayout(win: BrowserWindow, out: string): Promise<Reco
         vp = `${res.innerW}x${res.innerH}`;
         pages[label] = res;
         if (w === 900 && z === 1.5 && (label === '總覽' || label === '體檢與加強')) await shot(win, out, `size-900-150-${label === '總覽' ? 'overview' : 'checkup'}`);
-        if (w === 900 && z === 1 && label === '總覽') await shot(win, out, 'size-900-100-overview');
+        if (label === '總覽') await shot(win, out, `size-${w}-${Math.round(z * 100)}-overview`);
       }
       // 面板與導覽(首次導覽)也要不跑版:900x600 @150%(=600x400 CSS px)開 ⚙ 面板
       let drawer: unknown;

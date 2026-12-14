@@ -902,7 +902,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
     const checks: Array<[string, () => unknown]> = [
       ['#334 tour: 3 steps, skip ends it, never again', () => p2r.tourSteps?.length === 3 && p2r.tourSteps.every((s: any) => s.open) && p2r.tourClosedAfterSkip && p2r.tourSeenStored === '1' && !summary.tourAgainAfterReload],
       ['#334 settings drawer: 360px, below topbar, no h-scroll, Esc/outside/X close', () => p2r.gearVisible && p2r.drawerWidth === 360 && p2r.drawerBelowTopbar && p2r.drawerNoHScroll && p2r.closedByEsc && p2r.closedByOutside && p2r.closedByX],
-      ['#334 contrast theme within 1s, toast, restored to dark', () => p2r.contrastMs < 1000 && /高對比/.test(p2r.contrastToast) && p2r.contrastBodyBg === 'rgb(0, 0, 0)' && p2r.darkRestored?.theme === 'dark' && p2r.darkRestored?.bg === 'rgb(10, 10, 10)'],
+      ['#334 contrast theme within 1s, toast, restored to dark', () => p2r.contrastMs < 1000 && /已儲存 ✔/.test(p2r.contrastToast) && p2r.contrastBodyBg === 'rgb(0, 0, 0)' && p2r.darkRestored?.theme === 'dark' && p2r.darkRestored?.bg === 'rgb(10, 10, 10)'],
       ['#334 recent: last 3 newest first, none at start, toggle off/on', () => p2r.recentAreaBefore === false && p2r.recent4?.join() === '體檢與加強,天賦樹,裝備' && p2r.areaAfterOff === false && p2r.areaAfterOn === 3],
       ["!summary.error", () => !summary.error],
       ["#331/#333 market 429: wait text + button off", () => /官方要求等待約|asks us to wait/.test(summary.rateLimitText ?? '') && summary.rateLimitDisabled === true],

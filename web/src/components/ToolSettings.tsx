@@ -23,7 +23,7 @@ export function ToolSettings({ onClose, onReplayTour, onAbout }: { onClose: () =
   const pick = (id: Theme) => {
     if (id === theme) return;
     setTheme(id);
-    toast(id === 'contrast' ? t('已切換為高對比 ✔', 'Switched to high contrast ✔') : t('已切換為暗色 ✔', 'Switched to dark ✔'));
+    toast(t('已儲存 ✔', 'Saved ✔'));
   };
   const version = upd?.current ?? window.poe2auto?.appVersion ?? '';
   return (

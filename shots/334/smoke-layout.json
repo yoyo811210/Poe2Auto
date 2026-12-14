@@ -1,0 +1,1100 @@
+[
+  {
+    "size": "900x600",
+    "zoom": 1,
+    "viewportCss": "916x639",
+    "drawer": {
+      "w": 360,
+      "right": 901,
+      "vw": 916,
+      "hScroll": false,
+      "docHScroll": false
+    },
+    "pages": {
+      "總覽": {
+        "innerW": 916,
+        "innerH": 639,
+        "scrollW": 901,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "技能": {
+        "innerW": 916,
+        "innerH": 639,
+        "scrollW": 901,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備": {
+        "innerW": 916,
+        "innerH": 639,
+        "scrollW": 901,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "天賦樹": {
+        "innerW": 916,
+        "innerH": 639,
+        "scrollW": 901,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "戰鬥設定": {
+        "innerW": 916,
+        "innerH": 639,
+        "scrollW": 901,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "體檢與加強": {
+        "innerW": 916,
+        "innerH": 639,
+        "scrollW": 901,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "換裝備": {
+        "innerW": 916,
+        "innerH": 639,
+        "scrollW": 901,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "做裝": {
+        "innerW": 916,
+        "innerH": 639,
+        "scrollW": 901,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "物品檢查": {
+        "innerW": 916,
+        "innerH": 639,
+        "scrollW": 901,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "練功路線": {
+        "innerW": 916,
+        "innerH": 639,
+        "scrollW": 901,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "比較": {
+        "innerW": 916,
+        "innerH": 639,
+        "scrollW": 901,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備工坊": {
+        "innerW": 916,
+        "innerH": 639,
+        "scrollW": 901,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      }
+    }
+  },
+  {
+    "size": "900x600",
+    "zoom": 1.25,
+    "viewportCss": "733x511",
+    "drawer": {
+      "w": 360,
+      "right": 721,
+      "vw": 733,
+      "hScroll": false,
+      "docHScroll": false
+    },
+    "pages": {
+      "總覽": {
+        "innerW": 733,
+        "innerH": 511,
+        "scrollW": 721,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "技能": {
+        "innerW": 733,
+        "innerH": 511,
+        "scrollW": 721,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備": {
+        "innerW": 733,
+        "innerH": 511,
+        "scrollW": 721,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "天賦樹": {
+        "innerW": 733,
+        "innerH": 511,
+        "scrollW": 721,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "戰鬥設定": {
+        "innerW": 733,
+        "innerH": 511,
+        "scrollW": 721,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "體檢與加強": {
+        "innerW": 733,
+        "innerH": 511,
+        "scrollW": 721,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "換裝備": {
+        "innerW": 733,
+        "innerH": 511,
+        "scrollW": 721,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "做裝": {
+        "innerW": 733,
+        "innerH": 511,
+        "scrollW": 721,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "物品檢查": {
+        "innerW": 733,
+        "innerH": 511,
+        "scrollW": 721,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "練功路線": {
+        "innerW": 733,
+        "innerH": 511,
+        "scrollW": 721,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "比較": {
+        "innerW": 733,
+        "innerH": 511,
+        "scrollW": 721,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備工坊": {
+        "innerW": 733,
+        "innerH": 511,
+        "scrollW": 721,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      }
+    }
+  },
+  {
+    "size": "900x600",
+    "zoom": 1.5,
+    "viewportCss": "611x426",
+    "drawer": {
+      "w": 360,
+      "right": 601,
+      "vw": 611,
+      "hScroll": false,
+      "docHScroll": false
+    },
+    "pages": {
+      "總覽": {
+        "innerW": 611,
+        "innerH": 426,
+        "scrollW": 601,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "技能": {
+        "innerW": 611,
+        "innerH": 426,
+        "scrollW": 601,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備": {
+        "innerW": 611,
+        "innerH": 426,
+        "scrollW": 601,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "天賦樹": {
+        "innerW": 611,
+        "innerH": 426,
+        "scrollW": 601,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "戰鬥設定": {
+        "innerW": 611,
+        "innerH": 426,
+        "scrollW": 601,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "體檢與加強": {
+        "innerW": 611,
+        "innerH": 426,
+        "scrollW": 601,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "換裝備": {
+        "innerW": 611,
+        "innerH": 426,
+        "scrollW": 601,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "做裝": {
+        "innerW": 611,
+        "innerH": 426,
+        "scrollW": 601,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "物品檢查": {
+        "innerW": 611,
+        "innerH": 426,
+        "scrollW": 601,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "練功路線": {
+        "innerW": 611,
+        "innerH": 426,
+        "scrollW": 601,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "比較": {
+        "innerW": 611,
+        "innerH": 426,
+        "scrollW": 601,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備工坊": {
+        "innerW": 611,
+        "innerH": 426,
+        "scrollW": 603,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      }
+    }
+  },
+  {
+    "size": "1280x800",
+    "zoom": 1,
+    "viewportCss": "1296x839",
+    "drawer": {
+      "w": 360,
+      "right": 1281,
+      "vw": 1296,
+      "hScroll": false,
+      "docHScroll": false
+    },
+    "pages": {
+      "總覽": {
+        "innerW": 1296,
+        "innerH": 839,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "技能": {
+        "innerW": 1296,
+        "innerH": 839,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備": {
+        "innerW": 1296,
+        "innerH": 839,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "天賦樹": {
+        "innerW": 1296,
+        "innerH": 839,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "戰鬥設定": {
+        "innerW": 1296,
+        "innerH": 839,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "體檢與加強": {
+        "innerW": 1296,
+        "innerH": 839,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "換裝備": {
+        "innerW": 1296,
+        "innerH": 839,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "做裝": {
+        "innerW": 1296,
+        "innerH": 839,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "物品檢查": {
+        "innerW": 1296,
+        "innerH": 839,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "練功路線": {
+        "innerW": 1296,
+        "innerH": 839,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "比較": {
+        "innerW": 1296,
+        "innerH": 839,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備工坊": {
+        "innerW": 1296,
+        "innerH": 839,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      }
+    }
+  },
+  {
+    "size": "1280x800",
+    "zoom": 1.25,
+    "viewportCss": "1037x671",
+    "drawer": {
+      "w": 360,
+      "right": 1025,
+      "vw": 1037,
+      "hScroll": false,
+      "docHScroll": false
+    },
+    "pages": {
+      "總覽": {
+        "innerW": 1037,
+        "innerH": 671,
+        "scrollW": 1025,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "技能": {
+        "innerW": 1037,
+        "innerH": 671,
+        "scrollW": 1025,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備": {
+        "innerW": 1037,
+        "innerH": 671,
+        "scrollW": 1025,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "天賦樹": {
+        "innerW": 1037,
+        "innerH": 671,
+        "scrollW": 1025,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "戰鬥設定": {
+        "innerW": 1037,
+        "innerH": 671,
+        "scrollW": 1025,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "體檢與加強": {
+        "innerW": 1037,
+        "innerH": 671,
+        "scrollW": 1025,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "換裝備": {
+        "innerW": 1037,
+        "innerH": 671,
+        "scrollW": 1025,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "做裝": {
+        "innerW": 1037,
+        "innerH": 671,
+        "scrollW": 1025,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "物品檢查": {
+        "innerW": 1037,
+        "innerH": 671,
+        "scrollW": 1025,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "練功路線": {
+        "innerW": 1037,
+        "innerH": 671,
+        "scrollW": 1025,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "比較": {
+        "innerW": 1037,
+        "innerH": 671,
+        "scrollW": 1025,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備工坊": {
+        "innerW": 1037,
+        "innerH": 671,
+        "scrollW": 1025,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      }
+    }
+  },
+  {
+    "size": "1280x800",
+    "zoom": 1.5,
+    "viewportCss": "864x559",
+    "drawer": {
+      "w": 360,
+      "right": 854,
+      "vw": 864,
+      "hScroll": false,
+      "docHScroll": false
+    },
+    "pages": {
+      "總覽": {
+        "innerW": 864,
+        "innerH": 559,
+        "scrollW": 854,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "技能": {
+        "innerW": 864,
+        "innerH": 559,
+        "scrollW": 854,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備": {
+        "innerW": 864,
+        "innerH": 559,
+        "scrollW": 854,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "天賦樹": {
+        "innerW": 864,
+        "innerH": 559,
+        "scrollW": 854,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "戰鬥設定": {
+        "innerW": 864,
+        "innerH": 559,
+        "scrollW": 854,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "體檢與加強": {
+        "innerW": 864,
+        "innerH": 559,
+        "scrollW": 854,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "換裝備": {
+        "innerW": 864,
+        "innerH": 559,
+        "scrollW": 854,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "做裝": {
+        "innerW": 864,
+        "innerH": 559,
+        "scrollW": 854,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "物品檢查": {
+        "innerW": 864,
+        "innerH": 559,
+        "scrollW": 854,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "練功路線": {
+        "innerW": 864,
+        "innerH": 559,
+        "scrollW": 854,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "比較": {
+        "innerW": 864,
+        "innerH": 559,
+        "scrollW": 854,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備工坊": {
+        "innerW": 864,
+        "innerH": 559,
+        "scrollW": 854,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      }
+    }
+  },
+  {
+    "size": "1920x1080",
+    "zoom": 1,
+    "viewportCss": "1936x1119",
+    "drawer": {
+      "w": 360,
+      "right": 1921,
+      "vw": 1936,
+      "hScroll": false,
+      "docHScroll": false
+    },
+    "pages": {
+      "總覽": {
+        "innerW": 1936,
+        "innerH": 1119,
+        "scrollW": 1921,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "技能": {
+        "innerW": 1936,
+        "innerH": 1119,
+        "scrollW": 1936,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備": {
+        "innerW": 1936,
+        "innerH": 1119,
+        "scrollW": 1936,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "天賦樹": {
+        "innerW": 1936,
+        "innerH": 1119,
+        "scrollW": 1921,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "戰鬥設定": {
+        "innerW": 1936,
+        "innerH": 1119,
+        "scrollW": 1921,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "體檢與加強": {
+        "innerW": 1936,
+        "innerH": 1119,
+        "scrollW": 1921,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "換裝備": {
+        "innerW": 1936,
+        "innerH": 1119,
+        "scrollW": 1936,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "做裝": {
+        "innerW": 1936,
+        "innerH": 1119,
+        "scrollW": 1921,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "物品檢查": {
+        "innerW": 1936,
+        "innerH": 1119,
+        "scrollW": 1936,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "練功路線": {
+        "innerW": 1936,
+        "innerH": 1119,
+        "scrollW": 1936,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "比較": {
+        "innerW": 1936,
+        "innerH": 1119,
+        "scrollW": 1936,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備工坊": {
+        "innerW": 1936,
+        "innerH": 1119,
+        "scrollW": 1921,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      }
+    }
+  },
+  {
+    "size": "1920x1080",
+    "zoom": 1.25,
+    "viewportCss": "1549x895",
+    "drawer": {
+      "w": 360,
+      "right": 1537,
+      "vw": 1549,
+      "hScroll": false,
+      "docHScroll": false
+    },
+    "pages": {
+      "總覽": {
+        "innerW": 1549,
+        "innerH": 895,
+        "scrollW": 1537,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "技能": {
+        "innerW": 1549,
+        "innerH": 895,
+        "scrollW": 1537,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備": {
+        "innerW": 1549,
+        "innerH": 895,
+        "scrollW": 1537,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "天賦樹": {
+        "innerW": 1549,
+        "innerH": 895,
+        "scrollW": 1537,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "戰鬥設定": {
+        "innerW": 1549,
+        "innerH": 895,
+        "scrollW": 1537,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "體檢與加強": {
+        "innerW": 1549,
+        "innerH": 895,
+        "scrollW": 1537,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "換裝備": {
+        "innerW": 1549,
+        "innerH": 895,
+        "scrollW": 1537,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "做裝": {
+        "innerW": 1549,
+        "innerH": 895,
+        "scrollW": 1537,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "物品檢查": {
+        "innerW": 1549,
+        "innerH": 895,
+        "scrollW": 1537,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "練功路線": {
+        "innerW": 1549,
+        "innerH": 895,
+        "scrollW": 1537,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "比較": {
+        "innerW": 1549,
+        "innerH": 895,
+        "scrollW": 1537,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備工坊": {
+        "innerW": 1549,
+        "innerH": 895,
+        "scrollW": 1537,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      }
+    }
+  },
+  {
+    "size": "1920x1080",
+    "zoom": 1.5,
+    "viewportCss": "1291x746",
+    "drawer": {
+      "w": 360,
+      "right": 1281,
+      "vw": 1291,
+      "hScroll": false,
+      "docHScroll": false
+    },
+    "pages": {
+      "總覽": {
+        "innerW": 1291,
+        "innerH": 746,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "技能": {
+        "innerW": 1291,
+        "innerH": 746,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備": {
+        "innerW": 1291,
+        "innerH": 746,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "天賦樹": {
+        "innerW": 1291,
+        "innerH": 746,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "戰鬥設定": {
+        "innerW": 1291,
+        "innerH": 746,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "體檢與加強": {
+        "innerW": 1291,
+        "innerH": 746,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "換裝備": {
+        "innerW": 1291,
+        "innerH": 746,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "做裝": {
+        "innerW": 1291,
+        "innerH": 746,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "物品檢查": {
+        "innerW": 1291,
+        "innerH": 746,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "練功路線": {
+        "innerW": 1291,
+        "innerH": 746,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "比較": {
+        "innerW": 1291,
+        "innerH": 746,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      },
+      "裝備工坊": {
+        "innerW": 1291,
+        "innerH": 746,
+        "scrollW": 1281,
+        "hScroll": false,
+        "clipped": [],
+        "ellipsisNoTitle": [],
+        "innerScroll": []
+      }
+    }
+  }
+]
