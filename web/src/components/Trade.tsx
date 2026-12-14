@@ -382,7 +382,7 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
                 className={rarityClass(it?.rarity)} hint={it ? <ItemHint name={it.name} rarity={it.rarity} base={it.base} lines={it.mods} /> : slotLabel(slot)} />
               <span>
                 <b>{slotLabel(slot)}</b>
-                <span className={`small ${it ? rarityClass(it.rarity) : 'faint'}`}>{it ? itemName(it) : t('（空）', '(empty)')}</span>
+                <span className={`small ${it ? rarityClass(it.rarity) : 'faint'}`} title={it ? itemName(it) : undefined}>{it ? itemName(it) : t('（空）', '(empty)')}</span>
               </span>
             </button>
           );

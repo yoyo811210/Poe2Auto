@@ -465,6 +465,12 @@ code { font-family: 'JetBrains Mono', monospace; font-size: var(--fs-1); backgro
 .market-slot > span:last-child { display: flex; flex-direction: column; min-width: 0; }
 .market-slot > span:last-child > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; }
 .market-main { min-width: 0; }
+/* 小視窗(900 寬 125%/150% 縮放):槽位列表改橫排換行,比較卡上下疊,避免橫向捲軸 */
+@media (max-width: 800px) {
+  .market { grid-template-columns: minmax(0, 1fr); }
+  .market-slots { position: static; flex-direction: row; flex-wrap: wrap; }
+  .market-compare { grid-template-columns: minmax(0, 1fr); }
+}
 .trade-price { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
 .trade-price input { width: 70px; background: var(--bg-2); color: inherit; border: 1px solid var(--line-2); border-radius: 4px; padding: 4px 8px; font: inherit; }
 .market-compare { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(280px, 1.4fr); gap: 12px; margin-bottom: 12px; }
