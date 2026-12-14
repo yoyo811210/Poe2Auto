@@ -476,7 +476,7 @@ export function App() {
   const navBtn = (p: NavPage) => {
     const usable = loaded || p.id === 'craft';
     return (
-      <button key={p.id} className={`${p.id}-tab ${tab === p.id ? 'active' : ''}`} disabled={!usable} onClick={() => setTab(p.id)}
+      <button key={p.id} className={`${p.id}-tab ${tab === p.id ? 'active' : ''}`} disabled={!usable} onClick={() => setTab(p.id)} title={p.label}
         aria-current={tab === p.id ? 'page' : undefined}>
         <span className="side-nav-icon" aria-hidden><Icon name={p.icon} /></span>
         <span className="side-nav-label">{p.label}{p.legacy && <small className="side-nav-legacy">{p.legacy}</small>}</span>
@@ -513,7 +513,7 @@ export function App() {
       <div className="side-nav-group" aria-hidden>{t('變強', 'Get stronger')}</div>
       {improvePages.map(navBtn)}
       <button className={`switch-tab ${inSwitch ? 'active' : ''} ${switchShowLock ? 'locked' : ''}`}
-        title={switchShowLock ? switchHintShown : undefined} aria-disabled={switchShowLock || undefined}
+        title={switchShowLock ? switchHintShown : t('換流派', 'Switch build')} aria-disabled={switchShowLock || undefined}
         onClick={() => {
           const firstSub = switchSubs.find(s => s.enabled);
           if (!inSwitch && (switchShowLock || !firstSub)) { setSwitchHint(h => !h); return; }
