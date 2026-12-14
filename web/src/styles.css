@@ -1273,3 +1273,19 @@ button:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
 p.ok.small::before, span.small.ok::before, .advice-card.ok .advice-badge::before { content: '✔ '; }
 .trade-result.error { justify-content: flex-start; }
 .trade-result.error::before { content: '✖'; }
+
+/* #333 market: 3 visible filters + gold search, folded advanced, slim listings */
+.trade-main-bar { align-items: flex-end; gap: 12px; }
+.trade-field { display: inline-flex; flex-direction: column; gap: 2px; color: var(--muted); }
+.trade-main-bar .trade-price { display: inline-flex; align-items: center; gap: 6px; }
+.trade-main-bar .trade-price input { width: 90px; }
+.market-search-btn { min-width: 120px; margin-left: auto; }
+.trade-adv { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; }
+.trade-adv-toggle { font-size: var(--fs-1); }
+.trade-adv-bar { padding: 6px 8px; border: 1px dashed var(--line-2); border-radius: 6px; }
+.trade-limit { background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+.listing-keymods { margin: 4px 0; }
+.listing-btns { display: inline-flex; gap: 6px; }
+.listing-more { margin-top: 6px; }
+.listing-more > summary { cursor: pointer; color: var(--muted); font-size: var(--fs-1); }
+.trade-empty { margin: 12px 0; }

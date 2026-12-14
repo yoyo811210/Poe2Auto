@@ -13,6 +13,7 @@ import { getLang, t } from '../i18n.ts';
 import { ItemHint, FixedArt, ItemIcon, rarityClass, tip } from './Art.tsx';
 import { baseName, itemName, modLine, slotLabel, uniqueName, propLine } from '../names.ts';
 import { asList, changeLine, keyStats } from '../outputStats.ts';
+import { AUTO_WAIT_S, COOLDOWN_MS, advancedChanges, createCoalescer, rateLimitWait, secondsLeft } from '../tradeGuard.ts';
 import { bestCombo, clearPicks, gain, mainCurrency, togglePick, usePicks, valuePerCost } from '../shortlist.ts';
 export { slotLabel };
 
@@ -32,6 +33,7 @@ export interface TradeSettings {
 }
 
 const KEY = 'poe2auto:trade';
+const ADV_KEY = 'poe2auto:trade-advanced';
 const DEFAULTS: TradeSettings = { server: 'intl', league: '', focus: 'balanced', levelCap: true, priceMax: 0, priceCurrency: 'exalted', status: 'available' };
 const listeners = new Set<() => void>();
 
@@ -218,6 +220,42 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
   const [copied, setCopied] = useState<string>();
   const [priceText, setPriceText] = useState(s.priceMax ? String(s.priceMax) : '');
   const seq = useRef(0);
+  // Advanced settings: folded by default, remembered.
+  const [advOpen, setAdvOpen] = useState(() => { try { return localStorage.getItem(ADV_KEY) === '1'; } catch { return false; } });
+  const toggleAdv = () => setAdvOpen(o => { try { localStorage.setItem(ADV_KEY, o ? '0' : '1'); } catch { /* storage unavailable */ } return !o; });
+  // Press guards (spec §3.5): one request per press, 2 s cooldown, official rate-limit countdown.
+  const [coalesce] = useState(() => createCoalescer());
+  const [cooldownUntil, setCooldownUntil] = useState(0);
+  const [limit, setLimit] = useState<{ until: number; auto: boolean; secs: number }>();
+  const [now, setNow] = useState(() => Date.now());
+  const retryRef = useRef<(() => void) | undefined>(undefined);
+  const cooling = secondsLeft(cooldownUntil, now);
+  const limitLeft = limit ? secondsLeft(limit.until, now) : 0;
+  const blocked = !!busy || cooling > 0 || !!limit;
+  useEffect(() => {
+    if (!cooldownUntil && !limit) return;
+    const id = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(id);
+  }, [cooldownUntil, limit]);
+  useEffect(() => {
+    if (!limit || limitLeft > 0) return;
+    const auto = limit.auto;
+    const retry = retryRef.current;
+    retryRef.current = undefined;
+    setLimit(undefined);
+    if (auto) retry?.();
+  }, [limit, limitLeft]);
+  /** A failed request: rate-limit notices become a countdown (≤10 s continues once, longer waits do not), other errors show as text. */
+  const fail = (e: unknown, retry?: () => void) => {
+    const msg = (e as Error).message;
+    const w = rateLimitWait(msg);
+    if (w === undefined) { setError(msg); return; }
+    const t0 = Date.now();
+    setNow(t0); setError(undefined);
+    retryRef.current = retry;
+    setLimit({ until: t0 + w * 1000, auto: !!retry && w <= AUTO_WAIT_S, secs: w });
+  };
+  const startCooldown = () => { const t0 = Date.now(); setNow(t0); setCooldownUntil(t0 + COOLDOWN_MS); };
 
   useEffect(() => { if (requestedTarget) setTarget(requestedTarget); }, [requestedTarget]);
 
@@ -256,7 +294,7 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchCode, target.slot, target.unique, s.focus, s.levelCap, s.server]);
 
-  const search = async () => {
+  const search = (isRetry = false): Promise<void> => coalesce(JSON.stringify(request()) + (isRetry ? '#retry' : ''), async () => {
     const my = ++seq.current;
     setBusy('search'); setError(undefined); setListings([]); setPending([]);
     try {
@@ -266,13 +304,13 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
       setSortBy(r.kind === 'weighted' ? (r.slotValue && searchCode !== code ? 'goal' : s.focus === 'defence' ? 'ehp' : 'dps') : 'site');
       setListings(r.listings ?? []); setPending(r.pending ?? []);
     } catch (e) {
-      if (seq.current === my) setError((e as Error).message);
+      if (seq.current === my) fail(e, isRetry ? undefined : () => void search(true));
     } finally {
-      if (seq.current === my) setBusy(undefined);
+      if (seq.current === my) { setBusy(undefined); startCooldown(); }
     }
-  };
+  });
 
-  const more = async () => {
+  const more = (isRetry = false): Promise<void> => coalesce(`more:${result?.searchId}:${pending.length}` + (isRetry ? '#retry' : ''), async () => {
     if (!result?.searchId || !pending.length) return;
     const my = seq.current;
     setBusy('more'); setError(undefined);
@@ -285,11 +323,11 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
       if (seq.current !== my) return;
       setListings(l => [...l, ...next]); setPending(p => p.slice(10));
     } catch (e) {
-      if (seq.current === my) setError((e as Error).message);
+      if (seq.current === my) fail(e, isRetry ? undefined : () => void more(true));
     } finally {
-      if (seq.current === my) setBusy(undefined);
+      if (seq.current === my) { setBusy(undefined); startCooldown(); }
     }
-  };
+  });
 
   const openSite = async () => {
     try {
@@ -325,6 +363,13 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
     update({ priceMax: Number.isFinite(n) && n > 0 ? n : 0 });
   };
 
+  const advLabels: Record<string, string> = {
+    server: s.server === 'tw' ? t('台服', 'Taiwan') : t('國際服', 'International'),
+    league: s.league, focus: s.focus === 'dps' ? t('只看 DPS', 'DPS only') : t('只看防禦', 'Defence only'),
+    levelCap: t('不限等級', 'No level limit'),
+  };
+  const advSummary = advancedChanges(s, getLang() === 'zh' ? 'tw' : 'intl').map(k => advLabels[k]).join(' · ');
+
   return (
     <div className="market">
       <aside className="market-slots">
@@ -350,28 +395,18 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
       </aside>
 
       <div className="market-main">
-        <div className="trade-bar">
-          <select aria-label={t('伺服器', 'Server')} value={s.server} onChange={e => update({ server: e.target.value as TradeServer, league: '' })}>
-            <option value="intl">{t('國際服（Steam）', 'International (Steam)')}</option>
-            <option value="tw">{t('台服', 'Taiwan')}</option>
-          </select>
-          <select aria-label={t('聯盟', 'League')} value={knownLeague ? s.league : ''} onChange={e => update({ league: e.target.value })}>
-            <option value="">{leagues[0] ? t('最新：{name}', 'Newest: {name}', { name: leagues[0].text }) : t('最新聯盟', 'Newest league')}</option>
-            {leagues.map(l => <option key={l.id} value={l.id}>{l.text}</option>)}
-          </select>
-          <select aria-label={t('優先', 'Focus')} value={s.focus} onChange={e => update({ focus: e.target.value as TradeFocus })}>
-            <option value="balanced">{t('綜合（DPS + 防禦）', 'Balanced (DPS + defence)')}</option>
-            <option value="dps">{t('只看 DPS', 'DPS only')}</option>
-            <option value="defence">{t('只看防禦（生命池、抗性、減傷）', 'Defence only (pool, resists, mitigation)')}</option>
-          </select>
-          <select aria-label={t('上架狀態', 'Listing status')} value={s.status} onChange={e => update({ status: e.target.value as TradeStatus })}>
-            <option value="available">{t('可直購或在線', 'Instant buyout or online')}</option>
-            <option value="securable">{t('只要可直購', 'Instant buyout only')}</option>
-            <option value="online">{t('賣家在線', 'Seller online')}</option>
-            <option value="any">{t('全部', 'Any')}</option>
-          </select>
+        <div className="trade-bar trade-main-bar">
+          <label className="trade-field">
+            <span>{t('上架狀態', 'Listing status')}</span>
+            <select aria-label={t('上架狀態', 'Listing status')} value={s.status} onChange={e => update({ status: e.target.value as TradeStatus })}>
+              <option value="available">{t('可直購或在線', 'Instant buyout or online')}</option>
+              <option value="securable">{t('只要可直購', 'Instant buyout only')}</option>
+              <option value="online">{t('賣家在線', 'Seller online')}</option>
+              <option value="any">{t('全部', 'Any')}</option>
+            </select>
+          </label>
           <span className="trade-price">
-            {t('價格 ≤', 'Price ≤')}
+            {t('最高價格', 'Max price')}
             <input type="number" min={0} step="any" inputMode="decimal" aria-label={t('最高價格', 'Max price')} placeholder={t('不限', 'any')}
               value={priceText} onChange={e => { setPriceText(e.target.value); commitPrice(e.target.value); }}
               onKeyDown={e => { if (e.key === 'Enter') void search(); }} />
@@ -384,11 +419,47 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
               <option value="any">{t('任何通貨（換算崇高石）', 'Any currency (exalted equivalent)')}</option>
             </select>
           </span>
-          <label className="small">
-            <input type="checkbox" checked={s.levelCap} onChange={e => update({ levelCap: e.target.checked })} />
-            {t('只找現在等級能裝的', 'Only items I can equip now')}
+          <label className="trade-field">
+            <span>{t('排序', 'Sort')}</span>
+            <select className="market-sort" aria-label={t('排序', 'Sort')} value={sortBy} onChange={e => setSortBy(e.target.value as SortBy)}>
+              {result?.slotValue && searchCode !== code && <option value="goal">{t('依接近目標程度，再依價格', 'By closeness to goal, then price')}</option>}
+              <option value="site">{result?.kind === 'unique' ? t('依價格（市集）', 'By price (site)') : t('依最重要詞綴（市集）', 'By top mod (site)')}</option>
+              <option value="overall">{t('依綜合評估（配裝重點、抗性、屬性需求）', 'Overall (build focus, resistances, requirements)')}</option>
+              <option value="dps">{t('依 DPS 提升', 'By DPS gain')}</option>
+              <option value="ehp">{t('依有效生命（EHP）提升', 'By EHP gain')}</option>
+              <option value="price">{t('依價格數字', 'By price number')}</option>
+              <option value="value">{t('依 CP 值（提升 ÷ 價格）', 'By value (gain ÷ price)')}</option>
+            </select>
           </label>
+          <button className="primary market-search-btn" disabled={blocked || !searchCode} onClick={() => void search()}>
+            {busy === 'search' ? t('搜尋中…', 'Searching…') : cooling > 0 ? t('再搜尋（{n}）', 'Search again ({n})', { n: cooling }) : t('搜尋市集', 'Search trade')}
+          </button>
         </div>
+        <div className="trade-adv">
+          <button className="link trade-adv-toggle" aria-expanded={advOpen} onClick={toggleAdv}>{t('進階', 'Advanced')} {advOpen ? '▴' : '▾'}</button>
+          {!advOpen && advSummary && <span className="faint small trade-adv-summary">{t('進階：', 'Advanced: ')}{advSummary}</span>}
+        </div>
+        {advOpen && (
+          <div className="trade-bar trade-adv-bar">
+            <select aria-label={t('伺服器', 'Server')} value={s.server} onChange={e => update({ server: e.target.value as TradeServer, league: '' })}>
+              <option value="intl">{t('國際服（Steam）', 'International (Steam)')}</option>
+              <option value="tw">{t('台服', 'Taiwan')}</option>
+            </select>
+            <select aria-label={t('聯盟', 'League')} value={knownLeague ? s.league : ''} onChange={e => update({ league: e.target.value })}>
+              <option value="">{leagues[0] ? t('最新：{name}', 'Newest: {name}', { name: leagues[0].text }) : t('最新聯盟', 'Newest league')}</option>
+              {leagues.map(l => <option key={l.id} value={l.id}>{l.text}</option>)}
+            </select>
+            <select aria-label={t('優先', 'Focus')} value={s.focus} onChange={e => update({ focus: e.target.value as TradeFocus })}>
+              <option value="balanced">{t('綜合（DPS + 防禦）', 'Balanced (DPS + defence)')}</option>
+              <option value="dps">{t('只看 DPS', 'DPS only')}</option>
+              <option value="defence">{t('只看防禦（生命池、抗性、減傷）', 'Defence only (pool, resists, mitigation)')}</option>
+            </select>
+            <label className="small">
+              <input type="checkbox" checked={s.levelCap} onChange={e => update({ levelCap: e.target.checked })} />
+              {t('只找現在等級能裝的', 'Only items I can equip now')}
+            </label>
+          </div>
+        )}
 
         {goalUsable && !target.code && !target.unique && (
           <label className="market-goal small">
@@ -438,27 +509,21 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
         </div>
 
         <div className="market-actions">
-          <button className="primary" disabled={!!busy || !searchCode} onClick={() => void search()}>
-            {busy === 'search' ? t('搜尋中…', 'Searching…') : t('搜尋市集', 'Search trade')}
-          </button>
-          <button disabled={!searchCode} onClick={() => void openSite()}>{t('在市集網站開啟', 'Open on trade site')}</button>
+          <button onClick={() => void openSite()} disabled={!searchCode}>{t('在市集網站開啟', 'Open on trade site')}</button>
           {result?.total !== undefined && (
             <span className="muted small">
               {t('共 {n} 件符合，顯示 {m} 件', '{n} matches, showing {m}', { n: result.total, m: listings.length })}
             </span>
           )}
-          {listings.length > 1 && (
-            <select className="market-sort" aria-label={t('排序', 'Sort')} value={sortBy} onChange={e => setSortBy(e.target.value as SortBy)}>
-              {result?.slotValue && searchCode !== code && <option value="goal">{t('依接近目標程度，再依價格', 'By closeness to goal, then price')}</option>}
-              <option value="site">{result?.kind === 'unique' ? t('依價格（市集）', 'By price (site)') : t('依最重要詞綴（市集）', 'By top mod (site)')}</option>
-              <option value="overall">{t('依綜合評估（配裝重點、抗性、屬性需求）', 'Overall (build focus, resistances, requirements)')}</option>
-              <option value="dps">{t('依 DPS 提升', 'By DPS gain')}</option>
-              <option value="ehp">{t('依有效生命（EHP）提升', 'By EHP gain')}</option>
-              <option value="price">{t('依價格數字', 'By price number')}</option>
-              <option value="value">{t('依 CP 值（提升 ÷ 價格）', 'By value (gain ÷ price)')}</option>
-            </select>
-          )}
         </div>
+        {limit && (
+          <div className="trade-result trade-limit" role="status">
+            {limit.auto
+              ? t('官方限流中，約 {n} 秒後自動繼續（只會再試這一次）。', 'The trade site is rate-limiting us. Continuing automatically in about {n} s (one retry only).', { n: limitLeft })
+              : t('官方要求等待約 {n} 秒（{m} 分）。這是 GGG 的限制，不是工具壞了。時間到後再按搜尋。', "The trade site asks us to wait about {n} s ({m} min). This is GGG's limit, not a bug in the tool. Press search again when the time is up.",
+                { n: limitLeft, m: Math.max(1, Math.ceil(limitLeft / 60)) })}
+          </div>
+        )}
         {result?.countMin && (
           <p className="faint small">
             {t('市集未登入時不能用加權搜尋，所以這裡找「上面前 {m} 條詞綴中至少有 {k} 條」的物品，再由 PoB 算出每件對你的提升。完整加權搜尋請按「在市集網站開啟」（需登入）。',
@@ -468,7 +533,7 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
         )}
         {error && <div className="trade-result error">{error}</div>}
         {result && listings.length === 0 && !busy && !error && (
-          <p className="muted">{t('沒有找到符合的物品，試著放寬價格或等級限制。', 'Nothing found; try a higher price cap or turn off the level limit.')}</p>
+          <p className="muted trade-empty">{t('這個條件沒有找到物品。可以試試：提高最高價格、改成「全部」上架狀態。', 'Nothing found for these filters. Try: a higher max price, or set listing status to “Any”.')}</p>
         )}
 
         <div className="listing-grid">
@@ -495,32 +560,42 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
                     )}
                   </div>
                   : <div className="listing-eval faint small" {...tip(l.eval.error ?? '')}>{t('PoB 無法評估這件', 'PoB could not evaluate this item')}</div>)}
-                {searchCode !== code && <GoalBadge l={l} v={result?.slotValue} />}
-                {l.eval?.ok && <ListingChanges l={l} keys={keys} />}
-                <div className="faint small">
-                  {[l.ilvl && t('物品等級 {n}', 'iLvl {n}', { n: l.ilvl }), l.levelReq && t('需求等級 {n}', 'Req. level {n}', { n: l.levelReq }),
-                    l.quality && t('品質 {n}%', 'Quality {n}%', { n: l.quality }), ...l.props.filter(p => /\d/.test(p)).map(propLine)].filter(Boolean).join(' · ')}
-                </div>
-                <ul className="mod-lines">
-                  {l.mods.map((m, i) => <li key={i} className={`mod-${m.kind}`}>{modLine(m.text)}</li>)}
-                  {l.corrupted && <li className="mod-corrupted">{t('已汙染', 'Corrupted')}</li>}
+                <ul className="mod-lines listing-keymods">
+                  {l.mods.slice(0, 2).map((m, i) => <li key={i} className={`mod-${m.kind}`}>{modLine(m.text)}</li>)}
                 </ul>
                 <div className="listing-foot">
-                  <span className="faint small">{l.online ? '● ' : ''}{l.seller}{l.indexed ? ` · ${ago(l.indexed)}` : ''}</span>
+                  <span className="faint small">{l.online ? t('● 在線 ', '● Online ') : t('離線 ', 'Offline ')}{l.seller}{l.indexed ? ` · ${ago(l.indexed)}` : ''}</span>
+                  <span className="listing-btns">
+                    {l.whisper && <button className="ghost small" onClick={() => copy(`w${l.id}`, l.whisper!)} title={t('複製密語文字，到遊戲內貼上送出', 'Copy the whisper text, paste it in game')}>{copied === `w${l.id}` ? t('已複製', 'Copied') : t('密語', 'Whisper')}</button>}
+                    <button className="ghost small" onClick={() => copy(`c${l.id}`, `${listingName(l)}${l.price ? ` — ${l.price.amount} ${currencyName(l.price.currency)}` : ''}`)}
+                      title={t('複製物品名稱與價格', 'Copy item name and price')}>{copied === `c${l.id}` ? t('已複製', 'Copied') : t('複製', 'Copy')}</button>
+                  </span>
+                </div>
+                <details className="listing-more">
+                  <summary>{t('詳細', 'Details')}</summary>
+                  {searchCode !== code && <GoalBadge l={l} v={result?.slotValue} />}
+                  {l.eval?.ok && <ListingChanges l={l} keys={keys} />}
+                  <div className="faint small">
+                    {[l.ilvl && t('物品等級 {n}', 'iLvl {n}', { n: l.ilvl }), l.levelReq && t('需求等級 {n}', 'Req. level {n}', { n: l.levelReq }),
+                      l.quality && t('品質 {n}%', 'Quality {n}%', { n: l.quality }), ...l.props.filter(p => /\d/.test(p)).map(propLine)].filter(Boolean).join(' · ')}
+                  </div>
+                  <ul className="mod-lines">
+                    {l.mods.map((m, i) => <li key={i} className={`mod-${m.kind}`}>{modLine(m.text)}</li>)}
+                    {l.corrupted && <li className="mod-corrupted">{t('已汙染', 'Corrupted')}</li>}
+                  </ul>
                   {l.eval?.ok && l.price && (
                     <button className={`link ${picked(l) ? 'picked' : ''}`} onClick={() => togglePick(pickSlot, l)}>
                       {picked(l) ? t('✓ 已加入預算組合', '✓ In budget combo') : t('加入預算組合', 'Add to budget combo')}
                     </button>
                   )}
-                  {l.whisper && <button className="link" onClick={() => copy(l.id, l.whisper!)}>{copied === l.id ? t('已複製', 'Copied') : t('複製密語', 'Copy whisper')}</button>}
-                </div>
+                </details>
               </div>
             </article>
           ))}
         </div>
         {pending.length > 0 && (
           <div className="market-actions">
-            <button disabled={!!busy} onClick={() => void more()}>{busy === 'more' ? t('載入中…', 'Loading…') : t('再載入 10 件', 'Load 10 more')}</button>
+            <button disabled={blocked} onClick={() => void more()}>{busy === 'more' ? t('載入中…', 'Loading…') : cooling > 0 ? t('再看 10 筆（{n}）', 'Show 10 more ({n})', { n: cooling }) : t('再看 10 筆', 'Show 10 more')}</button>
           </div>
         )}
         {picks.length > 0 && <BudgetCombo focus={s.focus} copy={copy} copied={copied} />}
