@@ -18,6 +18,8 @@ import { getLang, setLang, t, tx, useLang } from './i18n.ts';
 import { classLabel, gemName } from './names.ts';
 import { useCombatConfig, useConfigVersion } from './settings.ts';
 import { SettingsPanel } from './components/SettingsPanel.tsx';
+import { ToolSettings } from './components/ToolSettings.tsx';
+import { ToastHost } from './components/Toast.tsx';
 import { ComparePanel } from './components/ComparePanel.tsx';
 import { PobBuildList, PobBuildsDialog, PobCharacterHelp } from './components/PobBuilds.tsx';
 import { LibraryDialog } from './components/Library.tsx';
@@ -102,6 +104,18 @@ export function App() {
   const setGoal = (g: BuildGoal | undefined) => { setGoalState(g); storeGoal(g); };
   const preview = (c: string, name: string) => { setPlan(undefined); setLibPreview({ name }); setCode(c); setTab('overview'); void run(undefined, c, true); };
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [toolSettingsOpen, setToolSettingsOpen] = useState(false);
+  // 面板從頂列下緣開始:量頂列高度(換行、縮放時會變)。
+  const topbarRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = topbarRef.current;
+    if (!el) return;
+    const measure = () => document.documentElement.style.setProperty('--topbar-h', `${Math.round(el.getBoundingClientRect().bottom)}px`);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   // Newest analysis request: an older one finishing later must not overwrite it.
   const runSeq = useRef(0);
   const codeInput = useRef<HTMLTextAreaElement>(null);
@@ -495,7 +509,7 @@ export function App() {
       <TooltipLayer />
       {dragging && <div className="drop-overlay"><div>{t('放開以匯入 .build 規劃檔', 'Drop to import the .build plan')}</div></div>}
 
-      <header className="topbar">
+      <header className="topbar" ref={topbarRef}>
         <div className="brand">
           <span className="brand-mark">◆</span> Poe2Auto <span className="brand-sub">{t('配裝分析', 'Build analyzer')}</span>
         </div>
@@ -525,7 +539,11 @@ export function App() {
         </form>
         <LangSwitch />
         <EngineBadge />
+        <button type="button" className="ghost small gear-btn" onClick={() => setToolSettingsOpen(o => !o)} aria-haspopup="dialog" aria-expanded={toolSettingsOpen}
+          aria-label={t('工具設定', 'Tool settings')} title={t('工具設定（外觀、導覽、關於）', 'Tool settings (appearance, tour, about)')}>⚙</button>
       </header>
+      <ToastHost />
+      {toolSettingsOpen && <ToolSettings onClose={() => setToolSettingsOpen(false)} onReplayTour={() => {}} onAbout={() => setAboutOpen(true)} />}
 
       {window.poe2auto && <AppUpdateBanner />}
       {toolboxOpen && <ToolboxDialog onClose={() => setToolboxOpen(false)} build={toolboxBuild()} />}

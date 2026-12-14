@@ -1304,3 +1304,33 @@ p.ok.small::before, span.small.ok::before, .advice-card.ok .advice-badge::before
 .home-more { max-width: 640px; margin: 12px auto 0; text-align: left; }
 .home-more > summary { cursor: pointer; color: var(--muted); text-align: center; }
 @media (max-width: 800px) { .home-cards { grid-template-columns: 1fr; } }
+
+/* #334 ⚙ 工具設定面板、Toast */
+.gear-btn { font-size: var(--fs-3); line-height: 1; padding: 8px 12px; white-space: nowrap; }
+.topbar .gear-btn { margin: 0; border-color: var(--line-2); color: var(--text); background: var(--panel); }
+.topbar .gear-btn:hover:not(:disabled), .topbar .gear-btn[aria-expanded='true'] { border-color: var(--gold); color: var(--gold-2); }
+/* 面板與遮罩都從頂列下緣開始(--topbar-h 由 App 量測),不蓋住頂列 */
+.drawer-backdrop { position: fixed; left: 0; right: 0; bottom: 0; top: var(--topbar-h, 64px); background: rgba(0, 0, 0, .45); z-index: 40; }
+.drawer { position: fixed; right: 0; bottom: 0; top: var(--topbar-h, 64px); width: min(360px, 100vw); z-index: 41; background: var(--panel); border-left: 1px solid var(--line-2); box-shadow: -12px 0 32px rgba(0, 0, 0, .5); padding: 16px 24px; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 16px; animation: drawer-in .18s ease-out; }
+@keyframes drawer-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.drawer header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.drawer header h3 { margin: 0; font-size: var(--fs-3); }
+.drawer .icon { color: var(--muted); font-size: var(--fs-3); padding: 4px 8px; border-radius: 4px; }
+.drawer .icon:hover { background: var(--panel-2); color: var(--text); }
+.drawer-sec { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.drawer-sec h4 { margin: 0; }
+.drawer-sec p { margin: 0; }
+.drawer .ghost { margin-top: 0; padding: 8px 16px; justify-self: start; }
+.theme-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.theme-card { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--bg-2); text-align: left; font-size: var(--fs-2); }
+.theme-card:hover { border-color: var(--gold); }
+.theme-card.on { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); color: var(--gold-2); }
+.theme-swatch { display: flex; gap: 4px; padding: 8px; border-radius: 6px; }
+.theme-swatch i { flex: 1; height: 12px; border-radius: 2px; }
+.theme-dark .theme-swatch { background: #0a0a0a; }
+.theme-dark .theme-swatch i:nth-child(1) { background: #ece6d8; } .theme-dark .theme-swatch i:nth-child(2) { background: #a79f8d; } .theme-dark .theme-swatch i:nth-child(3) { background: #d6a84e; }
+.theme-contrast .theme-swatch { background: #000; }
+.theme-contrast .theme-swatch i:nth-child(1) { background: #fff; } .theme-contrast .theme-swatch i:nth-child(2) { background: #d4d4d4; } .theme-contrast .theme-swatch i:nth-child(3) { background: #ffd666; }
+.drawer-check { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.drawer-check input { margin-top: 3px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 70; background: var(--panel-2); color: var(--text); border: 1px solid var(--gold); border-radius: 8px; padding: 8px 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); animation: drawer-in .15s ease-out; }
