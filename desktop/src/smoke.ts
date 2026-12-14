@@ -180,6 +180,18 @@ const PAGE_SCRIPT = `
   result.currentMods = document.querySelector('.market-card .mod-lines')?.innerText;
   result.listingImgs = [...document.querySelectorAll('.listing img')].filter(i => i.complete && i.naturalWidth > 0).length;
   result.firstListing = document.querySelector('.listing')?.innerText;
+  // #331: 429 live trigger (main process answers the trade request with a fake 429 while the title flag is set).
+  {
+    const oldTitle = document.title;
+    document.title = 'SMOKE429';
+    document.querySelector('.market-actions .primary')?.click();
+    await waitFor(() => document.querySelector('.market .trade-result.error'), 15000).catch(() => {});
+    result.rateLimitText = document.querySelector('.market .trade-result.error')?.innerText;
+    result.rateLimitIcon = getComputedStyle(document.querySelector('.market .trade-result.error'), '::before').content;
+    console.log('__SHOT__:ratelimit');
+    await sleep(1200);
+    document.title = oldTitle;
+  }
   // Passive tree tab draws on a canvas.
   document.querySelector('.tree-tab').click();
   await waitFor(() => document.querySelector('.tree-view canvas, canvas'), 30000);
@@ -395,7 +407,7 @@ const UI_AFTER_SCRIPT = `
   const more = document.querySelector('.notice-more');
   if (more) { more.click(); await sleep(200); out.expandedExtras = document.querySelectorAll('.notice-extra').length; out.expandedBtn = document.querySelector('.notice-more')?.innerText; more.click(); await sleep(200); out.collapsedExtras = document.querySelectorAll('.notice-extra').length; }
   // 狀態圖示盤點:每個帶狀態語意的元素文字必須以 ✔ ⚠ ✖ ⓘ 其中之一開頭
-  const sel = '.error, .warn-text, .check-badge, .tb-pill.good, .tb-pill.bad, .tb-pill.gold, .ck-big, .map-mod .map-level, .support-tag, .engine-dot, .engine-error, .warnings li, .pob-source, .plan-title .tag, .advice-card.ok .advice-badge';
+  const sel = '.error, .trade-result.error, .warn-text, .check-badge, .tb-pill.good, .tb-pill.bad, .tb-pill.gold, .ck-big, .map-mod .map-level, .support-tag, .engine-dot, .engine-error, .warnings li, .pob-source, .plan-title .tag, .advice-card.ok .advice-badge';
   const IC = /[✔⚠✖ⓘ]/;
   out.statusEls = [...document.querySelectorAll(sel)].map(e => ({ cls: e.className, text: e.innerText.trim().slice(0, 24), hasIcon: IC.test(e.innerText.trim().slice(0, 2)) || IC.test(getComputedStyle(e, '::before').content) || IC.test(e.closest('.map-mod,.advice-card') ? getComputedStyle(e, '::before').content : '') }));
   out.statusMissing = out.statusEls.filter(x => !x.hasIcon).map(x => x.cls + ':' + x.text);
@@ -408,7 +420,12 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
   win.webContents.on('console-message', (e: any, level?: number, message?: string) => {
     const lvl = e?.level ?? level, msg = e?.message ?? message;
     if (lvl === 3 || lvl === 'error') console.log('[renderer error]', msg);
+    const m = /^__SHOT__:(.+)$/.exec(String(msg ?? ''));
+    if (m) void win.webContents.capturePage().then(img => fs.writeFileSync(outPng.replace(/\.png$/i, `-${m[1]}.png`), img.toPNG()));
   });
+  const realFetch = net.fetch;
+  (globalThis as any).__smoke429 = () => win.webContents.getTitle() === 'SMOKE429';
+  try { (net as any).fetch = (...args: Parameters<typeof net.fetch>) => (win.webContents.getTitle() === 'SMOKE429' ? Promise.resolve(new Response('{}', { status: 429, headers: { 'retry-after': '30' } })) : realFetch.apply(net, args)); } catch { /* read-only: stays real */ }
   try {
     if (win.webContents.isLoading()) {
       await new Promise<void>(resolve => win.webContents.once('did-finish-load', () => resolve()));
@@ -737,27 +754,6 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       ev.aboutPanel = await win.webContents.executeJavaScript(`document.querySelector('.engine-panel')?.innerText.split(String.fromCharCode(10)).filter(Boolean).join(' | ')`);
       fs.writeFileSync(outPng.replace(/\.png$/i, '-about.png'), (await win.webContents.capturePage()).toPNG());
       await win.webContents.executeJavaScript(`document.querySelector('.engine-badge')?.click()`);
-      // 市集限流:net.fetch 回 429 + Retry-After,走真實的 UI → IPC → tradeApi 限流程式
-      const realFetch = net.fetch;
-      let stubbed = true;
-      try { (net as any).fetch = async () => new Response('{}', { status: 429, headers: { 'retry-after': '30' } }); } catch { stubbed = false; }
-      ev.fetchStubbed = stubbed && net.fetch !== realFetch;
-      const prevTrade = process.env.POE2AUTO_SMOKE_TRADE;
-      process.env.POE2AUTO_SMOKE_TRADE = '1';
-      ev.rate = await win.webContents.executeJavaScript(`(async () => {
-        const sleep = ms => new Promise(r => setTimeout(r, ms));
-        [...document.querySelectorAll('.side-nav button')].find(b => /市集/.test(b.innerText))?.click();
-        await sleep(800);
-        const btn = document.querySelector('.market-actions .primary');
-        if (!btn) return { noButton: true };
-        btn.click();
-        const t = Date.now();
-        while (!document.querySelector('.market .trade-result.error') && Date.now() - t < 15000) await sleep(100);
-        return { text: document.querySelector('.market .trade-result.error')?.innerText ?? '' };
-      })()`);
-      fs.writeFileSync(outPng.replace(/\.png$/i, '-ratelimit.png'), (await win.webContents.capturePage()).toPNG());
-      try { (net as any).fetch = realFetch; } catch { /* ignore */ }
-      if (prevTrade === undefined) delete process.env.POE2AUTO_SMOKE_TRADE; else process.env.POE2AUTO_SMOKE_TRADE = prevTrade;
       // 引擎未就緒:真的關掉引擎池,再按「分析」(輸入框內容應保留)
       if (closeEngine) {
         await closeEngine();
@@ -772,7 +768,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
           await sleep(100);
           document.querySelector('.import button[type=submit]').click();
           const t = Date.now();
-          while (!document.querySelector('.error') && Date.now() - t < 15000) await sleep(100);
+          while (!/engine|引擎/.test(document.querySelector('.error')?.innerText ?? '') && Date.now() - t < 15000) await sleep(100);
           return { text: document.querySelector('.error')?.innerText ?? '', kept: ta.value === code };
         })()`);
         fs.writeFileSync(outPng.replace(/\.png$/i, '-engine-down.png'), (await win.webContents.capturePage()).toPNG());
@@ -784,8 +780,8 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
     // Every check by name, so a failure says which one.
     const checks: Array<[string, () => unknown]> = [
       ["!summary.error", () => !summary.error],
-      ["#331 market 429 message", () => !(summary as any).ev331?.fetchStubbed || /市集暫時限制查詢/.test((summary as any).ev331?.rate?.text ?? '')],
-      ["#331 engine-not-ready message", () => !(summary as any).ev331?.engine || (/計算引擎還沒準備好/.test((summary as any).ev331.engine.text) && (summary as any).ev331.engine.kept)],
+      ["#331 market 429 message", () => /市集暫時限制查詢|limiting our requests/.test(summary.rateLimitText ?? '') && /✖/.test(summary.rateLimitIcon ?? '')],
+      ["#331 engine-not-ready message", () => !(summary as any).ev331?.engine || (/計算引擎還沒準備好|calculation engine is not ready/.test((summary as any).ev331.engine.text) && (summary as any).ev331.engine.kept)],
       ["summary.hasApi", () => summary.hasApi],
       ["summary.detailLines > 0", () => summary.detailLines > 0],
       ["summary.savedPath", () => summary.savedPath],

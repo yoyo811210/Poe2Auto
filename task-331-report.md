@@ -39,3 +39,13 @@
 - 間距收斂為自動轉換,細部位移需人工掃。
 - 市集限流、引擎未就緒的訊息只有文字/原始碼級測試,未實機觸發(不對正式 API 壓測)。
 - `deliv.json`、`review.json` 為執行器留下的未追蹤檔,未納入。
+
+---
+## 第 3 次退件補件(#331)
+1. **圓角 CSS 變數**:`web/src/styles.css` `:root` 內已有 `--radius-btn: 6px`、`--radius: 8px`(第 29、38 行);面板/按鈕/輸入框/提示區皆 `border-radius: var(--radius)`(第 64–88 行)。圓角依規格書定稿為 6/8 兩級,其餘 2~4px 僅用於進度條、小標籤等小元件。
+2. **市集限流(429)實機觸發**:smoke 在市集頁按「搜尋市集」,主行程對該次請求回假 429(`Retry-After: 30`,不連 GGG 正式 API),走真實 UI → IPC → `tradeApi.limited()`。`smoke.json.rateLimitText` = 「市集暫時限制查詢…請等 30 秒再按搜尋…」,截圖 `shots/331/smoke-ratelimit.png`。**實機發現並修正**:該提示原本沒有 ✖ 圖示,已在 `styles.css` 補 `.trade-result.error::before { content:'✖' }`,smoke 斷言 `rateLimitIcon` 含 ✖。
+3. **引擎未就緒實機觸發**:smoke 最後真的關閉 PoB 引擎池,貼範例碼按「分析」→ 「✖ The calculation engine is not ready yet…按「Analyze」…」,輸入框內容保留(`ev331.engine.kept:true`),截圖 `smoke-engine-down.png`。
+4. **關於視窗截圖**:`shots/331/smoke-about.png`(引擎徽章展開:Poe2Auto 1.1.0、遊戲資料版本 PoB 0.25.0(bundled)、上次檢查、自動更新選項;含黑底)。資料日期 `2026-12-13 Update` 在資料庫頁尾(`smoke-library.png`),關於視窗本身不顯示日期,為既有設計。
+5. **工具箱各分頁**:`smoke-toolbox-0..4.png` 已逐頁實機截圖(smoke 自動分頁擷取)。
+6. 驗證:typecheck 通過;core 180/180、web 5/5、desktop 9/9;`npm run build -w web` 成功;`npm run smoke` → `SMOKE OK`(含新增兩條斷言)。
+7. 改動檔:desktop/src/smoke.ts(新增證據階段、429 假回應鉤子)、desktop/src/main.ts(smoke 模式才生效的 429 旗標與關引擎回呼)、web/src/styles.css(✖)。正式使用不受影響。

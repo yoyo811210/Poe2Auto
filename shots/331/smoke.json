@@ -17,7 +17,7 @@
   "exportCounts": "11 天賦點 2 技能組 8 裝備提示 — 昇華",
   "exportName": "Ranger Lightning Arrow",
   "sendEnabled": true,
-  "savedPath": "C:\\Users\\yoyo8\\AppData\\Local\\Temp\\poe2auto-docs-OaV0BS\\My Games\\Path of Exile 2\\BuildPlanner\\Ranger Lightning Arrow.build",
+  "savedPath": "C:\\Users\\yoyo8\\AppData\\Local\\Temp\\poe2auto-docs-HA1jHP\\My Games\\Path of Exile 2\\BuildPlanner\\Ranger Lightning Arrow.build",
   "importBanner": "ⓘ 規劃 Smoke Import Smoke Import.build · 天賦 11 點 · 技能 2 組 · 只算天賦與寶石（無裝備，等級 12） 套用到我的裝備 回到我的配裝 ✕",
   "importTargets": 8,
   "appliedBanner": "ⓘ 規劃 Smoke Import Smoke Import.build · 天賦 11 點 · 技能 2 組 · 已套用到你的裝備 回到我的配裝 ✕",
@@ -34,7 +34,7 @@
   "uniqueSpecial": 49,
   "tradeButtons": 8,
   "tradeMods": 10,
-  "tradeResult": "目標屬性\n\n依權重加總搜尋，共 21 條詞綴，需求等級 ≤ 90。權重越高越值得找：\n\n增加#%弓技能的傷害×10.02\n增加#%投射物對距離2公尺內的敵人造成的擊中傷害×10.03\n增加#%傷害×10.03\n投射物速度增減也會套用於弓的傷害×102.03\n攻擊附加#至#火焰傷害×4.72\n攻擊附加#至#閃電傷害×4.71\n增加#%攻擊速度×8.26\n攻擊附加#至#冰冷傷害×4.73\n增加#%攻擊速度×8.26\n攻擊附加#至#物理傷害×4.18",
+  "tradeResult": "目標屬性\n\n依權重加總搜尋，共 21 條詞綴，需求等級 ≤ 90。權重越高越值得找：\n\n增加#%弓技能的傷害×10.02\n增加#%傷害×10.03\n增加#%投射物對距離2公尺內的敵人造成的擊中傷害×10.03\n投射物速度增減也會套用於弓的傷害×102.03\n攻擊附加#至#火焰傷害×4.72\n攻擊附加#至#閃電傷害×4.71\n增加#%攻擊速度×8.26\n攻擊附加#至#冰冷傷害×4.73\n增加#%攻擊速度×8.26\n攻擊附加#至#物理傷害×4.18",
   "tradeCurrent": "目前裝備\nThorn Sheaf，內臟箭袋\n內臟箭袋\n+80命中值\n增加25%投射物速度\n+12%冰冷抗性",
   "tradeLeagues": 5,
   "tradePrice": true,
@@ -43,11 +43,13 @@
   "prices": "",
   "currentMods": "+80命中值\n增加25%投射物速度\n+12%冰冷抗性",
   "listingImgs": 0,
+  "rateLimitText": "市集暫時限制查詢（查太頻繁，官方要求稍等）。請等 30 秒再按搜尋，這段時間先不要重複查詢。",
+  "rateLimitIcon": "\"✖\"",
   "treeCanvas": true,
   "treeText": "天賦樹\n已點 11 點\n回到已點\n整棵樹\n模擬加點\n路線規劃：再點\n點，優先\n攻守平衡\n傷害\n防禦（生命池、抗性、減傷）\n規劃路線\n已點\n拖曳移動、滾輪縮放、滑鼠指著看效果",
   "treeEditBar": true,
   "planSteps": 4,
-  "planSummary": "用 10 點：DPS ▲ +115.7%、EHP ▲ +0.6% \n▲ 生命 +10.0\n▲ 魔力 +424\n▲ 閃避值 +1,979\n▲ 火焰抗性 0%→21%\n▲ 冰冷抗性 0%→23%\n▲ 閃電抗性 0%→25%\n…\n（每一步挑「每點提升最多」的天賦，約 1.0 秒）",
+  "planSummary": "用 10 點：DPS ▲ +115.7%、EHP ▲ +0.6% \n▲ 生命 +10.0\n▲ 魔力 +424\n▲ 閃避值 +1,979\n▲ 火焰抗性 0%→21%\n▲ 冰冷抗性 0%→23%\n▲ 閃電抗性 0%→25%\n…\n（每一步挑「每點提升最多」的天賦，約 0.8 秒）",
   "settingsGroups": 3,
   "settingsRows": 36,
   "supportCurrent": 2,
@@ -171,7 +173,7 @@
   "poe2dbBtn": true,
   "clipOk": true,
   "pobSourceBar": "Source: PoB save Smoke PoB Save ⓘ Re-analysed automatically when PoB saves it Reload",
-  "pobAutoReload": "Source: PoB save Smoke PoB Save ⓘ The PoB save changed; re-analysed at 12:49 PM. Reload",
+  "pobAutoReload": "Source: PoB save Smoke PoB Save ⓘ The PoB save changed; re-analysed at 12:55 PM. Reload",
   "pobReloadLevel": "Ranger Level 77 · Ranger · 11 passives · Main skill Lightning Arrow Copy PoB code Similar on poe.ninja Overlay guide Exp",
   "libraryRows": 65,
   "libraryFooter": "Computed with PoB 0.25.0 · 2026-12-13 Update",
@@ -201,12 +203,8 @@
   "tbTabs": "Knowledge:240, Regex · Tablets · Relics:3002, Craft solver:451, Prices & flipping:703, Filter workshop:1582",
   "ev331": {
     "aboutPanel": "Poe2Auto 1.1.0 | Check for app update | Game data version | PoB 0.25.0 (bundled) | Last checked | never | Checks for updates automatically | Check and apply new versions automatically (every 6 hours) | Check now | A new version is self-tested on a sample build before it is used, and rolled back if anything fails. Sources: Path of Building releases on GitHub, RePoE2.",
-    "fetchStubbed": true,
-    "rate": {
-      "noButton": true
-    },
     "engine": {
-      "text": "✖ The build code could not be read (wrong format or cut off). Make sure it is a complete code from Path of Building (PoE2), or use a pobb.in link instead; what you pasted is still in the box.",
+      "text": "✖ The calculation engine is not ready yet (it may still be starting or just updated). Wait a few seconds and press \"Analyze\" again; if it keeps happening, restart the app or switch back to the bundled engine under \"Game data version\".",
       "kept": true
     }
   }

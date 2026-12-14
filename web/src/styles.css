@@ -1249,3 +1249,5 @@ button:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
 .support-tag.ok::before { content: '✔ '; }
 .support-tag.warn::before { content: '⚠ '; }
 p.ok.small::before, span.small.ok::before, .advice-card.ok .advice-badge::before { content: '✔ '; }
+.trade-result.error { justify-content: flex-start; }
+.trade-result.error::before { content: '✖'; }
