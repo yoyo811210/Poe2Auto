@@ -409,7 +409,7 @@ export function MarketPanel({ code, mainSkill, items, archetype, goal }: { code:
             {t('最高價格', 'Max price')}
             <input type="number" min={0} step="any" inputMode="decimal" aria-label={t('最高價格', 'Max price')} placeholder={t('不限', 'any')}
               value={priceText} onChange={e => { setPriceText(e.target.value); commitPrice(e.target.value); }}
-              onKeyDown={e => { if (e.key === 'Enter') void search(); }} />
+              onKeyDown={e => { if (e.key === 'Enter' && !blocked && searchCode) void search(); }} />
             {s.priceCurrency !== 'any' && s.priceCurrency.split('_').map(c => <FixedArt key={c} src={itemArt({ base: c === 'divine' ? 'Divine Orb' : c === 'chaos' ? 'Chaos Orb' : 'Exalted Orb' })?.src} label={currencyName(c)} size={18} />)}
             <select aria-label={t('幣別', 'Currency')} value={s.priceCurrency} onChange={e => update({ priceCurrency: e.target.value as TradePriceCurrency })}>
               <option value="exalted">{t('崇高石', 'Exalted Orb')}</option>
