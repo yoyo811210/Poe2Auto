@@ -753,6 +753,7 @@ main.workspace { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap
 .workshop-controls input { background: var(--panel); color: var(--text); border: 1px solid var(--line-2); border-radius: 6px; padding: 4px 8px; font: inherit; }
 .workshop-grid, .leveling-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .workshop-item { position: sticky; top: 0; }
+.workshop-grid > *, .leveling-grid > * { min-width: 0; }
 .mod-pool td { vertical-align: top; }
 .mod-pool .ghost { margin-top: 0; padding: 4px 12px; }
 .tier-list { margin: 4px 0 0; padding-left: 16px; }
@@ -1366,10 +1367,13 @@ p.ok.small::before, span.small.ok::before, .advice-card.ok .advice-badge::before
   --shadow: none;
 }
 :root[data-theme='contrast'] body { background: #000; }
+/* 混沌傷害色來自行內樣式(#d02090,對黑底只有 4.05:1),高對比下提亮到 >= 4.5:1 */
+:root[data-theme='contrast'] [style*='rgb(208, 32, 144)'] { color: #ff6ec7 !important; }
 :root[data-theme='contrast'] .character { background: #0a0a0a; }
 :root[data-theme='contrast'] .ghost:hover:not(:disabled),
 :root[data-theme='contrast'] .import .ghost.small:hover:not(:disabled) { background: #2a2a2a; }
 :root[data-theme='contrast'] .primary { color: #000; }
+:root[data-theme='contrast'] .ghost:disabled { opacity: .65; }
 :root[data-theme='contrast'] .side-nav button:disabled:not(.active) { opacity: .75; }
 :root[data-theme='contrast'] button:focus-visible, :root[data-theme='contrast'] input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 :root[data-theme='contrast'] .modal-backdrop, :root[data-theme='contrast'] .drawer-backdrop { background: rgba(0, 0, 0, .85); }
