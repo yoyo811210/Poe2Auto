@@ -3290,10 +3290,12 @@ local function itemRaw(name, base, mods)
 	return "Rarity: RARE\n" .. name .. "\n" .. base .. "\nItem Level: 82\nQuality: 20\nImplicits: 0\n" .. table.concat(mods, "\n")
 end
 
-local function gemByName(name)
+local function gemByName(name, wantSupport)
 	local best
 	for gameId, gem in pairs(data.gems) do
-		if gem.name == name and (not best or gameId < best.gameId) then best = { gameId = gameId, gem = gem } end
+		-- wantSupport: a support and an active skill can share a name (Unleash); the caller says which it needs.
+		local okKind = not wantSupport or (gem.grantedEffect and gem.grantedEffect.support)
+		if gem.name == name and okKind and (not best or gameId < best.gameId) then best = { gameId = gameId, gem = gem } end
 	end
 	return best and best.gem
 end
@@ -4289,7 +4291,7 @@ function commands.compose(req)
 		local fixedCount = 0
 		if #group.gemList > 0 then
 			for _, name in ipairs(g.fixedSupports or {}) do
-				local gd = not UNOBTAINABLE[name] and gemByName(name)
+				local gd = not UNOBTAINABLE[name] and gemByName(name, true)
 				if UNOBTAINABLE[name] then
 					warnings[#warnings + 1] = L("輔助寶石「" .. name .. "」在 1.0 已無法取得，改由自動挑選", "Support " .. name .. " can no longer be obtained in 1.0; picked automatically instead")
 				elseif gd and gd.grantedEffect and gd.grantedEffect.support then
@@ -4347,7 +4349,7 @@ function commands.compose(req)
 		-- The template's own supports count too (a build with only fixed supports showed none).
 		local all = {}
 		for _, name in ipairs(g.spec.fixedSupports or {}) do
-			local gd = not UNOBTAINABLE[name] and gemByName(name)
+			local gd = not UNOBTAINABLE[name] and gemByName(name, true)
 			if gd and gd.grantedEffect and gd.grantedEffect.support then all[#all + 1] = name end
 		end
 		if slots > 0 then
