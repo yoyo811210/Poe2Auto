@@ -28,6 +28,10 @@ const PAGE_SCRIPT = `
     };
     throw new Error('timeout waiting for UI at ' + fn.toString().slice(0, 120) + ' state=' + JSON.stringify(state));
   };
+  const goMore = async (cls) => {
+    if (!document.querySelector('.' + cls)) document.querySelector('.side-nav-more')?.click();
+    (await waitFor(() => document.querySelector('.' + cls), 5000)).click();
+  };
   const btn = await waitFor(() => [...document.querySelectorAll('button')].find(b => b.textContent.includes('試用範例')));
   // Start screen lists Path of Building saves (one is put in the temp documents folder).
   await waitFor(() => document.querySelector('.hero-pob .pob-list button, .hero-pob .muted'), 10000).catch(() => {});
@@ -79,8 +83,8 @@ const PAGE_SCRIPT = `
   [...document.querySelectorAll('.side-nav button')].find(b => b.querySelector('.side-nav-label')?.textContent === '技能').click();
 
   // Export flow: open the dialog, wait for the preview, send to the (temp) game folder.
-  document.querySelector('.more-menu .pop-menu-btn').click();
-  document.querySelector('.export-item').click();
+  (await waitFor(() => { const b = document.querySelector('.more-menu .pop-menu-btn'); return b && !b.disabled && b; })).click();
+  (await waitFor(() => document.querySelector('.export-item'), 5000)).click();
   await waitFor(() => document.querySelector('.export-summary'));
   result.exportCounts = document.querySelector('.export-summary').innerText.replace(/\\n/g, ' ');
   result.exportName = document.querySelector('.modal input').value;
@@ -125,7 +129,8 @@ const PAGE_SCRIPT = `
   await sleep(500);
 
   // "What am I missing": the applied plan has the same tree as the sample, so nothing is missing.
-  document.querySelector('.missing-tab').click();
+  (await waitFor(() => document.querySelector('.switch-tab'))).click();
+  (await waitFor(() => { const b = document.querySelector('.missing-sub'); return b && !b.disabled && b; }, 5000)).click();
   await waitFor(() => document.querySelector('.missing') || document.querySelector('.tabs .error'));
   result.missingError = document.querySelector('.tabs .error')?.innerText;
   result.missingSummary = document.querySelector('.missing > p')?.innerText;
@@ -227,7 +232,7 @@ const PAGE_SCRIPT = `
   result.supportChanges = document.querySelectorAll('.support-report .support-changes span').length;
   result.supportError = document.querySelector('.support-report .error')?.innerText;
   // Compare page: the current build against a Path of Building save.
-  document.querySelector('.compare-tab').click();
+  await goMore('compare-tab');
   await waitFor(() => [...document.querySelectorAll('.compare .pob-list button')].find(b => b.innerText.includes('Smoke PoB Save')), 15000);
   [...document.querySelectorAll('.compare .pob-list button')].find(b => b.innerText.includes('Smoke PoB Save')).click();
   await waitFor(() => document.querySelector('.compare .snap-table') || document.querySelector('.compare .error'), 30000);
@@ -236,7 +241,7 @@ const PAGE_SCRIPT = `
   result.compareError = document.querySelector('.compare .error')?.innerText;
   // Item check: a pasted ring (English) and a waystone; React needs the native value setter.
   const setVal = (el, v) => { Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
-  document.querySelector('.check-tab').click();
+  await goMore('check-tab');
   await waitFor(() => document.querySelector('.item-check textarea'));
   setVal(document.querySelector('.item-check textarea'), 'Item Class: Rings\\nRarity: Rare\\nDoom Loop\\nRuby Ring\\n--------\\nItem Level: 75\\n--------\\n+25% to Fire Resistance (implicit)\\n--------\\n+80 to maximum Life\\n+40% to Cold Resistance');
   await sleep(50);
@@ -261,7 +266,7 @@ const PAGE_SCRIPT = `
   result.switchStayed = !document.querySelector('.goal');
   // 走正式路徑建立目標:來源▾ → 流派庫 → 某個配裝 → 設為目標。
   document.querySelector('.source-menu .pop-menu-btn').click();
-  document.querySelector('.library-item').click();
+  (await waitFor(() => document.querySelector('.library-item'), 5000)).click();
   await waitFor(() => document.querySelector('.library-modal .library-row'), 30000);
   document.querySelector('.library-modal .library-row .library-detail-btn').click();
   await waitFor(() => document.querySelector('.library-detail-view .library-goal:not([disabled])'), 30000);
@@ -269,6 +274,8 @@ const PAGE_SCRIPT = `
   await waitFor(() => document.querySelector('.goal'), 15000);
   result.switchUnlockedAfterGoal = !document.querySelector('.switch-tab.locked');
   result.switchTabActive = !!document.querySelector('.switch-tab.active');
+  // 從流派庫設的目標是「換到別的配裝」模式;切到「進階現在的配裝」才有同技能候選表。
+  document.querySelector('.goal-pick .seg button')?.click();
   await waitFor(() => document.querySelector('.goal-cands tbody tr button') || document.querySelector('.goal-pick p'), 30000);
   result.goalNow = document.querySelector('.goal-now-line')?.innerText;
   result.goalCands = document.querySelectorAll('.goal-cands tbody tr').length;
@@ -282,7 +289,7 @@ const PAGE_SCRIPT = `
   document.querySelector('.goal-route .link')?.click();
   await sleep(50);
   // Workshop: mod pool, add the best mod, try the custom item.
-  document.querySelector('.workshop-tab').click();
+  await goMore('workshop-tab');
   await waitFor(() => document.querySelector('.mod-pool tbody tr') || document.querySelector('.workshop .error'), 60000);
   result.workshopMods = document.querySelectorAll('.mod-pool tbody tr').length;
   result.workshopError = document.querySelector('.workshop .error')?.innerText;
@@ -321,7 +328,7 @@ const PAGE_SCRIPT = `
   result.jewelIdeasDone = !!document.querySelector('.jewel-ideas-panel .jewel-idea, .jewel-ideas-panel p.muted');
   result.jewelIdeasError = document.querySelector('.jewel-ideas-panel .error')?.innerText;
   // Levelling route.
-  document.querySelector('.leveling-tab').click();
+  await goMore('leveling-tab');
   await waitFor(() => document.querySelector('.leveling .primary'));
   document.querySelector('.leveling .primary').click();
   await waitFor(() => document.querySelector('.level-steps li') || document.querySelector('.leveling .error'), 90000);
@@ -595,6 +602,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       // The language switch re-analyses the build: the button is disabled until that is done.
       for (let i = 0; i < 600 && document.querySelector('.source-menu .pop-menu-btn')?.disabled; i++) await sleep(100);
       document.querySelector('.source-menu .pop-menu-btn').click();
+      for (let i = 0; i < 50 && !document.querySelector('.pob-item'); i++) await sleep(100);
       const poe2dbItem = !!document.querySelector('.poe2db-item');
       document.querySelector('.pob-item').click();
       for (let i = 0; i < 100 && ![...document.querySelectorAll('.modal .pob-list button')].some(b => b.innerText.includes('Smoke PoB Save')); i++) await sleep(100);
@@ -622,6 +630,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
     Object.assign(summary, await win.webContents.executeJavaScript(`(async () => {
       const sleep = ms => new Promise(r => setTimeout(r, ms));
       document.querySelector('.source-menu .pop-menu-btn').click();
+      for (let i = 0; i < 50 && !document.querySelector('.library-item'); i++) await sleep(100);
       document.querySelector('.library-item').click();
       for (let i = 0; i < 100 && !document.querySelector('.library-modal .library-row, .library-modal .library-empty'); i++) await sleep(100);
       for (let i = 0; i < 100 && !/PoB|待計算|to compute|affected|受影響/.test(document.querySelector('.library-footer')?.innerText ?? ''); i++) await sleep(100);
