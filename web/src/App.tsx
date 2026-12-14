@@ -35,6 +35,7 @@ import { SetsBar } from './components/SetsBar.tsx';
 import { GoalPanel, loadGoal, storeGoal } from './components/Goal.tsx';
 import type { BuildGoal } from '../../shared/types.ts';
 import { copyBuildCode, openNinjaBuilds } from './api.ts';
+import { NoticeArea, type Notice } from './components/NoticeArea.tsx';
 
 const LAST_CODE_KEY = 'poe2auto:lastCode';
 // The user's own build (their gear); plans get applied on top of it.
@@ -129,7 +130,11 @@ export function App() {
   /** fromPlan: the code came from an imported plan, not the user's own build. */
   async function run(mainSkill?: number, codeOverride?: string, fromPlan = false) {
     let c = codeOverride ?? code;
-    if (!c.trim()) return;
+    if (!c.trim()) {
+      // 空碼:告訴玩家原因與下一步(輸入框本來就是空的,沒有東西會被清掉)
+      setError(t('輸入框是空的，沒有東西可以分析。請貼上 Path of Building (PoE2) 的分享碼或 pobb.in 連結，或按「試用範例配裝」。', 'The box is empty, so there is nothing to analyse. Paste a Path of Building (PoE2) code or a pobb.in link, or press "Try a sample build".'));
+      return;
+    }
     const seq = ++runSeq.current;
     const stale = () => seq !== runSeq.current;
     setBusy(true);
@@ -342,6 +347,51 @@ export function App() {
     try { await openGuide(req); } catch (e) { setError((e as Error).message); }
   }
 
+  // 提示區(P0-3):同一時間只顯示優先序最高的 1 條,其餘折成「還有 N 則提示」。
+  const notices: Notice[] = [];
+  if (error) notices.push({ key: 'error', priority: 1, node: <div className="error" role="alert">✖ {error}</div> });
+  if (clipCode) notices.push({ key: 'clip', priority: 2, node: (
+    <div className="pob-source stale clip-offer">
+      <span className="small">⚠ {t('剪貼簿裡有 PoB 分享碼（從 poe2db 複製的角色？）', 'There is a PoB build code on the clipboard (a character copied from poe2db?)')}</span>
+      <button className="primary small" disabled={busy} onClick={() => { const c = clipCode; setClipCode(undefined); rememberPob(undefined); setCode(c); void run(undefined, c); }}>{t('分析這個角色', 'Analyse it')}</button>
+      <button className="link small" onClick={() => setClipCode(undefined)}>{t('不用', 'Dismiss')}</button>
+    </div>) });
+  if (pobSource && (pobLive || pobStale || pobNote)) notices.push({ key: 'pob', priority: pobStale ? 2 : 3, node: (
+    <div className={`pob-source ${pobStale ? 'stale' : ''}`}>
+      <span className="muted small">{t('來源：PoB 存檔', 'Source: PoB save')}</span>
+      <b title={pobSource.file}>{pobSource.name}</b>
+      {pobStale
+        ? <span className="small">⚠ {t('PoB 存檔已更新。', 'The PoB save has changed.')}</span>
+        : pobNote ? <span className="faint small">ⓘ {pobNote}</span>
+          : <span className="faint small">ⓘ {t('在 PoB 存檔後會自動重新分析', 'Re-analysed automatically when PoB saves it')}</span>}
+      <button className="ghost small" disabled={busy} onClick={() => void reloadPob(pobSource, 'manual')}>{pobStale ? t('重新分析', 'Re-analyse') : t('重新讀取', 'Reload')}</button>
+    </div>) });
+  if (result && info && plan) notices.push({ key: 'plan', priority: 3, node: (
+    <PlanBanner
+      plan={plan}
+      busy={busy}
+      canApply={!!ownCode}
+      onApply={applyPlan}
+      onRestore={() => { setPlan(undefined); setCode(ownCode); setTab('overview'); void run(undefined, ownCode, true); }}
+      onClose={() => { setPlan(undefined); if (tab === 'targets' || tab === 'missing') setTab('overview'); }}
+    />) });
+  if (result && info && libPreview) notices.push({ key: 'preview', priority: 3, node: (
+    <div className="preview-banner">
+      <span className="preview-badge">{t('流派庫', 'Library')}</span>
+      <div>
+        <b>{libPreview.name}</b>
+        <div className="faint small">ⓘ {t('正在看流派庫的配裝，你自己的配裝沒有被取代。', 'You are looking at a library build; your own build is kept.')}</div>
+      </div>
+      <button className="ghost small" disabled={busy} onClick={() => setLibraryOpen(true)}>{t('換一個配裝', 'Pick another')}</button>
+      {ownCode && <button className="primary small back-own-btn" disabled={busy}
+        onClick={() => { setLibPreview(undefined); setCode(ownCode); setTab('overview'); void run(undefined, ownCode, true); }}>{t('回到我的配裝', 'Back to my build')}</button>}
+    </div>) });
+  if (result && tab === 'overview' && result.warnings.length > 0) notices.push({ key: 'warnings', priority: 4, node: (
+    <ul className="warnings">
+      {result.warnings.map((w, i) => (isWarningInfo(w) ? <li key={i} className="warning-info">ⓘ {buildWarning(w)}</li> : <li key={i}>⚠ {buildWarning(w)}</li>))}
+    </ul>) });
+  const noticeArea = <NoticeArea notices={notices} />;
+
   return (
     <div className="app">
       <TooltipLayer />
@@ -361,7 +411,7 @@ export function App() {
             rows={1}
             spellCheck={false}
           />
-          <button type="submit" className="primary" disabled={busy || !code.trim()}>
+          <button type="submit" className="primary" disabled={busy}>
             {busy ? t('計算中…', 'Calculating…') : t('分析', 'Analyze')}
           </button>
           <button type="button" className="ghost small import-btn" disabled={busy} onClick={pickPlanFile}>
@@ -406,25 +456,7 @@ export function App() {
           if (analyzedCode !== ownCode) { setLibPreview(undefined); setCode(ownCode); void run(undefined, ownCode, true); }
           setTab('goal');
         } : undefined} />}
-      {error && <div className="error">{error}</div>}
-      {clipCode && (
-        <div className="pob-source stale clip-offer">
-          <span className="small">{t('剪貼簿裡有 PoB 分享碼（從 poe2db 複製的角色？）', 'There is a PoB build code on the clipboard (a character copied from poe2db?)')}</span>
-          <button className="primary small" disabled={busy} onClick={() => { const c = clipCode; setClipCode(undefined); rememberPob(undefined); setCode(c); void run(undefined, c); }}>{t('分析這個角色', 'Analyse it')}</button>
-          <button className="link small" onClick={() => setClipCode(undefined)}>{t('不用', 'Dismiss')}</button>
-        </div>
-      )}
-      {pobSource && (pobLive || pobStale || pobNote) && (
-        <div className={`pob-source `}>
-          <span className="muted small">{t('來源：PoB 存檔', 'Source: PoB save')}</span>
-          <b title={pobSource.file}>{pobSource.name}</b>
-          {pobStale
-            ? <span className="small">{t('PoB 存檔已更新。', 'The PoB save has changed.')}</span>
-            : pobNote ? <span className="faint small">{pobNote}</span>
-              : <span className="faint small">{t('在 PoB 存檔後會自動重新分析', 'Re-analysed automatically when PoB saves it')}</span>}
-          <button className="ghost small" disabled={busy} onClick={() => void reloadPob(pobSource, 'manual')}>{pobStale ? t('重新分析', 'Re-analyse') : t('重新讀取', 'Reload')}</button>
-        </div>
-      )}
+      {!result && noticeArea}
 
       {!result && (
         <div className="hero">
@@ -480,30 +512,6 @@ export function App() {
           </nav>
 
           <div className="workspace-body">
-            {plan && (
-              <PlanBanner
-                plan={plan}
-                busy={busy}
-                canApply={!!ownCode}
-                onApply={applyPlan}
-                onRestore={() => { setPlan(undefined); setCode(ownCode); setTab('overview'); void run(undefined, ownCode, true); }}
-                onClose={() => { setPlan(undefined); if (tab === 'targets' || tab === 'missing') setTab('overview'); }}
-              />
-            )}
-
-            {libPreview && (
-              <div className="preview-banner">
-                <span className="preview-badge">{t('流派庫', 'Library')}</span>
-                <div>
-                  <b>{libPreview.name}</b>
-                  <div className="faint small">{t('正在看流派庫的配裝，你自己的配裝沒有被取代。', 'You are looking at a library build; your own build is kept.')}</div>
-                </div>
-                <button className="ghost small" disabled={busy} onClick={() => setLibraryOpen(true)}>{t('換一個配裝', 'Pick another')}</button>
-                {ownCode && <button className="primary small back-own-btn" disabled={busy}
-                  onClick={() => { setLibPreview(undefined); setCode(ownCode); setTab('overview'); void run(undefined, ownCode, true); }}>{t('回到我的配裝', 'Back to my build')}</button>}
-              </div>
-            )}
-
             <section className="character">
               <Portrait ascendancy={info.ascendancy} cls={info.class} size={64} />
               <div className="char-info">
@@ -534,17 +542,14 @@ export function App() {
               </div>
             </section>
 
+            {noticeArea}
+
             {exporting && (
               <ExportDialog code={analyzedCode} mainSkill={info.mainSocketGroup} onClose={() => setExporting(false)} />
             )}
 
             {tab === 'overview' ? (
               <>
-                {result.warnings.length > 0 && (
-                  <ul className="warnings">
-                    {result.warnings.map((w, i) => (isWarningInfo(w) ? <li key={i} className="warning-info">ⓘ {buildWarning(w)}</li> : <li key={i}>⚠ {buildWarning(w)}</li>))}
-                  </ul>
-                )}
                 <Overview result={result} onGo={setTab} onSelect={key => {
                   setSelected(key);
                   requestAnimationFrame(() => document.querySelector('.columns')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));

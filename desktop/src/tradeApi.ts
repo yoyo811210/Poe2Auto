@@ -70,7 +70,7 @@ async function limited(server: TradeServer, policy: Policy, lang: Lang, doFetch:
   if (res.status === 429) {
     const secs = Number(res.headers.get('retry-after')) || 60;
     b.blockedUntil = Date.now() + secs * 1000;
-    throw new UserError(L(lang, `市集暫時限制查詢，請 ${secs} 秒後再試。`, `The trade site is rate limiting us; try again in ${secs} s.`));
+    throw new UserError(L(lang, `市集暫時限制查詢（查太頻繁，官方要求稍等）。請等 ${secs} 秒再按搜尋，這段時間先不要重複查詢。`, `The trade site is limiting our requests (too many in a short time). Wait ${secs} s before searching again and avoid repeating the query meanwhile.`));
   }
   return res;
 }

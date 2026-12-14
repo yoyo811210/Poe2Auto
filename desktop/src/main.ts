@@ -303,10 +303,10 @@ function registerIpc(p: PobPool): void {
     const res = await fetch(link.rawUrl, { headers: { 'User-Agent': `Poe2Auto/${app.getVersion()}` }, signal: AbortSignal.timeout(15000) });
     const host = new URL(res.url || link.rawUrl).hostname.replace(/^www\./, '');
     if (!BUILD_LINK_HOSTS.includes(host)) throw new UserError(L('連結被轉到其他網站，已停止讀取。', 'The link redirected to another site; stopped.'));
-    if (!res.ok) throw new UserError(L(`${link.site} 回應 ${res.status}，連結可能已失效。`, `${link.site} answered ${res.status}; the link may have expired.`));
+    if (!res.ok) throw new UserError(L(`連結讀不到：${link.site} 回應 ${res.status}，連結可能已失效或被刪除。請回到原頁面確認連結還開得起來，或改貼分享碼本身。`, `The link could not be read: ${link.site} answered ${res.status}; it may have expired or been deleted. Check it still opens in a browser, or paste the build code itself.`));
     const body = (await res.text()).slice(0, 4 * 1024 * 1024).trim();
     const code = cleanBuildCode(body);
-    if (!/^[A-Za-z0-9+/=_-]{20,}$/.test(code)) throw new UserError(L(`${link.site} 的內容不是 PoB 分享碼。`, `${link.site} did not return a PoB build code.`));
+    if (!/^[A-Za-z0-9+/=_-]{20,}$/.test(code)) throw new UserError(L(`連結讀不到分享碼：${link.site} 的內容不是 PoB 分享碼。請確認連結指向 PoB (PoE2) 的配裝，或改貼分享碼本身。`, `The link has no build code: ${link.site} did not return a PoB build code. Check the link points to a PoB (PoE2) build, or paste the code itself.`));
     return { code, site: link.site };
   }));
   // poe2db's account page: log in there (international or Taiwan server, poe2db's own GGG login),

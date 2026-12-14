@@ -1218,3 +1218,8 @@ h4 { font-size: var(--fs-2); }
 }
 .primary:disabled, .ghost:disabled, .cr-btn:disabled, .ec-btn:disabled { opacity: .5; }
 button:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+
+/* 提示區:同一時間只顯示 1 條完整橫幅,其餘折成「還有 N 則提示」 */
+.notice-area { display: grid; gap: var(--sp-2); }
+.notice-area .error, .notice-area .warnings, .notice-area .pob-source, .notice-area .preview-banner { margin: 0; }
+.notice-more { justify-self: start; font-size: var(--fs-1); padding: var(--sp-1) 0; }

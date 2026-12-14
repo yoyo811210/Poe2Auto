@@ -24,14 +24,14 @@ export function friendlyError(err: Error, lang: 'zh' | 'en' = 'zh'): string {
   if (err instanceof UserError) return msg;
   if (msg.startsWith('!')) return msg.slice(1).split('\n')[0];
   // Messages the engine already wrote for people (they start with a non-ASCII letter, or are tagged).
-  if (/bad json: empty build code/i.test(msg)) return L('請先貼上或載入一個配裝。', 'Paste or load a build first.');
+  if (/bad json: empty build code/i.test(msg)) return L('輸入框是空的，沒有東西可以分析。請貼上 Path of Building (PoE2) 的分享碼或 pobb.in 連結，或按「試用範例配裝」。', 'The box is empty, so there is nothing to analyse. Paste a Path of Building (PoE2) code or a pobb.in link, or press "Try a sample build".');
   if (/zlib uncompress|base64|bad json/i.test(msg)) {
-    return L('無法解析這個分享碼，請確認是完整的 PoB (PoE2) 分享碼。', 'Could not read this build code. Make sure it is a complete PoB (PoE2) code.');
+    return L('分享碼讀不出來（格式不對或被截斷）。請確認是 Path of Building (PoE2) 產生的完整碼，或換成 pobb.in 連結再試；你貼的內容還留在輸入框。', 'The build code could not be read (wrong format or cut off). Make sure it is a complete code from Path of Building (PoE2), or use a pobb.in link instead; what you pasted is still in the box.');
   }
   if (/timed out|timeout|aborted/i.test(msg)) return L('等太久沒有回應，請再試一次。', 'It took too long to respond. Please try again.');
   if (/did not start in time|worker exited|no PoB workers|not running|pool closed|engine not ready/i.test(msg)) {
-    return L('計算引擎沒有正常運作，請稍候再試；一直發生的話請重新開啟程式，或在「遊戲資料版本」改用內建版本。',
-      'The calculation engine is not running. Try again shortly; if it keeps happening, restart the app or switch back to the bundled engine under "Game data version".');
+    return L('計算引擎還沒準備好（可能正在啟動或剛更新）。請等幾秒再按一次「分析」；一直發生的話請重新開啟程式，或在「遊戲資料版本」改用內建版本。',
+      'The calculation engine is not ready yet (it may still be starting or just updated). Wait a few seconds and press "Analyze" again; if it keeps happening, restart the app or switch back to the bundled engine under "Game data version".');
   }
   if (/net::|ENOTFOUND|ECONNRESET|ECONNREFUSED|EAI_AGAIN|fetch failed|getaddrinfo|socket hang up/i.test(msg)) {
     return L('連不上網路或對方的伺服器，請檢查網路後再試。', 'Could not reach the server. Check your internet connection and try again.');
