@@ -332,6 +332,75 @@ const GUIDE_SCRIPT = `
 })()
 `;
 
+
+// #331 介面驗收:空碼/壞碼錯誤訊息與輸入框保留、900px 頂列不換行、狀態圖示、多提示只出現 1 條。
+const UI_BEFORE_SCRIPT = `
+(async () => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const ta = () => document.querySelector('.import textarea');
+  const setVal = v => { const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; set.call(ta(), v); ta().dispatchEvent(new Event('input', { bubbles: true })); };
+  const analyze = () => [...document.querySelectorAll('.import button[type=submit]')][0].click();
+  const waitErr = async () => { const t = Date.now(); while (!document.querySelector('.error') && Date.now() - t < 8000) await sleep(100); return document.querySelector('.error')?.innerText ?? ''; };
+  const out = {};
+  // 空碼
+  setVal(''); analyze();
+  out.emptyError = await waitErr();
+  // 壞碼(格式錯):輸入框內容必須保留
+  const bad = 'this is not a build code !!!';
+  setVal(bad); await sleep(100); analyze();
+  await sleep(1500);
+  out.badError = await waitErr();
+  out.badKept = ta().value === bad;
+  out.badNoticeCount = document.querySelectorAll('.notice-top').length;
+  // 連結讀不到
+  const link = 'https://pobb.in/zzzzzzzzzz-not-exist';
+  setVal(link); await sleep(100); analyze();
+  await sleep(500);
+  const t0 = Date.now(); let linkErr = '';
+  while (Date.now() - t0 < 20000) { const e = document.querySelector('.error')?.innerText ?? ''; if (e && e !== out.badError) { linkErr = e; break; } await sleep(200); }
+  out.linkError = linkErr; out.linkKept = ta().value === link;
+  return out;
+})()
+`;
+const UI_WIDTH_SCRIPT = `
+(() => {
+  const tb = document.querySelector('.topbar');
+  const kids = [...tb.children].filter(c => c.getBoundingClientRect().height > 0);
+  const tops = kids.map(c => Math.round(c.getBoundingClientRect().top));
+  const imp = [...document.querySelector('.import').children].filter(c => c.getBoundingClientRect().height > 0).map(c => Math.round(c.getBoundingClientRect().top));
+  return { width: window.innerWidth, topbarHeight: Math.round(tb.getBoundingClientRect().height), topbarChildTops: tops, importChildTops: imp,
+    singleRow: Math.max(...tops) - Math.min(...tops) < 8, importSingleRow: Math.max(...imp) - Math.min(...imp) < 8,
+    scrollOverflow: document.documentElement.scrollWidth > window.innerWidth };
+})()
+`;
+const UI_AFTER_SCRIPT = `
+(async () => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const ta = () => document.querySelector('.import textarea');
+  const out = {};
+  out.noticeAreas = document.querySelectorAll('.notice-area').length;
+  out.noticeTop = document.querySelectorAll('.notice-top').length;
+  out.moreBtn = document.querySelector('.notice-more')?.innerText ?? '';
+  // 再製造一個錯誤:最高優先的錯誤取代原橫幅,仍只有 1 條
+  const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+  const bad = 'bad code after load';
+  set.call(ta(), bad); ta().dispatchEvent(new Event('input', { bubbles: true }));
+  await sleep(100);
+  [...document.querySelectorAll('.import button[type=submit]')][0].click();
+  const t = Date.now(); while (!document.querySelector('.error') && Date.now() - t < 8000) await sleep(100);
+  out.afterErrorTop = document.querySelectorAll('.notice-top').length;
+  out.afterErrorTopText = document.querySelector('.notice-top')?.innerText ?? '';
+  out.afterErrorMore = document.querySelector('.notice-more')?.innerText ?? '';
+  out.afterErrorKept = ta().value === bad;
+  const more = document.querySelector('.notice-more');
+  if (more) { more.click(); await sleep(200); out.expandedExtras = document.querySelectorAll('.notice-extra').length; out.expandedBtn = document.querySelector('.notice-more')?.innerText; more.click(); await sleep(200); out.collapsedExtras = document.querySelectorAll('.notice-extra').length; }
+  // 狀態圖示盤點:每個帶狀態語意的元素文字必須以 ✔ ⚠ ✖ ⓘ 其中之一開頭
+  const sel = '.error, .warn, .warning, .ok, .good, .bad, .pob-source, .plan-banner, .badge-ok, .badge-warn, .badge-bad, .status';
+  out.statusEls = [...document.querySelectorAll(sel)].map(e => ({ cls: e.className, text: e.innerText.trim().slice(0, 24), hasIcon: /^[✔⚠✖ⓘ]/.test(e.innerText.trim()) }));
+  return out;
+})()
+`;
+
 export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FILE: string, items?: ItemsService): Promise<number> {
   // Renderer errors show up in the smoke log.
   win.webContents.on('console-message', (e: any, level?: number, message?: string) => {
@@ -356,7 +425,24 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
     // Home screen (nothing loaded yet) for the visual check of the dark theme.
     await new Promise(r => setTimeout(r, 800));
     fs.writeFileSync(outPng.replace(/\.png$/i, '-home.png'), (await win.webContents.capturePage()).toPNG());
+    const ui331: Record<string, unknown> = {};
+    Object.assign(ui331, await win.webContents.executeJavaScript(UI_BEFORE_SCRIPT));
+    fs.writeFileSync(outPng.replace(/\.png$/i, '-badcode.png'), (await win.webContents.capturePage()).toPNG());
+    const [w0, h0] = win.getContentSize();
+    win.setContentSize(900, h0);
+    await new Promise(r => setTimeout(r, 800));
+    ui331.width900 = await win.webContents.executeJavaScript(UI_WIDTH_SCRIPT);
+    fs.writeFileSync(outPng.replace(/\.png$/i, '-900.png'), (await win.webContents.capturePage()).toPNG());
+    win.setContentSize(w0, h0);
+    await new Promise(r => setTimeout(r, 500));
+    // 回到乾淨的首頁(清掉測試用的壞碼與錯誤),再跑原本的流程。
+    await win.webContents.executeJavaScript(`localStorage.removeItem('poe2auto:lastCode')`);
+    const reloaded = new Promise<void>(resolve => win.webContents.once('did-finish-load', () => resolve()));
+    win.webContents.reload();
+    await reloaded;
+    await new Promise(r => setTimeout(r, 800));
     const summary = await win.webContents.executeJavaScript(PAGE_SCRIPT);
+    summary.ui331 = ui331;
     const image = await win.webContents.capturePage();
     fs.writeFileSync(outPng, image.toPNG());
 
@@ -629,6 +715,17 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
     }
     const englishOk = !CJK.test(summary.enTabs) && /Skills/.test(summary.enTabs) && summary.enHtmlLang === 'en'
       && /^Not a valid \.build file/.test(summary.enEngineError) && (!guide || !CJK.test(summary.enGuideTitle ?? 'x'));
+    try {
+      const ui = summary.ui331 as Record<string, unknown>;
+      Object.assign(ui, await win.webContents.executeJavaScript(UI_AFTER_SCRIPT));
+      fs.writeFileSync(outPng.replace(/\.png$/i, '-notice.png'), (await win.webContents.capturePage()).toPNG());
+      const [w1, h1] = win.getContentSize();
+      win.setContentSize(900, h1);
+      await new Promise(r => setTimeout(r, 800));
+      ui.width900Loaded = await win.webContents.executeJavaScript(UI_WIDTH_SCRIPT);
+      fs.writeFileSync(outPng.replace(/\.png$/i, '-900-loaded.png'), (await win.webContents.capturePage()).toPNG());
+      win.setContentSize(w1, h1);
+    } catch (e) { (summary as Record<string, unknown>).ui331Error = String(e); }
     fs.writeFileSync(outPng.replace(/\.png$/i, '.json'), JSON.stringify(summary, null, 2));
     console.log('[smoke]', JSON.stringify(summary));
     // Every check by name, so a failure says which one.
