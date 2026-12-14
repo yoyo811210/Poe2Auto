@@ -240,6 +240,11 @@ const PAGE_SCRIPT = `
     console.log('__COUNT__:after');
     await sleep(500);
     result.cooldownText = document.querySelector('.market-search-btn')?.innerText;
+    // Enter in the price box during the cooldown must not search either.
+    const priceInput = document.querySelector('.trade-price input');
+    if (priceInput) { priceInput.focus(); priceInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); }
+    await sleep(300);
+    console.log('__COUNT__:afterEnter');
     await waitFor(() => !document.querySelector('.market-search-btn')?.disabled, 8000).catch(() => {});
   }
   // #331: 429 live trigger (main process answers the trade request with a fake 429 while the title flag is set).
@@ -887,6 +892,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       ["!summary.error", () => !summary.error],
       ["#331/#333 market 429: wait text + button off", () => /官方要求等待約|asks us to wait/.test(summary.rateLimitText ?? '') && summary.rateLimitDisabled === true],
       ["#333 five rapid clicks send exactly 1 search", () => summary.sentByFiveClicks === 1],
+      ["#333 Enter during cooldown sends nothing", () => (countLog.afterEnter ?? NaN) === (countLog.after ?? NaN)],
       ["#333 button shows cooldown after search", () => /再搜尋（\d）|搜尋中/.test(summary.fiveClicksBtnText ?? '') || /再搜尋（\d）/.test(summary.cooldownText ?? '')],
       ["#333 market: advanced folded, 3 filters + search", () => summary.advFolded === true && summary.visibleFilters === 4],
       ["#333 home: 3 cards, all buttons in view without scrolling", () => summary.home?.cards === 3 && summary.home?.inView === true && summary.home?.scrolls === false && summary.home?.learnMoreClosed === true],
