@@ -82,7 +82,7 @@ async function handle<T>(fn: () => Promise<T>): Promise<IpcResult<T>> {
 
 function registerIpc(p: PobPool): void {
   ipcMain.handle('pob:analyze', (_e, req: AnalyzeRequest) => handle(async () => {
-    if (typeof req?.code !== 'string' || req.code.length < 10) throw new Error('bad json: empty build code');
+    if (typeof req?.code !== 'string' || req.code.length < 10) throw new Error(typeof req?.code === 'string' && req.code.trim() ? 'bad json: code too short' : 'bad json: empty build code');
     return p.call<AnalyzeResult>('analyze', { code: cleanBuildCode(req.code), mainSkill: skillIndex(req.mainSkill) });
   }));
   ipcMain.handle('pob:tree', (_e, req: TreeRequest) => handle(async () => {

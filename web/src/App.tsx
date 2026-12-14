@@ -35,7 +35,8 @@ import { SetsBar } from './components/SetsBar.tsx';
 import { GoalPanel, loadGoal, storeGoal } from './components/Goal.tsx';
 import type { BuildGoal } from '../../shared/types.ts';
 import { copyBuildCode, openNinjaBuilds } from './api.ts';
-import { NoticeArea, type Notice } from './components/NoticeArea.tsx';
+import { NoticeArea } from './components/NoticeArea.tsx';
+import type { Notice } from './notices.ts';
 
 const LAST_CODE_KEY = 'poe2auto:lastCode';
 // The user's own build (their gear); plans get applied on top of it.
