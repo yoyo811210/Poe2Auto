@@ -1289,3 +1289,7 @@ p.ok.small::before, span.small.ok::before, .advice-card.ok .advice-badge::before
 .listing-more { margin-top: 6px; }
 .listing-more > summary { cursor: pointer; color: var(--muted); font-size: var(--fs-1); }
 .trade-empty { margin: 12px 0; }
+
+/* #333 overview: one-line fix-first, folded stat list */
+.todo-one { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 12px 0; }
+.statlist-toggle { margin: 8px; }

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { AnalyzeResult } from '../../../shared/types.ts';
-import { compact, num, DAMAGE_TYPES, DAMAGE_COLORS, damageLabel, type DamageType } from '../format.ts';
+import { bigNum, compact, num, DAMAGE_TYPES, DAMAGE_COLORS, damageLabel, type DamageType } from '../format.ts';
 import { t } from '../i18n.ts';
 import { SurvivalChecks, checkText } from './Survival.tsx';
 import { Icon, type IconName } from './Icons.tsx';
@@ -68,13 +68,25 @@ export function Overview({ result, onSelect, onGo }: { result: AnalyzeResult; on
   const todo = topTodos(result.checks ?? []);
 
   type Card = { key: string; label: string; value: string; accent: string; sub?: string };
+  const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+  // The four headline cards. A number PoB could not work out shows "—", never 0.
+  const lifeEs = isNum(o.Life) || isNum(o.EnergyShield) ? Number(o.Life ?? 0) + Number(o.EnergyShield ?? 0) : undefined;
+  const elemental = RESISTS.slice(0, 3).filter(r => isNum(o[r.key]));
+  const weakest = elemental.length ? elemental.reduce((m, r) => (Number(o[r.key]) < Number(o[m.key]) ? r : m)) : undefined;
+  const topItem = todo[0];
+  const topText = topItem ? todoText(topItem) : undefined;
   const main: Card[] = [
-    { key: dpsKey, label: minion ? t('召喚物 DPS', 'Minion DPS') : showBd ? t('可持續 DPS（Poe2Auto）', 'Sustained DPS (Poe2Auto)') : t('總 DPS', 'Total DPS'), value: compact(dps), accent: 'var(--gold)' },
-    { key: 'TotalEHP', label: t('有效生命（EHP）', 'Effective HP (EHP)'), value: compact(o.TotalEHP), accent: 'var(--text)' },
-    { key: 'Life', label: t('生命＋護盾', 'Life + ES'), value: num(Number(o.Life ?? 0) + Number(o.EnergyShield ?? 0)), accent: 'var(--life)',
-      sub: t('生命 {l}・護盾 {e}', 'Life {l} · ES {e}', { l: num(o.Life), e: num(o.EnergyShield) }) },
+    { key: dpsKey, label: minion ? t('召喚物 DPS', 'Minion DPS') : showBd ? t('可持續 DPS（Poe2Auto）', 'Sustained DPS (Poe2Auto)') : t('總 DPS', 'Total DPS'),
+      value: dps > 0 ? bigNum(dps) : '—', accent: 'var(--gold)', sub: dps > 0 ? undefined : t('PoB 沒算出傷害（沒有主技能或技能不造成傷害）', 'PoB found no damage (no main skill, or it deals none)') },
+    { key: 'Life', label: t('生命／護盾', 'Life / ES'), value: lifeEs === undefined ? '—' : bigNum(lifeEs), accent: 'var(--life)',
+      sub: lifeEs === undefined ? t('PoB 沒有提供生命與護盾', 'PoB gave no life or ES') : t('生命 {l}・護盾 {e}', 'Life {l} · ES {e}', { l: num(o.Life), e: num(o.EnergyShield) }) },
+    { key: weakest?.key ?? 'FireResist', label: t('最弱抗性', 'Weakest resistance'), value: weakest ? `${num(o[weakest.key])}%` : '—', accent: weakest && Number(o[weakest.key]) < RES_CAP ? 'var(--neg, #e0592e)' : 'var(--text)',
+      sub: weakest ? `${damageLabel(weakest.type)}${Number(o[weakest.key]) < RES_CAP ? t('・離上限 {n}% 還差 {d}%', ' · {d}% below the {n}% cap', { n: RES_CAP, d: Math.round(RES_CAP - Number(o[weakest.key])) }) : t('・已達上限', ' · at cap')}` : t('PoB 沒有提供抗性', 'PoB gave no resistances') },
+    { key: 'problem', label: t('最大問題', 'Biggest problem'), value: topText ? topText.title : result.checks?.length ? t('沒有', 'None') : '—', accent: topItem?.check.status === 'bad' ? 'var(--neg, #e0592e)' : 'var(--text)',
+      sub: topText ? topText.value : result.checks?.length ? t('體檢全部通過', 'All checks pass') : t('沒有體檢資料', 'No check-up data') },
   ];
   const more: Card[] = [
+    { key: 'TotalEHP', label: t('有效生命（EHP）', 'Effective HP (EHP)'), value: compact(o.TotalEHP), accent: 'var(--text)' },
     { key: 'Life', label: t('生命', 'Life'), value: num(o.Life), accent: 'var(--life)' },
     { key: 'EnergyShield', label: t('能量護盾', 'Energy Shield'), value: num(o.EnergyShield), accent: 'var(--es)' },
     // Armour and evasion beside the pools: at a glance, what the build relies on to survive.
@@ -86,7 +98,7 @@ export function Overview({ result, onSelect, onGo }: { result: AnalyzeResult; on
   ];
 
   const card = (c: Card) => (
-    <button key={c.label} className="card" onClick={() => onSelect(c.key)} style={{ '--accent': c.accent } as CSSProperties}
+    <button key={c.label} className="card" onClick={() => (c.key === 'problem' ? onGo('checkup') : onSelect(c.key))} style={{ '--accent': c.accent } as CSSProperties}
       title={c.key === dpsKey ? bdTitle : c.key === 'TotalEHP' ? t('有效生命（EHP）：把抗性、護甲、閃避、格擋等防禦都算進去後，角色總共承受得住多少傷害。', 'Effective HP (EHP): how much damage the character can take once resistances, armour, evasion, block and other defences are counted.') : undefined}>
       <span className="card-label">{c.label}</span>
       <span className="card-value">{c.value}</span>
@@ -101,46 +113,19 @@ export function Overview({ result, onSelect, onGo }: { result: AnalyzeResult; on
     <section className="overview">
       <div className="cards">
         {main.map(card)}
-        <button className="card resist-card" onClick={() => onSelect('FireResist')} style={{ '--accent': 'var(--gold)' } as CSSProperties}>
-          <span className="card-label">{t('抗性', 'Resistances')}</span>
-          <span className="resist-grid">
-            {RESISTS.map(r => {
-              const v = Number(o[r.key] ?? 0);
-              return (
-                <span key={r.key} className={`resist-chip ${v < 0 ? 'neg' : v >= RES_CAP ? 'cap' : ''}`} title={`${damageLabel(r.type)} ${v}%`}>
-                  <Icon name={r.type.toLowerCase() as IconName} size={16} color={r.color} title={damageLabel(r.type)} />{v}%
-                </span>
-              );
-            })}
-          </span>
-        </button>
       </div>
 
-      <div className="panel todo">
-        <h3>{t('最該處理的 3 件事', 'Top 3 things to fix')}</h3>
-        {todo.length === 0 ? (
-          <div className="empty-state">
-            <Icon name="checkup" size={28} />
-            <span>{t('生存與可玩性檢查都通過了。', 'All survival and playability checks pass.')}</span>
-            <button className="primary" onClick={() => onGo('checkup')}>{t('找下一步加強', 'Find the next upgrade')}</button>
-          </div>
+      <div className="panel todo todo-one">
+        {topItem && topText ? (
+          <>
+            <span><b>{t('最該先處理：', 'Fix first: ')}</b>{topText.title} <span className="todo-value">{topText.value}</span></span>
+            <button className="primary" onClick={() => onGo('checkup')}>{t('去體檢', 'Go to check-up')}</button>
+          </>
         ) : (
-          <ol className="todo-list">
-            {todo.map(item => {
-              const c = item.check;
-              const x = todoText(item);
-              const page = GO[c.id] ?? 'checkup';
-              return (
-                <li key={c.id} className={c.status}>
-                  <div>
-                    <b>{x.title}</b> <span className="todo-value">{x.value}</span>
-                    {x.hint && <div className="muted small">{x.hint}</div>}
-                  </div>
-                  <button className="ghost small" onClick={() => onGo(page)}>{t(...GO_LABEL[page])}</button>
-                </li>
-              );
-            })}
-          </ol>
+          <>
+            <span><Icon name="checkup" size={20} /> {t('生存與可玩性檢查都通過了。', 'All survival and playability checks pass.')}</span>
+            <button className="primary" onClick={() => onGo('checkup')}>{t('去體檢', 'Go to check-up')}</button>
+          </>
         )}
       </div>
 
