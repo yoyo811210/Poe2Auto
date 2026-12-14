@@ -354,7 +354,7 @@ export function App() {
   if (clipCode) notices.push({ key: 'clip', priority: 2, node: (
     <div className="pob-source stale clip-offer">
       <span className="small">⚠ {t('剪貼簿裡有 PoB 分享碼（從 poe2db 複製的角色？）', 'There is a PoB build code on the clipboard (a character copied from poe2db?)')}</span>
-      <button className="primary small" disabled={busy} onClick={() => { const c = clipCode; setClipCode(undefined); rememberPob(undefined); setCode(c); void run(undefined, c); }}>{t('分析這個角色', 'Analyse it')}</button>
+      <button className="ghost small" disabled={busy} onClick={() => { const c = clipCode; setClipCode(undefined); rememberPob(undefined); setCode(c); void run(undefined, c); }}>{t('分析這個角色', 'Analyse it')}</button>
       <button className="link small" onClick={() => setClipCode(undefined)}>{t('不用', 'Dismiss')}</button>
     </div>) });
   if (pobSource && (pobLive || pobStale || pobNote)) notices.push({ key: 'pob', priority: pobStale ? 2 : 4, node: (
@@ -384,7 +384,7 @@ export function App() {
         <div className="faint small">ⓘ {t('正在看流派庫的配裝，你自己的配裝沒有被取代。', 'You are looking at a library build; your own build is kept.')}</div>
       </div>
       <button className="ghost small" disabled={busy} onClick={() => setLibraryOpen(true)}>{t('換一個配裝', 'Pick another')}</button>
-      {ownCode && <button className="primary small back-own-btn" disabled={busy}
+      {ownCode && <button className="ghost small back-own-btn" disabled={busy}
         onClick={() => { setLibPreview(undefined); setCode(ownCode); setTab('overview'); void run(undefined, ownCode, true); }}>{t('回到我的配裝', 'Back to my build')}</button>}
     </div>) });
   if (result && tab === 'overview' && result.warnings.length > 0) notices.push({ key: 'warnings', priority: 4, node: (
