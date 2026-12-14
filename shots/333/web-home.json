@@ -1,0 +1,15 @@
+{
+  "cards": 3,
+  "hasApi": false,
+  "scrolls": false,
+  "cardsText": [
+    "① 貼分享碼 |  | 貼上 PoB 分享碼或連結。 |  | 貼上分享碼",
+    "② 開啟 PoB 存檔 |  | 桌面版才能讀取 PoB 存檔。 |  | 選擇存檔",
+    "③ 試用範例 |  | 先看看工具怎麼用。 |  | 試用範例配裝"
+  ],
+  "disabled": [
+    null,
+    true,
+    null
+  ]
+}

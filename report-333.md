@@ -20,18 +20,22 @@
 
 **smoke(desktop/src/smoke.ts、main.ts)**:更新選擇器,新增 #333 斷言(連點 5 次=1 次請求由主行程計數假搜尋、冷卻文字、進階預設摺疊且外露 4 個控制項[3 欄含幣別選單]、首頁 3 卡不捲動、總覽 4 卡、屬性 ≤12 行)。smoke 模式的搜尋本來就回假結果,不會連官方 API。
 
-## 怎麼驗證(實際跑過)
-- `npm run typecheck -w web`、`npm run typecheck`(全 workspace):無錯誤(結束碼 0)。
-- `npm test -w web`:35 項全過(含新增 trade-guard.test.ts 6 項:連點 5 次只呼叫 1 次(假回應)、1 秒合併、失敗後釋放、限流秒數解析、倒數、進階摘要;overview-values.test.ts 2 項:萬/億與「—」、12 行上限)。
-- `npm run build -w web`、`npm run build:main -w desktop`:成功。
-- 專案沒有 lint 指令(package.json 無 lint script)。
+## 本輪(退件修正)
+- Enter 防護:`Trade.tsx` 價格欄 `onKeyDown` 為 `if (e.key==='Enter' && !blocked && searchCode) void search()`(commit a8fe74f);新增 smoke 斷言「冷卻中按 Enter 不送出」(smoke 內對價格欄送 Enter keydown,主行程假搜尋計數不增加)。
+- smoke 失敗原因:上輪 smoke.log 只有結束碼 1、無細節。本輪在 PAGE_SCRIPT 加 `__STEP__`(home/pob-modal/sample/market/five-clicks/429)並讓 catch 印 message+stack、連點段按鈕為 null 時不丟 TypeError;重建 `build:main` 後實機重跑即通過(上輪失敗最可能是未重建的 dist/main.cjs 與新 smoke 不同步,本輪未再重現)。
+- 視窗:smoke 以 `win.setSize(1280,800)` 固定外框,頁面實測 home.window=1280x800(內容區與規格一致)。
+- 兩項 info:`rateLimitWait` 依訊息文字解析秒數(已知限制,tradeApi 訊息若改需同步,測試涵蓋中英文);「複製」複製物品名稱＋價格、「密語」複製密語文字,與規格「密語、複製常駐」一致。
+- shots/333/*.log(build/smoke)已移出版本控制。
 
-## 未完成 / 未驗證(如實)
-- **Windows 實機 smoke 失敗(結束碼 1)**:`node desktop/scripts/smoke.mjs shots/333/smoke.png` 只輸出 `SMOKE FAILED (exit 1)`,沒有檢查名稱,我來不及查出原因(可能是我改的 smoke 頁面腳本在某步逾時,或首頁選擇器)。因此**沒有 smoke.json,也沒有 4 張截圖**(市集摺疊/展開、總覽、首頁)與 1280×800 不捲動的實機證據。程式內的 `__SHOT__` 截圖點(home、market-folded、market-open)已加,下次修好 smoke 即會產出。
-- 網頁版(無 window.poe2auto)未實機截圖;程式碼共用,PoB 存檔卡片會停用。
+## 怎麼驗證(實際跑過,結束碼皆 0)
+- `npm run typecheck` → 0
+- `npm test -w web` → 35 項全過;`npm test -w desktop` → 9 項全過
+- `npm run build -w web`、`npm run build:main -w desktop` → 0
+- `npm run smoke -w desktop -- ../shots/333/smoke.png` → `SMOKE OK`,結束碼 0(輸出 shots/333/smoke.run.log、smoke.json)。smoke.json:home={cards:3,inView:true,scrolls:false,window:"1280x800",learnMoreClosed:true};sentByFiveClicks=1;無 failed checks(含新增 Enter 冷卻斷言)。
+- 截圖:shots/333/smoke-home.png(首頁)、smoke-market-folded.png、smoke-market-open.png、smoke-overview.png。
+- 網頁版:`node shots/333/serve.cjs` 以靜態伺服器提供 web/dist(web 無 preview script,npx 被擋),再用 `webshot.cjs`(Electron 載入 http://localhost:4173)截 shots/333/web-home.png;web-home.json:hasApi=false、3 張卡、scrolls=false、「開啟 PoB 存檔」按鈕 disabled 且顯示「桌面版才能讀取 PoB 存檔。」。
+- 專案沒有 lint script。
+
+## 未完成
 - 「首頁文字量少 50%」未做字數比對。
-
-## 風險
-- smoke 新增步驟(尤其首頁開 PoB 對話框、連點 5 次)未被實機驗證,可能是 smoke 失敗原因;需先看 smoke 輸出。
-- 「複製」按鈕目前複製「物品名稱＋價格」,「密語」複製密語文字;若企劃另有定義需調整。
-- 限流自動繼續只在畫面層解析 tradeApi 的中英文訊息(tradeGuard.rateLimitWait),若該訊息改寫需同步。
+- 網頁版市集摺疊/總覽未另截圖(與桌面版同一份元件)。
