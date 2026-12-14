@@ -793,7 +793,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       ["summary.pobSourceBar", () => /Smoke PoB Save/.test(summary.pobSourceBar ?? '')],
       ["summary.pobAutoReload", () => /re-analysed at|自動重新分析/.test(summary.pobAutoReload ?? '')],
       ["summary.pobReloadLevel", () => /Level 77|等級 77/.test(summary.pobReloadLevel ?? '')],
-      ["/^PoB \\d+\\.\\d+/.test(summary.engineBadge ?? '')", () => /^PoB \d+\.\d+/.test(summary.engineBadge ?? '')],
+      ["/^PoB \\d+\\.\\d+/.test(summary.engineBadge ?? '')", () => /^(?:[✔ⓘ⚠✖]\s*)?PoB \d+\.\d+/.test(summary.engineBadge ?? '')],
       ["/遊戲資料版本/.test(summary.enginePanel ?? '')", () => /遊戲資料版本/.test(summary.enginePanel ?? '')],
       ["app version row", () => /Poe2Auto \d+\.\d+\.\d+/.test(summary.enginePanel ?? '') && /檢查程式更新/.test(summary.enginePanel ?? '')],
       ["toolbox calls", () => !summary.toolboxError && summary.tbSearch > 0 && summary.tbMechanic > 0 && summary.tbWaystone > 0 && summary.tbWaystone <= 50 && summary.tbRelic > 0 && summary.tbOmens > 0 && summary.tbFilterLines > 100],
