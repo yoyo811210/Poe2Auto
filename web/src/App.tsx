@@ -357,7 +357,7 @@ export function App() {
       <button className="primary small" disabled={busy} onClick={() => { const c = clipCode; setClipCode(undefined); rememberPob(undefined); setCode(c); void run(undefined, c); }}>{t('分析這個角色', 'Analyse it')}</button>
       <button className="link small" onClick={() => setClipCode(undefined)}>{t('不用', 'Dismiss')}</button>
     </div>) });
-  if (pobSource && (pobLive || pobStale || pobNote)) notices.push({ key: 'pob', priority: pobStale ? 2 : 3, node: (
+  if (pobSource && (pobLive || pobStale || pobNote)) notices.push({ key: 'pob', priority: pobStale ? 2 : 4, node: (
     <div className={`pob-source ${pobStale ? 'stale' : ''}`}>
       <span className="muted small">{t('來源：PoB 存檔', 'Source: PoB save')}</span>
       <b title={pobSource.file}>{pobSource.name}</b>
