@@ -122,7 +122,8 @@ const RECENT_SCRIPT = `(async () => {
   const out = {};
   const nav = label => [...document.querySelectorAll('.side-nav > button')].find(b => b.querySelector('.side-nav-label')?.textContent === label);
   const recent = () => [...document.querySelectorAll('.side-nav-recent .recent-item')].map(b => b.querySelector('.side-nav-label').textContent);
-  localStorage.removeItem('poe2auto:recent'); // 模擬第一次使用:沒有紀錄
+  localStorage.removeItem('poe2auto:recent'); // 模擬第一次使用:沒有紀錄(通知畫面重讀)
+  window.dispatchEvent(new StorageEvent('storage', { key: 'poe2auto:recent' }));
   nav('總覽')?.click(); await sleep(300);
   out.recentBeforeAny = recent();
   out.recentAreaBefore = !!document.querySelector('.side-nav-recent');
