@@ -79,7 +79,8 @@ const PAGE_SCRIPT = `
   [...document.querySelectorAll('.side-nav button')].find(b => b.querySelector('.side-nav-label')?.textContent === '技能').click();
 
   // Export flow: open the dialog, wait for the preview, send to the (temp) game folder.
-  document.querySelector('.export-btn').click();
+  document.querySelector('.more-menu .pop-menu-btn').click();
+  document.querySelector('.export-item').click();
   await waitFor(() => document.querySelector('.export-summary'));
   result.exportCounts = document.querySelector('.export-summary').innerText.replace(/\\n/g, ' ');
   result.exportName = document.querySelector('.modal input').value;
@@ -117,9 +118,10 @@ const PAGE_SCRIPT = `
   result.ownDps = ownDps;
 
   // Guide window: opened from the main window; inspected from the main process below.
-  result.guideBtnDisabled = document.querySelector('.guide-btn')?.disabled;
+  result.guideBtnDisabled = document.querySelector('.more-menu .pop-menu-btn')?.disabled;
   result.guideBtnLoading = !!document.querySelector('main.loading');
-  (await waitFor(() => { const b = document.querySelector('.guide-btn'); return b && !b.disabled && b; })).click();
+  (await waitFor(() => { const b = document.querySelector('.more-menu .pop-menu-btn'); return b && !b.disabled && b; })).click();
+  (await waitFor(() => document.querySelector('.guide-item'))).click();
   await sleep(500);
 
   // "What am I missing": the applied plan has the same tree as the sample, so nothing is missing.
@@ -250,8 +252,10 @@ const PAGE_SCRIPT = `
   result.mapCheckMods = document.querySelectorAll('.map-mods li').length;
   result.mapCheckVerdict = document.querySelector('.map-check .item-verdict')?.innerText;
   // Goal page: current build, a library build with the same skill as goal, the route.
-  document.querySelector('.goal-tab')?.click();
-  await waitFor(() => document.querySelector('.goal') || document.querySelector('.tabs .ghost.small'), 15000);
+  // #332: 沒有目標時「換流派」是灰色 🔒(仍在導覽裡);頁面要先有目標才進得去。
+  result.switchLocked = !!document.querySelector('.switch-tab.locked');
+  document.querySelector('.switch-tab')?.click();
+  await waitFor(() => document.querySelector('.goal') || document.querySelector('.tabs .ghost.small') || document.querySelector('.side-nav-hint'), 15000);
   if (!document.querySelector('.goal')) document.querySelector('.tabs .ghost.small')?.click();
   await waitFor(() => document.querySelector('.goal-cands tbody tr button') || document.querySelector('.goal-pick p'), 30000);
   result.goalNow = document.querySelector('.goal-now-line')?.innerText;
@@ -577,8 +581,10 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
     Object.assign(summary, await win.webContents.executeJavaScript(`(async () => {
       const sleep = ms => new Promise(r => setTimeout(r, ms));
       // The language switch re-analyses the build: the button is disabled until that is done.
-      for (let i = 0; i < 600 && document.querySelector('.pob-btn')?.disabled; i++) await sleep(100);
-      document.querySelector('.pob-btn').click();
+      for (let i = 0; i < 600 && document.querySelector('.source-menu .pop-menu-btn')?.disabled; i++) await sleep(100);
+      document.querySelector('.source-menu .pop-menu-btn').click();
+      const poe2dbItem = !!document.querySelector('.poe2db-item');
+      document.querySelector('.pob-item').click();
       for (let i = 0; i < 100 && ![...document.querySelectorAll('.modal .pob-list button')].some(b => b.innerText.includes('Smoke PoB Save')); i++) await sleep(100);
       const help = !!document.querySelector('.modal .pob-help');
       const pick = [...document.querySelectorAll('.modal .pob-list button')].find(b => b.innerText.includes('Smoke PoB Save'));
@@ -587,7 +593,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       for (let i = 0; i < 300 && !document.querySelector('.pob-source'); i++) await sleep(100);
       const clip = await window.poe2auto.clipboardBuildCode();
       const goldCount = () => [...document.querySelectorAll('button')].filter(b => { if (!b.offsetParent) return false; const m = getComputedStyle(b).backgroundColor.match(/[\\d.]+/g); if (!m) return false; const [r, g, bl, a = 1] = m.map(Number); return a >= 0.9 && r > 150 && g > 100 && bl < 130 && r > bl + 60; }).length;
-      return { pobHelp: help, pobGold: goldCount(), poe2dbBtn: !!document.querySelector('.poe2db-btn'), clipOk: clip.ok, pobSourceBar: document.querySelector('.pob-source')?.innerText.replace(/\\s+/g, ' ') };
+      return { pobHelp: help, pobGold: goldCount(), poe2dbBtn: poe2dbItem, clipOk: clip.ok, pobSourceBar: document.querySelector('.pob-source')?.innerText.replace(/\\s+/g, ' ') };
     })()`));
     const saved = fs.readFileSync(pobFile, 'utf8');
     fs.writeFileSync(pobFile, saved.replace(/(<Build\b[^>]*\blevel=")\d+"/, (_m, a) => a + '77"'));
@@ -603,7 +609,8 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
     // Never starts an update (that runs the engine for a long time).
     Object.assign(summary, await win.webContents.executeJavaScript(`(async () => {
       const sleep = ms => new Promise(r => setTimeout(r, ms));
-      document.querySelector('.library-btn').click();
+      document.querySelector('.source-menu .pop-menu-btn').click();
+      document.querySelector('.library-item').click();
       for (let i = 0; i < 100 && !document.querySelector('.library-modal .library-row, .library-modal .library-empty'); i++) await sleep(100);
       for (let i = 0; i < 100 && !/PoB|待計算|to compute|affected|受影響/.test(document.querySelector('.library-footer')?.innerText ?? ''); i++) await sleep(100);
       const rows = document.querySelectorAll('.library-modal .library-row').length;
@@ -805,7 +812,7 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       ["summary.itemIcons === '8/8'", () => summary.itemIcons === '8/8'],
       ["/閃電箭矢/.test(summary.gemHint ?? '')", () => /閃電箭矢/.test(summary.gemHint ?? '')],
       ["/閃電箭矢/.test(summary.skillTitle ?? '')", () => /閃電箭矢/.test(summary.skillTitle ?? '')],
-      ["/總覽,目標與路線,技能/.test(summary.navPages ?? '')", () => /總覽,目標與路線,技能/.test(summary.navPages ?? '')],
+      ["/總覽,技能,裝備/.test(summary.navPages ?? '')", () => /總覽,技能,裝備/.test(summary.navPages ?? '')],
       ["summary.tradeButtons > 0", () => summary.tradeButtons > 0],
       ["summary.tradeMods > 0", () => summary.tradeMods > 0],
       ["/權重/.test(summary.tradeResult ?? '')", () => /權重/.test(summary.tradeResult ?? '')],
