@@ -1347,3 +1347,23 @@ p.ok.small::before, span.small.ok::before, .advice-card.ok .advice-badge::before
 /* #334 最近用過 */
 .side-nav-recent { display: grid; gap: 2px; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
 .side-nav-recent-title { font-size: var(--fs-1); color: var(--muted); padding: 4px 12px; }
+
+/* #334 高對比主題(P2-3):只換顏色。頁面 #000、文字 #fff,狀態色對黑底皆 >= 4.5:1(量測見報告)。 */
+:root[data-theme='contrast'] {
+  --bg: #000000; --bg-2: #0d0d0d; --panel: #0a0a0a; --panel-2: #1a1a1a;
+  --line: #8a8a8a; --line-2: #b0b0b0;
+  --text: #ffffff; --muted: #d4d4d4; --faint: #d4d4d4;
+  --gold: #ffd666; --gold-2: #ffe08f;
+  --warn: #ffc94d; --info: #a9d2f2;
+  --pos: #8ff08f; --neg: #ff7a7a;
+  --row: #0d0d0d; --row-hover: #1f1f1f; --gold-soft: rgba(255, 214, 102, .22);
+  --shadow: none;
+}
+:root[data-theme='contrast'] body { background: #000; }
+:root[data-theme='contrast'] .character { background: #0a0a0a; }
+:root[data-theme='contrast'] .ghost:hover:not(:disabled),
+:root[data-theme='contrast'] .import .ghost.small:hover:not(:disabled) { background: #2a2a2a; }
+:root[data-theme='contrast'] .primary { color: #000; }
+:root[data-theme='contrast'] .side-nav button:disabled:not(.active) { opacity: .75; }
+:root[data-theme='contrast'] button:focus-visible, :root[data-theme='contrast'] input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+:root[data-theme='contrast'] .modal-backdrop, :root[data-theme='contrast'] .drawer-backdrop { background: rgba(0, 0, 0, .85); }
