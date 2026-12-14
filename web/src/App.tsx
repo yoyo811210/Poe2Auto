@@ -20,6 +20,8 @@ import { useCombatConfig, useConfigVersion } from './settings.ts';
 import { SettingsPanel } from './components/SettingsPanel.tsx';
 import { ToolSettings } from './components/ToolSettings.tsx';
 import { ToastHost } from './components/Toast.tsx';
+import { Tour } from './components/Tour.tsx';
+import { getTourSeen, recordRecent, setTourSeen, useRecent, useShowRecent } from './prefs.ts';
 import { ComparePanel } from './components/ComparePanel.tsx';
 import { PobBuildList, PobBuildsDialog, PobCharacterHelp } from './components/PobBuilds.tsx';
 import { LibraryDialog } from './components/Library.tsx';
@@ -105,6 +107,10 @@ export function App() {
   const preview = (c: string, name: string) => { setPlan(undefined); setLibPreview({ name }); setCode(c); setTab('overview'); void run(undefined, c, true); };
   const [aboutOpen, setAboutOpen] = useState(false);
   const [toolSettingsOpen, setToolSettingsOpen] = useState(false);
+  // 第一次開新版:自動出現 3 步導覽;設定 → 說明可重播。
+  const [tourOpen, setTourOpen] = useState(() => !getTourSeen());
+  const finishTour = () => { setTourSeen(true); setTourOpen(false); };
+  useEffect(() => { recordRecent(tab); }, [tab]);
   // 面板從頂列下緣開始:量頂列高度(換行、縮放時會變)。
   const topbarRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -478,8 +484,30 @@ export function App() {
       </button>
     );
   };
+  // 最近用過(P2-2):最近 3 個開過的頁面(不含總覽),沒有紀錄或關閉時整區不顯示。
+  const recentIds = useRecent();
+  const showRecent = useShowRecent();
+  const recentLabel = (id: string): string => switchSubs.find(s => s.id === id)?.label ?? pageTitle(id as Tab);
+  const recentUsable = (id: string): boolean => {
+    const sub = switchSubs.find(s => s.id === id);
+    return sub ? loaded && sub.enabled : loaded || id === 'craft';
+  };
+  const recentItems = showRecent ? recentIds.filter(id => recentLabel(id)) : [];
+  const recentNav = recentItems.length > 0 && (
+    <div className="side-nav-recent" role="group" aria-label={t('最近用過', 'Recent')}>
+      <div className="side-nav-recent-title">{t('最近用過', 'Recent')}</div>
+      {recentItems.map(id => (
+        <button key={id} className={`recent-item recent-${id}`} disabled={!recentUsable(id)} title={recentLabel(id)} onClick={() => setTab(id as Tab)}
+          aria-current={tab === id ? 'page' : undefined}>
+          <span className="side-nav-icon" aria-hidden><Icon name={id as IconName} /></span>
+          <span className="side-nav-label">{recentLabel(id)}</span>
+        </button>
+      ))}
+    </div>
+  );
   const sideNav = (
     <nav className={`side-nav ${loaded ? '' : 'compact'}`} aria-label={t('頁面', 'Pages')}>
+      {recentNav}
       <div className="side-nav-group" aria-hidden>{t('我的配裝', 'My build')}</div>
       {mainPages.map(navBtn)}
       <div className="side-nav-group" aria-hidden>{t('變強', 'Get stronger')}</div>
@@ -543,7 +571,8 @@ export function App() {
           aria-label={t('工具設定', 'Tool settings')} title={t('工具設定（外觀、導覽、關於）', 'Tool settings (appearance, tour, about)')}>⚙</button>
       </header>
       <ToastHost />
-      {toolSettingsOpen && <ToolSettings onClose={() => setToolSettingsOpen(false)} onReplayTour={() => {}} onAbout={() => setAboutOpen(true)} />}
+      {tourOpen && <Tour onDone={finishTour} />}
+      {toolSettingsOpen && <ToolSettings onClose={() => setToolSettingsOpen(false)} onReplayTour={() => setTourOpen(true)} onAbout={() => setAboutOpen(true)} />}
 
       {window.poe2auto && <AppUpdateBanner />}
       {toolboxOpen && <ToolboxDialog onClose={() => setToolboxOpen(false)} build={toolboxBuild()} />}
