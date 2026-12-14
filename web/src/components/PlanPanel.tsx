@@ -29,7 +29,7 @@ export function PlanBanner({ plan, canApply, busy, onApply, onRestore, onClose }
       <div className="plan-head">
         <div>
           <div className="plan-title">
-            <span className="tag">{t('規劃', 'Plan')}</span> {d.name || plan.fileName}
+            <span className="tag">ⓘ {t('規劃', 'Plan')}</span> {d.name || plan.fileName}
             {d.author && <span className="muted"> · {d.author}</span>}
           </div>
           <div className="muted small">

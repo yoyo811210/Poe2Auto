@@ -395,8 +395,10 @@ const UI_AFTER_SCRIPT = `
   const more = document.querySelector('.notice-more');
   if (more) { more.click(); await sleep(200); out.expandedExtras = document.querySelectorAll('.notice-extra').length; out.expandedBtn = document.querySelector('.notice-more')?.innerText; more.click(); await sleep(200); out.collapsedExtras = document.querySelectorAll('.notice-extra').length; }
   // 狀態圖示盤點:每個帶狀態語意的元素文字必須以 ✔ ⚠ ✖ ⓘ 其中之一開頭
-  const sel = '.error, .warn, .warning, .ok, .good, .bad, .pob-source, .plan-banner, .badge-ok, .badge-warn, .badge-bad, .status';
-  out.statusEls = [...document.querySelectorAll(sel)].map(e => ({ cls: e.className, text: e.innerText.trim().slice(0, 24), hasIcon: /^[✔⚠✖ⓘ]/.test(e.innerText.trim()) }));
+  const sel = '.error, .warn-text, .check-badge, .tb-pill.good, .tb-pill.bad, .tb-pill.gold, .ck-big, .map-mod .map-level, .support-tag, .engine-dot, .engine-error, .warnings li, .pob-source, .plan-title .tag, .advice-card.ok .advice-badge';
+  const IC = /[✔⚠✖ⓘ]/;
+  out.statusEls = [...document.querySelectorAll(sel)].map(e => ({ cls: e.className, text: e.innerText.trim().slice(0, 24), hasIcon: IC.test(e.innerText.trim().slice(0, 2)) || IC.test(getComputedStyle(e, '::before').content) || IC.test(e.closest('.map-mod,.advice-card') ? getComputedStyle(e, '::before').content : '') }));
+  out.statusMissing = out.statusEls.filter(x => !x.hasIcon).map(x => x.cls + ':' + x.text);
   return out;
 })()
 `;

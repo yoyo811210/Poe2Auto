@@ -15,7 +15,8 @@ function useEngineStatus(): EngineStatus | undefined {
   return s;
 }
 
-const busyStates = new Set<EngineStatus['state']>(['checking', 'downloading', 'testing']);
+const DOT_ICON: Record<string, string> = { ok: '✔', busy: 'ⓘ', bad: '✖', new: 'ⓘ' };
+const busyStates =new Set<EngineStatus['state']>(['checking', 'downloading', 'testing']);
 
 function when(ms?: number): string {
   if (!ms) return t('從未', 'never');
@@ -63,7 +64,7 @@ export function EngineBadge() {
     <div className="engine" ref={ref}>
       <button className="engine-badge" onClick={() => setOpen(o => !o)} aria-expanded={open}
         title={t('遊戲資料（Path of Building）版本與更新', 'Game data (Path of Building) version and updates')}>
-        <span className={`engine-dot ${dot}`} />
+        <span className={`engine-dot ${dot}`} aria-hidden="true">{DOT_ICON[dot]}</span>
         PoB {s.version}
         {busy && s.state === 'downloading' && s.progress ? ` · ${Math.round((s.progress.done / Math.max(1, s.progress.total)) * 100)}%` : ''}
       </button>

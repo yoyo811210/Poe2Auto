@@ -534,7 +534,7 @@ function NextPane({ spec }: { spec: Spec }) {
             </div>
             <p className="cr-rationale">{bi(d.stopLossRationale)}</p>
             <div className="cr-mods">
-              {d.matchedTargets.map((m, i) => <span key={`m${i}`} className="tb-pill good">✓ {m}</span>)}
+              {d.matchedTargets.map((m, i) => <span key={`m${i}`} className="tb-pill good">{m}</span>)}
               {d.missingTargets.map((m, i) => <span key={`x${i}`} className="tb-pill">○ {m}</span>)}
               {d.hasFractured && <span className="tb-pill gold">{t('有破裂詞綴', 'Fractured')}</span>}
               {d.hasDesecrated && <span className="tb-pill gold">{t('有褻瀆詞綴', 'Desecrated')}</span>}

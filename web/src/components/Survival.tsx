@@ -194,7 +194,7 @@ export function CheckBadges({ checks }: { checks?: SurvivalCheck[] }) {
   return (
     <span className="check-badges" title={tip}>
       {bad.length > 0 && <span className="check-badge bad">✖ {bad.map(c => checkText(c).title).join(t('、', ', '))}</span>}
-      {warn.length > 0 && <span className="check-badge warn">! {warn.map(c => checkText(c).title).join(t('、', ', '))}</span>}
+      {warn.length > 0 && <span className="check-badge warn">⚠ {warn.map(c => checkText(c).title).join(t('、', ', '))}</span>}
     </span>
   );
 }

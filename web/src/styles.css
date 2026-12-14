@@ -1223,3 +1223,29 @@ button:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
 .notice-area { display: grid; gap: var(--sp-2); }
 .notice-area .error, .notice-area .warnings, .notice-area .pob-source, .notice-area .preview-banner { margin: 0; }
 .notice-more { justify-self: start; font-size: var(--fs-1); padding: var(--sp-1) 0; }
+
+/* ---- #331 狀態不只靠顏色:✔ 成功/達標 ⚠ 注意 ✖ 錯誤/危險 ⓘ 資訊(文字內沒有圖示的元件統一補在這裡) ---- */
+.engine-dot { width: auto; height: auto; background: none; font-size: var(--fs-1); line-height: 1; }
+.engine-dot.ok { color: var(--pos); }
+.engine-dot.busy, .engine-dot.new { color: var(--gold-2); }
+.engine-dot.bad { color: var(--neg); }
+.tb-pill.good::before { content: '✔ '; }
+.tb-pill.bad::before { content: '✖ '; }
+.tb-pill.gold::before { content: '⚠ '; }
+.cr-examples .tb-pill::before, .ec-examples .tb-pill::before, .cr-sort .tb-pill::before, .kb-topics .tb-pill::before { content: none; }
+.ck-big.ok::before { content: '✔ '; }
+.ck-big.neg::before { content: '⚠ '; }
+.map-mod.ok .map-level::before { content: '✔ '; }
+.map-mod.warn .map-level::before { content: '⚠ '; }
+.map-mod.danger .map-level::before { content: '✖ '; }
+.map-mod.info .map-level::before, .map-mod.unknown .map-level::before { content: 'ⓘ '; }
+.cr-warnings li::before, .ec-warnings li::before, .export-warnings li::before { content: '⚠ '; }
+.cr-warnings, .ec-warnings, .export-warnings ul { list-style: none; }
+.warn-text::before { content: '⚠ '; }
+.rx-hit.bad::before { content: '✖ '; }
+.rx-hit.gold::before { content: '⚠ '; }
+.rx-row-bad td:first-child::before { content: '✖ '; }
+.engine-error::before { content: '✖ '; }
+.support-tag.ok::before { content: '✔ '; }
+.support-tag.warn::before { content: '⚠ '; }
+p.ok.small::before, span.small.ok::before, .advice-card.ok .advice-badge::before { content: '✔ '; }
