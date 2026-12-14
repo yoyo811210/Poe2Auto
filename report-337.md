@@ -14,7 +14,13 @@
 ## 警告亂碼的結論
 實際檢查 `shared/library/library.json`:941 筆全部警告 U+FFFD 數為 0;`auto:Ice Shot@Pathfinder` 的警告為 `血統輔助：Garukhan's Resolve 取代 Chaos Attunement（DPS +6%）`(UTF-8 正確)。#335 看到的 `��λ��U�G` 是 Windows cp950 終端機顯示 UTF-8 造成,資料與 `worker.ts`(readline 預設 UTF-8)管線沒有編碼問題,故未改程式碼,只以測試防呆。
 
-## 未完成(請接續)
+## 接續進度(第二輪)
+1. 已重算兩流派並寫回 library.json(commit「重算追獵者兩指南流派」)。poisonburst:警告 `passive not found: Path Seeker` → 無;CombinedDPS 15931 → 17463。coc-cold-spark:警告 `unique skipped (slot Sceptre)`、`unknown support: Unleash` → 無;FullDPS 117134 → 141253(CombinedDPS 5570 → 6950)。詳見 warn-337.md。
+2. `npm test`:core 181 / web 40 / desktop 9,全部通過、0 失敗;`npm run typecheck` 三個工作區通過。
+3. `npm run build -w web`、`npm run build:main -w desktop` 成功(web/dist、desktop/dist)。此 worktree 無 `release` 目錄(desktop/release-2 為空且未追蹤),未執行 electron-builder 打包;產物為 web/dist 與 desktop/dist。
+4. 截圖見下方或 shot-337-*.png。
+
+## (以下為第一輪遺留清單,已處理如上)
 1. 尚未重算並寫回 `shared/library/library.json`(COMPOSER_VERSION 已 +1,執行 `npm run library -w core` 或 `node scripts/library.ts --only poisonburst-arrow-pathfinder,coc-cold-spark-pathfinder --force`,單筆約 1 分鐘以上),因此「重算前後 DPS 對照」未提供。重算前:poisonburst CombinedDPS≈1.59 萬、coc-cold-spark FullDPS≈11.7 萬(出自 #335)。
 2. 完整 `npm test` 未跑,只跑了新測試與 core 型別檢查。
 3. 未執行 `npm run build -w web`、desktop `build:main` 與 release 目錄同步。
