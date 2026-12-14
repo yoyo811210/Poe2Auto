@@ -254,9 +254,21 @@ const PAGE_SCRIPT = `
   // Goal page: current build, a library build with the same skill as goal, the route.
   // #332: 沒有目標時「換流派」是灰色 🔒(仍在導覽裡);頁面要先有目標才進得去。
   result.switchLocked = !!document.querySelector('.switch-tab.locked');
+  // 沒目標時點「換流派」只顯示說明、不換頁。
   document.querySelector('.switch-tab')?.click();
-  await waitFor(() => document.querySelector('.goal') || document.querySelector('.tabs .ghost.small') || document.querySelector('.side-nav-hint'), 15000);
-  if (!document.querySelector('.goal')) document.querySelector('.tabs .ghost.small')?.click();
+  await waitFor(() => document.querySelector('.side-nav-hint'), 5000).catch(() => null);
+  result.switchHint = !!document.querySelector('.side-nav-hint');
+  result.switchStayed = !document.querySelector('.goal');
+  // 走正式路徑建立目標:來源▾ → 流派庫 → 某個配裝 → 設為目標。
+  document.querySelector('.source-menu .pop-menu-btn').click();
+  document.querySelector('.library-item').click();
+  await waitFor(() => document.querySelector('.library-modal .library-row'), 30000);
+  document.querySelector('.library-modal .library-row .library-detail-btn').click();
+  await waitFor(() => document.querySelector('.library-detail-view .library-goal:not([disabled])'), 30000);
+  document.querySelector('.library-detail-view .library-goal').click();
+  await waitFor(() => document.querySelector('.goal'), 15000);
+  result.switchUnlockedAfterGoal = !document.querySelector('.switch-tab.locked');
+  result.switchTabActive = !!document.querySelector('.switch-tab.active');
   await waitFor(() => document.querySelector('.goal-cands tbody tr button') || document.querySelector('.goal-pick p'), 30000);
   result.goalNow = document.querySelector('.goal-now-line')?.innerText;
   result.goalCands = document.querySelectorAll('.goal-cands tbody tr').length;
@@ -846,7 +858,10 @@ export async function runSmokeTest(win: BrowserWindow, outPng: string, SAMPLE_FI
       ["summary.libraryHow", () => !summary.libraryRows || summary.libraryHow === true],
       ["summary.libraryTreeMini", () => !summary.libraryRows || (summary.libraryTreeMini === true && summary.libraryOrderNos > 0)],
       ["summary.libraryUnrankedNa", () => !summary.libraryRows || summary.libraryUnrankedNa === true],
-      ["summary.goalSteps", () => !summary.goalError && (summary.goalCands === 0 || summary.goalSteps > 0)],
+      ["summary.switchLocked (沒目標時換流派鎖定)", () => summary.switchLocked === true],
+      ["summary.switchHint (點鎖定的換流派顯示說明、不換頁)", () => summary.switchHint === true && summary.switchStayed === true],
+      ["summary.switchUnlockedAfterGoal (設目標後解鎖且進得了 .goal)", () => summary.switchUnlockedAfterGoal === true && summary.switchTabActive === true],
+      ["summary.goalSteps",() => !summary.goalError && (summary.goalCands === 0 || summary.goalSteps > 0)],
       ["summary.bossRows", () => !summary.bossError && summary.bossRows === 3],
       ["summary.craftCards", () => !summary.craftError && summary.craftCards >= 1],
       ["summary.craftSolver", () => summary.craftSolverTargets > 0 && /神聖石|混沌石|崇高石/.test(summary.craftSolver ?? '')],

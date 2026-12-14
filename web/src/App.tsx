@@ -438,6 +438,12 @@ export function App() {
 
   // 左側導覽。尚未載入配裝時也顯示精簡導覽:只有「做裝」可點(做裝求解不需要配裝)。
   const loaded = !!(result && info);
+  // 「換流派」未載入配裝或沒有目標時灰色+🔒;點了顯示說明(aria-disabled,不用 disabled,才點得到)。
+  const switchShowLock = (!loaded || switchLocked) && !inSwitch;
+  const switchHintShown = !loaded
+    ? t('換流派——先載入你的配裝,再到流派庫選一個「設為目標」', 'Switch build — load your build first, then pick one in the Library and press “Set as goal”')
+    : hasTarget ? t('換流派——先載入你自己的配裝（或匯入 .build 規劃檔）才能用', 'Switch build — load your own build (or import a .build plan) first')
+      : switchHintText;
   const navBtn = (p: NavPage) => {
     const usable = loaded || p.id === 'craft';
     return (
@@ -455,18 +461,19 @@ export function App() {
       {mainPages.map(navBtn)}
       <div className="side-nav-group" aria-hidden>{t('變強', 'Get stronger')}</div>
       {improvePages.map(navBtn)}
-      <button className={`switch-tab ${inSwitch ? 'active' : ''} ${switchLocked ? 'locked' : ''}`} disabled={!loaded}
-        title={switchLocked ? switchHintText : undefined} aria-disabled={switchLocked || undefined}
+      <button className={`switch-tab ${inSwitch ? 'active' : ''} ${switchShowLock ? 'locked' : ''}`}
+        title={switchShowLock ? switchHintShown : undefined} aria-disabled={switchShowLock || undefined}
         onClick={() => {
-          if (switchLocked) { setSwitchHint(h => !h); return; }
+          const firstSub = switchSubs.find(s => s.enabled);
+          if (!inSwitch && (switchShowLock || !firstSub)) { setSwitchHint(h => !h); return; }
           setSwitchHint(false);
-          setTab(inSwitch ? tab : (switchSubs.find(s => s.enabled)?.id ?? 'goal'));
+          setTab(inSwitch ? tab : firstSub!.id);
         }}>
         <span className="side-nav-icon" aria-hidden><Icon name="goal" /></span>
         <span className="side-nav-label">{t('換流派', 'Switch build')}</span>
-        {switchLocked && <span className="side-nav-lock" aria-hidden>🔒</span>}
+        {switchShowLock && <span className="side-nav-lock" aria-hidden>🔒</span>}
       </button>
-      {switchLocked && switchHint && <div className="side-nav-hint small" role="note">{switchHintText}</div>}
+      {switchHint && !inSwitch && <div className="side-nav-hint small" role="note">{switchHintShown}</div>}
       <button className="side-nav-more" disabled={!loaded} aria-expanded={moreShown} onClick={() => setMoreOpen(o => !o)}>
         <span className="side-nav-label">{t('更多', 'More')} {moreShown ? '▴' : '▾'}</span>
       </button>
