@@ -32,6 +32,7 @@ import type { ToolboxBuild } from './components/toolbox/types.ts';
 import { Portrait } from './components/Portrait.tsx';
 import { LevelingPanel } from './components/Leveling.tsx';
 import { SetsBar } from './components/SetsBar.tsx';
+import { PopMenu, type PopItem } from './components/PopMenu.tsx';
 import { GoalPanel, loadGoal, storeGoal } from './components/Goal.tsx';
 import type { BuildGoal } from '../../shared/types.ts';
 import { copyBuildCode, openNinjaBuilds } from './api.ts';
@@ -335,6 +336,29 @@ export function App() {
     if (req) syncGuide(req).catch(() => { /* guide closed or engine busy; next change retries */ });
   }, [analyzedCode, info?.mainSocketGroup, plan]);
 
+  // 頂列「來源▾」:桌面版才有的來源(PoB 存檔、poe2db、流派庫)在網頁版不列出,而不是列出後報錯。
+  const buildFileInput = useRef<HTMLInputElement>(null);
+  const desktopApp = !!window.poe2auto;
+  const sourceItems: PopItem[] = [
+    { key: 'import', label: t('匯入 .build', 'Import .build'), desc: t('開啟遊戲 Build Planner 匯出的規劃檔（也可以直接拖進視窗）', 'Open a game Build Planner file (or drop it onto the window)'),
+      onClick: () => { if (desktopApp) void pickPlanFile(); else buildFileInput.current?.click(); } },
+    ...(desktopApp ? [
+      { key: 'pob', label: t('PoB 存檔', 'PoB saves'), desc: t('開啟這台電腦上 Path of Building 存的配裝', 'Open a build saved by Path of Building on this computer'), onClick: () => setPobOpen(true) },
+      { key: 'poe2db', label: t('poe2db 角色', 'poe2db character'), desc: t('在瀏覽器開 poe2db 帳號頁，複製角色的 PoB 碼後回到這裡', 'Open your poe2db account in the browser, copy a character\'s PoB code, come back here'), onClick: openPoe2db },
+      { key: 'library', label: t('流派庫', 'Library'), desc: t('引擎組好的流派與技能排行，可直接載入分析', 'Ranked builds and skills composed by the engine; load one to analyse'), onClick: () => setLibraryOpen(true) },
+    ] : []),
+  ];
+
+  // 角色列「⋯更多」:poe.ninja 同類配裝、置頂攻略(桌面版)、匯出 .build。
+  const moreItems: PopItem[] = !info ? [] : [
+    ...(desktopApp ? [
+      { key: 'ninja', label: t('poe.ninja 同類配裝', 'Similar on poe.ninja'), desc: t('在瀏覽器看天梯上同昇華、同技能的人怎麼配', 'Open poe.ninja: what ladder players with this ascendancy and skill use'),
+        onClick: () => void openNinjaBuilds({ ascendancy: info.ascendancy && info.ascendancy !== 'None' ? info.ascendancy : info.class, skill: mainSkill }).catch(e => setError((e as Error).message)) },
+      { key: 'guide', label: t('置頂攻略', 'Overlay guide'), desc: t('開一個永遠在最上層的小視窗，照著點天賦、插寶石（遊戲需用視窗或無邊框模式）', 'A small always-on-top window to follow while allocating passives and socketing gems (game windowed or borderless)'), onClick: () => void showGuide() },
+    ] : []),
+    { key: 'export', label: t('匯出 .build', 'Export .build'), desc: t('存成遊戲 Build Planner 可匯入的規劃檔', 'Save a plan the game\'s Build Planner can import'), onClick: () => setExporting(true) },
+  ];
+
   // Items copied in game are checked against whatever is analysed here.
   useItemWatchSync(analyzedCode, info?.mainSocketGroup);
   const [copied, setCopied] = useState(false);
@@ -402,9 +426,7 @@ export function App() {
         <div className="brand">
           <span className="brand-mark">◆</span> Poe2Auto <span className="brand-sub">{t('配裝分析', 'Build analyzer')}</span>
         </div>
-        <LangSwitch />
-        <EngineBadge />
-        <form className="import" onSubmit={e => { e.preventDefault(); run(); }}>
+        <form className="import" onSubmit={e => { e.preventDefault(); if (code.trim()) void run(); }}>
           <textarea
             value={code}
             onChange={e => setCode(e.target.value)}
@@ -412,37 +434,23 @@ export function App() {
             rows={1}
             spellCheck={false}
           />
-          <button type="submit" className="primary" disabled={busy}>
+          <button type="submit" className="primary analyze-btn" disabled={busy || !code.trim()}
+            title={code.trim() ? undefined : t('先貼上分享碼', 'Paste a build code first')}>
             {busy ? t('計算中…', 'Calculating…') : t('分析', 'Analyze')}
           </button>
-          <button type="button" className="ghost small import-btn" disabled={busy} onClick={pickPlanFile}>
-            {t('匯入 .build', 'Import .build')}
-          </button>
-          {window.poe2auto && (
-            <button type="button" className="ghost small pob-btn" disabled={busy} onClick={() => setPobOpen(true)}
-              title={t('開啟 Path of Building (PoE2) 存在這台電腦的配裝', 'Open a build saved by Path of Building (PoE2) on this computer')}>
-              {t('PoB 存檔', 'PoB saves')}
-            </button>
-          )}
-          {window.poe2auto && (
-            <button type="button" className="ghost small library-btn" disabled={busy} onClick={() => setLibraryOpen(true)}
-              title={t('引擎自動組出來的流派和技能排行，可直接載入分析', 'Builds and skills the engine composed, ranked; load one to analyse it')}>
-              {t('流派庫', 'Library')}
-            </button>
-          )}
+          {!code.trim() && !busy && <span className="faint small analyze-hint">{t('先貼上分享碼', 'Paste a build code first')}</span>}
+          <PopMenu className="source-menu" label={<>{t('來源', 'Source')} ▾</>} disabled={busy} items={sourceItems} />
           {window.poe2auto && (
             <button type="button" className="ghost small toolbox-btn" onClick={() => setToolboxOpen(true)}
               title={t('知識庫、倉庫正則、碑牌與聖物、過濾器工坊…不必先載入配裝', 'Knowledge base, stash regexes, tablets and relics, loot filter workshop… no build needed')}>
               {t('工具箱', 'Toolbox')}
             </button>
           )}
-          {window.poe2auto && (
-            <button type="button" className="ghost small poe2db-btn" disabled={busy} onClick={openPoe2db}
-              title={t('在瀏覽器開啟 poe2db 帳號頁：登入（國際服或台服）→ 選角色 → 按「Copy to Clipboard」，回到這裡就會偵測到', 'Open poe2db\'s account page in your browser: log in (international or Taiwan) → pick a character → "Copy to Clipboard"; back here it is picked up')}>
-              {t('poe2db 角色', 'poe2db character')}
-            </button>
-          )}
+          <input ref={buildFileInput} type="file" accept=".build,application/json" hidden
+            onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) f.text().then(text => void loadPlan(text, f.name), err => setError(String(err))); }} />
         </form>
+        <LangSwitch />
+        <EngineBadge />
       </header>
 
       {window.poe2auto && <AppUpdateBanner />}
@@ -523,25 +531,16 @@ export function App() {
                 </div>
               </div>
               <div className="char-actions">
-                {result.sets && <SetsBar sets={result.sets} code={analyzedCode} mainSkill={info.mainSocketGroup} busy={busy}
-                  onCode={c => { setCode(c); void run(info.mainSocketGroup, c); }} onError={setError} />}
                 <button className="ghost copy-code-btn" disabled={busy} onClick={() => void copyCode()}
                   title={t('複製這個配裝的 PoB 分享碼，可以貼到 PoB（Import/Export Build）或分享給別人', 'Copy this build\'s PoB code: paste it in PoB (Import/Export Build) or share it')}>
-                  {copied ? t('已複製 ✔', 'Copied ✔') : t('複製 PoB 分享碼', 'Copy PoB code')}
+                  {copied ? t('已複製 ✔', 'Copied ✔') : t('複製分享碼', 'Copy code')}
                 </button>
-                <button className="ghost ninja-btn" disabled={busy} onClick={() => void openNinjaBuilds({ ascendancy: info.ascendancy && info.ascendancy !== 'None' ? info.ascendancy : info.class, skill: mainSkill })}
-                  title={t('在瀏覽器開啟 poe.ninja，看天梯上同昇華、同技能的人怎麼配', 'Open poe.ninja in your browser: what ladder players with this ascendancy and skill use')}>
-                  {t('poe.ninja 同類配裝', 'Similar on poe.ninja')}
-                </button>
-                <button className="ghost guide-btn" disabled={busy} onClick={showGuide}
-                  title={t('開一個永遠在最上層的小視窗，照著點天賦、插寶石（遊戲需用視窗或無邊框模式）', 'Open a small always-on-top window to follow while allocating passives and socketing gems (game must be windowed or borderless)')}>
-                  {t('置頂攻略', 'Overlay guide')}
-                </button>
-                <button className="ghost export-btn" disabled={busy} onClick={() => setExporting(true)}>
-                  {t('匯出 .build', 'Export .build')}
-                </button>
+                <PopMenu className="more-menu" label={<>{t('⋯ 更多', '⋯ More')}</>} disabled={busy} align="right" items={moreItems} />
               </div>
             </section>
+
+            {result.sets && <SetsBar sets={result.sets} code={analyzedCode} mainSkill={info.mainSocketGroup} busy={busy}
+              onCode={c => { setCode(c); void run(info.mainSocketGroup, c); }} onError={setError} />}
 
             {noticeArea}
 
