@@ -169,6 +169,23 @@ test('composer builds a Cast on Critical build with supports on the triggered sp
   }
 });
 
+// #337: the Pathfinder guide archetypes used outdated names (Path Seeker / Unleash / Guiding Palm of the Eye).
+test('Pathfinder guide archetypes assemble without missing-name warnings or garbled text', async () => {
+  const w = new PobWorker({ engineDir, timeoutMs: 600_000 });
+  try {
+    await w.ready;
+    for (const id of ['poisonburst-arrow-pathfinder', 'coc-cold-spark-pathfinder']) {
+      const t = templates.find(x => x.id === id)!;
+      const r = await w.call<{ warnings: string[] }>('compose', { template: t, quick: true, points: 4 });
+      const bad = r.warnings.filter(x => /not found|unknown|skipped/i.test(x));
+      assert.deepEqual(bad, [], `${id}: ${bad.join(' | ')}`);
+      for (const x of r.warnings) assert.ok(!x.includes('�'), `${id}: garbled warning ${x}`);
+    }
+  } finally {
+    await w.close();
+  }
+});
+
 test('runner reruns only what changed and detects calculation drift', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'poe2auto-lib-'));
   const file = path.join(dir, 'library.json');
