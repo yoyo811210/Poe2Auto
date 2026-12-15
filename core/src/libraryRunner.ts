@@ -525,7 +525,22 @@ export async function runLibrary(opts: RunOptions): Promise<RunSummary> {
     while (workers.length < Math.min(size, Math.max(1, total))) workers.push(spawn());
     await Promise.all(workers.map(w => w.ready));
 
-    const respawn = async () => { const fresh = spawn(); workers.push(fresh); await fresh.ready; return fresh; };
+    // On a busy machine a new worker can take longer than its start time-out: try again instead of letting
+    // one slow start end a run of several hours (it stopped once at 57/918).
+    const respawn = async () => {
+      for (let attempt = 1; ; attempt++) {
+        const fresh = spawn();
+        workers.push(fresh);
+        try {
+          await fresh.ready;
+          return fresh;
+        } catch (err) {
+          fresh.kill();
+          if (attempt >= 5) throw err;
+          opts.onLog?.(`worker did not start (attempt ${attempt}), retrying`);
+        }
+      }
+    };
     let next = 0;
     const worker = async (w: PobWorker) => {
       while (next < jobs.length && !opts.signal?.aborted) {
@@ -566,10 +581,12 @@ export async function runLibrary(opts: RunOptions): Promise<RunSummary> {
             code: '', scenarios: {}, stats: {}, supports: [], gearFixes: [], warnings: [], deps,
             // A crash or time-out of the worker says nothing about the build: retry it next run. Only a
             // failure of the build itself is kept until the data changes.
-            ...(/PoB worker (exited|timed out)|worker exited|timed out/i.test(msg) ? {} : { composer: COMPOSER_VERSION, dataHash: depHash(fp, deps) }),
+            ...(/PoB worker (exited|timed out|did not start)|worker exited|timed out/i.test(msg) ? {} : { composer: COMPOSER_VERSION, dataHash: depHash(fp, deps) }),
             pobVersion: fp.pobVersion, computedAt: new Date().toISOString(), seconds: (Date.now() - started) / 1000, error: msg,
           };
-          if (w.exited) w = await respawn();
+          if (w.exited) {
+            try { w = await respawn(); } catch { break; } // no worker could start: leave the rest for the next run
+          }
         }
         done++;
         // Fingerprints are only stored once everything planned is done, so an interrupted run
